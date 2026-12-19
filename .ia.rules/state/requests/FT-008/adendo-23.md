@@ -1,0 +1,1 @@
+Agora aplique esse mesmo apelo emocional ao “Por que usar o Livra.me?”, explorando mais os sonhos e a liberdade financeira, sem perder o foco no diferencial do poder aquisitivo. Ajuste a pelate de cores para ter como referencia a cor do logotipo.
