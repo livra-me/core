@@ -10,6 +10,7 @@ O produto é um simulador de acumulação e retiradas para objetivos e independ�
 - [Organização](_RCF/organizacao.md) delimita componentes, origens e destinos.
 - [Arquitetura](_RCF/arquitetura.md) rege autonomia, migração de serviços, tecnologia e distribuição.
 - [Interface](_RCF/interface.md) protege identidade, interação e acessibilidade.
+- [Acesso](_RCF/acesso.md) rege identidade, franquia e prova social.
 - [Dados](_RCF/dados.md) trata séries públicas, validade e falhas.
 - [Cálculos](_RCF/calculos.md) define variáveis, equações, inversões e condições de aceite.
 - [Núcleo](_RCF/nucleo.md) estabelece contrato comum, equivalência e benchmark.
@@ -19,18 +20,20 @@ Os adendos de [eficiência numérica](.ia.rules/state/requests/FT-001/adendo-04.
 
 ## Escopo global
 
-As regras de um domínio incorporam as dependências indicadas por ID. Cada ID herda a situação e a prova da [auditoria](docs/auditoria.md) pela seção de origem do módulo. As condições e verificações no mesmo item integram seu aceite. A marca terminal de pendência indica evolução sem implementação homologada, mesmo onde já existe suporte parcial. Nenhuma etapa desta norma autoriza publicação ou implementação funcional.
+As regras de um domínio incorporam as dependências indicadas por ID. Cada ID herda a situação e a prova da [auditoria](docs/auditoria.md) pela seção de origem do módulo. As condições e verificações no mesmo item integram seu aceite. A marca terminal de pendência indica evolução sem implementação homologada, mesmo onde já existe suporte parcial. O [mandato da FT-004](.ia.rules/state/requests/FT-004/request.md) autoriza a implementação FT-005 após o push normativo privado. Distribuição pública e produção seguem bloqueadas.
 
 G1. O produto DEVE preservar contratos válidos e capacidades comprovadas. Uma correção com efeito sobre resultado, interação, privacidade ou integração exige versão, comparação reproduzível, decisão explícita sobre incompatibilidade e caminho de transição. Paridade de números defeituosos não é aceite. Na dúvida conservar o legado, bloquear apenas a substituição afetada e explicitar o motivo. [PENDENTE-CODIGO]
 
 G2. Configuração global versionada, preferências de sessão e dados da execução DEVEM ser validados no mesmo contrato. A execução explícita prevalece sobre a sessão e esta sobre os padrões, sem alterar limites normativos. Registrar valores efetivos e origem. Testar conflitos, restauração e falhas sem trocar valor explícito por default. [PENDENTE-CODIGO]
 
-## Decisões reservadas ao DEV
+## Decisões aprovadas em 19/12/2026
 
-| ID | Ponto de decisão e condição de liberação |
+O [registro de decisões](docs/decisoes.md) reúne fontes e transição. A homologação das implementações segue os critérios abaixo.
+
+| ID | Decisão e verificação |
 |---|---|
-| D1 | Homologar limites, mês de reajuste, regime de arredondamento, métrica real, horizonte flexível, valor líquido, bases temporais e projeção das séries após comparar C1–C6 com o legado. O perfil de referência orienta testes, sem substituir tacitamente contratos históricos. |
-| D2 | Confirmar séries, periodicidades, cobertura, pisos, dividendos, janelas, licença, disponibilidade e alternativa pública para fonte dependente de chave. Bloqueia só o padrão automático não confirmado. |
-| D3 | Resolver limites de uso ligados a engajamento e destino de métricas, votos, confirmação social e notificações. Dependência remota obrigatória para calcular conflita com A2. Sem decisão, conservar o legado isolado e não declarar paridade ou retirar função. |
-| D4 | Confirmar direitos por ativo, revogar ou trocar credenciais aplicáveis e decidir saneamento de histórico antes de qualquer compartilhamento. Não publicar esta árvore. |
-| D5 | Aprovar matriz final, orçamentos absolutos por dispositivo para bytes, latência, memória e trabalho máximo por resolução, margens de regressão, stack e motor após A7–A9 e N4–N6. Sem medições, nenhuma opção vencedora. |
+| D1 | Perfil financeiro v2 de C1–C6. Reajuste no mês 13, valores reais compostos, conferência decimal e inversão verificável. |
+| D2 | Séries e janelas de I6. Aceite por fonte, licença, periodicidade e alvo. |
+| D3 | Acesso D3.1–7 substitui a recomendação anterior. Login obrigatório também na franquia gratuita. Projeto Firebase e rede dependem de homologação. |
+| D4 | A10 restringe direitos, dados e segredos. Apenas dev saneada no upstream privado, sem tags nem histórico integral. |
+| D5 | Experimentos A11, N9 e M4. A escolha final de motor e hospedeiro exige medições e paridade. |
