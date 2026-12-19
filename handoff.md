@@ -10,4 +10,4 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-005** — Implementação progressiva Livra.me. Suspensa por decisão do DEV. Não implementar ou incorporar o protótipo. Retomada exige nova autorização explícita.
 - **FT-006** — Planos, câmbio e registro de assinantes. Aguardar aceite documental da política comercial. Separar situação TLS, prova de vínculo e operação.
 - **FT-008** — Decisões D6–D11 e auditoria de coerência. Aguardar validação humana da auditoria D6–D11 e dos critérios G1 e N11. Manter FT-005 suspensa.
-- **FT-009** — Protótipo documental de experiência Livra.me. Aguardar validação da jornada de poder de compra da abertura ao último resgate. Figma parcial por limite do plano Starter.
+- **FT-009** — Protótipo documental de experiência Livra.me. Aguardar validação da nova abertura e da cor original da marca. Figma parcial por limite do plano Starter.
