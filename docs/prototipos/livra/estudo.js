@@ -14,7 +14,7 @@ const ajuda = {
   consulta:'Ative a ajuda e toque em um controle para ler sua dica.',
   login:'Veja o roteiro de entrada. Este protótipo não acessa o Google.',
   pausa:'Pause ou retome o movimento da abertura.',
-  porque:'Compare o efeito de mudar o depósito, a data ou a renda.',
+  porque:'Compare a renda fixa em reais com retiradas que acompanham os preços.',
   conta:'Consulte as opções de entrada e privacidade.',
   processando:'Confira a resposta do exemplo escolhido.',
   avancado:'Ajuste, inflação e imposto são hipóteses independentes.',
@@ -51,24 +51,43 @@ function rodape() {
 }
 function capa() {
   return `<section class="capa"><div class="abertura">
-    <span class="chamada">Independência financeira</span>
-    <h1 tabindex="-1">E se a<br>segunda-feira<br><em>fosse sua?<svg aria-hidden="true" viewBox="0 0 340 19" preserveAspectRatio="none"><path fill="currentColor" d="M1 16Q99 -5 269 4Q355 9 335 13Q128 6 6 19Z"/></svg></em></h1>
-    <p class="intro">${TELAS.inicio[2]}</p>
+    <span class="chamada">Seu poder de compra</span>
+    <h1 tabindex="-1">O que <em>R$ 3 mil<svg aria-hidden="true" viewBox="0 0 340 19" preserveAspectRatio="none"><path fill="currentColor" d="M1 16Q99 -5 269 4Q355 9 335 13Q128 6 6 19Z"/></svg></em><br>vão comprar<br>em 20 anos?</h1>
+    <p class="intro">Com inflação de 5% ao ano, só o que <strong>R$ 1.130,67</strong> compram hoje.</p>
+    <p class="promessa">Descubra quanto guardar para realizar seu sonho ou manter seu poder de compra até o último saque.</p>
+    ${botao('porque','Por que usar o Livra.me?','porque','Por que usar o Livra.me?'+icone('ArrowRight'))}
     <div class="acoes">${botao('escolha','Calcular','principal',icone('Calculator')+'Calcular')}${botao('mapa','Saiba mais','alternativa')}</div>
-    ${botao('custo','Quanto vai custar meu sonho?','porque','Quanto vai custar meu sonho?'+icone('ArrowRight'))}
-    ${botao('porque','Por que o Livra.me?','porque','Por que o Livra.me?'+icone('ArrowRight'))}
+    <span class="legenda-capa">Exemplo com R$ 3 mil parados, sem rendimento.</span>
     </div></section>`;
 }
 function comparar(nivel) {
-  const [etiqueta,titulo,sub]=TELAS.porque;
+  const [etiqueta,,sub]=TELAS.porque;
   const [,valor,unidade,explica,acao]=opcoes[opcao];
-  return `<section class="bloco argumento">
-    <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${titulo}</${nivel}>
-    <p class="intro">${sub}</p>
+  return `<section class="bloco motivo">
+    <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">Você se aposenta.<br><em>A inflação não.</em></${nivel}>
+      <p class="intro">${sub}</p>
+      <p class="diferenca">O Livra.me parte das compras que você quer manter. Mostra o que guardar enquanto trabalha e quanto retirar depois, mês a mês.</p>
+      ${botao('roteiroReal','Ver o plano dos 40 aos 105','porque','Ver o plano dos 40 aos 105'+icone('ArrowRight'))}
+    </div>
+    <div class="prova vitrine">
+      <span class="chamada">O que o saque compra hoje</span>
+      <div class="idades" role="group" aria-label="Escolher idade no exemplo">${idadesRenda.map(([rotulo,quando],i)=>botao('idadeDemo',rotulo,'','',quando).replace('<button ',`<button data-idade="${i}" aria-pressed="${i===idadeDemo}" `)).join('')}</div>
+      <div class="painel-idade" aria-live="polite" aria-atomic="true">${compararIdade()}</div>
+      <p class="nota">Exemplo aos 40 anos, inflação de 5% ao ano e primeiro saque um mês após os 60. O saldo necessário depende do plano.</p>
+    </div>
+    </section>
+    <section class="bloco trilhas">
+    <div><span class="chamada">Da meta ao resgate</span><h2>O que você quer poder pagar?</h2>
+    <p class="intro">Confira o preço do sonho na data da compra ou acompanhe a renda até o último mês.</p>
+    <p class="nota">Os exemplos são públicos. Para calcular com seus dados, é preciso entrar. As contas ficam no aparelho. O acesso e os benefícios exigem verificação online.</p></div>
+    <div class="lista">${atalhosReais.map(item).join('')}</div></section>
+    <section class="bloco argumento">
+    <div><span class="chamada">Outra decisão · exemplo sem inflação</span><h2>Faltam R$ 120 mil. Qual é a saída?</h2>
+    <p class="intro">Você guarda R$ 1 mil por mês e quer parar em 20 anos. Para receber R$ 3 mil mensais por dez anos, o plano precisa mudar.</p>
     <div class="reservas" aria-label="Comparação sem rendimento">
     <div><span>Você juntaria</span><b>R$ 240 mil</b></div>
     <div><span>Para viver de renda</span><b>R$ 360 mil</b></div></div>
-    <p class="diferenca"><strong>E se o último saque comprar bem menos que o primeiro?</strong> A proposta do Livra.me é usar o histórico dos preços para mostrar quanto você precisaria sacar, mês a mês, para manter a vida que escolheu.</p>${botao('poder','Compare o primeiro e o último saque','porque','Compare o primeiro e o último saque'+icone('ArrowRight'),'Veja o que sua renda compra depois da aposentadoria.')}</div>
+    <p class="diferenca">Escolha o que ajustar e veja o efeito na mesma hora.</p>${botao('poder','Compare o primeiro e o último saque','porque','Compare o primeiro e o último saque'+icone('ArrowRight'),'Veja o que sua renda compra depois da aposentadoria.')}</div>
     <div><div class="prova">
     <b>O que você mudaria?</b>
     <div class="opcoes" role="group" aria-label="Compare alternativas">${Object.entries(opcoes).map(([id,[nome,,,texto]])=>botao('comparar',nome,'','',texto).replace('<button ',`<button data-opcao="${id}" aria-pressed="${opcao===id}" `)).join('')}</div>
@@ -136,7 +155,7 @@ function bloco(k, nivel='h1') {
     lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo. '+premissas()+'</p>';
     if(k==='resultado'){
       itens=[['CircleCheck','Conferir os números',pergunta,'detalhes']];
-      if(['tempo','renda','aporte','capital','duracao'].includes(plano))itens.push(destino('Poder de compra','O que a inflação muda na retirada?','poder','Eye'));
+      if(['tempo','renda','aporte','capital','duracao'].includes(plano))itens.push(destino('Renda por dez anos','Compare os saques em um exemplo de prazo fixo.','poder','Eye'));
       else itens.push(destino('E se o preço mudar?', 'Compare a sua reserva com o preço da viagem.', 'custo','Plane'));
       if(opcoes[plano])itens.push(['Route','Comparar as três alternativas','Depósito, prazo ou renda.','porque']);
       if(plano==='viagem'||plano==='prazo') itens.push(['Plane',plano==='viagem'?'E com R$ 400 por mês?':'E se eu quiser viajar em um ano?','Compare o prazo com o depósito.','cenario',plano==='viagem'?'prazo':'viagem']);
@@ -178,6 +197,9 @@ function bloco(k, nivel='h1') {
     acao=plano==='meta'?['Comparar taxas','comparacao']:['Rever premissas','avancado'];
   }
   if(k==='resultado'){
+    const renda=['tempo','renda','aporte','capital','duracao'].includes(plano);
+    lado+='<p class="decisao">Neste exemplo a inflação é zero. Os valores da época e de hoje coincidem.</p>';
+    itens.unshift(renda?atalhosReais[0]:['saldo','meta'].includes(plano)?atalhosReais[2]:atalhosReais[1]);
     itens.push(destino('Evolução no tempo','Saldo, movimentos, juros e inflação.','series','ChartNoAxesCombined'));
     fim=botao('salvar',marcados.has(plano)?'Remover dos guardados':'Guardar nesta visita','alternativa','','Alternar o exemplo na lista desta página.')+
       botao('avaliar','Avaliar o Livra.me','alternativa')+botao('compartilhar','Compartilhar o projeto','alternativa');
@@ -195,7 +217,7 @@ function bloco(k, nivel='h1') {
   if(k==='correcao'||k==='imposto'||k==='calendario'||k==='indices'){
     fim+=botao('avancado','Voltar às opções avançadas','alternativa');
   }
-  extra+=recursos(k);
+  extra+=painelDaJornada(k)+recursos(k);
   if(k==='precos'||k==='sobre') fim += botao('porque','Por que o Livra.me?','alternativa');
   if(k==='precos') lado = '<p class="nota">Planos pagos em demonstração. Venda indisponível.</p><p class="nota">Exemplo sem data real · PTAX de venda fictícia de R$ 5,1234 por USD. O valor em reais varia com a data de referência.</p>';
   if(k==='preferencias'){
@@ -220,7 +242,7 @@ function mostrar() {
   tela = Object.hasOwn(TELAS,k) ? k : 'inicio';
   document.title = 'Livra.me · '+TELAS[tela][0]+' · Protótipo';
   quadro.className = tela;
-  quadro.innerHTML = topo()+'<main>'+(tela==='inicio'?capa()+bloco('mapa','h2')+bloco('porque','h2'):bloco(tela))+'</main>'+rodape();
+  quadro.innerHTML = topo()+'<main>'+(tela==='inicio'?capa()+bloco('porque','h2')+bloco('mapa','h2'):bloco(tela))+'</main>'+rodape();
   atualizarSeletor();
   ajustarControles();
   quadro.querySelectorAll('input[data-campo]').forEach((n,i)=>{ n.value=rascunho()[i]; });
@@ -243,7 +265,7 @@ function atualizarAcao() {
   n.textContent=nome;
 }
 function posicao(){
-  return {plano,opcao,aguardandoEntrada,anterior:history.state?.anterior,indice:history.state?.indice||0,
+  return {plano,opcao,idadeDemo,aguardandoEntrada,anterior:history.state?.anterior,indice:history.state?.indice||0,
     y:scrollY,foco:[...quadro.querySelectorAll('[data-dica]')].indexOf(document.activeElement)};
 }
 function ir(destino,substituir=false,novoPlano){
@@ -269,6 +291,7 @@ history.scrollRestoration='manual';
 window.addEventListener('popstate',e=>{
   plano=e.state?.plano||'meta';
   opcao=e.state?.opcao||'aporte';
+  idadeDemo=e.state?.idadeDemo??2;
   aguardandoEntrada=!!e.state?.aguardandoEntrada;
   consultar(false);
   mostrar();
@@ -299,6 +322,13 @@ quadro.addEventListener('click',e=>{
   if(modoAjuda||destino?.startsWith('exp')){e.preventDefault();consultar(false);explicar(n);return;}
   if(!destino)return;
   esconder();
+  if(destino==='idadeDemo'){
+    idadeDemo=Number(n.dataset.idade);
+    const caixa=n.closest('.vitrine');
+    caixa.querySelectorAll('[data-idade]').forEach(b=>b.setAttribute('aria-pressed',String(b===n)));
+    caixa.querySelector('.painel-idade').innerHTML=compararIdade();
+    return;
+  }
   if(acaoLocal(n,destino))return;
   if(destino==='voltar')voltar();
   else if(destino==='tema')alternarTema();

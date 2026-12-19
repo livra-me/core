@@ -1,13 +1,37 @@
 <!-- Livra.me | FT-009 | RCF U1–U5 e X1–X7 -->
 # Livra.me · Seu futuro, no seu ritmo.
 
-[Abrir o protótipo navegável](index.html) · [Catálogo pesquisável de 100 telas](catalogo.html) · [Comparar decisões](index.html#porque) · [Arquivo de design no Figma](https://www.figma.com/design/oVUAqUz5EAGduiVJSAVN1k?node-id=6-98)
+[Abrir o protótipo navegável](index.html) · [Catálogo pesquisável de 112 telas](catalogo.html) · [Comparar decisões](index.html#porque) · [Arquivo de design no Figma](https://www.figma.com/design/oVUAqUz5EAGduiVJSAVN1k?node-id=6-98)
 
-**Você juntou os R$ 6 mil. Ainda dá para fazer a viagem?** A experiência começa pelo que a pessoa quer comprar. Mostra como o custo muda até a data escolhida e, na aposentadoria, quanto cada saque precisa valer para preservar a mesma renda real. A pessoa pode rever o depósito, o prazo ou a renda e conferir o limite da resposta.
+**O que R$ 3 mil vão comprar em 20 anos?** Com inflação hipotética de 5% ao ano e sem rendimento, comprariam o equivalente a R$ 1.130,67 de hoje. A experiência começa pelo que a pessoa quer comprar. Mostra como o custo muda até a data escolhida e, na aposentadoria, quanto cada saque precisa valer para preservar a mesma renda real. A pessoa pode rever o depósito, o prazo ou a renda e conferir o limite da resposta.
 
 [Origem no legado e premissas](../../poder-de-compra.md) · [Comparação de mercado](../../concorrencia.md) · [Hipóteses de carga](../../algoritmos.md)
 
-![Por que o Livra.me](mockups/comparacao.webp)
+![Por que usar o Livra.me](mockups/comparacao.webp)
+
+## Você se aposenta. A inflação não.
+
+No [comparador](index.html#porque), escolha 60, 80 ou 105 anos. O cartão azul mostra a renda atualizada. O rosa mostra o que o primeiro saque compraria se ficasse congelado. A linha menor traz os respectivos valores na época. O exemplo usa a mesma referência de 40 anos durante todo o plano.
+
+| Momento | Saque corrigido | Poder de compra atualizado | Poder de compra se o primeiro saque ficar fixo |
+|---|---:|---:|---:|
+| Primeiro saque, um mês depois dos 60 | R$ 7.992,32 | R$ 3.000,00 | R$ 3.000,00 |
+| Aos 80 | R$ 21.119,97 | R$ 3.000,00 | R$ 1.135,27 |
+| Aos 105 | R$ 71.519,70 | R$ 3.000,00 | R$ 335,25 |
+
+### Percursos do [adendo 21](../../../.ia.rules/state/requests/FT-008/adendo-21.md)
+
+- **Aposentadoria.** [Meta](index.html#roteiroReal) → [depósitos](index.html#acumularReal) → [transição](index.html#viradaReal) → [retiradas](index.html#saquesReais) → [saldo e meses restantes](index.html#saldoReal) → [último saque e risco residual](index.html#ultimoReal). A [variante de aporte fixo](index.html#aporteFixo) separa a decisão de corrigir o depósito da necessidade de corrigir a renda.
+- **Viagem.** [Preço projetado](index.html#viagemReal) → [preço na data](index.html#cotacaoMeta) → [revisão do plano](index.html#reverMeta). A [oferta incomparável](index.html#semPrecoMeta) demonstra por que não se pode confirmar a cobertura sem conferir os itens.
+- **Reserva.** [Meses de cobertura](index.html#reservaReal) mostra quanto falta para preservar seis meses de despesas.
+
+Em [jornadas.js](jornadas.js), os valores são exemplos editoriais fixos e a seleção apenas alterna a apresentação. A demonstração da aposentadoria começa sem saldo, com inflação e retorno líquido uniforme de 5% ao ano, movimentos ao fim de cada mês e horizonte ilustrativo de 105 anos. A rentabilidade real é zero. São 240 depósitos equivalentes a R$ 6.750 de hoje e 540 saques equivalentes a R$ 3.000 de hoje. R$ 6.750 × 240 = R$ 3.000 × 540 = R$ 1.620.000 de hoje. Se o depósito nominal ficar fixo, sobram R$ 368,24 de hoje depois de 344 saques. O gráfico compara duas políticas de aporte e o comparador de idades compara duas políticas de retirada.
+
+A conferência decimal externa ao estudo usou 55 dígitos, fator mensal 1,05^(1/12) e saldo atualizado antes de cada movimento. O saldo aos 60 equivale a R$ 4.298.342,28 nominais, aos 80 a R$ 6.335.989,84 nominais e no último vencimento a zero. A tabela visual mostra meses selecionados. A verificação dos 540 saques arredondados recuperou a meta de R$ 3 mil de hoje em todos eles. A projeção é condicional e a vida pode ultrapassar o horizonte.
+
+### Outros exemplos independentes
+
+O déficit de R$ 120 mil e o teste do centavo têm inflação zero. O comparador de dez anos em [poder](index.html#poder) usa prazo fixo. Nenhum desses exemplos altera os dados da aposentadoria até os 105 anos.
 
 No [ensaio T5](../../algoritmos.md), R$ 78,84 por mês deixam faltar R$ 0,11. Com R$ 78,85 sobram R$ 0,02. A diferença permite decidir. Com capital zero, rendimento de 1% ao mês, doze depósitos no fim do mês e sem reajuste ou tributo, a soma projetada cresce estritamente com o depósito. Não existe parcela em centavos que produza exatamente R$ 1.000,00 nesse cenário. O mínimo para alcançar a meta é uma resposta diferente de uma igualdade. A prova vale para esse exemplo, sem promessa universal sobre outras calculadoras ou retornos futuros.
 
@@ -23,8 +47,8 @@ A demonstração funciona sem instalação de pacotes do produto. As telas de co
 
 | Caminho | O que observar |
 |---|---|
-| [Abertura](index.html#inicio) → Saiba mais → projeto, sonho ou aposentadoria | Hero, pausa, rolagem até o mapa, orientação em três passos e retorno. |
-| [Por que o Livra.me?](index.html#porque) → escolher uma alternativa | Trocar depósito, prazo ou renda abre o cenário correspondente. T5 demonstra o centavo vizinho. |
+| [Abertura](index.html#inicio) → Saiba mais → projeto, sonho ou aposentadoria | Hero, pausa, abertura do mapa, orientação em três passos e retorno. |
+| [Por que usar o Livra.me?](index.html#porque) → escolher uma alternativa | Compare primeiro o mesmo saque em três idades. Trocar depósito, prazo ou renda abre o cenário correspondente. T5 demonstra o centavo vizinho. |
 | [Calcular](index.html#escolha) → perguntas ou livre → cenário → opções avançadas → acesso | Sete atalhos, modo livre e nove roteiros com resultados fixos. Edite só dados fictícios e confira o rascunho ao voltar. A edição não muda os resultados. |
 | [Espera](index.html#processando) → cancelar ou aguardar → resultado → detalhes | Um único pedido visual, cancelamento, gráfico, tabela e vizinho. Os tempos ilustram a interação. |
 | [Franquia](index.html#limite) → comprovação → planos → cotação → indisponível | 3 por hora e 7 por 24 horas após login. Para uso gratuito acima da cota, prova social online. Assinatura dispensa o compartilhamento. Mesmo rigor de cálculo nos dois planos. |
@@ -48,7 +72,7 @@ O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiro
 
 ## Design e reaproveitamento
 
-O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de ferramenta](../../../.ia.rules/state/requests/FT-008/adendo-03.md) permitem avaliar o desenho no próprio navegador. Esta é a referência interativa vigente, com 100 telas e dois temas. O [inventário do Figma](figma.json) guarda 34 quadros móveis claros e 16 escuros, anteriores à revisão de posicionamento. Há 66 variáveis e 43 componentes, incluindo ícones. A interação Calcular da abertura foi conectada e conferida na API. O limite de chamadas do plano Starter interrompeu a conexão integral, a fotografia da capa não persistiu no primeiro quadro e as variantes maiores ficaram no estudo local. Os SVGs da nova apresentação em [celular](vetores/diferencial-celular.svg), [tablet](vetores/diferencial-tablet.svg) e [desktop](vetores/diferencial-desktop.svg) preservam texto e formas. São pranchas estáticas, sem validação de reimportação no Figma.
+O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de ferramenta](../../../.ia.rules/state/requests/FT-008/adendo-03.md) permitem avaliar o desenho no próprio navegador. Esta é a referência interativa vigente, com 112 telas e dois temas. O [inventário do Figma](figma.json) guarda 34 quadros móveis claros e 16 escuros, anteriores à revisão de posicionamento. Há 66 variáveis e 43 componentes, incluindo ícones. A interação Calcular da abertura foi conectada e conferida na API. O limite de chamadas do plano Starter interrompeu a conexão integral, a fotografia da capa não persistiu no primeiro quadro e as variantes maiores ficaram no estudo local. Os SVGs da nova apresentação em [celular](vetores/diferencial-celular.svg), [tablet](vetores/diferencial-tablet.svg) e [desktop](vetores/diferencial-desktop.svg) preservam texto e formas. São pranchas estáticas, sem validação de reimportação no Figma.
 
 [Tokens](tokens.json) concentram a paleta original, neutros, derivados, raios e espaçamentos. [Cores](cores.css) é a projeção para uso local sem requisição de JSON. Atualizar projeção e variáveis do Figma a partir dos tokens, regenerar capturas e vetores e rever contraste. [Composição](estudo.css), [roteiro](conteudo.js), [estados e componentes](estudo.js) e [microtextos](microtextos.md) são artefatos de design. Nenhum participa do build. Em futura implementação, reaproveitar critérios, conteúdo revisto e tokens, preservando as fronteiras de A7 e A11.
 
@@ -79,3 +103,5 @@ Não transpor automaticamente as categorias para Firebase ou WebViews. A impleme
 - Capturas em Chrome com movimento reduzido. [Abertura](mockups/abertura.webp), [mapa](mockups/caminhos.webp), [cenário](mockups/cenario.webp), [resultado](mockups/resultado.webp), [planos](mockups/planos.webp), [preferências](mockups/preferencias.webp), [desktop](mockups/desktop.webp) e [argumento móvel](mockups/diferencial.webp). Ver [auditoria](../../coerencia-d6-d11.md) para limites de verificação.
 
 - [Viagem](mockups/custo.webp), [inflação](mockups/inflacao.webp), [equivalência de renda](mockups/poder.webp), [longevidade](mockups/longevidade.webp), [aportes](mockups/aportes.webp), [ordem dos retornos](mockups/sequencia.webp), [objetivos](mockups/objetivos.webp), [evolução](mockups/evolucao.webp), [modo livre](mockups/livre.webp), [assinatura](mockups/assinatura.webp) e [memória de custos](mockups/historico.webp).
+
+- Adendo 21 em capturas de [tema escuro](mockups/diferencial-escuro.webp), [meta](mockups/roteiroReal.webp), [aporte](mockups/acumularReal.webp), [alternativa fixa](mockups/aporteFixo.webp), [transição](mockups/viradaReal.webp), [saques](mockups/saquesReais.webp), [saldo](mockups/saldoReal.webp), [último saque](mockups/ultimoReal.webp), [viagem](mockups/viagemReal.webp), [orçamento](mockups/cotacaoMeta.webp), [oferta incomparável](mockups/semPrecoMeta.webp), [revisão](mockups/reverMeta.webp) e [reserva](mockups/reservaReal.webp).

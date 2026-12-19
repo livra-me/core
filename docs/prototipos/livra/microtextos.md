@@ -8,6 +8,10 @@
 | Poder de compra | Compare a reserva com o preço da mesma viagem na data escolhida. |
 | Inflação | O histórico ajuda a projetar os preços. A sua compra pode variar de outro jeito. |
 | Aposentadoria | Compare cada saque com o que sua renda compra hoje. |
+| Comparar idades | Escolha uma idade para ver o que o saque compra em dinheiro de hoje. |
+| Transição | No fim da acumulação, o valor das contas serve de referência. O primeiro saque vence no mês seguinte. |
+| Depósito fixo | Os depósitos podem continuar iguais enquanto o preço do seu objetivo muda. |
+| Reserva | O saldo pode crescer enquanto diminui o número de meses que ele financia. |
 | Margem | O prazo leva em conta a chance de viver além da média. Você pode viver mais. |
 | Retorno | Mesmo depois de parar de depositar, a reserva pode ganhar ou perder valor. |
 | Carregamento | Preparando os caminhos. Você já pode abrir o menu. |
@@ -15,4 +19,4 @@
 | Cancelamento | Cancelar mantém os valores e não consome sua franquia. |
 | Configurações | O padrão é claro. Sua escolha fica neste navegador. Remova a preferência quando quiser. |
 
-Textos do estudo, revistos na retomada direta. Ver [conteúdo](conteudo.js), [rotas](catalogo.js) e [roteiros](roteiros.js).
+Textos do estudo, revistos na retomada direta. Ver [conteúdo](conteudo.js), [rotas](catalogo.js), [roteiros](roteiros.js) e [jornadas](jornadas.js).

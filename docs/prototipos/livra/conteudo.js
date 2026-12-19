@@ -2,8 +2,8 @@
 const TELAS = {
   "inicio": [
     "Livra.me",
-    "E se a segunda-feira\nfosse sua?",
-    "Quanto custa a vida que você quer hoje? Veja quanto guardar para que a última retirada compre tanto quanto a primeira, mesmo com inflação.",
+    "O que R$ 3 mil vão comprar daqui a 20 anos?",
+    "Com inflação de 5% ao ano, só o que R$ 1.130,67 compram hoje. Planeje quanto guardar para manter seu poder de compra até o último saque.",
     [],
     [
       "Calcular",
@@ -28,13 +28,13 @@ const TELAS = {
       [
         "Plane",
         "Realizar um sonho",
-        "Quanto guardar para uma viagem?",
+        "A reserva vai pagar a mesma viagem?",
         "sonho"
       ],
       [
         "BriefcaseBusiness",
         "Construir uma reserva",
-        "Quanto vou ter se começar agora?",
+        "Quanto a reserva vai comprar?",
         "projeto"
       ]
     ],
@@ -981,9 +981,9 @@ const TELAS = {
     ]
   ],
   "porque": [
-    "Por que o Livra.me?",
-    "Faltam R$ 120 mil.\nQual é a saída?",
-    "Você guarda R$ 1 mil por mês e quer parar em 20 anos. Para viver mais 10 anos com o poder de compra de R$ 3 mil por mês, a conta ainda não fecha.",
+    "Por que usar o Livra.me?",
+    "Você se aposenta. A inflação não.",
+    "Se R$ 3 mil pagam suas contas hoje, quanto vai precisar sacar aos 60, 80 ou 105 anos? Compare o que acontece quando a renda fica parada e os preços continuam subindo.",
     [],
     [
       "Explorar este cenário",

@@ -190,10 +190,12 @@ for(const k of ['sonho','projeto','correcao'])TELAS[k][3].push(destino('Vai dar 
 TELAS.poder[3].push(destino('Ver opções de correção','Diferencie inflação e reajuste.','correcao','SlidersHorizontal'));
 TELAS.correcao[3].push(destino('Compare o poder de compra','Antes e depois da aposentadoria.','poder','Eye'));
 TELAS.aposentar[3].push(destino('E se os preços subirem?','Veja quanto a renda ainda compraria.','poder','Eye'));
+registrarJornadas();
 /* Índice exclusivo da revisão documental. Não faz parte da navegação do produto. */
 if(document.getElementById('revisao')){
  const secoes={
   "Comece aqui": "inicio porque mapa projeto sonho aposentar menu site guia ajuda glossario",
+  "Poder de compra": Object.keys(jornadas).join(" "),
   "Simule uma decisão": "escolha renda livre inversao conferencia cenario avancado login processando resultado detalhes series comparacao salvos",
   "Defina suas premissas": "ajustes preferencias padroes indices janela fontes atualizacao falhaDados correcao aportes sazonal sequencia liquido hipoteses inflacao custo poder longevidade imposto calendario",
   "Conta e privacidade": "conta perfil privacidade direitos armazenamento limpar limpo desvincular exclusao reautenticar confirmarExclusao excluida falhaLogin",
