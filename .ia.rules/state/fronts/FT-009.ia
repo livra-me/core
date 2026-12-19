@@ -1,6 +1,6 @@
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 20
-objetivo=Completar estudo local com meta real, longevidade, roteiros e estados verificáveis. Figma parcial por limite do plano Starter.
+objetivo=Aguardar validação do estudo local com 100 telas, meta real e longevidade. Figma parcial por limite do plano Starter.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem serviço real.
@@ -10,6 +10,6 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem servi�
 2/3 Protótipo e conferência [concluído]
   1/2 Compor e conectar telas e estados [concluído]
   2/2 Inspecionar quadros e documentar cobertura e limitações [concluído]
-3/3 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [em andamento]
-  1/1 Aplicar e verificar adendos 06 a 20 [em andamento]
-resultado=Estudo a79d25d em docs/prototipos/livra. 35 telas em 7 larguras, 9 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.
+3/3 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [concluído]
+  1/1 Aplicar e verificar adendos 06 a 20 [concluído]
+resultado=Estudo 017a937 em docs/prototipos/livra. 100 telas em 7 larguras e 2 temas, 20 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.

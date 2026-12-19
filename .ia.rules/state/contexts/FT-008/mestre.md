@@ -49,3 +49,9 @@ Adendo 18 do DEV em 19/12/2026, ../../requests/FT-008/adendo-18.md, SHA-256 35ff
 Adendo 19 do DEV em 19/12/2026, ../../requests/FT-008/adendo-19.md, SHA-256 d293fd790fad73d3af536fb3c299384c316a0b45f854a52c844cc75c7c9399da. Foco da decisão técnica no custo dos recálculos por pergunta. Usar as hipóteses do adendo 18 como corpus de carga e ilustrações, sem instituir regime fiscal, método de busca em grafo ou escolha de linguagem. Comparar TS otimizado e Rust/WASM com a mesma estratégia e custos completos de N4–N10. FT-005 segue suspensa.
 
 Adendo 20 do DEV em 19/12/2026, ../../requests/FT-008/adendo-20.md, SHA-256 fa3565896402f97db67ccdbb3a02ff373efd3fae30d4579f8ebbfbd14613fa27. G1 e N11 tornam obrigatório aprimorar o núcleo com evidência de benefício e preservação do poder de compra. Teste independente em cada data de uso, inclusive entre o primeiro e o último saque. Vale para todos os motores e algoritmos. Nenhuma autorização de implementar.
+
+## Revisão para validação do DEV
+
+- FT-008 em dff50d2. RCF com 11 módulos, 95 obrigações rastreadas e pendentes da FT-005. Ver docs/coerencia-d6-d11.md, docs/poder-de-compra.md, docs/concorrencia.md e T6 em docs/algoritmos.md. G1 e N11 exigem poder de compra por data. A comparação de TS e Rust/WASM depende de autorização e de medição do percurso completo.
+- FT-009 em 017a937. Catálogo em docs/prototipos/livra/catalogo.html com 100 rotas únicas, sete larguras em dois temas, 20 capturas e três pranchas. Conferidos percursos, bloqueios, remoção, sobreposição de rotas, tokens, links e exemplos decimais. Figma parcial. Somente o protótipo isolado contém controles de demonstração.
+- Retomar na validação humana. FT-005 suspensa. Nenhuma alteração em produto, serviços ou repositórios externos ao core. Envio exclusivo da dev saneada ao upstream privado.
