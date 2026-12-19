@@ -1,0 +1,15 @@
+FT-007|nome=Revisão integral do RCF e das FTs|tipo=operacional|criado_em=2026-12-19T13:35:13-03:00|escopo=Técnico|status=concluida|prioridade=alta|autorizacao=humana|conclusao=2026-12-19T16:56:54.575Z
+origem=.ia.rules/state/requests/FT-007/request.md
+objetivo=Apresentar contradições, lacunas, decisões pendentes e recomendações de reestruturação e planejamento, sem implementar o produto.
+dependencias=Base 76a6ba9, FT-001 a FT-006 e revisão pública de assinantes adotada por V1–V5.
+plano=.ia.rules/state/contexts/FT-007/mestre.md
+aceite=Parecer rastreável por domínio e FT, prioridades, recomendações e limites de comprovação, sem aprovação presumida.
+1/1 Revisão consultiva [concluído]
+  1/3 Conferir pedidos, FTs, precedência e rastreio [concluído]
+  2/3 Confrontar contratos e registrar decisões pendentes [concluído]
+  3/3 Validar evidências e apresentar encaminhamento [concluído]
+
+resultado=Parecer em docs/revisao-rcf-fts.md para validação do DEV. Dez módulos, 70 entradas e seis projeções anteriores conferidas. Recomendações sem adoção automática. FT-005 suspensa. Reavaliar HTTPS da documentação e vínculo de conta antes de qualquer homologação.
+resultado=Recomendações D6–D11 do parecer aceitas conforme FT-008/request.md.
+verificacoes=Parecer 162451d e decisão do DEV em FT-008.
+pendencias=Consolidação normativa em FT-008. FT-005 permanece suspensa.

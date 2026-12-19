@@ -1,0 +1,12 @@
+{
+  "schema": "agents-feature-history-index/v1",
+  "entries": [
+    {
+      "id": "FT-007",
+      "name": "Revisão integral do RCF e das FTs",
+      "path": ".ia.rules/state/history/FT-007.ia",
+      "sha256": "e3a5ce950ff2e73e98a212460e9d50f3ac4eb097b26cfae7e2684220cb0d90cb",
+      "state": "validada"
+    }
+  ]
+}

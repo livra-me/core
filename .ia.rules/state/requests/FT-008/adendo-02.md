@@ -1,0 +1,1 @@
+Para a prototipação UI, utilizendo no que couber, o localworker.

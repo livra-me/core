@@ -1,0 +1,3 @@
+Aprovo integralmente as recomendações D6 a D11. Normatize tudo no RCF, reestruture e atualize as FTs, faça nova auditoria de coerência, commit e push. Mantenha o escopo exclusivamente normativo, sem implementar o produto. o dominio é `livra.me`, podendo ser `www.livra.me` e `*.livra.me` para qualquer outra necessidade que precise ser exporta, especialmente `assinantes.livra.me`. Futuramente, um repositório na mesma organização, devidamente nomeado, irá implantar o site de gestão de asasinaturas.
+
+Execute o prompt anexo.

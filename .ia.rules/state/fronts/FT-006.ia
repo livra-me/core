@@ -1,6 +1,6 @@
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendo 01
-objetivo=Conciliar gratuidade, assinatura consultiva e privacidade sem implementar transações ou assinatura.
+objetivo=Aguardar aceite documental da política comercial. Separar situação TLS, prova de vínculo e operação.
 dependencias=FT-004, FT-005 suspensa, autorização explícita para novo repositório na organização.
 plano=.ia.rules/state/contexts/FT-006/mestre.md
 aceite=RCF, governança de assinantes, evidências GitHub, critérios de integridade, LGPD e PTAX com rastreio e limites documentados.

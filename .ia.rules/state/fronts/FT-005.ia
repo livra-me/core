@@ -1,19 +1,25 @@
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=pendente|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Implementar na ordem aprovada usando o mesmo produto web para os alvos móveis.
+objetivo=Suspensa por decisão do DEV. Não implementar ou incorporar o protótipo. Retomada exige nova autorização explícita.
 dependencias=Suspensa pelo adendo 01 da FT-006. Retomar somente com nova autorização explícita do DEV.
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
-1/3 Fundação e matemática [pendente]
-  1/4 Criar fundação após FT-004 [pendente]
-  2/4 Fixar contratos e vetores antes do motor [pendente]
-  3/4 Construir TypeScript e Rust/WASM em sequência [pendente]
-  4/4 Medir após testes diferenciais [pendente]
-2/3 Produto web [pendente]
-  1/3 Integrar índices, sessão e reciprocidade após núcleo [pendente]
-  2/3 Compor interface responsiva após contratos [pendente]
-  3/3 Verificar distribuição web e contingências [pendente]
-3/3 Empacotamento e homologação [pendente]
-  1/2 Empacotar Android após web, reservar iOS [pendente]
-  2/2 Conferir matriz e registrar pendências antes da entrega [pendente]
-resultado=Protótipo anterior preservado somente em local/ft005-prototipo e stash 8bea0f6. Fora de dev e da entrega. Nenhum código autorizado nesta fase.
+1/5 Contratos e equivalência após autorização [pendente]
+  1/3 Fechar matriz C, operadores e oráculo v2 [pendente]
+  2/3 Fixar compatibilidade v1 e reversão por consumidor [pendente]
+  3/3 Medir TS e Rust/WASM após conformidade [pendente]
+2/5 Identidade e reciprocidade após prova de acesso [pendente]
+  1/2 Verificar conta, exclusão, sessão e franquia local [pendente]
+  2/2 Homologar incentivo, desafio e vigência [pendente]
+3/5 Dados e direitos externos após viabilidade [pendente]
+  1/3 Verificar séries, licença, PTAX, calendário e cache [pendente]
+  2/3 Exigir emissor, vínculo, recuperação, privacidade e tempo [pendente]
+  3/3 Separar autorização paga, preço e benefício gratuito [pendente]
+4/5 Experiência web após aceite FT-009 [pendente]
+  1/2 Verificar rotas, temas, consentimento e acessibilidade [pendente]
+  2/2 Verificar custo e entrega estática em 2G [pendente]
+5/5 Distribuição por canal após web [pendente]
+  1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
+  2/3 Avaliar Play e eventual App Store separadamente [pendente]
+  3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
+resultado=Protótipo anterior preservado somente em local/ft005-prototipo e stash 8bea0f6. Fora de dev e da entrega.

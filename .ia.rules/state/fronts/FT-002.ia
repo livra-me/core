@@ -1,5 +1,5 @@
 FT-002|nome=Unificação local|tipo=implementacao_codigo|criado_em=2026-12-19T11:55:13-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-objetivo=Integração local 709e49a concluída. Conferência do DEV pendente, sem publicação.
+objetivo=Aguardar conferência pelo DEV da unificação estrutural 709e49a e da recuperação local dos originais.
 origem=.ia.rules/state/requests/FT-001/adendo-03.md
 plano=.ia.rules/state/contexts/FT-001/mestre.md
 resultado=docs/verificacoes.md, duas árvores idênticas e 728 arquivos preservados. Retomar pela validação humana.

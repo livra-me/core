@@ -1,5 +1,5 @@
 FT-001|nome=Auditoria e RCF do Livra.me|tipo=implementacao_normativa|criado_em=2026-12-19T11:55:12-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-objetivo=RCF e auditoria entregues para validação do DEV. Decisões tratadas pela FT-004.
+objetivo=Aguardar aceite do DEV sobre inventário e auditoria v1, com evolução D1–D11.
 origem=.ia.rules/state/requests/FT-001/request.md + adendos 01 a 05
 plano=.ia.rules/state/contexts/FT-001/mestre.md
 resultado=docs/auditoria.md, docs/algoritmos.md e docs/verificacoes.md. 45 itens pendentes de código. Retomar pela validação humana.
@@ -12,7 +12,7 @@ aceite=§5 do pedido, descoberta, rastreio e revisão DEV. Sem implementação f
   3/3 Validar após FT-002 e entregar ao DEV [concluído]
 
 FT-002|nome=Unificação local|tipo=implementacao_codigo|criado_em=2026-12-19T11:55:13-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-objetivo=Integração local 709e49a concluída. Conferência do DEV pendente, sem publicação.
+objetivo=Aguardar conferência pelo DEV da unificação estrutural 709e49a e da recuperação local dos originais.
 origem=.ia.rules/state/requests/FT-001/adendo-03.md
 plano=.ia.rules/state/contexts/FT-001/mestre.md
 resultado=docs/verificacoes.md, duas árvores idênticas e 728 arquivos preservados. Retomar pela validação humana.
@@ -22,7 +22,7 @@ aceite=Após contrato de layout FT-001, originais recuperáveis, arquivos idênt
   2/2 Importar e conferir antes da entrega [concluído]
 
 FT-003|nome=Envio privado saneado|tipo=operacional|criado_em=2026-12-19T12:30:57-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-objetivo=Push privado confirmado em fca5c34 sem ancestrais. Validação do DEV pendente.
+objetivo=Aguardar validação do envio privado saneado. Rotação e distribuição continuam separadas.
 origem=.ia.rules/state/requests/FT-003/request.md + adendos 01 a 03 do DEV em 19/12/2026
 decisao=O adendo 03 autoriza exclusivamente o retrato saneado para Git privado e supera a restrição de envio anterior nesse escopo. D4 permanece para originais e distribuição. Sem release.
 dependencias=FT-001, FT-002, base 9397b80, upstream vazio confirmado por gh repo view e git ls-remote.
@@ -36,7 +36,7 @@ resultado=git ls-remote --symref upstream confirmou HEAD e dev em fca5c34115f4e7
 
 FT-004|nome=Decisões D1–D5 e reciprocidade|tipo=implementacao_normativa|criado_em=2026-12-19T12:59:54-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Consolidar aprovação do DEV exceto D3, substituída pela autenticação obrigatória e cota gratuita com bônus por prova pública. Sem ADS.
+objetivo=Validar registro histórico D1–D5, atualizado por FT-006 e FT-008. Serviços sem homologação.
 dependencias=FT-001, FT-002, FT-003, branch dev saneada c4ea354
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=RCF coerente, evidências verificáveis, mapas oficiais consistentes, commit e SHA remoto antes de código.
@@ -47,27 +47,33 @@ resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados
 
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=pendente|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Implementar na ordem aprovada usando o mesmo produto web para os alvos móveis.
+objetivo=Suspensa por decisão do DEV. Não implementar ou incorporar o protótipo. Retomada exige nova autorização explícita.
 dependencias=Suspensa pelo adendo 01 da FT-006. Retomar somente com nova autorização explícita do DEV.
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
-1/3 Fundação e matemática [pendente]
-  1/4 Criar fundação após FT-004 [pendente]
-  2/4 Fixar contratos e vetores antes do motor [pendente]
-  3/4 Construir TypeScript e Rust/WASM em sequência [pendente]
-  4/4 Medir após testes diferenciais [pendente]
-2/3 Produto web [pendente]
-  1/3 Integrar índices, sessão e reciprocidade após núcleo [pendente]
-  2/3 Compor interface responsiva após contratos [pendente]
-  3/3 Verificar distribuição web e contingências [pendente]
-3/3 Empacotamento e homologação [pendente]
-  1/2 Empacotar Android após web, reservar iOS [pendente]
-  2/2 Conferir matriz e registrar pendências antes da entrega [pendente]
-resultado=Protótipo anterior preservado somente em local/ft005-prototipo e stash 8bea0f6. Fora de dev e da entrega. Nenhum código autorizado nesta fase.
+1/5 Contratos e equivalência após autorização [pendente]
+  1/3 Fechar matriz C, operadores e oráculo v2 [pendente]
+  2/3 Fixar compatibilidade v1 e reversão por consumidor [pendente]
+  3/3 Medir TS e Rust/WASM após conformidade [pendente]
+2/5 Identidade e reciprocidade após prova de acesso [pendente]
+  1/2 Verificar conta, exclusão, sessão e franquia local [pendente]
+  2/2 Homologar incentivo, desafio e vigência [pendente]
+3/5 Dados e direitos externos após viabilidade [pendente]
+  1/3 Verificar séries, licença, PTAX, calendário e cache [pendente]
+  2/3 Exigir emissor, vínculo, recuperação, privacidade e tempo [pendente]
+  3/3 Separar autorização paga, preço e benefício gratuito [pendente]
+4/5 Experiência web após aceite FT-009 [pendente]
+  1/2 Verificar rotas, temas, consentimento e acessibilidade [pendente]
+  2/2 Verificar custo e entrega estática em 2G [pendente]
+5/5 Distribuição por canal após web [pendente]
+  1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
+  2/3 Avaliar Play e eventual App Store separadamente [pendente]
+  3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
+resultado=Protótipo anterior preservado somente em local/ft005-prototipo e stash 8bea0f6. Fora de dev e da entrega.
 
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendo 01
-objetivo=Conciliar gratuidade, assinatura consultiva e privacidade sem implementar transações ou assinatura.
+objetivo=Aguardar aceite documental da política comercial. Separar situação TLS, prova de vínculo e operação.
 dependencias=FT-004, FT-005 suspensa, autorização explícita para novo repositório na organização.
 plano=.ia.rules/state/contexts/FT-006/mestre.md
 aceite=RCF, governança de assinantes, evidências GitHub, critérios de integridade, LGPD e PTAX com rastreio e limites documentados.
@@ -81,15 +87,28 @@ aceite=RCF, governança de assinantes, evidências GitHub, critérios de integri
 resultado=Norma entregue para validação humana. Dez módulos e 70 itens pendentes de implementação. livra-me/assinantes em 5659df5708af889b90a32ebe27c8e50145086cd6, sete arquivos conferidos e Pages documental em assinantes.livra.me. Conferir certificado de origem. FT-005 continua suspensa. Sem produto, pagamento ou cadastro publicado.
 
 
-FT-007|nome=Revisão integral do RCF e das FTs|tipo=operacional|criado_em=2026-12-19T13:35:13-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-007/request.md
-objetivo=Apresentar contradições, lacunas, decisões pendentes e recomendações de reestruturação e planejamento, sem implementar o produto.
-dependencias=Base 76a6ba9, FT-001 a FT-006 e revisão pública de assinantes adotada por V1–V5.
-plano=.ia.rules/state/contexts/FT-007/mestre.md
-aceite=Parecer rastreável por domínio e FT, prioridades, recomendações e limites de comprovação, sem aprovação presumida.
-1/1 Revisão consultiva [concluído]
-  1/3 Conferir pedidos, FTs, precedência e rastreio [concluído]
-  2/3 Confrontar contratos e registrar decisões pendentes [concluído]
-  3/3 Validar evidências e apresentar encaminhamento [concluído]
+FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 e 02
+objetivo=Consolidar D6–D11, domínios, planejamento de gestão externa e governança de UX sem implementar produto.
+plano=.ia.rules/state/contexts/FT-008/mestre.md
+dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
+aceite=Verificar contratos, projeções, cenários e escopo. Commit e push privado em dev.
+1/2 Revisão normativa [em andamento]
+  1/2 Conciliar frentes, precedências e autorização [concluído]
+  2/2 Atualizar RCF e critérios de aceite [em andamento]
+2/2 Auditoria após prototipação [pendente]
+  1/2 Confrontar normas e evidências [pendente]
+  2/2 Verificar entrega privada e registrar limites [pendente]
 
-resultado=Parecer em docs/revisao-rcf-fts.md para validação do DEV. Dez módulos, 70 entradas e seis projeções anteriores conferidas. Recomendações sem adoção automática. FT-005 suspensa. Reavaliar HTTPS da documentação e vínculo de conta antes de qualquer homologação.
+FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendo-02.md
+objetivo=Desenhar jornadas navegáveis no Figma com documentos segregados e cenários fictícios.
+plano=.ia.rules/state/contexts/FT-008/mestre.md
+dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
+aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem serviço real.
+1/2 Referências e arquitetura visual [em andamento]
+  1/2 Conferir legado e práticas de mercado [em andamento]
+  2/2 Definir tokens, componentes e textos com revisão [pendente]
+2/2 Protótipo e conferência [pendente]
+  1/2 Compor e conectar telas e estados [pendente]
+  2/2 Inspecionar quadros e documentar cobertura e limitações [pendente]
