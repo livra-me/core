@@ -35,7 +35,7 @@ resultado=git ls-remote --symref upstream confirmou HEAD e dev em fca5c34115f4e7
   1/1 Conferir ramo e SHA no GitHub após push [concluído]
 
 FT-004|nome=Decisões D1–D5 e reciprocidade|tipo=implementacao_normativa|criado_em=2026-12-19T12:59:54-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–02
+origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
 objetivo=Consolidar aprovação do DEV exceto D3, substituída pela autenticação obrigatória e cota gratuita com bônus por prova pública. Sem ADS.
 dependencias=FT-001, FT-002, FT-003, branch dev saneada c4ea354
 plano=.ia.rules/state/contexts/FT-004/mestre.md
@@ -45,7 +45,7 @@ aceite=RCF coerente, evidências verificáveis, mapas oficiais consistentes, com
   2/2 Validar e publicar somente no Git privado antes de FT-005 [em andamento]
 
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=pendente|prioridade=alta
-origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–02
+origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
 objetivo=Implementar na ordem aprovada usando o mesmo produto web para os alvos móveis.
 dependencias=FT-004 com push confirmado e autorização explícita no pedido
 plano=.ia.rules/state/contexts/FT-004/mestre.md

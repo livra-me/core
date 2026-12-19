@@ -1,0 +1,1 @@
+Deixar configuração e rede para homologação, com login obrigatório e sem bônus fictício

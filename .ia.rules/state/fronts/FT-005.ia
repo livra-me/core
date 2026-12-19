@@ -1,5 +1,5 @@
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=pendente|prioridade=alta
-origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–02
+origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
 objetivo=Implementar na ordem aprovada usando o mesmo produto web para os alvos móveis.
 dependencias=FT-004 com push confirmado e autorização explícita no pedido
 plano=.ia.rules/state/contexts/FT-004/mestre.md

@@ -13,3 +13,5 @@ Após 1, executar em sequência fundação → contratos e vetores → TS → Ru
 Após contratos, usar A, I, U e reciprocidade com núcleo puro e dados manuais, sem segredo ou ADS. Verificar cota, expiração, privacidade, falhas, cenários guiados/livre e build estático. Reutilizar web em Android e aferir M. Para o fechamento confrontar requisitos, arquivos, comando, teste, commit e lacunas. Proibir pontes privilegiadas abertas ou prova presumida.
 
 Adendo 02 do DEV, SHA-256 b1c28106c8253e603cf0122b47fd492aa63309647e83095fd7e06760f6e1dac4. Login obrigatório supera cota anônima em 1 e 3. Primeira abertura offline mostra a aplicação, porém não libera cálculo sem sessão Firebase já autenticada. Preservar a independência do motor e os limites do adendo 01.
+
+Adendo 03 do DEV, SHA-256 da1039df475ffca7699a6db5b5521dcecd12f2b41fd509042d0454c58a6c86a1. Projeto Firebase e rede social serão definidos na homologação. Testes com dependências isoladas, nenhum usuário ou bônus fictício na aplicação.
