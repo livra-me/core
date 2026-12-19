@@ -1,0 +1,3 @@
+- A paleta de cores original se perdeu ou se degradou, achei isso ruim.
+- O  "porque usar livra.me" não convence, não disperta interesse, não tem retórica, não expoe diferenciasis, não apela.
+- O fluxo ded telas parece mal planejado, sem um sentido lógico ou fluido que faça sentido ao usuário.
