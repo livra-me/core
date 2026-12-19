@@ -1,0 +1,1 @@
+Agora revise a prototipação da UI para que o diferencial do poder aquisitivo fique explícito e convincente desde a homepage, especialmente no “Por que usar o Livra.me?”, contemplando todas as fases do cálculo, e telas ainda ausentes.

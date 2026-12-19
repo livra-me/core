@@ -104,17 +104,20 @@ aceite=Verificar contratos, projeções, cenários e escopo. Commit e push priva
 resultado=RCF em dff50d2, 11 módulos e 95 obrigações futuras. G1 e N11 vinculam evolução à prova por data. T6 registra a carga antes de comparar TS e Rust/WASM. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
 
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 20
-objetivo=Aguardar validação do estudo local com 100 telas, meta real e longevidade. Figma parcial por limite do plano Starter.
+origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 21
+objetivo=Revisar a jornada de poder de compra da abertura ao último resgate. Figma parcial por limite do plano Starter.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem serviço real.
-1/3 Referências e arquitetura visual [concluído]
+1/4 Referências e arquitetura visual [concluído]
   1/2 Conferir legado e práticas de mercado [concluído]
   2/2 Definir tokens, componentes e textos com revisão [concluído]
-2/3 Protótipo e conferência [concluído]
+2/4 Protótipo e conferência [concluído]
   1/2 Compor e conectar telas e estados [concluído]
   2/2 Inspecionar quadros e documentar cobertura e limitações [concluído]
-3/3 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [concluído]
+3/4 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [concluído]
   1/1 Aplicar e verificar adendos 06 a 20 [concluído]
+4/4 Demonstrar o poder de compra ao longo de todo o plano [em andamento]
+  1/2 Revisar abertura, argumento e telas ausentes [em andamento]
+  2/2 Validar e registrar cobertura [pendente]
 resultado=Estudo 017a937 em docs/prototipos/livra. 100 telas em 7 larguras e 2 temas, 20 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.
