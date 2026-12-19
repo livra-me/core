@@ -18,3 +18,5 @@ Adendo 03 do DEV, SHA-256 da1039df475ffca7699a6db5b5521dcecd12f2b41fd509042d0454
 
 
 Precedência posterior do adendo 01 da FT-006. Etapas 2 e 3 suspensas até nova autorização do DEV. A regra de gratuidade exclusiva cede lugar à coexistência dos planos em D3.
+
+A FT-008 reorganizou o plano futuro da FT-005 em cinco etapas na continue.ia. O plano vigente para eventual retomada é a sequência numerada dessa frente, confrontada com docs/coerencia-d6-d11.md. As etapas anteriores documentam a origem. D6–D11 não levantam a suspensão, e o estudo da FT-009 não fornece implementação.

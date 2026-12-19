@@ -1,0 +1,42 @@
+<!-- Livra.me | FT-008 e FT-009 | RCF.md -->
+# Auditoria de coerência após D6–D11
+
+19/12/2026 · Base do parecer 162451d · Planejamento a692413 · [Mandato](../.ia.rules/state/requests/FT-008/request.md) · [RCF](../RCF.md)
+
+**Resultado documental.** As seis decisões estão incorporadas, na ordem da seção 2 do [parecer anterior](revisao-rcf-fts.md). A [FT-005](../.ia.rules/continue.ia) segue suspensa. O aceite deste desenho não comprova conformidade do legado, viabilidade dos serviços ou permissão de distribuição. Não há nova escolha de negócio necessária para registrar D6–D11. Os pontos em aberto abaixo exigem evidência antes do uso.
+
+## Cruzamento de contratos
+
+| Decisão | Regra aplicável e conflito resolvido | Teste de aceitação futura e bloqueio |
+|---|---|---|
+| D6 | [C1–C4a e C7](../_RCF/calculos.md), [I7](../_RCF/dados.md). O perfil 2.1 separa inflação de reajuste de fluxo. Sem reinterpretação silenciosa de 2.0. | R$ 1.000 de hoje a 5% em um ano dão R$ 1.050, mesmo com reajuste de aporte a 10%. Verificar mês 13 e transição A/R sem dupla correção. Confirmar calendário e versão do dado. |
+| D7 | C5–C7, [N1–N10](../_RCF/nucleo.md) e [U2–U3](../_RCF/interface.md). Separar igualdade, piso de saldo e extremo da incógnita. | Reproduzir [T5](algoritmos.md) e o vizinho com oráculo independente. Testar múltiplos prazos, saldo intermediário negativo, ausência de solução e estouro. Sem prova, preservar entrada. Comparar TS e WASM só após equivalência. |
+| D8 | [D3.1–4, D3.8 e D3.10](../_RCF/acesso.md), A3, [P1–P4](../_RCF/planos.md). Login obrigatório. Franquia local de 3 por hora e 7 por 24 horas por UID, instalação e origem. | Duas abas na última vaga, nova execução idêntica, reenvio, expiração exata, cancelamento e troca de conta. Sessão válida restaurada permite uso local sob política homologada. Sem ela, acesso ao conteúdo público. |
+| D9 | D3.5–7 e D3.9, A5 e P4. Para exceder a franquia sem pagar é necessária prova pública online. O desafio prova posse, sem atestar autoria civil. | Conferir desafio único de 30 minutos, reuso, ausência de rede e remoção posterior. Concessão válida dura 240 horas sem monitoramento. Rede e permissão de incentivo pendentes, sem concessão fictícia. |
+| D10 | [V1–V8](../_RCF/registro.md), P2–P10 e [matriz comercial](planos.md). Emissor externo, aplicativo só consulta. Tratar prova desconhecida separadamente de ausência, revogação ou expiração. | Exigir prova de vínculo, recuperação, autoridade temporal, privacidade, licença do canal e orçamento de propagação. Revalidar a entrega em voo. Não ativar plano ou distribuir registros até homologação. |
+| D11 | [M1–M6](../_RCF/movel.md) e [A7–A12](../_RCF/arquitetura.md). Web prioritária e mesmo motor. APK/AAB, Google Play, iOS e App Store têm aceites próprios. | Comparar Capacitor e Cordova por paridade, peso, tempo, memória, fluxo de identidade e revisão de políticas. Abertura offline não implica primeiro cálculo sem login. |
+
+## Controles transversais
+
+1. **Identidade e domínios.** Origem canônica livra.me, alias www.livra.me, exposição por nome específico. Não confiar automaticamente em todo subdomínio. O Pages de assinantes.livra.me é documental. O futuro portal de gestão, com nomes propostos livra-me/gestao-assinaturas e gestao.livra.me, depende de etapa própria. Não usar o núcleo, o aplicativo ou o repositório documental para gerir assinaturas.
+2. **Preço e dados.** USD 12 por ano ou USD 3 por mês. No exemplo sintético, 5,1234 gera R$ 61,48 e R$ 15,37. Em operação usar venda PTAX no fechamento do último dia útil anterior, calendário, competência e fonte indicados. Sem referência válida, retirar preços convertidos e preservar os fluxos independentes. Não extrapolar janelas de I2 a P8 ou V7. Testar 61 preços para 60 retornos e revisão de boletim.
+3. **Latência.** A 50 kbit/s, 80 KiB exigem 13,11 s antes da latência. Os limites defensivos externos não demonstram atendimento a 10 s. Medir a hipótese de 32 KiB e a cadeia completa sob V8. O mesmo risco existe na resposta de câmbio com teto de 64 KiB. Manter em separado custo de jornada, de autenticação e de motor.
+4. **Dados de titulares.** O [contrato documental externo](https://github.com/livra-me/assinantes/blob/5af03cfc075260c3cdfe94ddcdcf01ff47f600f3/RCF.md) continua na revisão fixada, R1–R12. A autorização para o repositório de especificação não aprova depósito de registros nem dados identificáveis. Restrições V6–V8 são condições de consumo no core. Sem alteração do repositório externo.
+5. **Verificação observada em 19/12/2026 às 14h12 de São Paulo.** CNAME de assinantes.livra.me retornou jeancarlo.github.io. V5 prevê livra-me.github.io. GitHub Pages informou estado built, certificado ausente e HTTPS obrigatório desativado. O cliente HTTPS rejeitou o nome apresentado pelo certificado. O diagnóstico de saúde veio inconclusivo. Confirmar domínio da organização, corrigir o vínculo sob autorização própria, emitir certificado e repetir teste de nome, cadeia e redirecionamento. Sem atribuir causa única nem alterar DNS nesta frente.
+
+## Reestruturação, contagem e evidência
+
+A contagem inicial de 45, depois 56 e 70, pertence às versões das FTs 001, 004 e 006. O [mapa atual](../.ia.rules/state/traceability/rcf-map.json) tem 90 obrigações materiais distintas da FT-005, todas pendentes. Há dois itens globais, 12 de arquitetura, 13 de cálculo, 10 de núcleo, sete de dados, 10 de acesso, 10 de planos, oito de registro, seis móveis, cinco de interface e sete de experiência. [Organização](../_RCF/organizacao.md) relaciona destinos e origens. As tabelas de C2, C7 e P3 pertencem às respectivas obrigações. R1–R12 têm fonte externa e não são doze itens locais extras.
+
+| Frente | Situação e sequência |
+|---|---|
+| FT-001 a FT-004 | Entregas históricas conservadas para validação do DEV. D4 permanece para originais, rotação de segredos, licenças e distribuição. |
+| FT-005 | Suspensa. Mediante autorização futura, começar por contrato e equivalência, depois identidade, dados e direitos, experiência web e distribuição por canal. A aprovação de design não libera integrações. |
+| FT-006 | Norma comercial atualizada. Aceite documental separado da disponibilidade de HTTPS e da prova operacional. |
+| FT-007 | Parecer aceito por D6–D11 e arquivado. O retrato anterior da frente é histórico. |
+| FT-008 | RCF e conferência transversal para avaliação do DEV. |
+| FT-009 | [Protótipo local](prototipos/livra/README.md) como referência de interação. Figma parcial e SVGs de apoio. Sem dependência do produto. |
+
+**Verificação de design.** Em Chrome headless no Windows, 35 telas × 320, 390, 610, 768, 880, 1024 e 1440 px. Testes de largura da página, atributo de ajuda e destinos dos controles. Conferidos também abertura local, navegação e rascunho, cancelamento, ajuda e Escape, ausência de biblioteca e cookie na abertura inicial, recusa, recarga sem nova solicitação, aceite por revisão, revogação, falha de carregamento e indisponibilidade do armazenamento de sessão. Apenas recursos locais no percurso testado. Ver [posicionamento solicitado](../.ia.rules/state/requests/FT-008/adendo-05.md) e X7. A amostra estática mantém as premissas de T5 mesmo depois de editar o rascunho.
+
+**Limites.** O estudo não homologa cálculo, assinatura, Firebase, postagem, desempenho 2G, custos atuais, leitor de tela, zoom, testes de compreensão com pessoas, WebView, aparelhos reais ou WCAG. A abertura e o resultado no Figma são da primeira composição, enquanto o estudo local e os vetores incorporam X7. A entrega de terceiros para produção exige revisão de origem, licença e segurança. O envio ao upstream abrange somente a dev saneada, sem tags ou histórico original.

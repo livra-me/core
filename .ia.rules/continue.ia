@@ -63,7 +63,7 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   2/3 Exigir emissor, vínculo, recuperação, privacidade e tempo [pendente]
   3/3 Separar autorização paga, preço e benefício gratuito [pendente]
 4/5 Experiência web após aceite FT-009 [pendente]
-  1/2 Verificar rotas, temas, consentimento e acessibilidade [pendente]
+  1/2 Verificar rotas, temas, consentimento, acessibilidade e evidência de valor X7 [pendente]
   2/2 Verificar custo e entrega estática em 2G [pendente]
 5/5 Distribuição por canal após web [pendente]
   1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
@@ -88,27 +88,30 @@ resultado=Norma entregue para validação humana. Dez módulos e 70 itens penden
 
 
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 e 02
-objetivo=Consolidar D6–D11, domínios, planejamento de gestão externa e governança de UX sem implementar produto.
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 05
+objetivo=Aguardar avaliação do DEV sobre D6–D11 e a auditoria documental. Manter FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
 aceite=Verificar contratos, projeções, cenários e escopo. Commit e push privado em dev.
-1/2 Revisão normativa [em andamento]
+1/2 Revisão normativa [concluído]
   1/2 Conciliar frentes, precedências e autorização [concluído]
-  2/2 Atualizar RCF e critérios de aceite [em andamento]
-2/2 Auditoria após prototipação [pendente]
-  1/2 Confrontar normas e evidências [pendente]
-  2/2 Verificar entrega privada e registrar limites [pendente]
+  2/2 Atualizar RCF e critérios de aceite [concluído]
+2/2 Auditoria após prototipação [concluído]
+  1/2 Confrontar normas e evidências [concluído]
+  2/2 Verificar escopo da entrega privada e registrar limites [concluído]
+resultado=RCF em 83f0a23, 11 módulos e 90 obrigações futuras. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
 
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendo-02.md
-objetivo=Desenhar jornadas navegáveis no Figma com documentos segregados e cenários fictícios.
+origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 05
+objetivo=Aguardar avaliação do estudo local de 35 telas e dos diferenciais T5. Figma parcial por limite do plano Starter.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem serviço real.
-1/2 Referências e arquitetura visual [em andamento]
-  1/2 Conferir legado e práticas de mercado [em andamento]
-  2/2 Definir tokens, componentes e textos com revisão [pendente]
-2/2 Protótipo e conferência [pendente]
-  1/2 Compor e conectar telas e estados [pendente]
-  2/2 Inspecionar quadros e documentar cobertura e limitações [pendente]
+1/2 Referências e arquitetura visual [concluído]
+  1/2 Conferir legado e práticas de mercado [concluído]
+  2/2 Definir tokens, componentes e textos com revisão [concluído]
+2/2 Protótipo e conferência [concluído]
+  1/2 Compor e conectar telas e estados [concluído]
+  2/2 Inspecionar quadros e documentar cobertura e limitações [concluído]
+
+resultado=Estudo a79d25d em docs/prototipos/livra. 35 telas em 7 larguras, 9 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.

@@ -9,3 +9,11 @@ Pedido do DEV em ../../requests/FT-008/request.md, SHA-256 0e933fd2e7882ec654378
 
 
 Adendo 02, SHA-256 922fc0a103d77e27326afb002c80848d067e0471ead55673486939c9621956bf. LocalWorker restrito a proposta de microtextos de UI em docs/prototipos/livra/microtextos.md, sem Git ou efeito externo. Revisão do agente principal.
+
+## Retomada, ferramenta e evidência
+
+Adendo 03, SHA-256 e1bb53758327b184245b78681ab3640674bc9dabdfb9b37eceadcd7ced3c37bc, permite alternativa melhor para este repositório. Adendo 04, SHA-256 4076b234ef0d1c19b6fa510dd6f2f19fa6b6eccb8475ef4796b58cdb2769baf1, confirma retomada sem aguardar. Adendo 05, SHA-256 1c601bc79e8ce9b3ec725d3ffbecc4d0e71459c4e051c5148bfcfb35cc88fec3, exige comunicar por que usar o produto. A prova ilustrativa de T5 e a política X7 permitem revisão sem alegar superioridade não aferida.
+
+LocalWorker bcfc82c0-3efb-452c-8adb-ab04fdb464db, FAILED, WORKER_INFRA_ERROR durante execução, depois da confirmação de leitura do sistema de arquivos. Runner ausente após último heartbeat às 16:59:10 UTC. A causa do encerramento não está demonstrada pelo aviso experimental de SQLite. Estado Git determinístico às 17:01:43 UTC em dev três commits à frente, alterações em RCF.md e nos módulos arquitetura, calculos, dados e nucleo preservadas, sem arquivo de microtextos. Revisão registrada por recibo, sem nova execução. Retomada direta dos textos. Diagnóstico de ciclo de vida do runner e de perda de heartbeat pertence ao mantenedor do provedor em sua raiz, sem manutenção da fonte aqui. Exigir correção demonstrável antes de nova unidade equivalente.
+
+Norma 83f0a23. Design a79d25d. O limite do plano Starter deixou o Figma parcial. Estudo local adotado como referência navegável por permitir teste de viewport, toque, foco, movimento, armazenamento e privacidade. Não incorporar ao produto. Ver docs/coerencia-d6-d11.md e docs/prototipos/livra/README.md, incluindo limites dos testes. Validações oficiais rcf-trace validate, agent:rcf, index e agent:compress. Conferência complementar de 18 documentos, 8 projeções, hashes de pedidos, escopo Git, 11 binários e controles negativos. Publicação autorizada restrita à dev privada saneada.
