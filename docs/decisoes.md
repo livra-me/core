@@ -12,3 +12,11 @@ FT-004 e FT-005. O [pedido](../.ia.rules/state/requests/FT-004/request.md) aprov
 ## FT-008 · Decisões aprovadas após o parecer da FT-007
 
 O [pedido](../.ia.rules/state/requests/FT-008/request.md) ratifica, na ordem da seção 2 do [parecer](revisao-rcf-fts.md), a separação de inflação e fluxos (D6), a grade e o operador explícito (D7), a cota local (D8), a prova única de posse do desafio (D9), o emissor independente com recuperação (D10) e o aceite por canal (D11). Ver [mapa de aceites](coerencia-d6-d11.md) para efeitos, dependências e domínios. Prevalecem os contratos do [RCF](../RCF.md). A FT-005 permanece suspensa. A [FT-009](prototipos/livra/README.md) demonstra essas escolhas com valores de exemplo e compara o vizinho de T5.
+
+## FT-008 · Poder de compra como medida de alcance
+
+Os [adendos](../.ia.rules/state/requests/FT-008/) 11–17 refinam D1 e D6. O perfil normativo 2.2 preserva a intenção documentada no [núcleo histórico](poder-de-compra.md). A periodicidade de mês 13 de D1 se refere ao reajuste anual adicional. A equivalência real usa o fator acumulado até cada pagamento. O teste de D1 acima assume inflação zero. Na aposentadoria, comparar cada retirada com a escolha original. No sonho, confrontar a reserva com o preço comparável observado quando disponível. A estatística de sobrevida orienta a duração com margem e risco explícitos. O cenário de 105 anos continua ilustrativo. O modelo histórico simples é a referência de comparação para qualquer previsão alternativa. [Pesquisa e limites](concorrencia.md).
+
+Os adendos 18 e 19 especificam o objeto da avaliação de Rust/WASM. Medir a busca completa após reduzir trabalho repetido, com os mesmos critérios de correção. O [ensaio T6](algoritmos.md) dimensiona a carga do legado. A escolha de produção fica aberta até N4–N10 e A11. Nenhum segundo motor foi implementado.
+
+O [adendo 20](../.ia.rules/state/requests/FT-008/adendo-20.md) rege a evolução do núcleo. G1 e N11 tornam o aprimoramento condicionado à preservação verificável do poder de compra em cada uso e resgate, com reprovação de atalhos que ocultem insuficiência. O desempenho entra na decisão depois dessa verificação.

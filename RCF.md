@@ -1,7 +1,7 @@
 <!-- Livra.me | Origem local FT-001 e FT-002 | RCF.md | Sem licença global declarada na raiz -->
 # Livra.me · Reference Compliance Framework
 
-O produto é um simulador de acumulação e retiradas para objetivos e independência financeira. O núcleo de cálculo é o produto principal. A interface explica premissas, compara projeções e permite rever entradas. Projeções não garantem retorno.
+O Livra.me planeja o poder de compra de um sonho ou de uma renda. Parte do que a pessoa quer comprar hoje, projeta o preço na data escolhida e acompanha a equivalência até a última retirada. O valor nominal expressa o custo em cada data. Ver [origem e evidências](docs/poder-de-compra.md). O núcleo de cálculo é o produto principal. A interface explica premissas, compara projeções e permite rever entradas. Projeções não garantem retorno.
 
 [AGENTS.md](AGENTS.md) rege a operação da IA. Este índice e o escopo global prevalecem sobre especializações de produto. Evidência, memória e código descrevem o legado sem criar regras. A fonte do mandato é o [pedido](.ia.rules/state/requests/FT-001/request.md) com [autorização de unificação local](.ia.rules/state/requests/FT-001/adendo-03.md).
 
@@ -25,7 +25,7 @@ Os adendos de [eficiência numérica](.ia.rules/state/requests/FT-001/adendo-04.
 
 As regras de um domínio incorporam as dependências indicadas por ID. A [auditoria inicial](docs/auditoria.md) evidencia o legado. A [revisão de contratos](docs/revisao-rcf-fts.md) registra a análise anterior à aprovação D6–D11. O [pedido e anexo](.ia.rules/state/requests/FT-008/request.md) prevalecem nos pontos revistos. A [nova auditoria](docs/coerencia-d6-d11.md) correlaciona origens, contratos e aceites sem presumir execução. As condições e verificações no mesmo item integram seu aceite. A marca terminal de pendência indica evolução sem implementação homologada, mesmo onde já existe suporte parcial. O [adendo da FT-006](.ia.rules/state/requests/FT-006/adendo-01.md) suspende a implementação FT-005 e limita a entrega a normatização, reestruturação e planejamento. A FT-009 autoriza exclusivamente artefatos de design isolados e o arquivo Figma. Somente o repositório documental de assinantes e seu Pages têm autorização pública específica. Produto, registros e produção permanecem bloqueados.
 
-G1. O produto DEVE preservar contratos válidos e capacidades comprovadas. Uma correção com efeito sobre resultado, interação, privacidade ou integração exige versão, comparação reproduzível, decisão explícita sobre incompatibilidade e caminho de transição. Paridade de números defeituosos não é aceite. Na dúvida conservar o legado, bloquear apenas a substituição afetada e explicitar o motivo. [PENDENTE-CODIGO]
+G1. O produto DEVE preservar contratos válidos e capacidades comprovadas. O [mandato de evolução](.ia.rules/state/requests/FT-008/adendo-20.md) exige aprimorar continuamente o núcleo mantendo como objetivo o poder de compra que X representa na data da simulação. Toda mudança depende da prova de N11 para cada data de uso ou resgate. O valor nominal necessário pode mudar. Uma resposta que atinja apenas o número X sem cobrir o objetivo real é insuficiente. Uma correção com efeito sobre resultado, interação, privacidade ou integração exige versão, comparação reproduzível, decisão explícita sobre incompatibilidade e caminho de transição. Paridade de números defeituosos não é aceite. Na dúvida conservar o legado, bloquear apenas a substituição afetada e explicitar o motivo. [PENDENTE-CODIGO]
 
 G2. Configuração global versionada, preferências de sessão e dados da execução DEVEM ser validados no mesmo contrato. A execução explícita prevalece sobre a sessão e esta sobre os padrões, sem alterar limites normativos. Registrar valores efetivos e origem. Testar conflitos, restauração e falhas sem trocar valor explícito por default. [PENDENTE-CODIGO]
 
@@ -35,12 +35,12 @@ O [registro de decisões](docs/decisoes.md) reúne fontes e transição. As deci
 
 | ID | Decisão e verificação |
 |---|---|
-| D1 | Perfil financeiro v2 de C1–C7. Reajuste no mês 13, valores reais compostos, conferência decimal e inversão verificável. |
+| D1 | Perfil financeiro v2 de C1–C7. Reajuste anual adicional no mês 13, valores reais compostos, conferência decimal e inversão verificável. |
 | D2 | Séries e janelas de I6. Aceite por fonte, licença, periodicidade e alvo. |
 | D3 | Acesso D3.1–10 e [revisão comercial](.ia.rules/state/requests/FT-006/request.md) P1–P10 e V1–V8. Login obrigatório nos dois planos. Uso ilimitado apenas com prova social ou assinatura válida. Ver [aceite](docs/planos.md). |
 | D4 | A10 restringe direitos, dados e segredos. Apenas dev saneada no upstream privado, sem tags nem histórico integral. |
 | D5 | Experimentos A11, N9 e M4. A escolha final de motor e hospedeiro exige medições e paridade. |
-| D6 | π mede inflação. cm e ca reajustam fluxos, com vinculação explícita e datas de C4. |
+| D6 | Perfil 2.2 conforme adendos 11–17. Meta real, histórico e projeção explícitos, equivalência mensal nas duas fases, preço do próprio objetivo e longevidade com margem. π mede inflação. cm e ca são reajustes distintos. Ver C2b–C4b e I8–I9. |
 | D7 | Operadores, grade e prova dos vizinhos em C5b. Apenas resposta única comprovada preenche o alvo. |
 | D8 | Franquia de conveniência por UID, instalação e origem. Sem garantia global. Regras de falha em D3.8. |
 | D9 | Posse do desafio comprovada online uma vez. Sem monitoramento posterior. D3.6–9. |

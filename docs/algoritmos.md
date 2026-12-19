@@ -166,3 +166,52 @@ for rate in ['0','1e-16','1e-12','.01']:
  i=D(rate)
  print(rate,D(100000)*i/(1-(1+i)**(-360)) if i else D(100000)/360)
 ```
+
+## T6 · Quanto trabalho existe em uma única pergunta?
+
+A [orientação do DEV](../.ia.rules/state/requests/FT-008/adendo-19.md) condiciona Rust/WASM a vantagem significativa na carga de recálculos. O ponto de comparação é a resposta completa da mesma pergunta. T2 mede uma chamada isolada. Nenhum dos dois ensaios mede a velocidade de Rust ou autoriza sua adoção.
+
+### Contagem no JavaScript preservado
+
+Ensaio isolado em 19/12/2026, sem SQL, rede ou modificação dos arquivos. Contadores transitórios envolveram as exportações do [módulo](../legado/backend/calc.js#L203). Cada entrada em FV conta uma avaliação. Cada chamada a nmod12 dentro do laço de FV conta um passo mensal. As invocações de __nmFlex incluem a inicial. A contagem mede trabalho executado e pode conter repetição. Não equivale ao número de alternativas únicas ou à distribuição de uso do produto.
+
+| Pergunta e parâmetros | Chamadas a nmFlex | estimarFluxo | FV | Passos mensais | Saída observada |
+|---|---:|---:|---:|---:|---|
+| Aporte para 500 mil em 240 meses | 0 | 1 | 12 | 2.880 | Retorno pelo callback |
+| Prazo flexível com aporte 1.500 | 11 | 22 | 379 | 179.212 | Retorno pelo callback |
+| Prazo flexível com aporte 100 | 31 | 62 | 1.068 | 596.774 | Retorno pelo callback |
+| Prazo flexível com aporte 25.000 | 31 | 60 | 1.015 | 416.695 | CK-6, prazo de retirada de 852 meses fora do limite histórico. Sem callback em 4 s. |
+
+Taxa mensal 0,006, correção anual 0,04, capital inicial zero. No flexível, idade inicial de 216 meses, horizonte 1200, renda 3000, prazo não fixo. São casos construídos, sem estatística de frequência. O retorno não certifica correção. No caso com 1.068 avaliações o campo nmtotal foi 852 e natotal 132. Confrontar separadamente os domínios de cada caminho antes de exigir equivalência. O caso sem resposta é regressão de término único de N2, excluído de qualquer comparação de velocidade de respostas válidas.
+
+Para reproduzir, em um processo Node descartável por caso na raiz, guardar o valor original de cada função e incrementar antes de delegar sem alterar argumentos. Definir o argumento de linha de comando como 100, 1500 ou 25000 para o flexível. Sem argumento, usar a primeira linha. O prazo de observação do ensaio é um registro de diagnóstico, sem alterar os limites do produto.
+
+```js
+const m = require('./legado/backend/calc.js')
+const contagem = {}
+for (const nome of ['__nmFlex', 'estimarFluxo', 'FV', 'nmod12']) {
+  const original = m[nome]
+  m[nome] = function (...args) {
+    contagem[nome] = (contagem[nome] || 0) + 1
+    return original.apply(this, args)
+  }
+}
+const aviso = setTimeout(() => console.log('Sem callback em 4 s', contagem), 4000)
+const fim = r => {
+  clearTimeout(aviso)
+  console.log(contagem, r.ERRO, r.nmtotal, r.natotal)
+}
+const aporte = process.argv[2]
+if (aporte) m.__nmFlex(216, 0, .006, .04, Number(aporte), .04, 3000, 1200, false, null, null, fim)
+else m.estimarFluxo(0, 500000, 240, .006, .04, 0, null, fim)
+```
+
+[estimarFluxo](../legado/backend/calc.js#L339) estreita intervalos e altera estimativas. [nmFlex](../legado/backend/calc.js#L875) desloca o prazo em doze meses, guarda prazos visitados e delega subproblemas. [nmX](../legado/backend/calc.js#L985) pode recalcular a meta recursivamente. São buscas aninhadas, com retroalimentação e detecção local de repetição. O código examinado não exige materializar um grafo. O teto interno de 500 não limita o total de chamadas à função FV numa pergunta composta.
+
+### Protocolo para decidir entre TS e Rust/WASM
+
+1. **Trabalho necessário.** Medir o JavaScript de referência apenas para dimensionar a carga. Repetir em TS com a recorrência enxuta de N7, eliminando vetores intermediários e tentativas redundantes quando houver prova. Registrar quanto do custo desapareceu antes de trocar a linguagem.
+2. **Comparação justa.** Portar somente o mesmo percurso e busca para o candidato Rust/WASM após autorização. Manter uma mensagem de resolução por pergunta no mesmo tipo de Worker. Passar os dados uma vez, manter as tentativas no motor e devolver uma resposta. Medir as séries completas também. Se o procedimento novo resolver em menos etapas, não forçá-lo a repetir 1.068 vezes. Contadores e perfilamento em ensaio separado do tempo.
+3. **Hipóteses que elevam o custo.** Incluir aporte nominal fixo com meta corrigida, indexado, pausa e reforço em dezembro, retorno mensal variável e líquido informado, retiradas crescentes pela inflação e falta no último mês. Para os trajetos de estresse, fixar a série de entrada de cada variante e o resultado esperado antes da medição. Tratar variação sazonal e fiscal como vetores de estudo até homologar os contratos específicos. Um aporte ausente não interrompe o calendário. Renda em usufruto não recebe novos depósitos. Um retorno já líquido não sofre nova dedução. A [Receita Federal](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/orientacao-tributaria/fundosdeinvestimento) distingue regimes. Nenhuma alíquota universal é inferida.
+4. **Controle da sequência.** Com saldo de 210, retiradas de 100 e 101 no fim de dois meses, sem imposto, retornos de −10% e +10% deixam faltar 3,10 no segundo saque. A ordem inversa deixa 16,90. A taxa composta agregada é igual nos dois casos. A média descaracteriza o problema. Verificar o primeiro déficit e a impossibilidade de pagar a série inteira.
+5. **Decisão.** Exigir primeiro a paridade real por data de N11. Aplicar [N4–N10](../_RCF/nucleo.md), com dispositivos reais, 2G, partidas frias e quentes, paridade decimal e dados brutos. Calcular ganho = 1 − p95_WASM/p95_TS por estrato e também a diferença em ms. Pré-fixar os casos pesados pelos vetores e não pelos tempos obtidos. Repetir séries independentes e reportar incerteza. Uma otimização isolada de FV ou ganho inferior a 10% na resposta quente não justifica substituir TS. Verificar quanto uso seria necessário para compensar a primeira carga, somando os tempos medidos de sequências completas. Se o ganho aparecer apenas em lotes, considerar carga sob demanda exclusiva para esse uso. Sem evidência, manter TS como referência e a decisão de produção aberta.
