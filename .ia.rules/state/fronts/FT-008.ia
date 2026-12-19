@@ -1,5 +1,5 @@
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 18
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 19
 objetivo=Aguardar avaliação do DEV sobre D6–D11 e a auditoria documental. Manter FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
@@ -10,6 +10,6 @@ aceite=Verificar contratos, projeções, cenários e escopo. Commit e push priva
 2/3 Auditoria após prototipação [concluído]
   1/2 Confrontar normas e evidências [concluído]
   2/2 Verificar escopo da entrega privada e registrar limites [concluído]
-3/3 Revisar tema, identidade, jornada, concorrência e poder de compra nas duas fases [em andamento]
-  1/1 Aplicar e verificar adendos 06 a 18 [em andamento]
+3/3 Revisar tema, identidade, jornada, concorrência, poder de compra e custo dos recálculos [em andamento]
+  1/1 Aplicar e verificar adendos 06 a 19 [em andamento]
 resultado=RCF em 83f0a23, 11 módulos e 90 obrigações futuras. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
