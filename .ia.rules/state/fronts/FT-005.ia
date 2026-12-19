@@ -1,0 +1,18 @@
+FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=pendente|prioridade=alta
+origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–02
+objetivo=Implementar na ordem aprovada usando o mesmo produto web para os alvos móveis.
+dependencias=FT-004 com push confirmado e autorização explícita no pedido
+plano=.ia.rules/state/contexts/FT-004/mestre.md
+aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
+1/3 Fundação e matemática [pendente]
+  1/4 Criar fundação após FT-004 [pendente]
+  2/4 Fixar contratos e vetores antes do motor [pendente]
+  3/4 Construir TypeScript e Rust/WASM em sequência [pendente]
+  4/4 Medir após testes diferenciais [pendente]
+2/3 Produto web [pendente]
+  1/3 Integrar índices, sessão e reciprocidade após núcleo [pendente]
+  2/3 Compor interface responsiva após contratos [pendente]
+  3/3 Verificar distribuição web e contingências [pendente]
+3/3 Empacotamento e homologação [pendente]
+  1/2 Empacotar Android após web, reservar iOS [pendente]
+  2/2 Conferir matriz e registrar pendências antes da entrega [pendente]

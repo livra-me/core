@@ -1,5 +1,5 @@
 FT-001|nome=Auditoria e RCF do Livra.me|tipo=implementacao_normativa|criado_em=2026-12-19T11:55:12-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-objetivo=RCF e auditoria entregues para validação do DEV. Decisões D1–D5 em RCF.md.
+objetivo=RCF e auditoria entregues para validação do DEV. Decisões tratadas pela FT-004.
 origem=.ia.rules/state/requests/FT-001/request.md + adendos 01 a 05
 plano=.ia.rules/state/contexts/FT-001/mestre.md
 resultado=docs/auditoria.md, docs/algoritmos.md e docs/verificacoes.md. 45 itens pendentes de código. Retomar pela validação humana.

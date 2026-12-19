@@ -1,0 +1,2 @@
+Preservar 3 por hora e 7 por dia, com 10 dias livres após comprovação
+Login Google via Firebase para o bônus e verificação de post público com código único por API de rede que permita o incentivo. Cota básica sem login.
