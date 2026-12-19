@@ -1,7 +1,7 @@
 <!-- Livra.me | Origem local FT-001 e FT-002 | RCF.md | Sem licença global declarada na raiz -->
 # Interface e jornada
 
-Base U1–U5 da auditoria. A fonte PHP, os estilos e os manipuladores registram a referência de preservação. Aparência renderizada, acessibilidade e funcionamento de ponta a ponta ainda sem comprovação.
+Base U1–U5 da auditoria. A fonte PHP, os estilos e os manipuladores registram a referência de preservação. A [política comercial](planos.md) rege preço, estado de assinatura, compartilhamento e apresentação dos limites em todos os alvos. Aparência renderizada, acessibilidade e funcionamento de ponta a ponta ainda sem comprovação.
 
 U1. A interface DEVE conservar logo horizontal logo_nome.svg com proporção 3040 × 1080, variantes e ícones originais, cabeçalho, menu recolhível, abertura fotográfica de tela cheia com enquadramento inferior central, mensagem de liberdade e sonho, ação COMEÇAR e seções explicativas. Manter Roboto com alternativas Tahoma, Arial e sans-serif, azul #2b92db, rosa #d36484, destaque #2348b3, superfícies #f5f5f5 e #fafafa, neutros da marca e verde comparativo. Centralizar tokens CSS. Ajustar contraste sem descaracterizar a marca, preservar proporções e documentar diferenças por região. [PENDENTE-CODIGO]
 

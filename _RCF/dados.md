@@ -1,7 +1,7 @@
 <!-- Livra.me | Origem local FT-001 e FT-002 | RCF.md | Sem licença global declarada na raiz -->
 # Integrações e dados públicos
 
-Base I1–I5. O legado consulta fontes por PHP, grava arquivos e lê o agregado no Node. Novas regras pendentes substituem essa dependência. A3 trata separadamente dados privados.
+Base I1–I5. O legado consulta fontes por PHP, grava arquivos e lê o agregado no Node. Novas regras pendentes substituem essa dependência. A3 trata separadamente dados privados. I1–I6 regem séries de simulação. [P5–P8](planos.md) especializam a cotação comercial, com prazo próprio. [V1–V5](registro.md) excluem direitos e registros do cache público de séries.
 
 I1. Cada adaptador DEVE declarar provedor, endpoint HTTPS permitido, método de leitura, série, janela, calendário, frequência, unidade, moeda quando aplicável, versão de transformação, licença, limites de bytes e tempo, validação e origem. Comprovar CORS e uso público em navegador real antes da adoção. Chave privada, restrição contratual ou CORS incompatível impedem acesso direto. Permitir alternativa pública validada, importação de instantâneo datado com procedência ou valor manual. Sem proxy aberto, credencial embutida ou validação TLS desativada. Testar origem recusada, corpo excessivo e ausência de permissão. [PENDENTE-CODIGO]
 

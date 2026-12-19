@@ -9,10 +9,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "3759f40b0ee033e084a6fcfd",
+      "id": "bfc52164423626bacf90d982",
       "line": 6,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "5e421597fac5db0d1cf01a20f63f6730d22c98baa7a2dacffc89f70c7085fbc3",
+      "sentenceSha256": "eb2ac120ef19e6832230aa852514e3b544a7d3761426beea64f739d0dda88d14",
       "state": "pending",
       "syncCommit": ""
     },
@@ -37,10 +37,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "5d85408f8a75b15712c8b9d6",
+      "id": "926c3ffd98dd6fad4730ccde",
       "line": 10,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "0119551e4b3e5dd0c6e2117b3a369b13aec7cafcc6e5f69df6c2c28f32e0cf95",
+      "sentenceSha256": "4d1982929c96bc21dff1867c4aebfa93b2692575abb30c7cbba105f1f3b225b1",
       "state": "pending",
       "syncCommit": ""
     },
@@ -51,10 +51,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "258e96fcc16f5ca59414fc23",
+      "id": "96bf24b9df083c737bb81df4",
       "line": 12,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "660de5e1d086eea72002d0f728e55479c79e02ead36c767f232cb5296a9d86e5",
+      "sentenceSha256": "78722559d8f51bdbca92a3a9315ad5cab51ff472b8f13d0d9ba772448f923eb1",
       "state": "pending",
       "syncCommit": ""
     },
@@ -65,10 +65,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "382b1a634d1529bd413be2b0",
+      "id": "521b94e6e9b4ab996a15b327",
       "line": 14,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "6d932374151ee3fc0c70284cccf05a74ef0f51263a967ca7f0ea0e9f1c092d21",
+      "sentenceSha256": "922751b2a4b84dcf81346473853fc25d013d80288498594958708c3de6aeb915",
       "state": "pending",
       "syncCommit": ""
     },
@@ -121,10 +121,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "aefcade0c1f4cd6fab25cda6",
+      "id": "91e258980ecfd24e3d052629",
       "line": 10,
       "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "21764926dff786304b27d9ab0092cfe7f863a2957a3dcc57f754f3ea9c4d4adc",
+      "sentenceSha256": "05c77394495ab121a016645c52a9570cf172c30561442ace443521c4d23d429a",
       "state": "pending",
       "syncCommit": ""
     },
@@ -233,10 +233,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "caeaff82488e3499f8d1fe27",
+      "id": "e4813f2f5ba2b1c9aba6c454",
       "line": 28,
       "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "a76e4d4b6194af5452468756f7df40ecf8a5b4e62fab283622e0e6e0fc243612",
+      "sentenceSha256": "5966660cd1acf0662e1c510389e149b86e4c7460f6824f37ab57a41f40eea22c",
       "state": "pending",
       "syncCommit": ""
     },
@@ -586,10 +586,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "c1a68bf41ce69a50200604b7",
+      "id": "1891fe217c35f0097885f75e",
       "line": 10,
       "rcf": "_RCF/movel.md",
-      "sentenceSha256": "c2a411e5cb6ad3d4d95d04fd78681f9bb0f025804a91a9b4dcef19abf7bc2361",
+      "sentenceSha256": "ed5518348415282e1935bf1dccb404e74e5bd623ecec481aa9b5daac494c0bb0",
       "state": "pending",
       "syncCommit": ""
     },
@@ -600,10 +600,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "f96742419537540ce7fe7224",
+      "id": "64c1ff614c1c130d0e26d926",
       "line": 12,
       "rcf": "_RCF/movel.md",
-      "sentenceSha256": "28e1edd52cefbdd9e78bebd4e8c4f5ac72a647f6e1048930d11ae1cf2428b8b5",
+      "sentenceSha256": "e056be80320ca0699637f6713203fa2b1de05089bbb0213b95c6ebfe9302c687",
       "state": "pending",
       "syncCommit": ""
     },
@@ -750,12 +750,217 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "59463df5c67ee4b9f7f0e8e6",
+      "line": 8,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "376f36362e0615bb9032015da2f29f4a6c9516ccf55f0a77180ba1590a86b155",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "2c248c38e54e47fcb86a5967",
+      "line": 10,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "eee629b7c913be7d3cfbc818f4969ce0afa02fd9672aa17422d0b0a092445d1b",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "43ae2b7958181c88325f5052",
+      "line": 12,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "d7f04a7b43c4d2a7a8969fd66f63bdb3ddfddf9556f5ecb0d37ce84fe891efc6",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "64df8915af2508ba0b401c81",
+      "line": 23,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "4c7d0358cc68abe593de55e3d5bc370170694177facd7684af1ea7c07f0b27f4",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "d3568449890e49f494fbd0b1",
+      "line": 27,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "76712a5b3e1418e16473c7fe435bf36e1e3ac6803e35022b76c24f03473d4003",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "a228bfced03e361009dc6385",
+      "line": 29,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "f51f1b3399cd9967c5723f8aab110df51d9fb0d7c4064a86b9ceb719c1b1d94a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "9d47eec40318b44442420f32",
+      "line": 31,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "0679449176562fe936dd9128826b0012bba5dab809eae807271b9af247d0c816",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "a8c175a8acb2edaf5a53b8b9",
+      "line": 33,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "6454ff77ef5bf9eb6caa7046d0c0fb0537e99ff2e1839cac8ac78857de710764",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/integracoes/cambio.ts",
+        "src/web/planos.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "529321305650c01af403e467",
+      "line": 37,
+      "rcf": "_RCF/planos.md",
+      "sentenceSha256": "da8a0c41d53c5d2783270b2778e11092295ae5620e27047488842d5c9da83fe0",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/acesso.ts",
+        "src/integracoes/assinantes.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "86c491b315d1cfe6b2cd753e",
+      "line": 6,
+      "rcf": "_RCF/registro.md",
+      "sentenceSha256": "2e1748d356f9e55371a08396b1c50e9274a841c71007d36fd1bc2dab046b1531",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/acesso.ts",
+        "src/integracoes/assinantes.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "747d3b2d9d6e194ebfd4ef30",
+      "line": 8,
+      "rcf": "_RCF/registro.md",
+      "sentenceSha256": "d8c6c334c9f2c9d2029c009a10b3352d68f0929609a4b4d5e71f0fb11ae151d8",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/acesso.ts",
+        "src/integracoes/assinantes.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "e5c4ab0705d551308a88ff7d",
+      "line": 10,
+      "rcf": "_RCF/registro.md",
+      "sentenceSha256": "294e592c631e1974da47a9dafc9b83b5d6d295ae063a647e97c83e3765534432",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/acesso.ts",
+        "src/integracoes/assinantes.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "69ddab7c6b354f500e556722",
+      "line": 12,
+      "rcf": "_RCF/registro.md",
+      "sentenceSha256": "c3e6fbd74ac56ecdd128fefdf960adfaf532bf615c9c3f73ba8d0440da3affcc",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/acesso.ts",
+        "src/integracoes/assinantes.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "ccca6ab74724d67486635004",
+      "line": 14,
+      "rcf": "_RCF/registro.md",
+      "sentenceSha256": "4c2068e9ecb1622fc2ef3f1ad26fd21e48fc1f805d2a41324b515211c03bb027",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
         "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
       "id": "4a561644f6486e755a045273",
-      "line": 25,
+      "line": 27,
       "rcf": "RCF.md",
       "sentenceSha256": "b20c8419344a580d552b1141f0ceac32118c359a602c7e31ad083b66c6967e9f",
       "state": "pending",
@@ -769,7 +974,7 @@
       "commit": "",
       "ft": "FT-005",
       "id": "88fe69378ba02c7dccd92484",
-      "line": 27,
+      "line": 29,
       "rcf": "RCF.md",
       "sentenceSha256": "b959c46bc9d32824d664efa1d406cce8e6e0f5554fe17b5c175347deef27a1a1",
       "state": "pending",

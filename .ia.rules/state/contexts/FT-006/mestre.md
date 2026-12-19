@@ -9,3 +9,10 @@ Solicitação do DEV em 19/12/2026, ../../requests/FT-006/request.md, SHA-256 ce
 
 
 Adendo 01 do DEV, SHA-256 32c9e1a34095727acfdb6bab18b1b78a58ed396d9c3a8d76ef755da7d113da8e. Apenas norma, reestruturação e planejamento. Suspender FT-005 e preservar o protótipo anterior fora de dev. A autorização de criação e normatização do repositório contempla apenas documentos. Não implementar mecanismos, alterações de runtime ou publicação de dados.
+
+
+## Entrega
+
+P1–P9 e V1–V5 em _RCF/planos.md e _RCF/registro.md especializam D3, A2, A10, I, U e M. Casos e fontes em docs/planos.md. A referência externa fixada por revisão integra R1–R12 sem importar dados nem duplicar uma base. O GitHub confirmou conteúdo idêntico dos sete arquivos públicos na revisão 5659df5708af889b90a32ebe27c8e50145086cd6 e resposta HTTP 200 com o título documental no HTTPS do subdomínio. Controle de TLS da origem separado da borda.
+
+O validador oficial de RCF leu dez módulos e 70 itens pendentes. Comparação por leitura independente confirmou os destinos locais, as duas adições sobre o índice anterior, a referência externa e os hashes do pedido e adendo. Mutações apenas em memória detectaram órfão e link ausente. A mera referência ao índice não exige alteração. LocalWorker não forneceu parecer na tentativa anterior por falha de infraestrutura. Revisão direta, sem atribuir validação ao executor. Nenhum ensaio de produto serve de aceite da FT-006.

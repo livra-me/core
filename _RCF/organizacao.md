@@ -16,4 +16,4 @@ A organização mantém a árvore PHP indivisa e o par de irmãos esperado por c
 
 ## Evolução reservada
 
-Fontes de produto em src/web, src/core/ts, src/core/rust e src/integracoes. Configuração compartilhada em config, testes em tests, medições em benchmarks, distribuição em dist/web. Adoção progressiva em FT-005. A raiz do artefato web é o / público. A raiz do repositório nunca é raiz de hospedagem.
+Fontes de produto em src/web, src/core/ts, src/core/rust e src/integracoes. Configuração compartilhada em config, testes em tests, medições em benchmarks, distribuição em dist/web. Implementação suspensa pelo adendo 01 da FT-006. O repositório independente [livra-me/assinantes](https://github.com/livra-me/assinantes) mantém documentação própria V5, sem checkout aninhado, submódulo, dados operacionais ou cópia do núcleo privado. A raiz do artefato web é o / público. A raiz do repositório nunca é raiz de hospedagem.

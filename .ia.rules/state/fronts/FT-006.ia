@@ -4,9 +4,11 @@ objetivo=Conciliar gratuidade, assinatura consultiva e privacidade sem implement
 dependencias=FT-004, FT-005 suspensa, autorização explícita para novo repositório na organização.
 plano=.ia.rules/state/contexts/FT-006/mestre.md
 aceite=RCF, governança de assinantes, evidências GitHub, critérios de integridade, LGPD e PTAX com rastreio e limites documentados.
-1/2 Especificação comercial [em andamento]
+1/2 Especificação comercial [concluído]
   1/2 Confrontar D3, provedores e privacidade [concluído]
-  2/2 Normatizar contratos e transições [em andamento]
-2/2 Repositório e evidências [pendente]
-  1/2 Registrar governança, RCF e condições de Pages [pendente]
-  2/2 Conferir rastreio e escopo sem operação [pendente]
+  2/2 Normatizar contratos e transições [concluído]
+2/2 Repositório e evidências [concluído]
+  1/2 Registrar governança, RCF e condições de Pages [concluído]
+  2/2 Conferir rastreio e escopo sem operação [concluído]
+
+resultado=Norma entregue para validação humana. Dez módulos e 70 itens pendentes de implementação. livra-me/assinantes em 5659df5708af889b90a32ebe27c8e50145086cd6, sete arquivos conferidos e Pages documental em assinantes.livra.me. Conferir certificado de origem. FT-005 continua suspensa. Sem produto, pagamento ou cadastro publicado.
