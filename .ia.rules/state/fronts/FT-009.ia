@@ -1,6 +1,6 @@
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 21
-objetivo=Revisar a jornada de poder de compra da abertura ao último resgate. Figma parcial por limite do plano Starter.
+objetivo=Aguardar validação da jornada de poder de compra da abertura ao último resgate. Figma parcial por limite do plano Starter.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem serviço real.
@@ -12,7 +12,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem servi�
   2/2 Inspecionar quadros e documentar cobertura e limitações [concluído]
 3/4 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [concluído]
   1/1 Aplicar e verificar adendos 06 a 20 [concluído]
-4/4 Demonstrar o poder de compra ao longo de todo o plano [em andamento]
-  1/2 Revisar abertura, argumento e telas ausentes [em andamento]
-  2/2 Validar e registrar cobertura [pendente]
-resultado=Estudo 017a937 em docs/prototipos/livra. 100 telas em 7 larguras e 2 temas, 20 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.
+4/4 Demonstrar o poder de compra ao longo de todo o plano [concluído]
+  1/2 Revisar abertura, argumento e telas ausentes [concluído]
+  2/2 Validar e registrar cobertura [concluído]
+resultado=Estudo 2b40b0b em docs/prototipos/livra. 112 telas em 7 larguras e 2 temas, 33 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.
