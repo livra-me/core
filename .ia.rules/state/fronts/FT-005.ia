@@ -1,7 +1,7 @@
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=pendente|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
 objetivo=Implementar na ordem aprovada usando o mesmo produto web para os alvos móveis.
-dependencias=FT-004 com push confirmado e autorização explícita no pedido
+dependencias=Suspensa pelo adendo 01 da FT-006. Retomar somente com nova autorização explícita do DEV.
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
 1/3 Fundação e matemática [pendente]
@@ -16,3 +16,4 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
 3/3 Empacotamento e homologação [pendente]
   1/2 Empacotar Android após web, reservar iOS [pendente]
   2/2 Conferir matriz e registrar pendências antes da entrega [pendente]
+resultado=Protótipo anterior preservado somente em local/ft005-prototipo e stash 8bea0f6. Fora de dev e da entrega. Nenhum código autorizado nesta fase.

@@ -4,7 +4,7 @@ objetivo=Consolidar aprovação do DEV exceto D3, substituída pela autenticaç�
 dependencias=FT-001, FT-002, FT-003, branch dev saneada c4ea354
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=RCF coerente, evidências verificáveis, mapas oficiais consistentes, commit e SHA remoto antes de código.
-1/1 Homologação [em andamento]
+1/1 Homologação [concluído]
   1/2 Conciliar decisões e exceções antes de editar [concluído]
-  2/2 Validar e publicar somente no Git privado antes de FT-005 [em andamento]
-resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados. Conferir SHA após envio.
+  2/2 Validar e publicar somente no Git privado antes de FT-005 [concluído]
+resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados. 56 itens rastreados. SHA remoto b33e579392ae4fd4d2337ac04a929437c705f929 confirmado. Validação humana pendente.

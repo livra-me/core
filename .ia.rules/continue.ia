@@ -40,15 +40,15 @@ objetivo=Consolidar aprovação do DEV exceto D3, substituída pela autenticaç�
 dependencias=FT-001, FT-002, FT-003, branch dev saneada c4ea354
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=RCF coerente, evidências verificáveis, mapas oficiais consistentes, commit e SHA remoto antes de código.
-1/1 Homologação [em andamento]
+1/1 Homologação [concluído]
   1/2 Conciliar decisões e exceções antes de editar [concluído]
-  2/2 Validar e publicar somente no Git privado antes de FT-005 [em andamento]
-resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados. Conferir SHA após envio.
+  2/2 Validar e publicar somente no Git privado antes de FT-005 [concluído]
+resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados. 56 itens rastreados. SHA remoto b33e579392ae4fd4d2337ac04a929437c705f929 confirmado. Validação humana pendente.
 
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=pendente|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
 objetivo=Implementar na ordem aprovada usando o mesmo produto web para os alvos móveis.
-dependencias=FT-004 com push confirmado e autorização explícita no pedido
+dependencias=Suspensa pelo adendo 01 da FT-006. Retomar somente com nova autorização explícita do DEV.
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
 1/3 Fundação e matemática [pendente]
@@ -63,3 +63,17 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
 3/3 Empacotamento e homologação [pendente]
   1/2 Empacotar Android após web, reservar iOS [pendente]
   2/2 Conferir matriz e registrar pendências antes da entrega [pendente]
+resultado=Protótipo anterior preservado somente em local/ft005-prototipo e stash 8bea0f6. Fora de dev e da entrega. Nenhum código autorizado nesta fase.
+
+FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=.ia.rules/state/requests/FT-006/request.md e adendo 01
+objetivo=Conciliar gratuidade, assinatura consultiva e privacidade sem implementar transações ou assinatura.
+dependencias=FT-004, FT-005 suspensa, autorização explícita para novo repositório na organização.
+plano=.ia.rules/state/contexts/FT-006/mestre.md
+aceite=RCF, governança de assinantes, evidências GitHub, critérios de integridade, LGPD e PTAX com rastreio e limites documentados.
+1/2 Especificação comercial [em andamento]
+  1/2 Confrontar D3, provedores e privacidade [concluído]
+  2/2 Normatizar contratos e transições [em andamento]
+2/2 Repositório e evidências [pendente]
+  1/2 Registrar governança, RCF e condições de Pages [pendente]
+  2/2 Conferir rastreio e escopo sem operação [pendente]

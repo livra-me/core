@@ -1,0 +1,11 @@
+<!-- Livra.me | FT-006 | RCF.md -->
+# Planos e registros públicos
+
+Solicitação do DEV em 19/12/2026, ../../requests/FT-006/request.md, SHA-256 ce97a0f6837c7685fd41087d1a40d2f723379597cee917c60db31e6d0b9b2cc2. Norma somente. DEC-20261219-001 não se aplica a assinante com prova. A FT-005 conserva o protótipo anterior separado. Nenhuma operação paga habilitada.
+
+1. Conciliar D3, A, M e G2 em RCF.md e módulos. Gratuito com 3/h e 7/24 h, compartilhamento para extensão, assinatura comprovada como alternativa. Conferir fronteiras de tempo online, renovação, falha e troca de titular. Verificar cotação anterior, evidência de feriado, arredondamento, oferta indisponível e orçamento.
+2. Especificar distribuição estática e acesso mínimo. Conferir autenticidade, replay, minimização, ausência de vínculo público, LGPD e tratamento de incidentes. Delimitar responsabilidades de emissor futuro, operador, cliente e hospedagem. Sem implementação de assinatura.
+3. Usar a autorização expressa para criar livra-me/assinantes e sua documentação de governança via API, sem checkout local externo. Isolar núcleo privado e dados. Conferir Pages documental, DNS, HTTPS e limites do provedor. Não publicar registros reais, habilitar comércio, configurar DNS sem titularidade ou afirmar disponibilidade não comprovada. Verificar mapas, links, histórico e SHA de cada entrega.
+
+
+Adendo 01 do DEV, SHA-256 32c9e1a34095727acfdb6bab18b1b78a58ed396d9c3a8d76ef755da7d113da8e. Apenas norma, reestruturação e planejamento. Suspender FT-005 e preservar o protótipo anterior fora de dev. A autorização de criação e normatização do repositório contempla apenas documentos. Não implementar mecanismos, alterações de runtime ou publicação de dados.
