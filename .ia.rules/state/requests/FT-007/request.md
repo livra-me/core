@@ -1,0 +1,1 @@
+Faça uma revisão integral do RCF e das FTs, identificando lacunas, contradições e decisões ainda pendentes. Apresente suas recomendações técnicas, mantendo o escopo exclusivamente na normatização, reestruturação e planejamento.
