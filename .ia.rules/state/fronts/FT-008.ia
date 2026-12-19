@@ -1,5 +1,5 @@
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20, 23 e 24
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 25
 objetivo=Aguardar validação humana da auditoria D6–D11 e dos critérios G1 e N11. Manter FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
