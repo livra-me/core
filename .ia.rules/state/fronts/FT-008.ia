@@ -11,5 +11,6 @@ aceite=Verificar contratos, projeções, cenários e escopo. Commit e push priva
   1/2 Confrontar normas e evidências [concluído]
   2/2 Verificar escopo da entrega privada e registrar limites [concluído]
 3/3 Revisar tema, identidade, jornada, concorrência, poder de compra e custo dos recálculos [concluído]
-  1/1 Aplicar e verificar adendos 06 a 20 [concluído]
-resultado=RCF em dff50d2, 11 módulos e 95 obrigações futuras. G1 e N11 vinculam evolução à prova por data. T6 registra a carga antes de comparar TS e Rust/WASM. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
+  1/2 Aplicar e verificar adendos 06 a 20 [concluído]
+  2/2 Revisar U1, U4, X1, X2 e X7 conforme adendos 23 a 26 [concluído]
+resultado=RCF em 563767c, 11 módulos e 95 obrigações futuras. G1 e N11 vinculam evolução à prova por data. T6 registra a carga antes de comparar TS e Rust/WASM. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
