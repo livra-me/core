@@ -39,3 +39,5 @@ Adendo 13 do DEV em 19/12/2026, ../../requests/FT-008/adendo-13.md, SHA-256 837f
 Adendo 14 do DEV em 19/12/2026, ../../requests/FT-008/adendo-14.md, SHA-256 c5ec7cdc24344b53b3ce28145f21af9078f389a69ed0c051409c05bba7e272fc. Preservar a origem no núcleo legado. Verificar chamadas, periodicidade, horizonte e limites de evidência com ensaio isolado.
 
 Adendo 15 do DEV em 19/12/2026, ../../requests/FT-008/adendo-15.md, SHA-256 beab82aaf829cd2d70db97aeaf25a65d52fd1dc99b439bad4fc7ff58c3c76d10. Estender a prioridade do valor real aos sonhos e a toda a jornada. Vincular o preço de hoje ao custo futuro e ao resultado, distinguindo índice de preços e custo específico. FT-008 e FT-009, apenas documentos e demonstrações.
+
+Adendo 16 do DEV em 19/12/2026, ../../requests/FT-008/adendo-16.md, SHA-256 1e400a5419b21085380f42068c7c39a689f0edf562e321e7a4e3269fc170d64c. FT-008 e FT-009 verificam X na data contratada. Distinguir projeção por índice e confirmação com preço efetivo, mesmo se divergirem.
