@@ -33,3 +33,9 @@ Adendo 10 do DEV em 19/12/2026, ../../requests/FT-008/adendo-10.md, SHA-256 16bd
 Adendo 11 do DEV em 19/12/2026, ../../requests/FT-008/adendo-11.md, SHA-256 56bcf89315f14a460ba7ab5d8706e5e1a70fe98c1de465e7d3d0cb8b8034ad71. Supera a limitação ao índice anual para manutenção do poder de compra. Base f40bc8d, RCF com 84.065 bytes. Atualizar D6, C3–C7, N7, U3 e X7 com trajetória real de uma única data-base, manter o perfil anual anterior reproduzível. Leitores DEV, UX e futura FT-005 suspensa. FT-009 ilustra valores fixos mensais. Não liberar o motor nem prometer perpetuidade patrimonial sem prova.
 
 Adendo 12 do DEV em 19/12/2026, ../../requests/FT-008/adendo-12.md, SHA-256 e929f639c6756e19c096269f0d000b111e10fd795397c31a7a08bb5fa7b7d76b. Definir vitalicidade estimada com sobrevida condicional e margem de segurança positiva. Usar série pública agregada e valores de demonstração, sem atribuir margem definitiva ao DEV. Normatizar origem, risco residual e recalcular dependências do horizonte. Manter prazo fixo separado.
+
+Adendo 13 do DEV em 19/12/2026, ../../requests/FT-008/adendo-13.md, SHA-256 837f8ba929024c77db2b7c3a8c56206ed7cf9656338ce2ad6e274d4884fa73a0. Exigir paridade de todas as retiradas com a escolha inicial e demonstrar a proteção na cauda da distribuição de sobrevida.
+
+Adendo 14 do DEV em 19/12/2026, ../../requests/FT-008/adendo-14.md, SHA-256 c5ec7cdc24344b53b3ce28145f21af9078f389a69ed0c051409c05bba7e272fc. Preservar a origem no núcleo legado. Verificar chamadas, periodicidade, horizonte e limites de evidência com ensaio isolado.
+
+Adendo 15 do DEV em 19/12/2026, ../../requests/FT-008/adendo-15.md, SHA-256 beab82aaf829cd2d70db97aeaf25a65d52fd1dc99b439bad4fc7ff58c3c76d10. Estender a prioridade do valor real aos sonhos e a toda a jornada. Vincular o preço de hoje ao custo futuro e ao resultado, distinguindo índice de preços e custo específico. FT-008 e FT-009, apenas documentos e demonstrações.

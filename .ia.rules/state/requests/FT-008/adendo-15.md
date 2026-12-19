@@ -1,0 +1,1 @@
+Essa calculadora, apresenta núumero, mas o enfoque dela é, agjsótico de valor monetário, ela se apoia no valor real e efetivo que o sonho ou a aposentadoria realmente terá, poranto, a deprecisação e desvbalorização da moeda é um elemento vital dela, em todas as etapas, é mais do que acumular, é acumular o poder aquisitivo alvo.

@@ -1,0 +1,1 @@
+O ultimo valor a ser retirada, numa modalidade de aposentadoria, deve ter o mesmo poder aquisitivo que o primeiro valor retirada e corresponder ao valor aquivisivo selecionada na época da simulação. A margem de segurança deve, por si só, ser segura em tempo, prevendo idade avançada.
