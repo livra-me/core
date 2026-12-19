@@ -13,6 +13,7 @@ O produto é um simulador de acumulação e retiradas para objetivos e independ�
 - [Acesso](_RCF/acesso.md) rege identidade, franquia e prova social.
 - [Planos](_RCF/planos.md) define direitos, preços, conversão e transparência.
 - [Registro](_RCF/registro.md) delimita consulta estática, integridade e privacidade.
+- [Experiência e consentimento](_RCF/experiencia.md) rege jornada, temas, carregamento, armazenamento e protótipo.
 - [Dados](_RCF/dados.md) trata séries públicas, validade e falhas.
 - [Cálculos](_RCF/calculos.md) define variáveis, equações, inversões e condições de aceite.
 - [Núcleo](_RCF/nucleo.md) estabelece contrato comum, equivalência e benchmark.
@@ -22,7 +23,7 @@ Os adendos de [eficiência numérica](.ia.rules/state/requests/FT-001/adendo-04.
 
 ## Escopo global
 
-As regras de um domínio incorporam as dependências indicadas por ID. Cada ID herda a situação e a prova da [auditoria](docs/auditoria.md) pela seção de origem do módulo. As condições e verificações no mesmo item integram seu aceite. A marca terminal de pendência indica evolução sem implementação homologada, mesmo onde já existe suporte parcial. O [adendo da FT-006](.ia.rules/state/requests/FT-006/adendo-01.md) suspende a implementação FT-005 e limita a entrega a normatização, reestruturação e planejamento. Somente o repositório documental de assinantes e seu Pages têm autorização pública específica. Produto, registros e produção permanecem bloqueados.
+As regras de um domínio incorporam as dependências indicadas por ID. A [auditoria inicial](docs/auditoria.md) evidencia o legado. A [revisão de contratos](docs/revisao-rcf-fts.md) registra a análise anterior à aprovação D6–D11. O [pedido e anexo](.ia.rules/state/requests/FT-008/request.md) prevalecem nos pontos revistos. A [nova auditoria](docs/coerencia-d6-d11.md) correlaciona origens, contratos e aceites sem presumir execução. As condições e verificações no mesmo item integram seu aceite. A marca terminal de pendência indica evolução sem implementação homologada, mesmo onde já existe suporte parcial. O [adendo da FT-006](.ia.rules/state/requests/FT-006/adendo-01.md) suspende a implementação FT-005 e limita a entrega a normatização, reestruturação e planejamento. A FT-009 autoriza exclusivamente artefatos de design isolados e o arquivo Figma. Somente o repositório documental de assinantes e seu Pages têm autorização pública específica. Produto, registros e produção permanecem bloqueados.
 
 G1. O produto DEVE preservar contratos válidos e capacidades comprovadas. Uma correção com efeito sobre resultado, interação, privacidade ou integração exige versão, comparação reproduzível, decisão explícita sobre incompatibilidade e caminho de transição. Paridade de números defeituosos não é aceite. Na dúvida conservar o legado, bloquear apenas a substituição afetada e explicitar o motivo. [PENDENTE-CODIGO]
 
@@ -30,12 +31,18 @@ G2. Configuração global versionada, preferências de sessão e dados da execu�
 
 ## Decisões aprovadas em 19/12/2026
 
-O [registro de decisões](docs/decisoes.md) reúne fontes e transição. A homologação das implementações segue os critérios abaixo.
+O [registro de decisões](docs/decisoes.md) reúne fontes e transição. As decisões D6–D11 aprovadas na FT-008 especializam D1–D5. O [anexo de design](.ia.rules/state/requests/FT-008/adendo-01.md) atualiza U1–U5. O [posicionamento comercial](.ia.rules/state/requests/FT-008/adendo-05.md) rege a apresentação de valor em X7. A homologação das implementações segue os critérios abaixo.
 
 | ID | Decisão e verificação |
 |---|---|
-| D1 | Perfil financeiro v2 de C1–C6. Reajuste no mês 13, valores reais compostos, conferência decimal e inversão verificável. |
+| D1 | Perfil financeiro v2 de C1–C7. Reajuste no mês 13, valores reais compostos, conferência decimal e inversão verificável. |
 | D2 | Séries e janelas de I6. Aceite por fonte, licença, periodicidade e alvo. |
-| D3 | Acesso D3.1–7 e [revisão comercial](.ia.rules/state/requests/FT-006/request.md) P1–P9 e V1–V5. Login obrigatório nos dois planos. Uso ilimitado apenas com prova social ou assinatura válida. Ver [aceite](docs/planos.md). |
+| D3 | Acesso D3.1–10 e [revisão comercial](.ia.rules/state/requests/FT-006/request.md) P1–P10 e V1–V8. Login obrigatório nos dois planos. Uso ilimitado apenas com prova social ou assinatura válida. Ver [aceite](docs/planos.md). |
 | D4 | A10 restringe direitos, dados e segredos. Apenas dev saneada no upstream privado, sem tags nem histórico integral. |
 | D5 | Experimentos A11, N9 e M4. A escolha final de motor e hospedeiro exige medições e paridade. |
+| D6 | π mede inflação. cm e ca reajustam fluxos, com vinculação explícita e datas de C4. |
+| D7 | Operadores, grade e prova dos vizinhos em C5b. Apenas resposta única comprovada preenche o alvo. |
+| D8 | Franquia de conveniência por UID, instalação e origem. Sem garantia global. Regras de falha em D3.8. |
+| D9 | Posse do desafio comprovada online uma vez. Sem monitoramento posterior. D3.6–9. |
+| D10 | Emissor independente e projeção estática comprovável. Modalidade paga desativada até V6–V8. |
+| D11 | Uma distribuição web. Aceites separados de pacote Android, Play, eventual iOS e App Store em M6. |

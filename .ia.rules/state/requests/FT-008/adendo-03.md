@@ -1,0 +1,1 @@
+Se existir solução superior ao fgma para a prototipação, especifica deste rpositório, pode usá-lo.

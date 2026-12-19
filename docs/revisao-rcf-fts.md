@@ -3,6 +3,8 @@
 
 19 de dezembro de 2026 · [Pedido da revisão](../.ia.rules/state/requests/FT-007/request.md) · [Índice normativo](../RCF.md) · [Estado canônico](../.ia.rules/continue.ia)
 
+**Atualização posterior.** O [DEV aprovou D6–D11](../.ia.rules/state/requests/FT-008/request.md). Abaixo fica o parecer original da base indicada. O RCF vigente rege as decisões.
+
 **Parecer.** Manter a FT-005 suspensa. O acervo permite decidir a próxima revisão normativa. Há perguntas para as quais duas implementações poderiam produzir respostas divergentes e ainda alegar conformidade. Priorizar a semântica financeira e a demonstração dos direitos de uso antes de escolher tecnologias.
 
 Este documento registra recomendações. A decisão continua com o DEV. O escopo não contempla aprovar mudanças, implementar, publicar o produto, editar outros repositórios ou atestar conformidade jurídica.

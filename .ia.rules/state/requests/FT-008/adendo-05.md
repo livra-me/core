@@ -1,0 +1,1 @@
+A UI DEVE ser explikcita dos diferencia do porque ela, e somente este produto, é o ideal para efetuar ops calculo, bem no estilo de marketin e convencimento de venda. POrque usar este app e não outro?

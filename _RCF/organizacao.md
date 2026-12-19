@@ -3,7 +3,7 @@
 
 ## Fronteiras e reservas
 
-Contrato de integração FT-002, autorizado pelo adendo 03. Um repositório em livra.me, branch de trabalho dev. As duas árvores históricas são referências privadas integrais, fora da fonte nova e do artefato distribuído. Reserva livre confirmada na raiz original.
+Contrato de integração FT-002, autorizado pelo adendo 03. Um repositório em livra.me, branch de trabalho dev. As duas árvores históricas são referências privadas, integrais apenas nos originais locais, fora da fonte nova e do artefato distribuído. Reserva livre confirmada na raiz original.
 
 | Origem | Destino | Identidade a conservar |
 |---|---|---|
@@ -17,3 +17,6 @@ A organização mantém a árvore PHP indivisa e o par de irmãos esperado por c
 ## Evolução reservada
 
 Fontes de produto em src/web, src/core/ts, src/core/rust e src/integracoes. Configuração compartilhada em config, testes em tests, medições em benchmarks, distribuição em dist/web. Implementação suspensa pelo adendo 01 da FT-006. O repositório independente [livra-me/assinantes](https://github.com/livra-me/assinantes) mantém documentação própria V5, sem checkout aninhado, submódulo, dados operacionais ou cópia do núcleo privado. A raiz do artefato web é o / público. A raiz do repositório nunca é raiz de hospedagem.
+
+
+A FT-003 substituiu onze valores em seis arquivos na dev saneada. A identidade da FT-002 refere-se ao material anterior ao saneamento. Os hashes acima identificam as origens e não ancestrais da dev. Consultar [verificações](../docs/verificacoes.md). docs/prototipos/livra preserva a especificação visual, evidências e demonstrações sem vínculo com a distribuição. A12 delimita repositórios futuros.

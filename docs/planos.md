@@ -35,7 +35,7 @@ A [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
 | Renovação, pagamento futuro, repetição ou vigências sobrepostas | Evento distinto por renovação, sem ativação antecipada, sem duplicação ou soma de vigências. |
 | Assinatura vence durante cálculo ou resposta chega após logout | Descartar a autorização. Sem conversão automática em débito gratuito. |
 | Falha online, cache antigo, comprometimento de chave, edição anterior ou falta de prova | Sem direito pago presumido. Indicar estado, preservar franquia e permitir nova consulta. |
-| Publicação editada antes da consulta, privada, repetida ou sob outro titular | Rejeitar prova social sem prejudicar cota. A verificação liga desafio à sessão e não presume identidade civil. |
+| Publicação editada antes da consulta, privada, repetida ou com UID local trocado | Rejeitar prova social sem prejudicar cota. A verificação liga desafio à sessão e não presume identidade civil. |
 | Logs, rede, manifesto e artefatos de distribuição | Sem UID, dados financeiros, token, cadastro ou listagem de titulares. Provar ausência de correlação indevida. |
 
 ## Ordem de retomada condicionada a nova autorização
@@ -43,7 +43,7 @@ A [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
 1. Validar condições comerciais e legais, limites de provedores, divulgação do preço, regras de incentivo, suporte e direitos do titular.
 2. Homologar vínculo e emissor externos, custódia, calendário, referência de tempo, réplicas, revogação, expurgo e orçamento da consulta. Sem solução comprovada, manter as funções afetadas desativadas.
 3. Planejar verificação independente de versões e provas com dados exclusivamente sintéticos. Conferir os casos acima e a matriz web, Android e potencial iOS antes de qualquer aceite.
-4. Submeter decisão separada ao DEV sobre autorização de implementação. Esta FT não inclui desenvolvimento, cobrança, implantação do produto, registro operacional ou integração de pagamento.
+4. D6–D11 aprovadas em FT-008. Submeter decisão separada ao DEV sobre autorização de implementação. Esta FT não inclui desenvolvimento, cobrança, implantação do produto, registro operacional ou integração de pagamento.
 
 ## Fronteira de publicação
 

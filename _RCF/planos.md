@@ -1,7 +1,7 @@
 <!-- Livra.me | FT-006 | RCF.md | Especificação de produto -->
 # Planos e preço de referência
 
-P1–P9 especializam [D3](acesso.md), G2, A2, A10, U2–U5 e M3. O [pedido](../.ia.rules/state/requests/FT-006/request.md) substitui a gratuidade exclusiva. O [adendo](../.ia.rules/state/requests/FT-006/adendo-01.md) limita a entrega a norma, reestruturação e planejamento. Ver [registro](registro.md) e [matriz de aceite](../docs/planos.md). Normas pendentes de implementação futura.
+P1–P10 especializam [D3](acesso.md), G2, A2, A10, U2–U5 e M3. O [pedido](../.ia.rules/state/requests/FT-006/request.md) substitui a gratuidade exclusiva. O [adendo](../.ia.rules/state/requests/FT-006/adendo-01.md) limita a entrega a norma, reestruturação e planejamento. Ver [registro](registro.md) e [matriz de aceite](../docs/planos.md). Normas pendentes de implementação futura.
 
 ## Direitos independentes da interface
 
@@ -34,4 +34,6 @@ P8. A cotação DEVE ser consultada sob demanda na apresentação de preços. Co
 
 ## Configuração e UX
 
-P9. A configuração versionada comum à web, Android e eventual iOS DEVE fixar IDs gratuito, mensal e anual, períodos, preços decimais USD, moeda de exibição BRL, calendário, fonte e limites P5–8, flags de homologação, origem, versões e política de confiança de V1–V5. G2 não permite sobrescrever valores comerciais, segurança ou tempo via formulário, URL, preferências ou cache. Ausência ou versão desconhecida desabilita a função afetada sem direitos presumidos. Mostrar data e hora do fim em fuso identificado, estado de verificação acessível, ação de nova consulta e alternativa gratuita. Não apresentar botão de compra, cobrança, cancelamento, renovação ou ativação local. Nada na oferta deve sugerir serviço já operante. [PENDENTE-CODIGO]
+P9. A configuração versionada comum à web, Android e eventual iOS DEVE fixar IDs gratuito, mensal e anual, períodos, preços decimais USD, moeda de exibição BRL, calendário, fonte e limites P5–8, flags de homologação, origem, versões e política de confiança de V1–V8. G2 não permite sobrescrever valores comerciais, segurança ou tempo via formulário, URL, preferências ou cache. Ausência ou versão desconhecida desabilita a função afetada sem direitos presumidos. Mostrar data e hora do fim em fuso identificado, estado de verificação acessível, ação de nova consulta e alternativa gratuita. Não apresentar botão de compra, cobrança, cancelamento, renovação ou ativação local. Nada na oferta deve sugerir serviço já operante. [PENDENTE-CODIGO]
+
+P10. A política DEVE manter assinatura desativada até V6–V8. A validação de uma operação conserva a própria identidade até a entrega, inclusive após renovação da prova, sem executar a simulação duas vezes. Com perda de direito em voo, descartar a autorização e pedir escolha sem débito. Suspender exibição comercial se o calendário oficial ou correção de boletim não estiverem homologados. No fim de semana recomputar a competência mesmo se repetir a anterior. O limite defensivo de 64 KiB não é meta de transferência. A 50 kbit/s esse tamanho requer 10,49 s sem latência. Planejar resposta normal com margem dentro do prazo, medir sob A9 e manter o cálculo independente. [PENDENTE-CODIGO]
