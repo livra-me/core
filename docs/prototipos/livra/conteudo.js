@@ -2,8 +2,8 @@
 const TELAS = {
   "inicio": [
     "Livra.me",
-    "O que R$ 3 mil vão comprar daqui a 20 anos?",
-    "Com inflação de 5% ao ano, só o que R$ 1.130,67 compram hoje. Planeje quanto guardar para manter seu poder de compra até o último saque.",
+    "E se toda segunda-feira fosse sua?",
+    "Descubra quanto guardar para viver de renda e manter seu poder de compra até o último saque.",
     [],
     [
       "Calcular",

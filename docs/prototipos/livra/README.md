@@ -1,9 +1,11 @@
 <!-- Livra.me | FT-009 | RCF U1–U5 e X1–X7 -->
-# Livra.me · Seu futuro, no seu ritmo.
+# Livra.me · E se toda segunda-feira fosse sua?
 
 [Abrir o protótipo navegável](index.html) · [Catálogo pesquisável de 112 telas](catalogo.html) · [Comparar decisões](index.html#porque) · [Arquivo de design no Figma](https://www.figma.com/design/oVUAqUz5EAGduiVJSAVN1k?node-id=6-98)
 
-**O que R$ 3 mil vão comprar em 20 anos?** Com inflação hipotética de 5% ao ano e sem rendimento, comprariam o equivalente a R$ 1.130,67 de hoje. A experiência começa pelo que a pessoa quer comprar. Mostra como o custo muda até a data escolhida e, na aposentadoria, quanto cada saque precisa valer para preservar a mesma renda real. A pessoa pode rever o depósito, o prazo ou a renda e conferir o limite da resposta.
+**Tomar café sem pressa. Viajar sem contar os dias de férias.** A abertura convida a imaginar a liberdade de viver de renda. O exemplo mostra o custo de preservar esse estilo de vida. Sob a hipótese de inflação uniforme de 5% ao ano, uma despesa mensal de R$ 3.000 hoje equivaleria a R$ 7.959,89 em 20 anos. A correção é composta, sem previsão de retorno. O [comparador](index.html#porque) continua a história até o último saque.
+
+O [adendo 22](../../../.ia.rules/state/requests/FT-008/adendo-22.md) revisa o hero e restaura o tom areia original do logotipo, #ACA098, nos dois temas. Ver a abertura em [celular](mockups/abertura.webp), [celular compacto](mockups/hero-compacto.webp), [tema escuro](mockups/hero-escuro.webp), [tablet](mockups/hero-tablet.webp), [paisagem](mockups/hero-paisagem.webp) e [desktop](mockups/desktop.webp).
 
 [Origem no legado e premissas](../../poder-de-compra.md) · [Comparação de mercado](../../concorrencia.md) · [Hipóteses de carga](../../algoritmos.md)
 
@@ -68,7 +70,7 @@ A demonstração funciona sem instalação de pacotes do produto. As telas de co
 | [Modo livre](index.html#inversao) → [conferência](index.html#conferencia) | Mude a fase e indique a incógnita ou apague um campo. O exemplo de resposta não deriva das edições. |
 | [Guia](index.html#guia) → [estados](index.html#estados) · [acesso](index.html#acesso) · [assinatura](index.html#assinatura) | Rotas para revisão de espera, ausência de rede, prova social, recuperação e direitos. Não emitem nem concedem acesso. |
 
-O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiros](roteiros.js) fixa as amostras. [Recursos](recursos.js) agrupa os controles e exemplos. O [tema](tema.js) inicial é claro, inclusive em sistema escuro. A marca usa azul #2b92db e rosa #d36484. As derivações de leitura e contraste permanecem nos tokens.
+O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiros](roteiros.js) fixa as amostras. [Recursos](recursos.js) agrupa os controles e exemplos. O [tema](tema.js) inicial é claro, inclusive em sistema escuro. A interface usa azul #2b92db e rosa #d36484. A marca horizontal usa o token areia nos traços e preenchimentos. As derivações de leitura e contraste permanecem nos tokens.
 
 ## Design e reaproveitamento
 
@@ -97,7 +99,7 @@ Não transpor automaticamente as categorias para Firebase ou WebViews. A impleme
 
 ### Acervo e evidências
 
-- Marca derivada de [logo_nome.svg](../../../legado/www/assets/img/logo_nome.svg) com desenho conservado e cor adaptada para leitura. [Praia](recursos/praia.webp) deriva da fotografia de pegadas do acervo legado, atribuída nos metadados a [Good Free Photos](https://www.goodfreephotos.com/other-landscapes/footprints-in-the-sands-on-the-beach.jpg.php). Confirmar direitos para distribuição conforme A10.
+- Marca derivada de [logo_nome.svg](../../../legado/www/assets/img/logo_nome.svg) com desenho, proporção e cor originais. Conferir a referência do [cabeçalho](../../../legado/www/paginas/_header.php#L227). [Praia](recursos/praia.webp) deriva da fotografia de pegadas do acervo legado, atribuída nos metadados a [Good Free Photos](https://www.goodfreephotos.com/other-landscapes/footprints-in-the-sands-on-the-beach.jpg.php). Confirmar direitos para distribuição conforme A10.
 - [Lucide 0.468.0](terceiros/lucide.LICENSE.txt), [Roboto variável 5.3.1](terceiros/roboto.LICENSE.txt) e [vanilla-cookieconsent 3.3.1](terceiros/vanilla-cookieconsent.LICENSE.txt) com licenças locais. Versões do estudo, sem adoção automática para produção.
 - [doe.php](../../../legado/www/paginas/doe.php) e [index.php](../../../legado/www/index.php) fundamentam o VPS e o domínio históricos. Manter períodos separados. Não aplicar margem e encargos antigos a custos atuais sem comprovante.
 - Capturas em Chrome com movimento reduzido. [Abertura](mockups/abertura.webp), [mapa](mockups/caminhos.webp), [cenário](mockups/cenario.webp), [resultado](mockups/resultado.webp), [planos](mockups/planos.webp), [preferências](mockups/preferencias.webp), [desktop](mockups/desktop.webp) e [argumento móvel](mockups/diferencial.webp). Ver [auditoria](../../coerencia-d6-d11.md) para limites de verificação.

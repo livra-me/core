@@ -51,14 +51,18 @@ function rodape() {
 }
 function capa() {
   return `<section class="capa"><div class="abertura">
-    <span class="chamada">Seu poder de compra</span>
-    <h1 tabindex="-1">O que <em>R$ 3 mil<svg aria-hidden="true" viewBox="0 0 340 19" preserveAspectRatio="none"><path fill="currentColor" d="M1 16Q99 -5 269 4Q355 9 335 13Q128 6 6 19Z"/></svg></em><br>vão comprar<br>em 20 anos?</h1>
-    <p class="intro">Com inflação de 5% ao ano, só o que <strong>R$ 1.130,67</strong> compram hoje.</p>
-    <p class="promessa">Descubra quanto guardar para realizar seu sonho ou manter seu poder de compra até o último saque.</p>
-    ${botao('porque','Por que usar o Livra.me?','porque','Por que usar o Livra.me?'+icone('ArrowRight'))}
+    <span class="chamada">Independência financeira</span>
+    <h1 tabindex="-1">E se toda<br>segunda-feira<br><em>fosse sua?<svg aria-hidden="true" viewBox="0 0 340 19" preserveAspectRatio="none"><path fill="currentColor" d="M1 16Q99 -5 269 4Q355 9 335 13Q128 6 6 19Z"/></svg></em></h1>
+    <p class="intro">Tomar café sem pressa. Viajar sem contar os dias de férias.</p>
+    <p class="promessa">${TELAS.inicio[2]}</p>
     <div class="acoes">${botao('escolha','Calcular','principal',icone('Calculator')+'Calcular')}${botao('mapa','Saiba mais','alternativa')}</div>
-    <span class="legenda-capa">Exemplo com R$ 3 mil parados, sem rendimento.</span>
-    </div></section>`;
+    ${botao('porque','Por que usar o Livra.me?','porque','Por que usar o Livra.me?'+icone('ArrowRight'))}
+    </div>
+    <aside class="custo-vida" aria-label="Exemplo de poder de compra">
+      <span class="chamada">A mesma vida, em dois momentos</span>
+      <div class="equivalencia"><span>Hoje<b>R$ 3.000</b></span>${icone('ArrowRight')}<span>Em 20 anos<b>R$ 7.959,89</b></span></div>
+      <p>Custo mensal estimado com inflação de 5% ao ano.</p>
+    </aside></section>`;
 }
 function comparar(nivel) {
   const [etiqueta,,sub]=TELAS.porque;

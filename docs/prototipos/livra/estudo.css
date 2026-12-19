@@ -10,7 +10,7 @@ button:active,a:active{transform:scale(.98)}
 :focus-visible{outline:3px solid var(--acao);outline-offset:3px}
 
 svg{display:block;width:22px;height:22px;flex-shrink:0}
-.marca{padding:0}
+.marca{padding:0;color:var(--m-areia)}
 .marca svg{width:125px;height:auto}
 header,.topo,.navegacao,.acoes,.entre,.controles{display:flex;align-items:center}
 header{justify-content:space-between;padding:18px var(--pad);min-height:80px;position:relative;z-index:2}
@@ -18,7 +18,6 @@ header{justify-content:space-between;padding:18px var(--pad);min-height:80px;pos
 .inicio header{position:absolute;inset:0 0 auto;background:var(--papel)}
 .icone{width:44px;padding:0}
 .controles .acesso{display:none}
-.marca{color:var(--destaque)}
 header{background:var(--papel);box-shadow:0 2px 14px color-mix(in srgb,var(--m-noite) 6%,transparent)}
 .capa{min-height:calc(100svh - var(--rodape));position:relative;isolation:isolate;overflow:hidden;background:var(--papel);display:grid;align-items:end;padding:clamp(180px,32svh,340px) var(--pad) 32px}
 .capa:before,.capa:after{position:absolute;inset:0;content:'';z-index:-1}
@@ -193,12 +192,35 @@ legend{background:var(--leve);border-radius:8px;padding:4px 10px;font-weight:650
 .poder table{font-variant-numeric:tabular-nums}
 
 /* Poder de compra · abertura, comparação e percurso por fase. */
-.capa .intro{margin-top:25px;max-width:34ch;color:var(--tinta);line-height:1.35}
-.capa .intro strong{color:var(--rosa);white-space:nowrap}
-.promessa{max-width:39ch;margin-top:12px;font-size:clamp(.96rem,1.2vw,1.14rem);color:var(--suave)}
-.legenda-capa{display:block;margin-top:16px;font-size:.8rem;color:var(--suave)}
-.capa .acoes{margin-top:10px}
+.capa .intro{margin-top:clamp(25px,2.6vw,42px);max-width:32ch;color:var(--tinta);font-weight:630;line-height:1.35;text-wrap:balance}
+.promessa{max-width:39ch;margin-top:10px;font-size:clamp(.98rem,1.2vw,1.16rem);line-height:1.45;color:var(--suave);text-wrap:pretty}
+.capa .acoes{margin-top:22px}
 .capa .porque{font-size:1rem;margin-top:8px}
+.custo-vida{background:color-mix(in srgb,var(--papel) 96%,transparent);padding:21px 24px;border-radius:22px;box-shadow:0 10px 42px color-mix(in srgb,var(--m-noite) 14%,transparent);max-width:410px}
+.custo-vida .chamada{color:var(--acao);font-size:.67rem;letter-spacing:.06em;margin-bottom:12px;gap:9px}
+.custo-vida .chamada:before{width:20px}
+.equivalencia{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--suave);font-size:.84rem}
+.equivalencia b{display:block;font-size:clamp(1.12rem,1.9vw,1.65rem);line-height:1.2;letter-spacing:-.04em;color:var(--tinta);white-space:nowrap}
+.equivalencia span:last-child b{color:var(--acao)}
+.equivalencia svg{color:var(--sinal);width:20px}
+.custo-vida p{font-size:.8rem;margin-top:12px;color:var(--suave)}
+@media(min-width:880px){
+ .capa{grid-template-columns:54% 46%}
+ .custo-vida{align-self:end;justify-self:end;width:min(100%,385px)}
+}
+@media(max-width:879px){
+ .capa{align-content:end;gap:18px}
+ .custo-vida{max-width:424px;width:100%;background:var(--faixa);box-shadow:none;padding:17px 18px}
+ .capa .intro{margin-top:clamp(20px,4vw,28px)}
+ .capa .acoes{margin-top:16px}
+ .capa .porque{margin-top:5px}
+ .abertura{min-width:0}
+}
+@media(max-width:369px){
+ .custo-vida{padding:14px 12px}
+ .equivalencia b{font-size:1rem}
+ .custo-vida .chamada{font-size:.6rem}
+}
 .motivo em{color:var(--rosa);font-style:normal}
 .motivo .diferenca{max-width:40ch;color:var(--suave)}
 .motivo .prova{margin-top:0}
@@ -233,7 +255,7 @@ legend{background:var(--leve);border-radius:8px;padding:4px 10px;font-weight:650
  .vitrine .chamada{font-size:.67rem}
 }
 @media(min-width:880px){
- .capa h1{font-size:clamp(55px,6.35vw,100px)}
+ .capa h1{font-size:clamp(54px,6.35vw,100px)}
  .capa .promessa{max-width:min(39ch,42vw)}
  .motivo{align-items:center}
  .bloco.motivo>div:first-child{position:static;align-self:center}
@@ -251,7 +273,7 @@ legend{background:var(--leve);border-radius:8px;padding:4px 10px;font-weight:650
 .leitura meter::-moz-meter-bar{background:var(--barra)}
 .aporteFixo .leitura tr:nth-child(2) meter{--barra:var(--sinal)}
 @media(max-width:599px){
- .capa:before{bottom:46%}
- .capa:after{background:linear-gradient(0deg,var(--papel) calc(100% - max(160px,33svh)),transparent calc(100% - 82px))}
- .capa{padding-top:max(154px,31svh)}
+ .capa:before{bottom:50%}
+ .capa:after{background:linear-gradient(0deg,var(--papel) calc(100% - max(163px,25svh)),transparent calc(100% - 82px))}
+ .capa{padding-top:max(158px,24svh);padding-bottom:16px;gap:12px}
 }
