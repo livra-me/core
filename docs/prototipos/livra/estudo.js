@@ -3,34 +3,25 @@ const quadro = document.querySelector('#quadro');
 const dica = document.querySelector('#dica');
 const estado = document.querySelector('#estado');
 const raiz = document.documentElement;
-const historico = [];
 const ajuda = {
   inicio:'Volte à apresentação e ao mapa de objetivos.',
   mapa:'Escolha entre projeto, sonho e aposentadoria.',
   escolha:'Compare as perguntas e escolha o que descobrir.',
-  tema:'Alterne a aparência. O padrão é o tema do dispositivo.',
+  tema:'Troque e lembre o tema neste navegador. O padrão é claro.',
   menu:'Acesse planos, custos, autoria e preferências.',
-  ajustes:'Escolha a aparência e revise o que guardar nesta sessão.',
+  ajustes:'Troque o tema ou apague a preferência salva.',
   voltar:'Retome a tela anterior com os dados do exemplo.',
   consulta:'Ative a ajuda e toque em um controle para ler sua dica.',
   login:'Veja o roteiro de entrada. Este protótipo não acessa o Google.',
   pausa:'Pause ou retome o movimento da abertura.',
-  porque:'Compare dois depósitos e veja qual alcança a meta.',
+  porque:'Compare o efeito de mudar o depósito, a data ou a renda.',
   conta:'Consulte as opções de entrada e privacidade.',
-  processando:'Veja a espera e o resultado fixo do exemplo original.',
+  processando:'Confira a resposta do exemplo escolhido.',
   avancado:'Ajuste, inflação e imposto são hipóteses independentes.',
   boot:'Veja as etapas de abertura em uma rede lenta.',
-  preferencias:'Escolha se o tema pode ser guardado nesta sessão.'
+  preferencias:'Gerencie a aparência nas próximas visitas.'
 };
-const explicacoes = [
-  'Valor que você deseja ter no fim do prazo, em reais futuros.',
-  'Quanto você já tem guardado hoje, antes dos depósitos.',
-  'Quantidade de meses para alcançar seu objetivo.',
-  'Quanto a reserva rende a cada mês, em porcentagem.'
-];
-const rascunho = TELAS.cenario[3].map(item => item[2]);
 let tela, timer, modoAjuda = false, origemDica, escolhaTema, carregando;
-raiz.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
 
 function icone(id) {
   return (ICONES[id] || '').replace('<svg ', '<svg aria-hidden="true" ');
@@ -41,53 +32,68 @@ function botao(destino, nome, classe='', desenho='', texto='') {
     aria-label="${nome}" aria-describedby="dica">${desenho || nome}</button>`;
 }
 function topo() {
-  const tema = raiz.dataset.tema === 'claro' ? 'Moon' : 'Sun';
   const home = tela === 'inicio';
   return `<header>${home ? '' : botao('voltar','Voltar','icone voltar',icone('ArrowLeft'))}
     ${botao('inicio','Livra.me · início','marca',icone('logo'))}
-    <nav class="topo" aria-label="Principal">${[['inicio','Início'],['mapa','Caminhos'],['escolha','Calcular'],['precos','Planos']].map(a=>botao(...a)).join('')}</nav>
+    <nav class="topo" aria-label="Principal">${[['inicio','Início'],['mapa','Objetivos'],['escolha','Calcular'],['precos','Planos']].map(a=>botao(...a)).join('')}</nav>
     <div class="controles">
-    ${botao('login','Entrar','acesso',icone('User')+'Entrar')}
+    ${botao(acesso?'conta':'login',acesso?'Conta':'Entrar','acesso',icone('User')+(acesso?'Conta':'Entrar'))}
     ${home ? botao('pausa',document.body.classList.contains('pausa')?'Retomar movimento':'Pausar movimento','icone',document.body.classList.contains('pausa')?'▶':'Ⅱ') : ''}
     ${botao('consulta','Ajuda contextual','icone consulta',icone('CircleHelp'))}
-    ${botao('tema','Mudar tema','icone',icone(tema))}
+    ${botao('tema','Mudar tema','icone',icone('Moon'))}
     ${botao('menu','Menu','icone',icone('Menu'))}</div></header>`;
 }
 function rodape() {
-  const ativo = ['renda','livre','cenario','processando','resultado','detalhes','avancado'].includes(tela) ? 'escolha' : tela;
+  const ativo = ['projeto','sonho','aposentar'].includes(tela)?'mapa':['renda','livre','cenario','processando','resultado','detalhes','avancado'].includes(tela) ? 'escolha' : tela;
   return '<nav class="navegacao" aria-label="Principal">'+
-    [['inicio','Início','House'],['mapa','Mapa','Route'],['escolha','Calcular','Calculator'],['conta','Conta','User']]
+    [['inicio','Início','House'],['mapa','Objetivos','Route'],['escolha','Calcular','Calculator'],['conta','Conta','User']]
     .map(([k,nome,i])=>botao(k,nome,'',`<span>${icone(i)}</span>${nome}`).replace('<button ', k===ativo?'<button aria-current="page" ':'<button ')).join('')+'</nav>';
 }
 function capa() {
-  const [,titulo,sub] = TELAS.inicio;
-  return `<section class="capa"><div>
-    <span class="chamada">Independência financeira</span><h1 tabindex="-1">${titulo}</h1>
-    <p class="intro">${sub}</p>
-    <div class="acoes">${botao('escolha','Calcular','principal')}${botao('mapa','Saiba mais','alternativa')}</div>
+  return `<section class="capa"><div class="abertura">
+    <span class="chamada">Independência financeira</span>
+    <h1 tabindex="-1">E se a<br>segunda-feira<br><em>fosse sua?<svg aria-hidden="true" viewBox="0 0 340 19" preserveAspectRatio="none"><path fill="currentColor" d="M1 16Q99 -5 269 4Q355 9 335 13Q128 6 6 19Z"/></svg></em></h1>
+    <p class="intro">${TELAS.inicio[2]}</p>
+    <div class="acoes">${botao('escolha','Calcular','principal',icone('Calculator')+'Calcular')}${botao('mapa','Saiba mais','alternativa')}</div>
+    ${botao('custo','Quanto vai custar meu sonho?','porque','Quanto vai custar meu sonho?'+icone('ArrowRight'))}
     ${botao('porque','Por que o Livra.me?','porque','Por que o Livra.me?'+icone('ArrowRight'))}
     </div></section>`;
 }
-function prova() {
-  return `<aside class="prova" aria-label="Comparação ilustrativa">
-    <span class="chamada">Meta · R$ 1.000 em 12 meses</span>
-    <b>Um centavo decide.</b>
-    <div class="entre falta"><span>R$ 78,84 / mês</span><strong>R$ 999,89</strong></div>
-    <small>Faltam R$ 0,11</small>
-    <div class="entre"><span>R$ 78,85 / mês</span><strong>R$ 1.000,02</strong></div>
-    <div class="decisao">Meta atingida com o menor depósito em centavos.</div>
-    <p class="nota">Exemplo fixo com saldo inicial zero, rendimento de 1% ao mês e depósito no fim do mês. Sem imposto, inflação ou reajuste.</p></aside>`;
+function comparar(nivel) {
+  const [etiqueta,titulo,sub]=TELAS.porque;
+  const [,valor,unidade,explica,acao]=opcoes[opcao];
+  return `<section class="bloco argumento">
+    <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${titulo}</${nivel}>
+    <p class="intro">${sub}</p>
+    <div class="reservas" aria-label="Comparação sem rendimento">
+    <div><span>Você juntaria</span><b>R$ 240 mil</b></div>
+    <div><span>Para viver de renda</span><b>R$ 360 mil</b></div></div>
+    <p class="diferenca"><strong>E se o último saque comprar bem menos que o primeiro?</strong> A proposta do Livra.me é usar o histórico dos preços para mostrar quanto você precisaria sacar, mês a mês, para manter a vida que escolheu.</p>${botao('poder','Compare o primeiro e o último saque','porque','Compare o primeiro e o último saque'+icone('ArrowRight'),'Veja o que sua renda compra depois da aposentadoria.')}</div>
+    <div><div class="prova">
+    <b>O que você mudaria?</b>
+    <div class="opcoes" role="group" aria-label="Compare alternativas">${Object.entries(opcoes).map(([id,[nome,,,texto]])=>botao('comparar',nome,'','',texto).replace('<button ',`<button data-opcao="${id}" aria-pressed="${opcao===id}" `)).join('')}</div>
+    <div aria-live="polite" class="resposta"><strong>${valor}</strong> ${unidade}<p>${explica}</p></div>
+    ${botao('cenario',acao,'principal',acao+icone('ArrowRight'),planos[opcao][0]).replace('<button ',`<button data-plano="${opcao}" `)}
+    </div><p class="nota">Exemplo com saldo inicial zero, sem juros, inflação ou impostos. Não é previsão de retorno.</p>${botao('mapa','Tenho outro objetivo','alternativa')}</div></section>
+    <section class="bloco precisao"><div><span class="chamada">Por dentro do cálculo</span><h2>Por que guardar R$ 78,85 se R$ 78,84 parece suficiente?</h2>
+    <p class="intro">O Livra.me mostra os dois resultados. Assim você vê o menor depósito que alcança a meta e quanto faltaria se guardasse um centavo a menos.</p></div>
+    <div class="prova"><span class="chamada">Meta · R$ 1.000 em 12 meses</span>
+    <div class="entre falta"><span>R$ 78,84 por mês</span><strong>R$ 999,89</strong></div><small>Faltam R$ 0,11</small>
+    <div class="entre"><span>R$ 78,85 por mês</span><strong>R$ 1.000,02</strong></div><small>Sobram R$ 0,02</small>
+    <p class="nota">Saldo inicial zero, rendimento de 1% ao mês e depósitos no fim do mês. Sem imposto, inflação ou reajuste.</p>
+    ${botao('cenario','Ver este exemplo','alternativa').replace('<button ','<button data-plano="meta" ')}</div></section>`;
 }
-function campo([id,nome],i) {
+function campo([id,nome,explicacao],i) {
   return `<div class="campo"><span class="simbolo">${icone(id)}</span>
-    <label>${nome}<input autocomplete="off" data-campo="${i}" inputmode="decimal" maxlength="22" data-dica="${explicacoes[i]}" aria-describedby="exp${i}"></label>
-    <span class="leitor" id="exp${i}">${explicacoes[i]}</span>
-    ${botao('exp'+i,'Ajuda sobre '+nome,'icone',icone('CircleHelp'),explicacoes[i])}</div>`;
+    <label>${nome}<input autocomplete="off" data-campo="${i}" inputmode="decimal" maxlength="22" data-dica="${explicacao}" aria-describedby="exp${i}"></label>
+    <span class="leitor" id="exp${i}">${explicacao}</span>
+    ${botao('exp'+i,'Ajuda sobre '+nome,'icone',icone('CircleHelp'),explicacao)}</div>`;
 }
-function item([id,nome,sub,destino]) {
+function item([id,nome,sub,destino,modo]) {
   const miolo = `<i class="simbolo">${icone(id)}</i><span>${nome}<small>${sub}</small></span>${icone('ChevronRight')}`;
   if(destino.startsWith('https://')) return `<a href="${destino}" class="item" rel="noopener noreferrer" target="_blank" data-dica="Abrir ${nome} em outra aba.">${miolo}</a>`;
-  return botao(destino,nome+' · '+sub,'item',miolo,sub+' '+(ajuda[destino]||TELAS[destino][1]));
+  const controle=botao(destino,nome+' · '+sub,'item',miolo,modo?planos[modo][0]+' '+sub:sub);
+  return modo?controle.replace('<button ','<button data-plano="'+modo+'" '):controle;
 }
 function grafico() {
   return `<div class="grafico" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -99,19 +105,102 @@ function bloco(k, nivel='h1') {
   let [etiqueta,titulo,sub,itens,acao,outra] = TELAS[k];
   const espera = ['processando','boot','skeleton'].includes(k);
   let extra = '', fim = '', lado = '';
-  if(k==='porque') lado = prova();
-  if(k==='resultado') { lado = grafico(); fim = botao('porque','Compare com um centavo a menos','alternativa'); }
-  if(k==='menu') fim += botao('boot','Ver carregamento em etapas','alternativa');
-  if(k==='mapa'||k==='precos'||k==='sobre') fim += botao('porque','Por que o Livra.me?','alternativa');
-  if(k==='precos') lado = '<p class="nota">Exemplo sem data real · PTAX de venda fictícia de R$ 5,1234 por USD. O valor em reais varia com a data de referência.</p>';
-  if(k==='login') {
-    lado = '<p class="nota">Protótipo sem conexão com o Google. Todas as perguntas levam ao mesmo exemplo de depósito mensal.</p>';
-    acao = ['Simular entrada com Google','cenario'];
+  if(k==='porque')return comparar(nivel);
+  const [pergunta,,resposta,resumo,passo1,passo2]=planos[plano];
+  const perguntaAtual = '<p class="pergunta">'+pergunta+'</p>';
+  if(k==='cenario'){
+    etiqueta='Seu cenário · 1 de 3';titulo=pergunta;sub=premissas();
+    itens=listaCampos();
+    acao=[acesso?'Ver resultado do exemplo':'Continuar para o acesso',acesso?'processando':'login'];
+    lado='<p class="nota">Use os valores de exemplo para percorrer o protótipo. Edições ficam como rascunho, sem cálculo real.</p>';
+    fim=botao('escolha','Trocar pergunta','alternativa');
   }
-  if(k==='cenario') lado = '<p class="nota">Rascunho para testar a edição. A próxima tela sempre usa os valores originais. Nenhum cálculo será executado.</p>';
+  if(k==='login'){
+    if(aguardandoEntrada){
+      etiqueta='Seu acesso · 2 de 3';
+      lado=perguntaAtual;
+      acao=['Simular entrada com Google','processando'];
+      outra=['Rever valores','cenario'];
+      fim=botao('offline','Estou sem internet','alternativa');
+    }else{
+      titulo='Entrar no Livra.me';sub='Escolha uma pergunta depois de entrar. A primeira entrada precisa de internet.';
+      acao=['Simular entrada com Google','escolha'];
+    }
+    lado+='<p class="nota">Acesso ilustrativo. Nenhuma conexão com o Google.</p>';
+  }
+  if(k==='processando')lado=perguntaAtual;
+  if(k==='resultado'||k==='detalhes'){
+    etiqueta=k==='resultado'?'Sua resposta · 3 de 3':'Como chegamos lá';
+    titulo=k==='resultado'?resposta:pergunta;
+    sub=k==='resultado'?resumo:resposta;
+    lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo. '+premissas()+'</p>';
+    if(k==='resultado'){
+      itens=[['CircleCheck','Conferir os números',pergunta,'detalhes']];
+      if(['tempo','renda','aporte','capital','duracao'].includes(plano))itens.push(destino('Poder de compra','O que a inflação muda na retirada?','poder','Eye'));
+      else itens.push(destino('E se o preço mudar?', 'Compare a sua reserva com o preço da viagem.', 'custo','Plane'));
+      if(opcoes[plano])itens.push(['Route','Comparar as três alternativas','Depósito, prazo ou renda.','porque']);
+      if(plano==='viagem'||plano==='prazo') itens.push(['Plane',plano==='viagem'?'E com R$ 400 por mês?':'E se eu quiser viajar em um ano?','Compare o prazo com o depósito.','cenario',plano==='viagem'?'prazo':'viagem']);
+      if(plano==='meta')itens[0]=['Info','Por que um centavo importa?','Conferir depósitos e rendimentos.','detalhes'];
+      acao=['Rever meus valores','cenario'];outra=['Fazer outra pergunta','escolha'];
+    }else{
+      itens=[];
+      extra=[passo1,passo2].map(([nome,desc])=>'<div class="linha"><b>'+nome+'</b><p>'+desc+'</p></div>').join('');
+      if(plano==='meta')extra+='<div class="linha"><b>Um centavo a menos</b><p>Com R$ 78,84 por mês, o saldo seria R$ 999,89.</p></div>';
+      acao=['Voltar à resposta','resultado'];outra=['Rever valores','cenario'];
+    }
+  }
+  if(k==='avancado'){
+    lado=perguntaAtual;
+    itens=[destino('Taxa de rendimento','Manual ou vinculada a um índice.','indices','ChartNoAxesCombined'),
+      destino('Calendário de depósitos','Pausas, reforços e correção opcional.','aportes','CalendarDays'),
+      destino('Inflação e reajustes','Valor de hoje, depósito e renda.','correcao','SlidersHorizontal'),
+      destino('Imposto','Valor bruto ou líquido.','imposto','ReceiptText'),
+      destino('Idade e prazo','Calendário de acumulação e retiradas.','calendario','CalendarDays'),
+      destino('Padrões','Rever o conjunto de hipóteses.','padroes','Settings')];
+  }
+  if(['projeto','sonho','aposentar'].includes(k)){
+    extra=botao(acao[1],acao[0],'principal','',planos[acao[2]][0]).replace('<button ',`<button data-plano="${acao[2]}" `);
+    outra=null;
+    fim=botao('mapa','Trocar objetivo','alternativa');acao=null;
+  }
+  if(k==='conta'){
+    itens=itens.map(a=>a.slice());
+    itens[0]=acesso?['User','Sair da demonstração','Encerrar o acesso ilustrativo.','sair']:['User','Entrar','Simular o acesso com Google.','login'];
+    if(acesso)itens.push(['Clock','Minha franquia','Ver um exemplo de limite atingido.','limite']);
+  }
+  if(k==='livre'){
+    extra=botao('inversao','Montar minha pergunta','principal');
+    acao=null;
+    fim=botao('escolha','Ver todas as perguntas','alternativa');
+  }
+  if(k==='series'){
+    sub=pergunta+' '+premissas()+' Valores brutos, com início ilustrativo em dezembro de 2025. Fluxos negativos indicam retiradas.';
+    acao=plano==='meta'?['Comparar taxas','comparacao']:['Rever premissas','avancado'];
+  }
+  if(k==='resultado'){
+    itens.push(destino('Evolução no tempo','Saldo, movimentos, juros e inflação.','series','ChartNoAxesCombined'));
+    fim=botao('salvar',marcados.has(plano)?'Remover dos guardados':'Guardar nesta visita','alternativa','','Alternar o exemplo na lista desta página.')+
+      botao('avaliar','Avaliar o Livra.me','alternativa')+botao('compartilhar','Compartilhar o projeto','alternativa');
+  }
+  if(k==='detalhes') itens=[destino('Verificar hipóteses','Saldo suficiente em cada mês.','hipoteses','Eye'),destino('Evolução mês a mês','Confira os pontos da simulação.','series','ChartNoAxesCombined')];
+  if(k==='ajuda') fim+=botao('site','Ver o mapa do site','alternativa');
+  if(k==='conta') fim+=botao('salvos','Minhas simulações','alternativa');
+  if(k==='precos') fim+=botao('assinatura','Como consultar meu plano','alternativa');
+  if(k==='cenario') fim+=botao('inversao','Escolher outro campo como alvo','alternativa');
+  if(k==='login') fim+=botao('falhaLogin','Ajuda para entrar','alternativa');
+  if(k==='conferencia'&&dadosDemo.pergunta){
+    const modo=dadosDemo.fase==='Retirar'?'capital':dadosDemo.fase==='Acumular e retirar'?'renda':'saldo';
+    fim=botao('cenario','Explorar um exemplo desta fase','alternativa','',planos[modo][0]).replace('<button ','<button data-plano="'+modo+'" ');
+  }
+  if(k==='correcao'||k==='imposto'||k==='calendario'||k==='indices'){
+    fim+=botao('avancado','Voltar às opções avançadas','alternativa');
+  }
+  extra+=recursos(k);
+  if(k==='precos'||k==='sobre') fim += botao('porque','Por que o Livra.me?','alternativa');
+  if(k==='precos') lado = '<p class="nota">Planos pagos em demonstração. Venda indisponível.</p><p class="nota">Exemplo sem data real · PTAX de venda fictícia de R$ 5,1234 por USD. O valor em reais varia com a data de referência.</p>';
   if(k==='preferencias'){
     acao=['Revisar escolhas','revisar']; outra=['Voltar às configurações','ajustes'];
-    lado='<p class="nota" id="situacao" role="status">Conferindo a preferência da sessão…</p>';
+    lado='<p class="nota" id="situacao" role="status">Conferindo a preferência do tema…</p>';
   }
   if(espera){
     extra = '<div role="status"><span class="leitor">'+sub+'</span><div class="espera"></div></div>';
@@ -121,7 +210,7 @@ function bloco(k, nivel='h1') {
     <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${titulo}</${nivel}>
     <p class="intro">${sub}</p>${lado}</div>
     <div><div class="lista">${extra}${itens.map(k==='cenario'?campo:item).join('')}</div>
-    <div class="acoes">${botao(acao[1],acao[0],'principal','',k==='processando'?'Cancelar mantém os valores e não consome sua franquia.':'')}
+    <div class="acoes">${acao?botao(acao[1],acao[0],'principal','',k==='processando'?'Cancelar mantém os valores e não consome sua franquia.':''):''}
     ${outra?botao(outra[1],outra[0],'alternativa'):''}${fim}</div></div></section>`;
 }
 function mostrar() {
@@ -132,20 +221,60 @@ function mostrar() {
   document.title = 'Livra.me · '+TELAS[tela][0]+' · Protótipo';
   quadro.className = tela;
   quadro.innerHTML = topo()+'<main>'+(tela==='inicio'?capa()+bloco('mapa','h2')+bloco('porque','h2'):bloco(tela))+'</main>'+rodape();
-  quadro.querySelectorAll('input').forEach((n,i)=>{ n.value=rascunho[i]; });
+  atualizarSeletor();
+  ajustarControles();
+  quadro.querySelectorAll('input[data-campo]').forEach((n,i)=>{ n.value=rascunho()[i]; });
+  atualizarAcao();
   quadro.querySelector('h1').focus({preventScroll:true});
   scrollTo(0,0);
   if(tela==='preferencias') preferencias();
   else if(window.CookieConsent){ CookieConsent.hide(); CookieConsent.hidePreferences(); }
   const proxima = {boot:'skeleton',skeleton:'inicio',processando:'resultado'}[tela];
-  if(proxima) timer = setTimeout(()=>{if(!modoAjuda) ir(proxima,true);},tela==='processando'?4500:2600);
+  if(proxima) timer = setTimeout(()=>{if(!modoAjuda) ir(proxima,true);},tela==='processando'?1700:1800);
 }
-function ir(destino,substituir=false) {
-  if(!substituir) historico.push({tela, y:scrollY, foco:[...quadro.querySelectorAll('[data-dica]')].indexOf(document.activeElement)});
-  if(substituir) location.replace('#'+destino);
-  else if(destino!==tela) location.hash=destino;
-  else { historico.pop(); scrollTo(0,0); }
+function atualizarAcao() {
+  const n=quadro.querySelector('main .principal');
+  if(tela!=='cenario'||!n)return;
+  const editado=alterado();
+  const nome=editado?'Restaurar valores do exemplo':acesso?'Ver resultado do exemplo':'Continuar para o acesso';
+  n.dataset.ir=editado?'restaurar':acesso?'processando':'login';
+  n.dataset.dica=editado?'Substitua o rascunho pelos valores do exemplo para seguir.':ajuda[n.dataset.ir];
+  n.setAttribute('aria-label',nome);
+  n.textContent=nome;
 }
+function posicao(){
+  return {plano,opcao,aguardandoEntrada,anterior:history.state?.anterior,indice:history.state?.indice||0,
+    y:scrollY,foco:[...quadro.querySelectorAll('[data-dica]')].indexOf(document.activeElement)};
+}
+function ir(destino,substituir=false,novoPlano){
+  if(destino===tela&&!novoPlano){scrollTo(0,0);return;}
+  const anterior=posicao();
+  history.replaceState(anterior,'');
+  if(novoPlano)plano=novoPlano;
+  if(opcoes[plano]&&destino==='cenario')opcao=plano;
+  if(destino==='login'&&tela!=='offline')aguardandoEntrada=tela==='cenario';
+  if(tela==='offline'&&destino==='login'&&anterior.anterior==='login'){voltar();return;}
+  if(destino==='cenario'||destino==='resultado')aguardandoEntrada=false;
+  const estadoNovo={plano,opcao,aguardandoEntrada,anterior:substituir?anterior.anterior:tela,indice:anterior.indice+(substituir?0:1)};
+  if(substituir)history.replaceState(estadoNovo,'','#'+destino);
+  else history.pushState(estadoNovo,'','#'+destino);
+  consultar(false);
+  mostrar();
+}
+function voltar(){
+  if(history.state?.indice)history.back();
+  else ir('inicio',true);
+}
+history.scrollRestoration='manual';
+window.addEventListener('popstate',e=>{
+  plano=e.state?.plano||'meta';
+  opcao=e.state?.opcao||'aporte';
+  aguardandoEntrada=!!e.state?.aguardandoEntrada;
+  consultar(false);
+  mostrar();
+  quadro.querySelectorAll('[data-dica]')[e.state?.foco]?.focus({preventScroll:true});
+  scrollTo(0,e.state?.y||0);
+});
 function esconder(){dica.hidden=true;origemDica=null;}
 function explicar(n) {
   origemDica=n;
@@ -161,7 +290,7 @@ function consultar(ativo) {
   estado.textContent=ativo?'Toque em um controle para ler a dica.':'Ajuda fechada.';
   esconder();
 }
-quadro.addEventListener('input',e=>{if(e.target.matches('input')) rascunho[e.target.dataset.campo]=e.target.value;});
+quadro.addEventListener('input',e=>{if(e.target.matches('input[data-campo]')){rascunho()[e.target.dataset.campo]=e.target.value;atualizarAcao();}});
 quadro.addEventListener('click',e=>{
   const n=e.target.closest('[data-dica]');
   if(!n)return;
@@ -170,25 +299,44 @@ quadro.addEventListener('click',e=>{
   if(modoAjuda||destino?.startsWith('exp')){e.preventDefault();consultar(false);explicar(n);return;}
   if(!destino)return;
   esconder();
-  if(destino==='voltar'){
-    const anterior=historico.pop();
-    if(!anterior){ir('inicio',true);return;}
-    location.replace('#'+anterior.tela);
-    window.addEventListener('hashchange',()=>{
-      quadro.querySelectorAll('[data-dica]')[anterior.foco]?.focus({preventScroll:true});
-      scrollTo(0,anterior.y);
-    },{once:true});
-  }else if(destino==='tema'){
-    raiz.dataset.tema = raiz.dataset.tema==='claro'?'escuro':'claro';
-    quadro.querySelector('header [data-ir=tema]').innerHTML=icone(raiz.dataset.tema==='claro'?'Moon':'Sun');
-    if(escolhaTema && tela!=='inicio')guardar();
-    estado.textContent='Tema '+raiz.dataset.tema;
+  if(acaoLocal(n,destino))return;
+  if(destino==='voltar')voltar();
+  else if(destino==='tema')alternarTema();
+  else if(destino==='comparar'){
+    opcao=n.dataset.opcao;
+    const painel=n.closest('.prova');
+    painel.querySelectorAll('[data-opcao]').forEach(b=>b.setAttribute('aria-pressed',String(b===n)));
+    const [,valor,unidade,explica,acao]=opcoes[opcao];
+    painel.querySelector('.resposta').innerHTML='<strong>'+valor+'</strong> '+unidade+'<p>'+explica+'</p>';
+    const seguir=painel.querySelector('.principal');
+    seguir.dataset.plano=opcao;
+    seguir.innerHTML=acao+icone('ArrowRight');
+    seguir.setAttribute('aria-label',acao);
+    seguir.dataset.dica=planos[opcao][0];
+    esconder();
+  }else if(destino==='restaurar'){
+    delete rascunhos[plano];
+    mostrar();
+    quadro.querySelector('input').focus();
+  }else if(destino==='sair'){
+    acesso=false;
+    aguardandoEntrada=false;
+    ir('inicio',true);
+  }else if(tela==='login'&&(destino==='processando'||destino==='escolha')){
+    acesso=true;
+    ir(destino,true);
+  }else if(tela==='processando'&&destino==='resultado')ir(destino,true);
+  else if(destino==='cenario'&&tela==='resultado'&&!n.dataset.plano&&history.state?.anterior==='cenario')voltar();
+  else if((destino==='cenario'&&['processando','avancado','login'].includes(tela))||
+          (destino==='resultado'&&tela==='detalhes')) {
+    if(history.state?.anterior===destino)voltar();else ir(destino,true);
   }else if(destino==='pausa'){
     const pausada=document.body.classList.toggle('pausa');
     n.textContent=pausada?'▶':'Ⅱ';
     n.setAttribute('aria-label',pausada?'Retomar movimento':'Pausar movimento');
   }else if(destino==='revisar')preferencias(true);
-  else ir(destino);
+  else if(destino===history.state?.anterior&&!n.dataset.plano&&destino!=='login')voltar();
+  else ir(destino,['boot','skeleton'].includes(tela),n.dataset.plano);
 });
 quadro.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible[data-dica]'))explicar(e.target);});
 quadro.addEventListener('focusout',esconder);
@@ -204,38 +352,53 @@ quadro.addEventListener('pointerout',e=>{
 dica.addEventListener('pointerleave',esconder);
 window.addEventListener('keydown',e=>{if(e.key==='Escape')consultar(false);});
 window.addEventListener('scroll',esconder);
-window.addEventListener('hashchange',()=>{consultar(false);mostrar();});
-
-/* Somente a rota de preferências carrega a biblioteca. */
+/* A abertura usa apenas a chave do tema. Controles de privacidade sob demanda. */
 function informar(texto) {
   const alvo=document.querySelector('#situacao');
   if(alvo) alvo.textContent=texto;
+  estado.textContent=texto;
 }
-function guardar(){
+function guardar() {
   try {
-    if(!CookieConsent.validCookie('livra_demo'))throw Error();
-    sessionStorage.setItem('livra_demo_tema',raiz.dataset.tema);
-    informar('Tema permitido nesta sessão. Você pode mudar de ideia.');
+    localStorage.setItem(chaveTema,raiz.dataset.tema);
+    informar('Tema '+raiz.dataset.tema+' salvo neste navegador.');
   }catch{
-    escolhaTema=false;
     informar('Armazenamento indisponível. O tema ficará apenas nesta página.');
   }
 }
-function decisao(restaurar=false){
+function decisao(atualizar=false) {
   escolhaTema=CookieConsent.acceptedCategory('tema');
-  try{
-    if(escolhaTema){
-      const antigo=restaurar && sessionStorage.getItem('livra_demo_tema');
-      if(['claro','escuro'].includes(antigo))raiz.dataset.tema=antigo;
-      guardar();
-    }else{
-      sessionStorage.removeItem('livra_demo_tema');
-      informar('Somente a decisão é mantida nesta sessão, quando possível.');
-    }
-  }catch{
-    escolhaTema=false;
-    informar('Não foi possível acessar o armazenamento. Preferência desativada.');
+  if(escolhaTema){
+    if(atualizar)guardar();
+    return;
   }
+  try{
+    localStorage.removeItem(chaveTema);
+    informar('Tema salvo removido. As trocas nesta sessão serão temporárias.');
+  }catch{
+    informar('Não foi possível apagar a preferência. Verifique o armazenamento do navegador.');
+  }
+}
+async function alternarTema() {
+  raiz.dataset.tema = raiz.dataset.tema==='claro'?'escuro':'claro';
+  atualizarSeletor();
+  try{
+    if(escolhaTema===undefined && document.cookie.split(';').some(c=>c.trim().startsWith('livra_demo='))){
+      await (carregando ??= preparar());
+    }
+    if(escolhaTema!==false) guardar();
+    else informar('Tema temporário. Use Preferências para voltar a salvar.');
+  }catch{informar('Tema aplicado apenas nesta página.');}
+}
+function atualizarSeletor(){
+  const proximo=raiz.dataset.tema==='claro'?'escuro':'claro';
+  const rotulo='Usar tema '+proximo;
+  const n=quadro.querySelector('header [data-ir=tema]');
+  n.setAttribute('aria-label',rotulo);
+  n.dataset.dica=rotulo+(escolhaTema===false?' somente nesta página.':' e lembrar neste navegador. Altere em Preferências.');
+  n.innerHTML=icone(proximo==='escuro'?'Moon':'Sun');
+  const descricao=quadro.querySelector('.item[data-ir=tema] small');
+  if(descricao)descricao.textContent='Tema atual · '+raiz.dataset.tema+'. '+rotulo+'.';
 }
 function recurso(tipo, arquivo){
   return new Promise((ok,falha)=>{
@@ -254,15 +417,15 @@ async function preparar(){
     autoShow:false,hideFromBots:false,manageScriptTags:false,autoClearCookies:false,
     mode:'opt-in',cookie:{name:'livra_demo',expiresAfterDays:0,domain:'',
       path:location.pathname.slice(0,location.pathname.lastIndexOf('/')+1),sameSite:'Strict',secure:true},
-    categories:{necessary:{enabled:true,readOnly:true},tema:{}},
+    categories:{necessary:{enabled:true,readOnly:true},tema:{enabled:!!temaSalvo()}},
     language:{default:'pt',translations:{pt:{
-      consentModal:{title:'Lembrar o tema?',description:'Um cookie registra sua escolha nesta sessão. Se permitir, esta aba também guarda a aparência. Recusar mantém as mesmas opções de uso.',...botoes,showPreferencesBtn:'Revisar escolhas'},
-      preferencesModal:{title:'Preferências da sessão',...botoes,savePreferencesBtn:'Salvar escolhas',closeIconLabel:'Fechar',sections:[
+      consentModal:{title:'Lembrar o tema?',description:'Permita lembrar o tema neste navegador ou apague a escolha salva e use o tema só nesta sessão. Um cookie registra a decisão até a sessão terminar.',...botoes,showPreferencesBtn:'Revisar escolhas'},
+      preferencesModal:{title:'Preferências de aparência',...botoes,savePreferencesBtn:'Salvar escolhas',closeIconLabel:'Fechar',sections:[
         {title:'Decisão necessária',description:'O cookie livra_demo registra sua decisão, data e identificador aleatório de consentimento durante a sessão. Não identifica uma conta.',linkedCategory:'necessary'},
-        {title:'Aparência opcional',description:'A chave livra_demo_tema guarda apenas claro ou escuro nesta aba. Você pode revogar aqui.',linkedCategory:'tema'}
+        {title:'Aparência opcional',description:'A chave livra_demo_tema guarda claro ou escuro neste navegador até a remoção. Desative para apagar e suspender a gravação nesta sessão.',linkedCategory:'tema'}
       ]}
     }}},
-    onConsent:()=>decisao(true),onChange:()=>decisao()
+    onConsent:()=>decisao(),onFirstConsent:()=>decisao(true),onChange:()=>decisao(true)
   });
 }
 async function preferencias(revisar=false){
@@ -271,12 +434,15 @@ async function preferencias(revisar=false){
     await carregando;
     if(tela!=='preferencias') return;
     if(revisar)CookieConsent.showPreferences();
-    else if(escolhaTema===undefined && !CookieConsent.validConsent()) {
+    else if(!temaSalvo() && escolhaTema===undefined && !CookieConsent.validConsent()) {
       informar('Escolha se deseja guardar a aparência.');
       CookieConsent.show(true);
-    }else informar(escolhaTema?'Tema permitido nesta sessão.':'Tema apenas em memória.');
+    }else informar(temaSalvo()?'Tema salvo neste navegador.':'Tema apenas em memória.');
   }catch{
     informar('Preferências indisponíveis. Nenhum armazenamento opcional será iniciado.');
   }
 }
+if(Object.hasOwn(planos,history.state?.plano))plano=history.state.plano;
+if(Object.hasOwn(opcoes,history.state?.opcao))opcao=history.state.opcao;
+aguardandoEntrada=!!history.state?.aguardandoEntrada;
 mostrar();

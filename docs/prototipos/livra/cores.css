@@ -30,20 +30,27 @@
   --m-musgo: #143d3b;
   --m-jade: #81e4b6;
   --m-ameixa: #4b2d43;
+  --m-carvao: #313131;
+  --m-chumbo: #565656;
+  --m-cinzel: #dedede;
+  --m-agua: #e5f4ff;
 }
 [data-tema="claro"] {
-  --fundo: var(--m-nuvem);
+  --fundo: var(--m-neve);
   --papel: var(--m-branco);
-  --tinta: var(--m-texto);
-  --suave: var(--m-secundario);
-  --filete: var(--m-linha);
+  --tinta: var(--m-carvao);
+  --suave: var(--m-chumbo);
+  --filete: var(--m-cinzel);
   --acao: var(--m-acao);
   --inverso: var(--m-branco);
-  --leve: var(--m-espuma);
+  --leve: var(--m-agua);
   --rosa: var(--m-vinho);
   --petala: var(--m-rose);
   --ganho: var(--m-verde);
   --verde: var(--m-hortela);
+  --faixa: var(--m-gelo);
+  --destaque: var(--m-azul);
+  --sinal: var(--m-rosa);
 }
 [data-tema="escuro"] {
   --fundo: var(--m-grafite);
@@ -58,4 +65,7 @@
   --petala: var(--m-ameixa);
   --ganho: var(--m-jade);
   --verde: var(--m-musgo);
+  --faixa: var(--m-noite);
+  --destaque: var(--m-azul);
+  --sinal: var(--m-rosa);
 }

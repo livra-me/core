@@ -2,8 +2,8 @@
 const TELAS = {
   "inicio": [
     "Livra.me",
-    "Seu futuro,\nno seu ritmo.",
-    "Comece pela meta. Descubra o menor depósito mensal que chega lá e confira até o último centavo.",
+    "E se a segunda-feira\nfosse sua?",
+    "Quanto custa a vida que você quer hoje? Veja quanto guardar para que a última retirada compre tanto quanto a primeira, mesmo com inflação.",
     [],
     [
       "Calcular",
@@ -16,153 +16,170 @@ const TELAS = {
   ],
   "mapa": [
     "Seus caminhos",
-    "O que você quer\nrealizar?",
-    "Escolha seu destino. Parta do que deseja alcançar para descobrir quanto guardar, quando chegar ou quanto retirar.",
+    "O que você quer conquistar?",
+    "Uma viagem, uma reserva ou tempo para você? Comece pelo que vai mudar na sua vida.",
     [
       [
-        "BriefcaseBusiness",
-        "Construir um projeto",
-        "Planeje a primeira reserva.",
-        "projeto"
+        "TreePalm",
+        "Viver de renda",
+        "Quando posso parar de trabalhar?",
+        "aposentar"
       ],
       [
         "Plane",
         "Realizar um sonho",
-        "Descubra quanto guardar.",
+        "Quanto guardar para uma viagem?",
         "sonho"
       ],
       [
-        "TreePalm",
-        "Planejar a aposentadoria",
-        "Organize uma renda mensal.",
-        "aposentar"
+        "BriefcaseBusiness",
+        "Construir uma reserva",
+        "Quanto vou ter se começar agora?",
+        "projeto"
       ]
     ],
     [
-      "Ver todos os cálculos",
+      "Já sei o que quero calcular",
       "escolha"
     ]
   ],
   "projeto": [
-    "Projeto",
-    "Tire o plano do papel",
-    "Comece pelo valor que você já tem e defina a primeira meta.",
+    "Construir uma reserva",
+    "Faça seu dinheiro ganhar tempo.",
+    "Se guardar R$ 400 todo mês durante um ano, quanto vai ter no fim?",
     [
-      [
-        "Wallet",
-        "01   Ponto de partida",
-        "Anote sua reserva de hoje.",
-        "ajuda"
-      ],
-      [
-        "Target",
-        "02   Meta",
-        "Estime o custo do projeto.",
-        "ajuda"
-      ],
       [
         "CalendarDays",
-        "03   Prazo",
-        "Descubra quando pode começar.",
-        "escolha"
-      ]
-    ],
-    [
-      "Planejar o projeto",
-      "escolha"
-    ]
-  ],
-  "sonho": [
-    "Sonho",
-    "Uma viagem começa aqui",
-    "Transforme o custo da viagem em uma meta mensal.",
-    [
-      [
-        "Target",
-        "01   Dê um valor ao sonho",
-        "Inclua transporte e estadia.",
-        "ajuda"
-      ],
-      [
-        "CalendarDays",
-        "02   Marque a data",
-        "Escolha o mês da viagem.",
-        "ajuda"
+        "Quando alcanço a meta?",
+        "Parta do que cabe no mês.",
+        "cenario",
+        "prazo"
       ],
       [
         "PiggyBank",
-        "03   Monte sua reserva",
-        "Veja o mínimo a guardar.",
-        "escolha"
+        "Quanto guardar por mês?",
+        "Escolha um valor e uma data.",
+        "cenario",
+        "meta"
       ]
     ],
     [
-      "Planejar meu sonho",
-      "escolha"
+      "Ver quanto vou acumular",
+      "cenario",
+      "saldo"
+    ],
+    [
+      "Trocar objetivo",
+      "mapa"
+    ]
+  ],
+  "sonho": [
+    "Realizar um sonho",
+    "Quando dá para viajar?",
+    "Sua viagem custa R$ 6 mil hoje. Você pode fixar a data e descobrir a parcela ou fixar a parcela e descobrir a data.",
+    [
+      [
+        "CalendarDays",
+        "Quando alcanço a meta?",
+        "Parta do que cabe no mês.",
+        "cenario",
+        "prazo"
+      ]
+    ],
+    [
+      "Descobrir quanto guardar",
+      "cenario",
+      "viagem"
+    ],
+    [
+      "Trocar objetivo",
+      "mapa"
     ]
   ],
   "aposentar": [
-    "Aposentadoria",
-    "Sua renda de amanhã",
-    "Organize a passagem entre acumular e retirar dinheiro.",
+    "Viver de renda",
+    "Quando o salário pode virar uma escolha?",
+    "Escolha a renda pelo que ela compra hoje. Compare os valores de cada época e até que idade planejar.",
     [
       [
-        "Wallet",
-        "01   Defina a renda",
-        "Use valores de hoje.",
-        "ajuda"
+        "PiggyBank",
+        "Quanto guardar para viver de renda?",
+        "Parta da renda que você quer receber.",
+        "cenario",
+        "aporte"
+      ],
+      [
+        "TreePalm",
+        "Quanto posso retirar?",
+        "Uma renda que dure pelo prazo escolhido.",
+        "cenario",
+        "renda"
       ],
       [
         "Clock",
-        "02   Escolha o período",
-        "Quando e por quanto tempo?",
-        "ajuda"
+        "Quanto tempo dura a renda?",
+        "Veja até quando a reserva paga as contas.",
+        "cenario",
+        "duracao"
       ],
       [
-        "ChartNoAxesCombined",
-        "03   Compare cenários",
-        "Confira o efeito da inflação.",
-        "escolha"
+        "Wallet",
+        "Quanto preciso ter?",
+        "O patrimônio para bancar sua renda.",
+        "cenario",
+        "capital"
       ]
     ],
     [
-      "Planejar minha renda",
-      "escolha"
+      "Descobrir quando posso parar",
+      "cenario",
+      "tempo"
+    ],
+    [
+      "Trocar objetivo",
+      "mapa"
     ]
   ],
   "escolha": [
-    "Calculadora",
-    "O que descobrir?",
-    "Escolha uma pergunta ou monte seu próprio cenário.",
+    "Calcular",
+    "Qual é a sua pergunta?",
+    "Comece pelo que você já sabe. Dá para trocar a pergunta depois.",
     [
       [
         "PiggyBank",
         "Quanto guardar por mês?",
-        "Para um patrimônio ou renda.",
-        "login"
+        "Escolha um valor e uma data.",
+        "cenario",
+        "meta"
       ],
       [
         "CalendarDays",
-        "Quando atinjo minha meta?",
-        "Primeiro mês suficiente.",
-        "login"
+        "Quando alcanço a meta?",
+        "Parta do que cabe no mês.",
+        "cenario",
+        "prazo"
       ],
       [
         "ChartNoAxesCombined",
         "Quanto vou acumular?",
-        "Saldo ao final do prazo.",
-        "login"
+        "Veja o saldo ao fim do prazo.",
+        "cenario",
+        "saldo"
       ],
       [
         "TreePalm",
         "Renda e aposentadoria",
-        "Mais quatro perguntas.",
+        "Patrimônio, prazo, depósitos e retiradas.",
         "renda"
       ]
     ],
     [
-      "Simulação livre",
+      "Montar um cenário livre",
       "livre"
+    ],
+    [
+      "Prefiro escolher um objetivo",
+      "mapa"
     ]
   ],
   "renda": [
@@ -171,28 +188,39 @@ const TELAS = {
     "Escolha a dúvida que quer resolver.",
     [
       [
-        "Wallet",
-        "Quanto preciso ter?",
-        "Capital na aposentadoria.",
-        "login"
+        "CalendarDays",
+        "Quando posso parar?",
+        "O prazo até viver da sua reserva.",
+        "cenario",
+        "tempo"
       ],
       [
-        "CalendarDays",
-        "Quando posso me aposentar?",
-        "Período até as retiradas.",
-        "login"
+        "TreePalm",
+        "Quanto posso retirar?",
+        "Uma renda que dure pelo prazo escolhido.",
+        "cenario",
+        "renda"
       ],
       [
         "Clock",
         "Quanto tempo dura a renda?",
-        "Último mês financiável.",
-        "login"
+        "Veja até quando a reserva paga as contas.",
+        "cenario",
+        "duracao"
+      ],
+      [
+        "Wallet",
+        "Quanto preciso ter?",
+        "O patrimônio para bancar sua renda.",
+        "cenario",
+        "capital"
       ],
       [
         "PiggyBank",
-        "Quanto posso retirar?",
-        "Máximo sustentável.",
-        "login"
+        "Quanto guardar para viver de renda?",
+        "Parta da renda que você quer receber.",
+        "cenario",
+        "aporte"
       ]
     ],
     [
@@ -202,37 +230,47 @@ const TELAS = {
   ],
   "livre": [
     "Modo livre",
-    "Qual é a incógnita?",
-    "Escolha as fases e deixe um único campo em branco.",
+    "O que falta descobrir?",
+    "Neste estudo, escolha a incógnita para explorar um exemplo da fase desejada.",
     [
       [
         "ChartNoAxesCombined",
-        "Acumulação",
-        "Da reserva até a meta.",
-        "login"
+        "Quanto vou acumular?",
+        "Veja o saldo ao fim do prazo.",
+        "cenario",
+        "saldo"
       ],
       [
         "Wallet",
-        "Retiradas",
-        "Do capital à renda.",
-        "login"
+        "Quanto preciso ter?",
+        "O patrimônio para bancar sua renda.",
+        "cenario",
+        "capital"
       ],
       [
-        "Layers",
-        "As duas fases",
-        "Do primeiro depósito ao último saque.",
-        "login"
+        "TreePalm",
+        "Quanto posso retirar?",
+        "Uma renda que dure pelo prazo escolhido.",
+        "cenario",
+        "renda"
+      ],
+      [
+        "PiggyBank",
+        "Quanto guardar para viver de renda?",
+        "Parta da renda que você quer receber.",
+        "cenario",
+        "aporte"
       ]
     ],
     [
-      "Como funciona",
-      "ajuda"
+      "Ver outras perguntas",
+      "escolha"
     ]
   ],
   "login": [
     "Acesso",
-    "Entre para calcular",
-    "O login separa o seu uso neste dispositivo. A primeira entrada precisa de internet.",
+    "Entre para ver a resposta",
+    "Seu cenário está pronto. A conta identifica sua franquia gratuita neste dispositivo.",
     [
       [
         "User",
@@ -254,8 +292,8 @@ const TELAS = {
       ]
     ],
     [
-      "Continuar com Google",
-      "cenario"
+      "Simular entrada com Google",
+      "processando"
     ],
     [
       "Estou sem internet",
@@ -293,8 +331,8 @@ const TELAS = {
       ]
     ],
     [
-      "Ver exemplo de resultado",
-      "processando"
+      "Continuar para o exemplo",
+      "login"
     ],
     [
       "Opções avançadas",
@@ -304,14 +342,8 @@ const TELAS = {
   "avancado": [
     "Ajustes do exemplo",
     "Mais opções",
-    "Quando quiser, personalize como a sua meta é tratada.",
+    "Entenda as hipóteses do exemplo. As opções abaixo são ilustrativas.",
     [
-      [
-        "Target",
-        "Objetivo",
-        "Atingir pelo menos a meta.",
-        "ajuda"
-      ],
       [
         "SlidersHorizontal",
         "Reajuste do depósito",
@@ -339,7 +371,7 @@ const TELAS = {
   "processando": [
     "Estado de espera",
     "Conferindo o cenário",
-    "Aguarde a conferência dos valores. Você pode interromper sem consumir sua franquia.",
+    "Você pode cancelar e voltar aos seus valores sem gastar a franquia.",
     [],
     [
       "Cancelar",
@@ -469,7 +501,7 @@ const TELAS = {
   "precos": [
     "Planos · demonstração",
     "Escolha seu ritmo",
-    "O mesmo cálculo em todos os planos. A assinatura dispensa limites e publicações. Câmbio fictício. Venda indisponível.",
+    "A mesma precisão para todo mundo. No gratuito, espere a cota renovar ou comprove uma publicação para liberar 10 dias. Assinantes calculam sem limite e sem publicar.",
     [
       [
         "Heart",
@@ -709,18 +741,18 @@ const TELAS = {
   "ajustes": [
     "Configurações",
     "Do seu jeito",
-    "O tema acompanha o dispositivo até você escolher outro.",
+    "O tema inicial é claro. Ao trocar, você escolhe a aparência das próximas visitas neste navegador.",
     [
       [
         "Moon",
         "Aparência",
-        "Alternar entre claro e escuro.",
+        "Alternar e lembrar o novo tema.",
         "tema"
       ],
       [
         "Eye",
-        "Preferências desta sessão",
-        "Gerenciar armazenamento opcional.",
+        "Preferências do tema",
+        "Manter ou apagar a preferência.",
         "preferencias"
       ],
       [
@@ -728,12 +760,6 @@ const TELAS = {
         "Privacidade",
         "Entenda as finalidades.",
         "privacidade"
-      ],
-      [
-        "SlidersHorizontal",
-        "Opções avançadas",
-        "Ajustes do cenário ilustrativo.",
-        "avancado"
       ]
     ],
     [
@@ -744,18 +770,18 @@ const TELAS = {
   "preferencias": [
     "Privacidade",
     "Lembrar o tema?",
-    "Você pode guardar o tema nesta sessão. Recusar não impede o uso do simulador.",
+    "A escolha vale para este navegador. Você pode apagar o tema salvo sem perder o acesso.",
     [
       [
         "LockKeyhole",
         "Necessário",
-        "Guardar sua escolha nesta sessão.",
+        "Registrar sua decisão nesta sessão.",
         "privacidade"
       ],
       [
         "Moon",
         "Opcional",
-        "Lembrar apenas a aparência.",
+        "Guardar o tema para as próximas visitas.",
         "privacidade"
       ]
     ],
@@ -771,7 +797,7 @@ const TELAS = {
   "privacidade": [
     "Privacidade",
     "Você tem o controle",
-    "A página inicial abre sem gravar preferências. Dados da simulação não vão para terceiros.",
+    "A abertura só consulta o tema salvo. O exemplo mantém seus valores na memória desta página.",
     [
       [
         "ShieldCheck",
@@ -852,19 +878,19 @@ const TELAS = {
   "ajuda": [
     "Central de ajuda",
     "Como funciona?",
-    "Você pode explorar cada etapa antes de escolher um cenário.",
+    "Escolha uma pergunta. Confira os dados do exemplo, simule o acesso e veja a resposta. Use o botão de ajuda para explorar qualquer controle.",
     [
       [
         "PiggyBank",
         "Depósito mensal",
         "Valor guardado no fim de cada mês.",
-        "cenario"
+        "escolha"
       ],
       [
         "CalendarDays",
         "Reajuste anual",
-        "O primeiro reajuste vale no mês 13.",
-        "avancado"
+        "O extra anual começa no mês 13. A inflação entra todo mês.",
+        "escolha"
       ],
       [
         "FileText",
@@ -926,7 +952,7 @@ const TELAS = {
       ]
     ],
     [
-      "Tentar novamente",
+      "Voltar ao acesso",
       "login"
     ],
     [
@@ -956,41 +982,16 @@ const TELAS = {
   ],
   "porque": [
     "Por que o Livra.me?",
-    "A resposta vem com a prova.",
-    "Chega de testar valor por valor. Veja quanto guardar e por que um centavo a menos não basta.",
+    "Faltam R$ 120 mil.\nQual é a saída?",
+    "Você guarda R$ 1 mil por mês e quer parar em 20 anos. Para viver mais 10 anos com o poder de compra de R$ 3 mil por mês, a conta ainda não fecha.",
+    [],
     [
-      [
-        "Target",
-        "Comece pelo objetivo",
-        "Troque a pergunta sem perder o cenário.",
-        "escolha"
-      ],
-      [
-        "PiggyBank",
-        "Confira o limite",
-        "Veja quando um centavo muda o resultado.",
-        "resultado"
-      ],
-      [
-        "Eye",
-        "Compare em dinheiro de hoje",
-        "Separe a inflação do aumento dos depósitos.",
-        "avancado"
-      ],
-      [
-        "ShieldCheck",
-        "Privacidade por desenho",
-        "O plano é calcular no seu dispositivo.",
-        "privacidade"
-      ]
+      "Explorar este cenário",
+      "cenario"
     ],
     [
-      "Quero planejar",
-      "escolha"
-    ],
-    [
-      "Comparar planos",
-      "precos"
+      "Escolher outro objetivo",
+      "mapa"
     ]
   ]
 };
