@@ -41,3 +41,5 @@ Adendo 14 do DEV em 19/12/2026, ../../requests/FT-008/adendo-14.md, SHA-256 c5ec
 Adendo 15 do DEV em 19/12/2026, ../../requests/FT-008/adendo-15.md, SHA-256 beab82aaf829cd2d70db97aeaf25a65d52fd1dc99b439bad4fc7ff58c3c76d10. Estender a prioridade do valor real aos sonhos e a toda a jornada. Vincular o preço de hoje ao custo futuro e ao resultado, distinguindo índice de preços e custo específico. FT-008 e FT-009, apenas documentos e demonstrações.
 
 Adendo 16 do DEV em 19/12/2026, ../../requests/FT-008/adendo-16.md, SHA-256 1e400a5419b21085380f42068c7c39a689f0edf562e321e7a4e3269fc170d64c. FT-008 e FT-009 verificam X na data contratada. Distinguir projeção por índice e confirmação com preço efetivo, mesmo se divergirem.
+
+Adendo 17 do DEV em 19/12/2026, ../../requests/FT-008/adendo-17.md, SHA-256 07045c439a6fc36168dfb811c725852be3cae68ddfac14776bf57d56383d9904. FT-008 e FT-009 contextualizam a série histórica, tendência, cenários e erosão do poder de compra. Conferir o manual da HP 12c e as fontes do legado. Separar equivalência matemática na hipótese de preço futuro incerto. Sem implementar previsões.
