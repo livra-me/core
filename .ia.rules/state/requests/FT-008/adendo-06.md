@@ -1,0 +1,1 @@
+- O tema padrão DEVE ser claro - decisão do usuário deve ser persistida.
