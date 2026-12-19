@@ -88,7 +88,7 @@ resultado=Norma entregue para validação humana. Dez módulos e 70 itens penden
 
 
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20, 23 e 24
 objetivo=Aguardar validação humana da auditoria D6–D11 e dos critérios G1 e N11. Manter FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
@@ -104,7 +104,7 @@ aceite=Verificar contratos, projeções, cenários e escopo. Commit e push priva
 resultado=RCF em dff50d2, 11 módulos e 95 obrigações futuras. G1 e N11 vinculam evolução à prova por data. T6 registra a carga antes de comparar TS e Rust/WASM. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
 
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 23
+origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 24
 objetivo=Rever o apelo emocional do comparador e harmonizar os temas com o tom areia da marca. Figma parcial por limite do plano Starter.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
@@ -123,7 +123,8 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem servi�
 5/6 Revisar o hero e a cor do logotipo [concluído]
   1/2 Conciliar apelo emocional e premissas financeiras [concluído]
   2/2 Conferir marca, temas e responsividade [concluído]
-6/6 Levar a liberdade financeira ao comparador e adotar a paleta de referência da marca [em andamento]
-  1/2 Ajustar U1, X1, X7, texto, tokens e componentes [em andamento]
-  2/2 Validar contraste, rotas e evidências de design [pendente]
+6/6 Rever comparador, cores da marca e transparência de custos [em andamento]
+  1/3 Ajustar U1, X1, X7, texto, tokens e componentes [em andamento]
+  2/3 Apresentar custos como conteúdo informativo em X2 e no protótipo [em andamento]
+  3/3 Validar contraste, rotas e evidências de design [pendente]
 resultado=Estudo 2e7ec0b em docs/prototipos/livra. 112 telas em 7 larguras e 2 temas, 37 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.
