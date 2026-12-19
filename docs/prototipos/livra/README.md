@@ -11,15 +11,21 @@ O [adendo 22](../../../.ia.rules/state/requests/FT-008/adendo-22.md) revisa o he
 
 ![Por que usar o Livra.me](mockups/comparacao.webp)
 
-## Você se aposenta. A inflação não.
+## O melhor da viagem? Poder ficar.
 
-No [comparador](index.html#porque), escolha 60, 80 ou 105 anos. O cartão azul mostra a renda atualizada. O rosa mostra o que o primeiro saque compraria se ficasse congelado. A linha menor traz os respectivos valores na época. O exemplo usa a mesma referência de 40 anos durante todo o plano.
+O [adendo 23](../../../.ia.rules/state/requests/FT-008/adendo-23.md) leva o sonho de liberdade da abertura à escolha de estender uma viagem. Quanto guardar hoje para ainda ter essa escolha aos 80? O [comparador](index.html#porque) abre nessa idade. Selecione 60, 80 ou 105 anos para comparar o que a renda corrigida e o saque congelado comprariam. A linha menor traz os valores nominais na época. A referência de poder de compra continua sendo a dos 40 anos.
 
 | Momento | Saque corrigido | Poder de compra atualizado | Poder de compra se o primeiro saque ficar fixo |
 |---|---:|---:|---:|
 | Primeiro saque, um mês depois dos 60 | R$ 7.992,32 | R$ 3.000,00 | R$ 3.000,00 |
 | Aos 80 | R$ 21.119,97 | R$ 3.000,00 | R$ 1.135,27 |
 | Aos 105 | R$ 71.519,70 | R$ 3.000,00 | R$ 335,25 |
+
+### Informação, navegação e ação
+
+- [Custos de manutenção](mockups/custos.webp) e [memória de cálculo](mockups/historico.webp) seguem o [adendo 24](../../../.ia.rules/state/requests/FT-008/adendo-24.md). A página separa despesas atuais ainda sem comprovação, estimativas de 2020, períodos e fontes. O texto remete ao histórico por um link. Nenhum valor abre uma ação.
+- [Planos e preços](index.html#precos) segue o [adendo 25](../../../.ia.rules/state/requests/FT-008/adendo-25.md). Cada coluna corresponde a uma modalidade. No celular, o recurso aparece acima das três respostas da linha. A tabela associa cada resposta ao recurso e ao plano. Preços em reais ilustram uma PTAX fictícia de R$ 5,1234 por dólar. Não há contratação. Ver [320 px](mockups/planos-compacto.webp), [390 px](mockups/planos.webp), [escuro](mockups/planos-escuro.webp) e [desktop](mockups/planos-desktop.webp).
+- O [adendo 26](../../../.ia.rules/state/requests/FT-008/adendo-26.md) vale para todo o estudo. Dados, explicações, resultados e [créditos](mockups/creditos.webp) seguem a leitura do texto, sem setas, relevo, foco ou cursor de ação. Links editoriais aparecem sublinhados. Botões indicam operações ou escolhas como a idade do exemplo. [Informações](informacoes.js) reúne a apresentação das tabelas, notas e referências.
 
 ### Percursos do [adendo 21](../../../.ia.rules/state/requests/FT-008/adendo-21.md)
 
@@ -54,7 +60,7 @@ A demonstração funciona sem instalação de pacotes do produto. As telas de co
 | [Calcular](index.html#escolha) → perguntas ou livre → cenário → opções avançadas → acesso | Sete atalhos, modo livre e nove roteiros com resultados fixos. Edite só dados fictícios e confira o rascunho ao voltar. A edição não muda os resultados. |
 | [Espera](index.html#processando) → cancelar ou aguardar → resultado → detalhes | Um único pedido visual, cancelamento, gráfico, tabela e vizinho. Os tempos ilustram a interação. |
 | [Franquia](index.html#limite) → comprovação → planos → cotação → indisponível | 3 por hora e 7 por 24 horas após login. Para uso gratuito acima da cota, prova social online. Assinatura dispensa o compartilhamento. Mesmo rigor de cálculo nos dois planos. |
-| [Custos](index.html#custos) → histórico → sobre → créditos | Estimativas históricas, autoria, origem e licença. |
+| [Custos](index.html#custos) ↔ histórico e [Sobre](index.html#sobre) → créditos | Estimativas históricas, autoria, origem e licença. |
 | [Configurações](index.html#ajustes) → preferências → revisar escolhas | Tema, consentimento e revogação. O botão de interrogação ativa a dica do próximo controle por toque. Escape a dispensa. |
 | [Conta](index.html#conta) → exclusão ou [sem rede](index.html#offline) | Distinção entre sair, excluir, apagar dados, perder a rede e verificar um direito. |
 | Menu → [carregamento](index.html#boot) | Abertura, estrutura e conteúdo. Animação indeterminada e avanço manual. Não mede velocidade nem carrega integrações. |
@@ -70,7 +76,7 @@ A demonstração funciona sem instalação de pacotes do produto. As telas de co
 | [Modo livre](index.html#inversao) → [conferência](index.html#conferencia) | Mude a fase e indique a incógnita ou apague um campo. O exemplo de resposta não deriva das edições. |
 | [Guia](index.html#guia) → [estados](index.html#estados) · [acesso](index.html#acesso) · [assinatura](index.html#assinatura) | Rotas para revisão de espera, ausência de rede, prova social, recuperação e direitos. Não emitem nem concedem acesso. |
 
-O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiros](roteiros.js) fixa as amostras. [Recursos](recursos.js) agrupa os controles e exemplos. O [tema](tema.js) inicial é claro, inclusive em sistema escuro. A interface usa azul #2b92db e rosa #d36484. A marca horizontal usa o token areia nos traços e preenchimentos. As derivações de leitura e contraste permanecem nos tokens.
+O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiros](roteiros.js) fixa as amostras. [Recursos](recursos.js) agrupa os controles e exemplos. O [tema](tema.js) inicial é claro, inclusive em sistema escuro. O areia #aca098 do logotipo orienta os dois temas. Linho e marfim dão fundo à leitura no tema claro. Castanha e antracito dão fundo à leitura no escuro. O símbolo e o nome preservam o areia original. Azul #2b92db e rosa #d36484 permanecem como acentos.
 
 ## Design e reaproveitamento
 

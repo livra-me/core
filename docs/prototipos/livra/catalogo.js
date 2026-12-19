@@ -15,7 +15,6 @@ TELAS.avisos[3]=[destino('Termos de uso','Condições e limites.','termos','File
   destino('Licença','O que pode ser reutilizado.','licenca','ShieldCheck'),
   destino('Privacidade','Dados e preferências.','privacidade','LockKeyhole'),
   destino('Apoiar o projeto','Doação voluntária.','doacao','Heart')];
-TELAS.custos[5]=['Como apoiar','doacao'];
 TELAS.creditos[3][2][3]='licenca';
 TELAS.privacidade[3].push(destino('Meus dados','Acesso, correção e retenção.','direitos','ShieldCheck'));
 TELAS.conta[3][1][3]='armazenamento';
@@ -32,14 +31,13 @@ TELAS.prova[3][0][3]='desafio';
 TELAS.prova[3][1][3]='verificar';
 TELAS.prova[4]=['Ver desafio de exemplo','desafio'];
 TELAS.prova[5]=['Voltar à franquia','franquia'];
-TELAS.precos[5]=['Ver custos de manutenção','custos'];
 TELAS.cotacao[3][2][3]='assinatura';
 TELAS.offline[3][1][3]='indisponivel';
 TELAS.offline[3].push(destino('Sessão restaurada','Ver a alternativa gratuita com dados manuais.','franquia','User'));
 
 pagina('site','Navegação','Mapa do site','Escolha uma área para ir direto ao que precisa.',[
   destino('Objetivos','Reserva, viagem e renda.','mapa','Route'),destino('Calculadora','Perguntas guiadas e modo livre.','escolha','Calculator'),
-  destino('Minha conta','Identidade, acesso e privacidade.','conta','User'),destino('Planos e custos','Preços, referência e despesas.','precos','ReceiptText'),
+  destino('Minha conta','Identidade, acesso e privacidade.','conta','User'),destino('Planos e preços','Compare as modalidades.','precos','ReceiptText'),
   destino('Configurações','Tema, padrões, índices e dados.','ajustes','Settings'),destino('Sobre','Autoria e créditos.','sobre','Info'),
   destino('Avisos','Termos, licença e doação.','avisos','ShieldCheck'),destino('Ajuda','Guia, glossário e exemplos de estados.','ajuda','CircleHelp')
 ],['Ir ao início','inicio']);
@@ -58,7 +56,7 @@ pagina('licenca','Informações','O que você pode reutilizar','O acervo histór
   destino('Créditos','Autores e componentes deste estudo.','creditos','BookOpen'),
   destino('Autoria','Responsável e repositório.','sobre','User')
 ],['Ver avisos','avisos']);
-pagina('doacao','Apoio voluntário','Ajude a manter o Livra.me','O apoio é opcional e não libera cálculos. Quando houver canal verificado, ele abrirá fora do aplicativo, sem enviar seu cenário. Nenhuma transferência está disponível neste estudo.',[],['Ver os custos','custos'],['Voltar aos avisos','avisos']);
+pagina('doacao','Apoio voluntário','Ajude a manter o Livra.me','O apoio é opcional e não libera cálculos. Quando houver canal verificado, ele abrirá fora do aplicativo, sem enviar seu cenário. Nenhuma transferência está disponível neste estudo.',[],['Voltar aos avisos','avisos']);
 
 pagina('padroes','Configurações','Padrões de cálculo','Explore as opções. Somente os rascunhos desta página mudam. Os resultados ilustrados usam sempre as premissas indicadas.',[
   destino('Rentabilidade','Poupança, Selic, CDI, ações ou manual.','indices','ChartNoAxesCombined'),
@@ -122,7 +120,7 @@ pagina('desafio','Publicação · exemplo','Seu código dura 30 minutos','Exempl
   destino('Como compartilhar','Veja o texto e os limites.','compartilhar','Share2')
 ],['Já publiquei · ver próxima etapa','verificar'],['Prefiro esperar','franquia']);
 pagina('verificar','Verificação · demonstração','Confira o endereço da postagem','A rede ainda não está homologada. O endereço abaixo é fictício. Abrir o compartilhamento ou enviar uma captura não comprova a publicação.',[
-  destino('Exemplo de confirmação','Publicação visível e código válido.','bonus','CircleCheck'),
+  destino('Postagem confirmada','Publicação visível e código válido.','bonus','CircleCheck'),
   destino('Código expirado ou repetido','Rever os próximos passos.','provaFalhou','Clock'),
   destino('Rede indisponível','Nenhuma nova concessão sem verificação.','offline','WifiOff')
 ],['Voltar ao desafio','desafio'],['Ver franquia','franquia']);
@@ -217,9 +215,9 @@ if(document.getElementById('revisao')){
        const [secao,nome,sub]=TELAS[id];
        if(!normalizar([titulo,id,secao,nome,sub].join(' ')).includes(normalizar(busca.value.trim())))continue;
        const a=document.createElement('a');
-       a.className='item';
+       a.className='indice-tela';
        a.href='index.html#'+id;
-       a.innerHTML='<span>'+nome+'<small>'+secao+'</small></span>↗';
+       a.innerHTML='<span>'+nome+'</span><small>'+secao+'</small>';
        a.title='Abrir a tela '+nome;
        grupo.appendChild(a);total++;
      }

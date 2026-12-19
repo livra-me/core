@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="3635" viewBox="0 0 390 3635">
-<rect width="100%" height="100%" fill="rgb(250, 250, 250)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="3647" viewBox="0 0 390 3647">
+<rect width="100%" height="100%" fill="rgb(248, 245, 242)"/>
 <g>
 <g>
-<rect x="0" y="0" width="390" height="80" rx="0" fill="rgb(255, 255, 255)"/>
+<rect x="0" y="0" width="390" height="80" rx="0" fill="rgb(255, 253, 250)"/>
 <g>
-<g transform="translate(34.4 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(49, 49, 49)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></g>
+<g transform="translate(34.4 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(52, 41, 34)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></g>
 </g>
 <g>
 <g>
-<g transform="translate(245.6 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(49, 49, 49)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></g>
+<g transform="translate(245.6 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(52, 41, 34)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></g>
 </g>
 <g>
-<g transform="translate(289.6 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(49, 49, 49)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g>
+<g transform="translate(289.6 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(52, 41, 34)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g>
 </g>
 <g>
-<g transform="translate(333.6 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(49, 49, 49)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></g>
+<g transform="translate(333.6 29) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(52, 41, 34)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></g>
 </g>
 </g>
 </g>
@@ -22,345 +22,324 @@
 <g>
 <g>
 <g>
-<rect x="23.4" y="108.6" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
-<text x="61.4" y="114" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(35, 72, 179)">POR QUE USAR O LIVRA.ME?</text>
+<rect x="23.4" y="108.6" width="26" height="4" rx="3" fill="rgb(172, 160, 152)"/>
+<text x="61.4" y="114" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(99, 67, 47)">POR QUE USAR O LIVRA.ME?</text>
 </g>
 <g>
-<text x="23.4" y="159.9" font-family="Roboto, Arial" font-size="32" font-weight="860" letter-spacing="-1.376" fill="rgb(49, 49, 49)">Você se aposenta.</text>
+<text x="23.4" y="159.9" font-family="Roboto, Arial" font-size="32" font-weight="860" letter-spacing="-1.376" fill="rgb(52, 41, 34)">O melhor da viagem?</text>
 <g>
-<text x="23.4" y="193.5" font-family="Roboto, Arial" font-size="32" font-weight="860" letter-spacing="-1.376" fill="rgb(157, 55, 85)">A inflação não.</text>
+<text x="23.4" y="193.5" font-family="Roboto, Arial" font-size="32" font-weight="860" letter-spacing="-1.376" fill="rgb(135, 80, 55)">Poder ficar.</text>
 </g>
 </g>
 <g>
-<text x="23.4" y="227.8" font-family="Roboto, Arial" font-size="15.52" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Se R$ 3 mil pagam suas contas hoje, quanto vai</text>
-<text x="23.4" y="250.3" font-family="Roboto, Arial" font-size="15.52" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">precisar sacar aos 60, 80 ou 105 anos? Compare</text>
-<text x="23.4" y="272.8" font-family="Roboto, Arial" font-size="15.52" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">o que acontece quando a renda fica parada e os</text>
-<text x="23.4" y="295.2" font-family="Roboto, Arial" font-size="15.52" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">preços continuam subindo.</text>
+<text x="23.4" y="227.8" font-family="Roboto, Arial" font-size="15.52" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">É domingo. Você olha o mar e decide ficar mais</text>
+<text x="23.4" y="250.3" font-family="Roboto, Arial" font-size="15.52" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">uma semana. A liberdade de fazer essa escolha</text>
+<text x="23.4" y="272.8" font-family="Roboto, Arial" font-size="15.52" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">é o que vale a pena planejar.</text>
 </g>
 <g>
-<text x="23.4" y="326.3" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">O Livra.me parte das compras que você quer</text>
-<text x="23.4" y="347.6" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">manter. Mostra o que guardar enquanto trabalha e</text>
-<text x="23.4" y="369" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">quanto retirar depois, mês a mês.</text>
+<text x="23.4" y="303.8" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Se a vida que você quer custa </text>
+<g>
+<text x="225.6" y="303.8" font-family="Roboto, Arial" font-size="15.04" font-weight="700" letter-spacing="0" fill="rgb(99, 67, 47)">R$ 3 mil por mês</text>
+<text x="23.4" y="325.2" font-family="Roboto, Arial" font-size="15.04" font-weight="700" letter-spacing="0" fill="rgb(99, 67, 47)">hoje</text>
+</g>
+<text x="52.3" y="325.2" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">, quanto vai custar aos 80? O Livra.me</text>
+<text x="23.4" y="346.5" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">considera a inflação para mostrar quanto guardar</text>
+<text x="23.4" y="367.9" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">agora e quanto sacar depois, sem perder poder de</text>
+<text x="23.4" y="389.2" font-family="Roboto, Arial" font-size="15.04" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">compra.</text>
 </g>
 <g>
-<text x="23.4" y="405.6" font-family="Roboto, Arial" font-size="15.52" font-weight="660" letter-spacing="0" fill="rgb(35, 72, 179)">Ver o plano dos 40 aos 105</text>
-<g transform="translate(222.7 390.4) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(211, 100, 132)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></g>
+<text text-decoration="underline" x="23.4" y="425.8" font-family="Roboto, Arial" font-size="15.52" font-weight="760" letter-spacing="0" fill="rgb(99, 67, 47)">Ver como planejar essa liberdade</text>
+<g transform="translate(266.1 410.6) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(211, 100, 132)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></g>
 </g>
 </g>
 <g>
-<rect x="23.4" y="433.4" width="343.2" height="505.8" rx="24" fill="rgb(255, 255, 255)"/>
+<rect x="23.4" y="453.6" width="343.2" height="492.8" rx="24" fill="rgb(255, 253, 250)"/>
 <g>
-<rect x="39.4" y="455.1" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
-<text x="77.4" y="460.3" font-family="Roboto, Arial" font-size="10.72" font-weight="760" letter-spacing="0.6968" fill="rgb(35, 72, 179)">O QUE O SAQUE COMPRA HOJE</text>
+<rect x="40.4" y="476.4" width="26" height="4" rx="3" fill="rgb(43, 146, 219)"/>
+<text x="78.4" y="481.6" font-family="Roboto, Arial" font-size="10.72" font-weight="760" letter-spacing="0.6968" fill="rgb(99, 67, 47)">SEU PODER DE COMPRA EM REAIS DE HOJE</text>
 </g>
 <g>
-<rect x="39.4" y="478.9" width="311.2" height="52" rx="16" fill="rgb(245, 245, 245)"/>
+<rect x="40.4" y="500.1" width="309.2" height="52" rx="16" fill="rgb(242, 235, 229)"/>
 <g>
-<text x="67.7" y="508.7" font-family="Roboto, Arial" font-size="13.76" font-weight="660" letter-spacing="0" fill="rgb(86, 86, 86)">60 anos</text>
+<text x="68.4" y="530" font-family="Roboto, Arial" font-size="13.76" font-weight="660" letter-spacing="0" fill="rgb(101, 88, 78)">60 anos</text>
 </g>
 <g>
-<text x="170.4" y="508.7" font-family="Roboto, Arial" font-size="13.76" font-weight="660" letter-spacing="0" fill="rgb(86, 86, 86)">80 anos</text>
+<rect x="146.5" y="504.1" width="97.1" height="44" rx="12" fill="rgb(99, 67, 47)"/>
+<text x="170.4" y="530" font-family="Roboto, Arial" font-size="13.76" font-weight="660" letter-spacing="0" fill="rgb(255, 255, 255)">80 anos</text>
 </g>
 <g>
-<rect x="248.9" y="482.9" width="97.7" height="44" rx="12" fill="rgb(35, 72, 179)"/>
-<text x="269.2" y="508.7" font-family="Roboto, Arial" font-size="13.76" font-weight="660" letter-spacing="0" fill="rgb(255, 255, 255)">105 anos</text>
+<text x="268.6" y="530" font-family="Roboto, Arial" font-size="13.76" font-weight="660" letter-spacing="0" fill="rgb(101, 88, 78)">105 anos</text>
 </g>
 </g>
 <g>
 <g>
-<text x="39.4" y="554.7" font-family="Roboto, Arial" font-size="13.76" font-weight="690" letter-spacing="0" fill="rgb(49, 49, 49)">540º saque · 105 anos</text>
+<text x="40.4" y="575.9" font-family="Roboto, Arial" font-size="13.76" font-weight="690" letter-spacing="0" fill="rgb(52, 41, 34)">240º saque · 80 anos</text>
 </g>
 <g>
-<rect x="39.4" y="570.9" width="311.2" height="97.5" rx="15" fill="rgb(229, 244, 255)"/>
 <g>
-<text x="52.4" y="595.8" font-family="Roboto, Arial" font-size="15.04" font-weight="680" letter-spacing="0" fill="rgb(35, 72, 179)">Com correção mensal</text>
+<text x="40.4" y="615.1" font-family="Roboto, Arial" font-size="15.04" font-weight="680" letter-spacing="0" fill="rgb(99, 67, 47)">Renda que acompanha a inflação</text>
 </g>
 <g>
-<text x="52.4" y="629.5" font-family="Roboto, Arial" font-size="28.8" font-weight="700" letter-spacing="-1.008" fill="rgb(35, 72, 179)">R$ 3.000,00</text>
+<text x="40.4" y="648.7" font-family="Roboto, Arial" font-size="28.8" font-weight="700" letter-spacing="-1.008" fill="rgb(99, 67, 47)">R$ 3.000,00</text>
 </g>
 <g>
-<text x="52.4" y="652.3" font-family="Roboto, Arial" font-size="13.6" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Saque de R$ 71.519,70 na época</text>
+<text x="40.4" y="671.5" font-family="Roboto, Arial" font-size="13.6" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Saque de R$ 21.119,97 na época</text>
 </g>
 </g>
 <g>
-<rect x="39.4" y="676.3" width="311.2" height="97.5" rx="15" fill="rgb(255, 232, 239)"/>
+<rect x="40.4" y="685.6" width="309.2" height="1" fill="rgb(172, 160, 152)"/>
 <g>
-<text x="52.4" y="701.3" font-family="Roboto, Arial" font-size="15.04" font-weight="680" letter-spacing="0" fill="rgb(157, 55, 85)">Com o saque congelado</text>
+<text x="40.4" y="709.6" font-family="Roboto, Arial" font-size="15.04" font-weight="680" letter-spacing="0" fill="rgb(137, 59, 72)">Mesmo saque, sem correção</text>
 </g>
 <g>
-<text x="52.4" y="734.9" font-family="Roboto, Arial" font-size="28.8" font-weight="700" letter-spacing="-1.008" fill="rgb(157, 55, 85)">R$ 335,25</text>
+<text x="40.4" y="743.2" font-family="Roboto, Arial" font-size="28.8" font-weight="700" letter-spacing="-1.008" fill="rgb(137, 59, 72)">R$ 1.135,27</text>
 </g>
 <g>
-<text x="52.4" y="757.8" font-family="Roboto, Arial" font-size="13.6" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Saque de R$ 7.992,32 na época</text>
+<text x="40.4" y="766" font-family="Roboto, Arial" font-size="13.6" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Saque de R$ 7.992,32 na época</text>
 </g>
 </g>
 <g>
-<text x="39.4" y="804.7" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Com o saque congelado, de cada R$ 100</text>
-<text x="39.4" y="826.5" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">em compras de hoje, cerca de R$ 11</text>
-<text x="39.4" y="848.2" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">caberiam no orçamento.</text>
+<text x="40.4" y="810.9" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Com o saque congelado, faltariam R$</text>
+<text x="40.4" y="832.7" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">1.864,73 por mês em dinheiro de hoje para</text>
+<text x="40.4" y="854.4" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">manter a mesma vida.</text>
 </g>
 </g>
 <g>
-<text x="39.4" y="881.3" font-family="Roboto, Arial" font-size="13.12" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Exemplo aos 40 anos, inflação de 5% ao ano e</text>
-<text x="39.4" y="899.7" font-family="Roboto, Arial" font-size="13.12" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">primeiro saque um mês após os 60. O saldo</text>
-<text x="39.4" y="918" font-family="Roboto, Arial" font-size="13.12" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">necessário depende do plano.</text>
+<text x="40.4" y="887.5" font-family="Roboto, Arial" font-size="13.12" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Exemplo a partir dos 40 anos, com inflação de 5% ao</text>
+<text x="40.4" y="905.9" font-family="Roboto, Arial" font-size="13.12" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">ano e primeiro saque um mês após os 60. A</text>
+<text x="40.4" y="924.3" font-family="Roboto, Arial" font-size="13.12" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">projeção depende do saldo e dos preços futuros.</text>
 </g>
 </g>
 </g>
 <g>
 <g>
 <g>
-<rect x="23.4" y="1068.8" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
-<text x="61.4" y="1074.2" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(35, 72, 179)">DA META AO RESGATE</text>
+<rect x="23.4" y="1076" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
+<text x="61.4" y="1081.4" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(99, 67, 47)">A SUA SEGUNDA-FEIRA</text>
 </g>
 <g>
-<text x="23.4" y="1118.3" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(49, 49, 49)">O que você quer</text>
-<text x="23.4" y="1149.8" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(49, 49, 49)">poder pagar?</text>
+<text x="23.4" y="1125.5" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(52, 41, 34)">O que você faria se</text>
+<text x="23.4" y="1157" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(52, 41, 34)">o tempo fosse seu?</text>
 </g>
 <g>
-<text x="23.4" y="1189.3" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Confira o preço do sonho na data da compra ou</text>
-<text x="23.4" y="1212.4" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">acompanhe a renda até o último mês.</text>
+<text x="23.4" y="1196.5" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Marcar a próxima viagem, buscar os filhos na</text>
+<text x="23.4" y="1219.7" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">escola ou se dar um tempo para mudar de</text>
+<text x="23.4" y="1242.9" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">carreira. Escolha um sonho e veja quanto ele</text>
+<text x="23.4" y="1266.1" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">pede da sua reserva.</text>
 </g>
 <g>
-<text x="23.4" y="1255.1" font-family="Roboto, Arial" font-size="14.4" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Os exemplos são públicos. Para calcular com seus</text>
-<text x="23.4" y="1276" font-family="Roboto, Arial" font-size="14.4" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">dados, é preciso entrar. As contas ficam no aparelho.</text>
-<text x="23.4" y="1296.9" font-family="Roboto, Arial" font-size="14.4" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">O acesso e os benefícios exigem verificação online.</text>
+<text x="23.4" y="1308.8" font-family="Roboto, Arial" font-size="14.4" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Explore os exemplos sem cadastro. Para calcular seu</text>
+<text x="23.4" y="1329.6" font-family="Roboto, Arial" font-size="14.4" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">plano, entre na sua conta. Os cálculos ficam no</text>
+<text x="23.4" y="1350.5" font-family="Roboto, Arial" font-size="14.4" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">aparelho. O acesso e os benefícios exigem</text>
+<text x="23.4" y="1371.4" font-family="Roboto, Arial" font-size="14.4" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">verificação online.</text>
 </g>
 </g>
 <g>
 <g>
-<rect x="23.4" y="1329.4" width="343.2" height="119.2" rx="20" fill="rgb(255, 255, 255)"/>
 <g>
-<rect x="38.4" y="1367" width="42" height="44" rx="15" fill="rgb(229, 244, 255)"/>
-<g transform="translate(48.4 1378) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(35, 72, 179)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"></path><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"></path><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"></path><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"></path></g>
+<text text-decoration="underline" x="23.4" y="1430.7" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Quero trabalhar por escolha</text>
 </g>
 <g>
-<text x="92.4" y="1361.3" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(49, 49, 49)">Acompanhar uma</text>
-<text x="92.4" y="1384.4" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(49, 49, 49)">aposentadoria</text>
-<g>
-<text x="92.4" y="1407" font-family="Roboto, Arial" font-size="14.24" font-weight="430" letter-spacing="0" fill="rgb(86, 86, 86)">Do primeiro depósito à última</text>
-<text x="92.4" y="1426.9" font-family="Roboto, Arial" font-size="14.24" font-weight="430" letter-spacing="0" fill="rgb(86, 86, 86)">retirada.</text>
+<text x="23.4" y="1458" font-family="Roboto, Arial" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Veja como financiar 45 anos de renda.</text>
 </g>
 </g>
-<g transform="translate(333.6 1378) scale(0.75 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></g>
-</g>
 <g>
-<rect x="23.4" y="1460.6" width="343.2" height="119.2" rx="20" fill="rgb(255, 255, 255)"/>
 <g>
-<rect x="38.4" y="1498.2" width="42" height="44" rx="15" fill="rgb(255, 232, 239)"/>
-<g transform="translate(48.4 1509.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(157, 55, 85)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></g>
+<text text-decoration="underline" x="23.4" y="1518.8" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Quero fazer aquela viagem</text>
 </g>
-<g>
-<text x="92.4" y="1492.5" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(49, 49, 49)">Conferir o preço de uma</text>
-<text x="92.4" y="1515.7" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(49, 49, 49)">viagem</text>
 <g>
-<text x="92.4" y="1538.2" font-family="Roboto, Arial" font-size="14.24" font-weight="430" letter-spacing="0" fill="rgb(86, 86, 86)">E se a cotação mudar perto do</text>
-<text x="92.4" y="1558.1" font-family="Roboto, Arial" font-size="14.24" font-weight="430" letter-spacing="0" fill="rgb(86, 86, 86)">embarque?</text>
+<text x="23.4" y="1546" font-family="Roboto, Arial" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Veja se o dinheiro ainda paga o mesmo pacote.</text>
 </g>
 </g>
-<g transform="translate(333.6 1509.2) scale(0.75 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></g>
-</g>
 <g>
-<rect x="23.4" y="1591.8" width="343.2" height="82" rx="20" fill="rgb(255, 255, 255)"/>
 <g>
-<rect x="38.4" y="1610.8" width="42" height="44" rx="15" fill="rgb(229, 244, 255)"/>
-<g transform="translate(48.4 1621.8) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(35, 72, 179)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></g>
+<text text-decoration="underline" x="23.4" y="1606.8" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Quero tirar um tempo para mim</text>
 </g>
-<g>
-<text x="92.4" y="1626.6" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(49, 49, 49)">Medir minha reserva em meses</text>
 <g>
-<text x="92.4" y="1649.2" font-family="Roboto, Arial" font-size="14.24" font-weight="430" letter-spacing="0" fill="rgb(86, 86, 86)">Quantas contas ela ainda paga?</text>
+<text x="23.4" y="1634.1" font-family="Roboto, Arial" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Por quantos meses a reserva pagaria suas</text>
+<text x="23.4" y="1656.1" font-family="Roboto, Arial" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">contas?</text>
 </g>
 </g>
-<g transform="translate(333.6 1621.8) scale(0.75 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></g>
-</g>
 <g>
-<rect x="23.4" y="1685.8" width="343.2" height="96" rx="20" fill="rgb(255, 255, 255)"/>
 <g>
-<rect x="38.4" y="1711.8" width="42" height="44" rx="15" fill="rgb(229, 244, 255)"/>
-<g transform="translate(48.4 1722.8) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(35, 72, 179)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path></g>
+<text text-decoration="underline" x="23.4" y="1716.9" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Quero entender a alta dos preços</text>
 </g>
 <g>
-<text x="92.4" y="1717.7" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(49, 49, 49)">Entender a inflação do plano</text>
-<g>
-<text x="92.4" y="1740.2" font-family="Roboto, Arial" font-size="14.24" font-weight="430" letter-spacing="0" fill="rgb(86, 86, 86)">O que o histórico de preços diz e</text>
-<text x="92.4" y="1760.2" font-family="Roboto, Arial" font-size="14.24" font-weight="430" letter-spacing="0" fill="rgb(86, 86, 86)">onde ele pode errar.</text>
-</g>
+<text x="23.4" y="1744.1" font-family="Roboto, Arial" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Confira o histórico e o que pode mudar no seu</text>
+<text x="23.4" y="1766.2" font-family="Roboto, Arial" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">plano.</text>
 </g>
-<g transform="translate(333.6 1722.8) scale(0.75 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></g>
 </g>
 </g>
 </g>
 <g>
 <g>
 <g>
-<rect x="23.4" y="1937.4" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
-<text x="61.4" y="1942.9" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(35, 72, 179)">OUTRA DECISÃO · EXEMPLO SEM INFLAÇÃO</text>
+<rect x="23.4" y="1943.6" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
+<text x="61.4" y="1949.1" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(99, 67, 47)">OUTRA DECISÃO · EXEMPLO SEM INFLAÇÃO</text>
 </g>
 <g>
-<text x="23.4" y="1986.9" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(49, 49, 49)">Faltam R$ 120 mil.</text>
-<text x="23.4" y="2018.4" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(49, 49, 49)">Qual é a saída?</text>
+<text x="23.4" y="1993.1" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(52, 41, 34)">E se o plano ainda</text>
+<text x="23.4" y="2024.6" font-family="Roboto, Arial" font-size="30" font-weight="860" letter-spacing="-1.29" fill="rgb(52, 41, 34)">não couber no bolso?</text>
 </g>
 <g>
-<text x="23.4" y="2051.9" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Você guarda R$ 1 mil por mês e quer parar em</text>
-<text x="23.4" y="2075.1" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">20 anos. Para receber R$ 3 mil mensais por dez</text>
-<text x="23.4" y="2098.3" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">anos, o plano precisa mudar.</text>
+<text x="23.4" y="2058.1" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Você guarda R$ 1 mil por mês e quer parar em</text>
+<text x="23.4" y="2081.3" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">20 anos. Para receber R$ 3 mil mensais por dez</text>
+<text x="23.4" y="2104.5" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">anos, ainda faltariam R$ 120 mil.</text>
 </g>
 <g>
 <g>
-<rect x="23.4" y="2144.8" width="228.812" height="7" rx="3" fill="rgb(43, 146, 219)"/>
+<rect x="23.4" y="2151" width="228.812" height="7" rx="3" fill="rgb(135, 80, 55)"/>
 <g>
-<text x="23.4" y="2133.9" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Você juntaria</text>
+<text x="23.4" y="2140.1" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Você juntaria</text>
 </g>
 <g>
-<text x="292.4" y="2133.9" font-family="Roboto, Arial" font-size="15.36" font-weight="700" letter-spacing="0" fill="rgb(49, 49, 49)">R$ 240 mil</text>
+<text x="292.4" y="2140.1" font-family="Roboto, Arial" font-size="15.36" font-weight="700" letter-spacing="0" fill="rgb(52, 41, 34)">R$ 240 mil</text>
 </g>
 </g>
 <g>
-<rect x="23.4" y="2188.1" width="343.219" height="7" rx="3" fill="rgb(211, 100, 132)"/>
+<rect x="23.4" y="2194.3" width="343.219" height="7" rx="3" fill="rgb(211, 100, 132)"/>
 <g>
-<text x="23.4" y="2177.1" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Para viver de renda</text>
+<text x="23.4" y="2183.3" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Para viver de renda</text>
 </g>
 <g>
-<text x="292.4" y="2177.1" font-family="Roboto, Arial" font-size="15.36" font-weight="700" letter-spacing="0" fill="rgb(49, 49, 49)">R$ 360 mil</text>
+<text x="292.4" y="2183.3" font-family="Roboto, Arial" font-size="15.36" font-weight="700" letter-spacing="0" fill="rgb(52, 41, 34)">R$ 360 mil</text>
 </g>
 </g>
 </g>
 <g>
-<text x="23.4" y="2226.4" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Escolha o que ajustar e veja o efeito na mesma</text>
-<text x="23.4" y="2248.2" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">hora.</text>
+<text x="23.4" y="2232.6" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Você prefere preservar a data de saída ou a renda</text>
+<text x="23.4" y="2254.4" font-family="Roboto, Arial" font-size="15.36" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">que imaginou?</text>
 </g>
 <g>
-<text x="23.4" y="2293.9" font-family="Roboto, Arial" font-size="15.52" font-weight="660" letter-spacing="0" fill="rgb(35, 72, 179)">Compare o primeiro e o último saque</text>
-<g transform="translate(290.7 2278.7) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(211, 100, 132)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></g>
+<text text-decoration="underline" x="23.4" y="2300.1" font-family="Roboto, Arial" font-size="15.52" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Compare o primeiro e o último saque</text>
+<g transform="translate(290.7 2284.9) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(211, 100, 132)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></g>
 </g>
 </g>
 <g>
 <g>
-<rect x="23.4" y="2337.7" width="343.2" height="302.8" rx="24" fill="rgb(255, 255, 255)"/>
+<rect x="23.4" y="2343.9" width="343.2" height="302.8" rx="24" fill="rgb(255, 253, 250)"/>
 <g>
-<text x="41.4" y="2382" font-family="Roboto, Arial" font-size="20.8" font-weight="700" letter-spacing="-0.624" fill="rgb(49, 49, 49)">O que você mudaria?</text>
+<text x="41.4" y="2388.3" font-family="Roboto, Arial" font-size="20.8" font-weight="700" letter-spacing="-0.624" fill="rgb(52, 41, 34)">O que você mudaria?</text>
 </g>
 <g>
 <g>
-<rect x="41.4" y="2404.8" width="99.7" height="52.8" rx="12" fill="rgb(229, 244, 255)"/>
-<text x="48.9" y="2435.1" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(35, 72, 179)">Guardar mais</text>
+<rect x="41.4" y="2411" width="99.7" height="52.8" rx="12" fill="rgb(236, 223, 212)"/>
+<text x="48.9" y="2441.3" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Guardar mais</text>
 </g>
 <g>
-<text x="153.8" y="2435.1" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(86, 86, 86)">Adiar a saída</text>
+<text x="153.8" y="2441.3" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(101, 88, 78)">Adiar a saída</text>
 </g>
 <g>
-<text x="270.4" y="2424.9" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(86, 86, 86)">Ajustar a</text>
-<text x="280.8" y="2445.3" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(86, 86, 86)">renda</text>
+<text x="270.4" y="2431.1" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(101, 88, 78)">Ajustar a</text>
+<text x="280.8" y="2451.5" font-family="Roboto, Arial" font-size="14.08" font-weight="660" letter-spacing="0" fill="rgb(101, 88, 78)">renda</text>
 </g>
 </g>
 <g>
 <g>
-<text x="41.4" y="2496.2" font-family="Roboto, Arial" font-size="29.6" font-weight="700" letter-spacing="-1.332" fill="rgb(49, 49, 49)">R$ 1.500</text>
+<text x="41.4" y="2502.4" font-family="Roboto, Arial" font-size="29.6" font-weight="700" letter-spacing="-1.332" fill="rgb(52, 41, 34)">R$ 1.500</text>
 </g>
-<text x="150.6" y="2496.5" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)"> por mês</text>
+<text x="150.6" y="2502.7" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)"> por mês</text>
 <g>
-<text x="41.4" y="2524.7" font-family="Roboto, Arial" font-size="14.88" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Mantém os 20 anos e os R$ 3 mil de renda.</text>
-<text x="41.4" y="2546.2" font-family="Roboto, Arial" font-size="14.88" font-weight="400" letter-spacing="0" fill="rgb(49, 49, 49)">Você precisa guardar mais R$ 500 por mês.</text>
+<text x="41.4" y="2530.9" font-family="Roboto, Arial" font-size="14.88" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Mantém os 20 anos e os R$ 3 mil de renda.</text>
+<text x="41.4" y="2552.4" font-family="Roboto, Arial" font-size="14.88" font-weight="400" letter-spacing="0" fill="rgb(52, 41, 34)">Você precisa guardar mais R$ 500 por mês.</text>
 </g>
 </g>
 <g>
-<rect x="41.4" y="2568.5" width="307.2" height="54" rx="16" fill="rgb(43, 146, 219)"/>
-<text x="90" y="2600.8" font-family="Roboto, Arial" font-size="16" font-weight="770" letter-spacing="0" fill="rgb(8, 24, 41)">Planejar meus depósitos</text>
-<g transform="translate(277.9 2584.5) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(8, 24, 41)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></g>
+<rect x="41.4" y="2574.7" width="307.2" height="54" rx="16" fill="rgb(99, 67, 47)"/>
+<text x="90" y="2607" font-family="Roboto, Arial" font-size="16" font-weight="770" letter-spacing="0" fill="rgb(255, 255, 255)">Planejar meus depósitos</text>
+<g transform="translate(277.9 2590.7) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(255, 255, 255)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></g>
 </g>
 </g>
 <g>
-<text x="23.4" y="2667.8" font-family="Roboto, Arial" font-size="13.28" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Exemplo com saldo inicial zero, sem juros, inflação ou</text>
-<text x="23.4" y="2687.1" font-family="Roboto, Arial" font-size="13.28" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">impostos. Não é previsão de retorno.</text>
+<text x="23.4" y="2674" font-family="Roboto, Arial" font-size="13.28" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Exemplo com saldo inicial zero, sem juros, inflação ou</text>
+<text x="23.4" y="2693.3" font-family="Roboto, Arial" font-size="13.28" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">impostos. Não é previsão de retorno.</text>
 </g>
 <g>
-<text x="120.9" y="2725.3" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(35, 72, 179)">Tenho outro objetivo</text>
+<text x="120.9" y="2731.5" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Tenho outro objetivo</text>
 </g>
 </g>
 </g>
 <g>
-<rect x="0" y="2825" width="390" height="736.6" rx="28" fill="rgb(245, 245, 245)"/>
+<rect x="0" y="2831.2" width="390" height="742.6" rx="28" fill="rgb(242, 235, 229)"/>
 <g>
 <g>
-<rect x="23.4" y="2901.6" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
-<text x="61.4" y="2907" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(35, 72, 179)">POR DENTRO DO CÁLCULO</text>
+<rect x="23.4" y="2907.8" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
+<text x="61.4" y="2913.2" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(99, 67, 47)">POR DENTRO DO CÁLCULO</text>
 </g>
 <g>
-<text x="23.4" y="2949.2" font-family="Roboto, Arial" font-size="28" font-weight="860" letter-spacing="-1.204" fill="rgb(49, 49, 49)">Por que guardar R$ 78,85 se</text>
-<text x="23.4" y="2978.6" font-family="Roboto, Arial" font-size="28" font-weight="860" letter-spacing="-1.204" fill="rgb(49, 49, 49)">R$ 78,84 parece suficiente?</text>
+<text x="23.4" y="2955.4" font-family="Roboto, Arial" font-size="28" font-weight="860" letter-spacing="-1.204" fill="rgb(52, 41, 34)">Por que guardar R$ 78,85 se</text>
+<text x="23.4" y="2984.8" font-family="Roboto, Arial" font-size="28" font-weight="860" letter-spacing="-1.204" fill="rgb(52, 41, 34)">R$ 78,84 parece suficiente?</text>
 </g>
 <g>
-<text x="23.4" y="3017.8" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">O Livra.me mostra os dois resultados. Assim</text>
-<text x="23.4" y="3041" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">você vê o menor depósito que alcança a meta</text>
-<text x="23.4" y="3064.2" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">e quanto faltaria se guardasse um centavo</text>
-<text x="23.4" y="3087.4" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">a menos.</text>
+<text x="23.4" y="3024" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">O Livra.me mostra os dois resultados. Assim</text>
+<text x="23.4" y="3047.2" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">você vê o menor depósito que alcança a meta</text>
+<text x="23.4" y="3070.4" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">e quanto faltaria se guardasse um centavo</text>
+<text x="23.4" y="3093.6" font-family="Roboto, Arial" font-size="16" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">a menos.</text>
 </g>
 </g>
 <g>
-<rect x="23.4" y="3141.7" width="343.2" height="341.9" rx="24" fill="rgb(255, 255, 255)"/>
 <g>
-<rect x="41.4" y="3166.3" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
-<text x="79.4" y="3171.7" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(35, 72, 179)">META · R$ 1.000 EM 12 MESES</text>
+<rect x="23.4" y="3175.5" width="26" height="4" rx="3" fill="rgb(211, 100, 132)"/>
+<text x="61.4" y="3180.9" font-family="Roboto, Arial" font-size="11.84" font-weight="760" letter-spacing="0.7696" fill="rgb(99, 67, 47)">META · R$ 1.000 EM 12 MESES</text>
 </g>
 <g>
 <g>
-<text x="41.4" y="3208.9" font-family="Roboto, Arial" font-size="16" font-weight="650" letter-spacing="0" fill="rgb(49, 49, 49)">R$ 78,84 por mês</text>
+<text x="23.4" y="3218.1" font-family="Roboto, Arial" font-size="16" font-weight="650" letter-spacing="0" fill="rgb(52, 41, 34)">R$ 78,84 por mês</text>
 </g>
 <g>
-<text x="266.8" y="3209.2" font-family="Roboto, Arial" font-size="17.6" font-weight="900" letter-spacing="0" fill="rgb(157, 55, 85)">R$ 999,89</text>
+<text x="284.8" y="3218.4" font-family="Roboto, Arial" font-size="17.6" font-weight="900" letter-spacing="0" fill="rgb(137, 59, 72)">R$ 999,89</text>
 </g>
 </g>
 <g>
-<text x="41.4" y="3238.7" font-family="Roboto, Arial" font-size="13.3333" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Faltam R$ 0,11</text>
+<text x="23.4" y="3247.9" font-family="Roboto, Arial" font-size="13.3333" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Faltam R$ 0,11</text>
 </g>
 <g>
 <g>
-<text x="41.4" y="3277.6" font-family="Roboto, Arial" font-size="16" font-weight="650" letter-spacing="0" fill="rgb(49, 49, 49)">R$ 78,85 por mês</text>
+<text x="23.4" y="3286.8" font-family="Roboto, Arial" font-size="16" font-weight="650" letter-spacing="0" fill="rgb(52, 41, 34)">R$ 78,85 por mês</text>
 </g>
 <g>
-<text x="251.3" y="3277.9" font-family="Roboto, Arial" font-size="17.6" font-weight="900" letter-spacing="0" fill="rgb(18, 103, 72)">R$ 1.000,02</text>
+<text x="269.3" y="3287.1" font-family="Roboto, Arial" font-size="17.6" font-weight="900" letter-spacing="0" fill="rgb(40, 92, 72)">R$ 1.000,02</text>
 </g>
 </g>
 <g>
-<text x="41.4" y="3307.4" font-family="Roboto, Arial" font-size="13.3333" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Sobram R$ 0,02</text>
+<text x="23.4" y="3316.6" font-family="Roboto, Arial" font-size="13.3333" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Sobram R$ 0,02</text>
 </g>
 <g>
-<text x="41.4" y="3350.8" font-family="Roboto, Arial" font-size="14.56" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">Saldo inicial zero, rendimento de 1% ao mês e</text>
-<text x="41.4" y="3371.9" font-family="Roboto, Arial" font-size="14.56" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">depósitos no fim do mês. Sem imposto,</text>
-<text x="41.4" y="3393" font-family="Roboto, Arial" font-size="14.56" font-weight="400" letter-spacing="0" fill="rgb(86, 86, 86)">inflação ou reajuste.</text>
+<text x="23.4" y="3360" font-family="Roboto, Arial" font-size="14.56" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">Saldo inicial zero, rendimento de 1% ao mês e</text>
+<text x="23.4" y="3381.1" font-family="Roboto, Arial" font-size="14.56" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">depósitos no fim do mês. Sem imposto, inflação ou</text>
+<text x="23.4" y="3402.2" font-family="Roboto, Arial" font-size="14.56" font-weight="400" letter-spacing="0" fill="rgb(101, 88, 78)">reajuste.</text>
 </g>
 <g>
-<text x="132.6" y="3443.8" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(35, 72, 179)">Ver este exemplo</text>
+<text x="132.6" y="3453" font-family="Roboto, Arial" font-size="16" font-weight="660" letter-spacing="0" fill="rgb(99, 67, 47)">Ver este exemplo</text>
 </g>
 </g>
 </g>
 </g>
 <g>
-<rect x="0" y="3563" width="390" height="72" rx="0" fill="rgb(255, 255, 255)"/>
+<rect x="0" y="3575" width="390" height="72" rx="0" fill="rgb(255, 253, 250)"/>
 <g>
 <g>
-<g transform="translate(40.8 3577.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></g>
+<g transform="translate(40.8 3589.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(101, 88, 78)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></g>
 </g>
-<text x="36.8" y="3620.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(86, 86, 86)">Início</text>
+<text x="36.8" y="3632.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(101, 88, 78)">Início</text>
 </g>
 <g>
 <g>
-<g transform="translate(136.3 3577.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></g>
+<g transform="translate(136.3 3589.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(101, 88, 78)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></g>
 </g>
-<text x="121.7" y="3620.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(86, 86, 86)">Objetivos</text>
+<text x="121.7" y="3632.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(101, 88, 78)">Objetivos</text>
 </g>
 <g>
 <g>
-<g transform="translate(231.8 3577.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></g>
+<g transform="translate(231.8 3589.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(101, 88, 78)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></g>
 </g>
-<text x="220.4" y="3620.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(86, 86, 86)">Calcular</text>
+<text x="220.4" y="3632.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(101, 88, 78)">Calcular</text>
 </g>
 <g>
 <g>
-<g transform="translate(327.3 3577.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(86, 86, 86)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></g>
+<g transform="translate(327.3 3589.2) scale(0.9166666666666666 0.9166666666666666)" fill="none" stroke="rgb(101, 88, 78)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></g>
 </g>
-<text x="322.1" y="3620.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(86, 86, 86)">Conta</text>
+<text x="322.1" y="3632.5" font-family="Roboto, Arial" font-size="12.16" font-weight="550" letter-spacing="0" fill="rgb(101, 88, 78)">Conta</text>
 </g>
 </g>
 </g>

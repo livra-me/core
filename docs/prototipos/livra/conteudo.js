@@ -17,7 +17,7 @@ const TELAS = {
   "mapa": [
     "Seus caminhos",
     "O que você quer conquistar?",
-    "Uma viagem, uma reserva ou tempo para você? Comece pelo que vai mudar na sua vida.",
+    "Viajar sem pressa, ter os fins de tarde livres ou passar um tempo sem salário. Qual desses planos é o seu?",
     [
       [
         "TreePalm",
@@ -499,37 +499,10 @@ const TELAS = {
     ]
   ],
   "precos": [
-    "Planos · demonstração",
-    "Escolha seu ritmo",
-    "A mesma precisão para todo mundo. No gratuito, espere a cota renovar ou comprove uma publicação para liberar 10 dias. Assinantes calculam sem limite e sem publicar.",
-    [
-      [
-        "Heart",
-        "Gratuito · R$ 0",
-        "3 por hora e 7 por dia. Bônus opcional.",
-        "prova"
-      ],
-      [
-        "CalendarDays",
-        "Anual · R$ 61,48",
-        "Base USD 12 por ano · sem limite.",
-        "cotacao"
-      ],
-      [
-        "Clock",
-        "Mensal · R$ 15,37",
-        "Base USD 3 por mês · sem limite.",
-        "cotacao"
-      ]
-    ],
-    [
-      "Como o preço varia",
-      "cotacao"
-    ],
-    [
-      "Ver custos de manutenção",
-      "custos"
-    ]
+    "Demonstração · venda indisponível",
+    "Planos e preços",
+    "Todos os planos incluem as mesmas simulações. O que muda é o limite de uso e a necessidade de compartilhar.",
+    []
   ],
   "cotacao": [
     "Referência de preço",
@@ -586,60 +559,14 @@ const TELAS = {
   "custos": [
     "Transparência",
     "Custos de manutenção",
-    "Os gastos atuais ainda não foram comprovados. Não há total atualizado.",
-    [
-      [
-        "ReceiptText",
-        "Servidor · estimativa de 2020",
-        "R$ 74,99 por mês.",
-        "historico"
-      ],
-      [
-        "Globe",
-        "livra.me · estimativa de 2020",
-        "R$ 79,99 por ano.",
-        "historico"
-      ],
-      [
-        "Info",
-        "Como conferir",
-        "Fontes, hipóteses e limitações.",
-        "historico"
-      ]
-    ],
-    [
-      "Sobre o Livra.me",
-      "sobre"
-    ]
+    "O Livra.me mantém este registro para mostrar de onde vêm as estimativas de manutenção do serviço.",
+    []
   ],
   "historico": [
-    "Memória de custos",
-    "Como ler a estimativa",
-    "O quadro de 2020 é histórico. Não representa a infraestrutura ou o gasto de hoje.",
-    [
-      [
-        "FileText",
-        "Fontes do legado",
-        "doe.php e index.php · 2020.",
-        "custos"
-      ],
-      [
-        "Layers",
-        "Hipóteses antigas",
-        "20% de margem e 10% para terceiros.",
-        "custos"
-      ],
-      [
-        "ReceiptText",
-        "Atualização",
-        "Exige comprovantes, período e moeda.",
-        "custos"
-      ]
-    ],
-    [
-      "Retornar aos custos",
-      "custos"
-    ]
+    "Transparência · arquivo de 2020",
+    "Como a estimativa foi feita",
+    "O orçamento de 2020 incluía um servidor virtual e o registro de dez domínios.",
+    []
   ],
   "sobre": [
     "Sobre",
@@ -664,10 +591,6 @@ const TELAS = {
         "Marca, foto, fontes e bibliotecas.",
         "creditos"
       ]
-    ],
-    [
-      "Custos de manutenção",
-      "custos"
     ]
   ],
   "creditos": [
@@ -718,8 +641,8 @@ const TELAS = {
       ],
       [
         "BookOpen",
-        "Sobre e custos",
-        "Autoria e transparência.",
+        "Sobre o Livra.me",
+        "Autoria e créditos.",
         "sobre"
       ],
       [
@@ -919,7 +842,7 @@ const TELAS = {
         "Heart",
         "Doação voluntária",
         "Informativa, sem transferências no app.",
-        "custos"
+        "doacao"
       ],
       [
         "ShieldCheck",
@@ -982,8 +905,8 @@ const TELAS = {
   ],
   "porque": [
     "Por que usar o Livra.me?",
-    "Você se aposenta. A inflação não.",
-    "Se R$ 3 mil pagam suas contas hoje, quanto vai precisar sacar aos 60, 80 ou 105 anos? Compare o que acontece quando a renda fica parada e os preços continuam subindo.",
+    "O melhor da viagem? Poder ficar.",
+    "É domingo. Você olha o mar e decide ficar mais uma semana. A liberdade de fazer essa escolha é o que vale a pena planejar.",
     [],
     [
       "Explorar este cenário",

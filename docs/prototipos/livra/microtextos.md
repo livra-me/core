@@ -19,4 +19,4 @@
 | Cancelamento | Cancelar mantém os valores e não consome sua franquia. |
 | Configurações | O padrão é claro. Sua escolha fica neste navegador. Remova a preferência quando quiser. |
 
-Textos do estudo, revistos na retomada direta. Ver [conteúdo](conteudo.js), [rotas](catalogo.js), [roteiros](roteiros.js) e [jornadas](jornadas.js).
+Textos do estudo, revistos na retomada direta. Ver [conteúdo](conteudo.js), [informações e tabelas](informacoes.js), [rotas](catalogo.js), [roteiros](roteiros.js) e [jornadas](jornadas.js).

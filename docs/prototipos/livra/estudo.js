@@ -14,7 +14,7 @@ const ajuda = {
   consulta:'Ative a ajuda e toque em um controle para ler sua dica.',
   login:'Veja o roteiro de entrada. Este protótipo não acessa o Google.',
   pausa:'Pause ou retome o movimento da abertura.',
-  porque:'Compare a renda fixa em reais com retiradas que acompanham os preços.',
+  porque:'Descubra o que sua renda poderá comprar no primeiro e no último saque.',
   conta:'Consulte as opções de entrada e privacidade.',
   processando:'Confira a resposta do exemplo escolhido.',
   avancado:'Ajuste, inflação e imposto são hipóteses independentes.',
@@ -56,42 +56,43 @@ function capa() {
     <p class="intro">Tomar café sem pressa. Viajar sem contar os dias de férias.</p>
     <p class="promessa">${TELAS.inicio[2]}</p>
     <div class="acoes">${botao('escolha','Calcular','principal',icone('Calculator')+'Calcular')}${botao('mapa','Saiba mais','alternativa')}</div>
-    ${botao('porque','Por que usar o Livra.me?','porque','Por que usar o Livra.me?'+icone('ArrowRight'))}
+    ${atalho('porque','Por que usar o Livra.me?')}
     </div>
     <aside class="custo-vida" aria-label="Exemplo de poder de compra">
       <span class="chamada">A mesma vida, em dois momentos</span>
-      <div class="equivalencia"><span>Hoje<b>R$ 3.000</b></span>${icone('ArrowRight')}<span>Em 20 anos<b>R$ 7.959,89</b></span></div>
+      <div class="equivalencia"><span>Hoje<b>R$ 3.000</b></span><span>Em 20 anos<b>R$ 7.959,89</b></span></div>
       <p>Custo mensal estimado com inflação de 5% ao ano.</p>
     </aside></section>`;
 }
 function comparar(nivel) {
-  const [etiqueta,,sub]=TELAS.porque;
+  const [etiqueta,titulo,sub]=TELAS.porque;
+  const [pergunta,convite]=titulo.split('? ');
   const [,valor,unidade,explica,acao]=opcoes[opcao];
   return `<section class="bloco motivo">
-    <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">Você se aposenta.<br><em>A inflação não.</em></${nivel}>
+    <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${pergunta}?<br><em>${convite}</em></${nivel}>
       <p class="intro">${sub}</p>
-      <p class="diferenca">O Livra.me parte das compras que você quer manter. Mostra o que guardar enquanto trabalha e quanto retirar depois, mês a mês.</p>
-      ${botao('roteiroReal','Ver o plano dos 40 aos 105','porque','Ver o plano dos 40 aos 105'+icone('ArrowRight'))}
+      <p class="diferenca">Se a vida que você quer custa <strong>R$ 3 mil por mês hoje</strong>, quanto vai custar aos 80? O Livra.me considera a inflação para mostrar quanto guardar agora e quanto sacar depois, sem perder poder de compra.</p>
+      ${atalho('roteiroReal','Ver como planejar essa liberdade','Acompanhe os depósitos dos 40 aos 60 e os saques até os 105 anos.')}
     </div>
     <div class="prova vitrine">
-      <span class="chamada">O que o saque compra hoje</span>
+      <span class="chamada">Seu poder de compra em reais de hoje</span>
       <div class="idades" role="group" aria-label="Escolher idade no exemplo">${idadesRenda.map(([rotulo,quando],i)=>botao('idadeDemo',rotulo,'','',quando).replace('<button ',`<button data-idade="${i}" aria-pressed="${i===idadeDemo}" `)).join('')}</div>
       <div class="painel-idade" aria-live="polite" aria-atomic="true">${compararIdade()}</div>
-      <p class="nota">Exemplo aos 40 anos, inflação de 5% ao ano e primeiro saque um mês após os 60. O saldo necessário depende do plano.</p>
+      <p class="nota">Exemplo a partir dos 40 anos, com inflação de 5% ao ano e primeiro saque um mês após os 60. A projeção depende do saldo e dos preços futuros.</p>
     </div>
     </section>
     <section class="bloco trilhas">
-    <div><span class="chamada">Da meta ao resgate</span><h2>O que você quer poder pagar?</h2>
-    <p class="intro">Confira o preço do sonho na data da compra ou acompanhe a renda até o último mês.</p>
-    <p class="nota">Os exemplos são públicos. Para calcular com seus dados, é preciso entrar. As contas ficam no aparelho. O acesso e os benefícios exigem verificação online.</p></div>
-    <div class="lista">${atalhosReais.map(item).join('')}</div></section>
+    <div><span class="chamada">A sua segunda-feira</span><h2>O que você faria se o tempo fosse seu?</h2>
+    <p class="intro">Marcar a próxima viagem, buscar os filhos na escola ou se dar um tempo para mudar de carreira. Escolha um sonho e veja quanto ele pede da sua reserva.</p>
+    <p class="nota">Explore os exemplos sem cadastro. Para calcular seu plano, entre na sua conta. Os cálculos ficam no aparelho. O acesso e os benefícios exigem verificação online.</p></div>
+    <div class="lista">${atalhosReais.map(entrada=>item(entrada)).join('')}</div></section>
     <section class="bloco argumento">
-    <div><span class="chamada">Outra decisão · exemplo sem inflação</span><h2>Faltam R$ 120 mil. Qual é a saída?</h2>
-    <p class="intro">Você guarda R$ 1 mil por mês e quer parar em 20 anos. Para receber R$ 3 mil mensais por dez anos, o plano precisa mudar.</p>
+    <div><span class="chamada">Outra decisão · exemplo sem inflação</span><h2>E se o plano ainda não couber no bolso?</h2>
+    <p class="intro">Você guarda R$ 1 mil por mês e quer parar em 20 anos. Para receber R$ 3 mil mensais por dez anos, ainda faltariam R$ 120 mil.</p>
     <div class="reservas" aria-label="Comparação sem rendimento">
     <div><span>Você juntaria</span><b>R$ 240 mil</b></div>
     <div><span>Para viver de renda</span><b>R$ 360 mil</b></div></div>
-    <p class="diferenca">Escolha o que ajustar e veja o efeito na mesma hora.</p>${botao('poder','Compare o primeiro e o último saque','porque','Compare o primeiro e o último saque'+icone('ArrowRight'),'Veja o que sua renda compra depois da aposentadoria.')}</div>
+    <p class="diferenca">Você prefere preservar a data de saída ou a renda que imaginou?</p>${atalho('poder','Compare o primeiro e o último saque','Veja o que sua renda compra depois da aposentadoria.')}</div>
     <div><div class="prova">
     <b>O que você mudaria?</b>
     <div class="opcoes" role="group" aria-label="Compare alternativas">${Object.entries(opcoes).map(([id,[nome,,,texto]])=>botao('comparar',nome,'','',texto).replace('<button ',`<button data-opcao="${id}" aria-pressed="${opcao===id}" `)).join('')}</div>
@@ -112,9 +113,18 @@ function campo([id,nome,explicacao],i) {
     <span class="leitor" id="exp${i}">${explicacao}</span>
     ${botao('exp'+i,'Ajuda sobre '+nome,'icone',icone('CircleHelp'),explicacao)}</div>`;
 }
-function item([id,nome,sub,destino,modo]) {
+// Apenas escolhas de cenário, comandos e abertura de ferramentas recebem botões.
+const destinosOperacionais=new Set([
+  'tema','sair','login','escolha','cenario','correcao','aportes','imposto','calendario',
+  'indices','janela','ajustes','padroes','inversao','limpar','reautenticar','desvincular',
+  'exclusao','salvos','conta','preferencias','armazenamento','mapa','projeto','sonho',
+  'aposentar','renda','livre','desafio','verificar'
+]);
+function item([id,nome,sub,destino,modo],apenasLink=false) {
   const miolo = `<i class="simbolo">${icone(id)}</i><span>${nome}<small>${sub}</small></span>${icone('ChevronRight')}`;
-  if(destino.startsWith('https://')) return `<a href="${destino}" class="item" rel="noopener noreferrer" target="_blank" data-dica="Abrir ${nome} em outra aba.">${miolo}</a>`;
+  if(destino.startsWith('https://')) return `<p class="remissao"><a href="${destino}" rel="noopener noreferrer" target="_blank" data-dica="Abrir ${nome} em outra aba.">${nome}</a><span>${sub}</span></p>`;
+  if(apenasLink || (!modo && !destinosOperacionais.has(destino)))
+    return `<p class="remissao">${referencia(destino,nome,sub)}<span>${sub}</span></p>`;
   const controle=botao(destino,nome+' · '+sub,'item',miolo,modo?planos[modo][0]+' '+sub:sub);
   return modo?controle.replace('<button ','<button data-plano="'+modo+'" '):controle;
 }
@@ -129,6 +139,8 @@ function bloco(k, nivel='h1') {
   const espera = ['processando','boot','skeleton'].includes(k);
   let extra = '', fim = '', lado = '';
   if(k==='porque')return comparar(nivel);
+  if(k==='precos')return tabelaPlanos();
+  if(k==='custos'||k==='historico')return transparencia(k);
   const [pergunta,,resposta,resumo,passo1,passo2]=planos[plano];
   const perguntaAtual = '<p class="pergunta">'+pergunta+'</p>';
   if(k==='cenario'){
@@ -144,7 +156,7 @@ function bloco(k, nivel='h1') {
       lado=perguntaAtual;
       acao=['Simular entrada com Google','processando'];
       outra=['Rever valores','cenario'];
-      fim=botao('offline','Estou sem internet','alternativa');
+      fim=referencia('offline','Estou sem internet');
     }else{
       titulo='Entrar no Livra.me';sub='Escolha uma pergunta depois de entrar. A primeira entrada precisa de internet.';
       acao=['Simular entrada com Google','escolha'];
@@ -209,11 +221,10 @@ function bloco(k, nivel='h1') {
       botao('avaliar','Avaliar o Livra.me','alternativa')+botao('compartilhar','Compartilhar o projeto','alternativa');
   }
   if(k==='detalhes') itens=[destino('Verificar hipóteses','Saldo suficiente em cada mês.','hipoteses','Eye'),destino('Evolução mês a mês','Confira os pontos da simulação.','series','ChartNoAxesCombined')];
-  if(k==='ajuda') fim+=botao('site','Ver o mapa do site','alternativa');
+  if(k==='ajuda') fim+=referencia('site','Ver o mapa do site');
   if(k==='conta') fim+=botao('salvos','Minhas simulações','alternativa');
-  if(k==='precos') fim+=botao('assinatura','Como consultar meu plano','alternativa');
   if(k==='cenario') fim+=botao('inversao','Escolher outro campo como alvo','alternativa');
-  if(k==='login') fim+=botao('falhaLogin','Ajuda para entrar','alternativa');
+  if(k==='login') fim+=referencia('falhaLogin','Ajuda para entrar');
   if(k==='conferencia'&&dadosDemo.pergunta){
     const modo=dadosDemo.fase==='Retirar'?'capital':dadosDemo.fase==='Acumular e retirar'?'renda':'saldo';
     fim=botao('cenario','Explorar um exemplo desta fase','alternativa','',planos[modo][0]).replace('<button ','<button data-plano="'+modo+'" ');
@@ -222,8 +233,8 @@ function bloco(k, nivel='h1') {
     fim+=botao('avancado','Voltar às opções avançadas','alternativa');
   }
   extra+=painelDaJornada(k)+recursos(k);
-  if(k==='precos'||k==='sobre') fim += botao('porque','Por que o Livra.me?','alternativa');
-  if(k==='precos') lado = '<p class="nota">Planos pagos em demonstração. Venda indisponível.</p><p class="nota">Exemplo sem data real · PTAX de venda fictícia de R$ 5,1234 por USD. O valor em reais varia com a data de referência.</p>';
+  if(k==='sobre') fim+=referencia('porque','Por que usar o Livra.me?');
+  if(['menu','sobre','site','doacao'].includes(k))fim+=referencia('custos','Transparência e custos de manutenção');
   if(k==='preferencias'){
     acao=['Revisar escolhas','revisar']; outra=['Voltar às configurações','ajustes'];
     lado='<p class="nota" id="situacao" role="status">Conferindo a preferência do tema…</p>';
@@ -232,12 +243,18 @@ function bloco(k, nivel='h1') {
     extra = '<div role="status"><span class="leitor">'+sub+'</span><div class="espera"></div></div>';
     if(k!=='boot') extra += '<div class="esqueleto"></div>'.repeat(3);
   }
+  if(paginasDeTexto.has(k)){
+    extra+=textoInformativo(k,itens,[acao?.[1],outra?.[1]]);
+    itens=[];
+  }
+  const leitura=['ajuda','avisos','termos','licenca','sobre','creditos','glossario','privacidade','direitos','doacao','cotacao','fontes','site','menu','offline','assinatura','estados','excecoes'].includes(k);
+  const principal=acao?(leitura||paginasDeLeitura.has(acao[1])?referencia(acao[1],acao[0]):botao(acao[1],acao[0],'principal','',k==='processando'?'Cancelar mantém os valores e não consome sua franquia.':'')):'';
+  const secundaria=outra?(leitura||paginasDeLeitura.has(outra[1])?referencia(outra[1],outra[0]):botao(outra[1],outra[0],'alternativa')):'';
   return `<section class="bloco" aria-label="${etiqueta}">
     <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${titulo}</${nivel}>
     <p class="intro">${sub}</p>${lado}</div>
-    <div><div class="lista">${extra}${itens.map(k==='cenario'?campo:item).join('')}</div>
-    <div class="acoes">${acao?botao(acao[1],acao[0],'principal','',k==='processando'?'Cancelar mantém os valores e não consome sua franquia.':''):''}
-    ${outra?botao(outra[1],outra[0],'alternativa'):''}${fim}</div></div></section>`;
+    <div><div class="lista">${extra}${itens.map(k==='cenario'?campo:entrada=>item(entrada,k==='guia')).join('')}</div>
+    <div class="acoes">${principal}${secundaria}${fim}</div></div></section>`;
 }
 function mostrar() {
   clearTimeout(timer);
@@ -281,7 +298,7 @@ function ir(destino,substituir=false,novoPlano){
   if(destino==='login'&&tela!=='offline')aguardandoEntrada=tela==='cenario';
   if(tela==='offline'&&destino==='login'&&anterior.anterior==='login'){voltar();return;}
   if(destino==='cenario'||destino==='resultado')aguardandoEntrada=false;
-  const estadoNovo={plano,opcao,aguardandoEntrada,anterior:substituir?anterior.anterior:tela,indice:anterior.indice+(substituir?0:1)};
+  const estadoNovo={plano,opcao,idadeDemo,aguardandoEntrada,anterior:substituir?anterior.anterior:tela,indice:anterior.indice+(substituir?0:1)};
   if(substituir)history.replaceState(estadoNovo,'','#'+destino);
   else history.pushState(estadoNovo,'','#'+destino);
   consultar(false);
@@ -295,7 +312,7 @@ history.scrollRestoration='manual';
 window.addEventListener('popstate',e=>{
   plano=e.state?.plano||'meta';
   opcao=e.state?.opcao||'aporte';
-  idadeDemo=e.state?.idadeDemo??2;
+  idadeDemo=e.state?.idadeDemo??idadeInicial;
   aguardandoEntrada=!!e.state?.aguardandoEntrada;
   consultar(false);
   mostrar();
@@ -323,8 +340,12 @@ quadro.addEventListener('click',e=>{
   if(!n)return;
   const destino=n.dataset.ir;
   if(destino==='consulta'){consultar(!modoAjuda);if(modoAjuda)explicar(n);return;}
-  if(modoAjuda||destino?.startsWith('exp')){e.preventDefault();consultar(false);explicar(n);return;}
+  if(modoAjuda||/^exp[0-9]+$/.test(destino)){e.preventDefault();consultar(false);explicar(n);return;}
   if(!destino)return;
+  if(n.matches('a[href]')){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+  }
   esconder();
   if(destino==='idadeDemo'){
     idadeDemo=Number(n.dataset.idade);
@@ -476,6 +497,7 @@ async function preferencias(revisar=false){
     informar('Preferências indisponíveis. Nenhum armazenamento opcional será iniciado.');
   }
 }
+idadeDemo=history.state?.idadeDemo??idadeInicial;
 if(Object.hasOwn(planos,history.state?.plano))plano=history.state.plano;
 if(Object.hasOwn(opcoes,history.state?.opcao))opcao=history.state.opcao;
 aguardandoEntrada=!!history.state?.aguardandoEntrada;

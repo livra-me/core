@@ -1,27 +1,28 @@
 /* FT-009 · preços e fluxos editoriais fixos. Não recebe dados financeiros. */
 const idadesRenda=[
-  ['60 anos','Primeiro saque · 60 anos e 1 mês','7.992,32','3.000,00','Na primeira retirada, as duas rendas pagam as mesmas contas.'],
-  ['80 anos','240º saque · 80 anos','21.119,97','1.135,27','O saque congelado já não cobre nem metade das compras do primeiro mês.'],
-  ['105 anos','540º saque · 105 anos','71.519,70','335,25','Com o saque congelado, de cada R$ 100 em compras de hoje, cerca de R$ 11 caberiam no orçamento.']
+  ['60 anos','Primeiro saque · 60 anos e 1 mês','7.992,32','3.000,00','No primeiro mês, as duas rendas pagam a mesma rotina. Escolha outra idade para ver o efeito da inflação.'],
+  ['80 anos','240º saque · 80 anos','21.119,97','1.135,27','Com o saque congelado, faltariam R$ 1.864,73 por mês em dinheiro de hoje para manter a mesma vida.'],
+  ['105 anos','540º saque · 105 anos','71.519,70','335,25','O último saque corrigido ainda paga o que o primeiro pagava. Com o valor congelado, cada R$ 100 de hoje virariam cerca de R$ 11 em poder de compra.']
 ];
-let idadeDemo=2;
+const idadeInicial=1;
+let idadeDemo=idadeInicial;
 function compararIdade(){
   const [,quando,nominal,real,efeito]=idadesRenda[idadeDemo];
   return `<p class="instante">${quando}</p>
-    <div class="faixa-renda corrigida"><span>Com correção mensal</span><strong>R$ 3.000,00</strong><small>Saque de R$ ${nominal} na época</small></div>
-    <div class="faixa-renda fixa"><span>Com o saque congelado</span><strong>R$ ${real}</strong><small>Saque de R$ 7.992,32 na época</small></div>
+    <div class="faixa-renda corrigida"><span>Renda que acompanha a inflação</span><strong>R$ 3.000,00</strong><small>Saque de R$ ${nominal} na época</small></div>
+    <div class="faixa-renda fixa"><span>Mesmo saque, sem correção</span><strong>R$ ${real}</strong><small>Saque de R$ 7.992,32 na época</small></div>
     <p class="efeito">${efeito}</p>`;
 }
 const atalhosReais=[
-  ['TreePalm','Acompanhar uma aposentadoria','Do primeiro depósito à última retirada.','roteiroReal'],
-  ['Plane','Conferir o preço de uma viagem','E se a cotação mudar perto do embarque?','viagemReal'],
-  ['BriefcaseBusiness','Medir minha reserva em meses','Quantas contas ela ainda paga?','reservaReal'],
-  ['ChartNoAxesCombined','Entender a inflação do plano','O que o histórico de preços diz e onde ele pode errar.','inflacao']
+  ['TreePalm','Quero trabalhar por escolha','Veja como financiar 45 anos de renda.','roteiroReal'],
+  ['Plane','Quero fazer aquela viagem','Veja se o dinheiro ainda paga o mesmo pacote.','viagemReal'],
+  ['BriefcaseBusiness','Quero tirar um tempo para mim','Por quantos meses a reserva pagaria suas contas?','reservaReal'],
+  ['ChartNoAxesCombined','Quero entender a alta dos preços','Confira o histórico e o que pode mudar no seu plano.','inflacao']
 ];
 // Seção, título, introdução, pares de evidências, próxima ação e alternativa.
 const jornadas={
-  roteiroReal:['Renda · 1 de 6','Quanto custa manter sua rotina?',
-    'Imagine ter 40 anos e querer parar aos 60. Suas contas custam R$ 3 mil por mês. O objetivo é pagar as mesmas contas até os 105.',
+  roteiroReal:['Renda · 1 de 6','Quanto custa viver no seu ritmo?',
+    'Imagine ter 40 anos e querer trabalhar só se quiser a partir dos 60. Se a vida que escolheu custa R$ 3 mil por mês hoje, o plano precisa manter esse poder de compra até os 105, no exemplo.',
     [['R$ 3.000 de hoje','Essa é a renda mensal que queremos preservar. O valor do saque vai mudar com os preços.'],
      ['O plano deste exemplo','20 anos de depósitos e 45 anos de renda. A idade de 105 é uma hipótese para testar uma vida longa.'],
      ['Como ler os números','Inflação e retorno líquido de 5% ao ano, uniformes. Saldo inicial zero. Entradas e saídas no fim do mês. Sem desconto adicional.']],
