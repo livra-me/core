@@ -1,0 +1,12 @@
+# Livra.me | RCF.md | Preservação de fontes normativas e solicitações
+/.ia.rules/** -text
+/AGENTS.md -text
+/INIT-REPO.md -text
+/scripts/.agents/** -text
+/release*.json -text
+/release-note.txt -text
+/package.json -text
+/RCF.md text eol=lf
+/_RCF/** text eol=lf
+/docs/** text eol=lf
+/handoff.md text eol=lf

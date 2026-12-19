@@ -1,0 +1,1 @@
+Autorizar a exceção para unificar agora na raiz com Git, preservar históricos e alterações locais, guardar os originais e não publicar

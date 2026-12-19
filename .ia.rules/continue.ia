@@ -1,0 +1,34 @@
+FT-001|nome=Auditoria e RCF do Livra.me|tipo=implementacao_normativa|criado_em=2026-12-19T11:55:12-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+objetivo=RCF e auditoria entregues para validação do DEV. Decisões D1–D5 em RCF.md.
+origem=.ia.rules/state/requests/FT-001/request.md + adendos 01 a 05
+plano=.ia.rules/state/contexts/FT-001/mestre.md
+resultado=docs/auditoria.md, docs/algoritmos.md e docs/verificacoes.md. 45 itens pendentes de código. Retomar pela validação humana.
+aceite=§5 do pedido, descoberta, rastreio e revisão DEV. Sem implementação funcional.
+1/2 Diagnóstico independente [concluído]
+  1/1 Conferir origens e fluxos antes da redação [concluído]
+2/2 Norma e aceite após diagnóstico [concluído]
+  1/3 Consolidar organização antes da migração [concluído]
+  2/3 Consolidar módulos e avaliar algoritmos e empacotamento móvel após diagnóstico [concluído]
+  3/3 Validar após FT-002 e entregar ao DEV [concluído]
+
+FT-002|nome=Unificação local|tipo=implementacao_codigo|criado_em=2026-12-19T11:55:13-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+objetivo=Integração local 709e49a concluída. Conferência do DEV pendente, sem publicação.
+origem=.ia.rules/state/requests/FT-001/adendo-03.md
+plano=.ia.rules/state/contexts/FT-001/mestre.md
+resultado=docs/verificacoes.md, duas árvores idênticas e 728 arquivos preservados. Retomar pela validação humana.
+aceite=Após contrato de layout FT-001, originais recuperáveis, arquivos idênticos, ancestrais acessíveis, um Git, sem push.
+1/1 Integração estrutural [concluído]
+  1/2 Validar cópias antes da movimentação [concluído]
+  2/2 Importar e conferir antes da entrega [concluído]
+
+FT-003|nome=Envio privado saneado|tipo=operacional|criado_em=2026-12-19T12:30:57-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+objetivo=Enviar somente dev sem ancestrais ao upstream privado livra-me/core. Preservar histórico integral local.
+origem=.ia.rules/state/requests/FT-003/request.md + adendos 01 a 03 do DEV em 19/12/2026
+decisao=O adendo 03 autoriza exclusivamente o retrato saneado para Git privado e supera a restrição de envio anterior nesse escopo. D4 permanece para originais e distribuição. Sem release.
+dependencias=FT-001, FT-002, base 9397b80, upstream vazio confirmado por gh repo view e git ls-remote.
+aceite=Remover literais e cópias de credenciais, conferir árvore e ancestralidade, enviar sem tags ou força, comparar SHA remoto.
+1/2 Preparar retrato independente [concluído]
+  1/2 Preservar origens e registrar escopo antes de sanear [concluído]
+  2/2 Sanear código, minificados e comentários antes de enviar [concluído]
+2/2 Enviar após validação [em andamento]
+  1/1 Conferir ramo e SHA no GitHub após push [em andamento]

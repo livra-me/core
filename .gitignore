@@ -1,0 +1,10 @@
+# Livra.me | RCF.md | Arquivos privados e saídas locais
+/.originais/
+/.ia.rules/cache/
+/agents-governance-backups/
+/dist/
+node_modules/
+.env
+.env.*
+!.env.example
+/legado/www/dados/

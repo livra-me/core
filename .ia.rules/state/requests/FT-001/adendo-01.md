@@ -1,0 +1,1 @@
+Produzir os documentos sem Git, como exceção nesta execução

@@ -1,0 +1,19 @@
+<!-- Livra.me | Origem local FT-001 e FT-002 | RCF.md | Sem licença global declarada na raiz -->
+# Organização do repositório
+
+## Fronteiras e reservas
+
+Contrato de integração FT-002, autorizado pelo adendo 03. Um repositório em livra.me, branch de trabalho dev. As duas árvores históricas são referências privadas integrais, fora da fonte nova e do artefato distribuído. Reserva livre confirmada na raiz original.
+
+| Origem | Destino | Identidade a conservar |
+|---|---|---|
+| site | legado/www | dfd2ba8299efd4a594880aa3c1d4f8d1162fc635 |
+| backedn | legado/backend | 60a6ffc7ac00e8a812c58fae98d1e545f651d929 |
+| Norma recebida | raiz, .ia.rules e scripts/.agents | consumidor, bootstrap e manifestos sem edição |
+| Documentação | RCF.md, _RCF e docs | requisitos separados das evidências |
+
+A organização mantém a árvore PHP indivisa e o par de irmãos esperado por calculadora.server.js linhas 14 e 21. A primeira referência resolve a partir do módulo, a segunda depende de iniciar no diretório backend e de gerar dados. A reorganização por si só não atesta operação do servidor. Planilhas, estudos, imagens-fonte e derivados permanecem em seu contexto histórico. A árvore Git de cada componente e os bytes de trabalho são critérios independentes de preservação. Colisão ou divergência suspende a incorporação daquele componente sem sobrescrita. Reserva alternativa para nova decisão do DEV em caso de colisão é historico/ com o mesmo par www e backend.
+
+## Evolução reservada
+
+Fontes de produto em src/web, src/core/ts, src/core/rust e src/integracoes. Configuração compartilhada em config, testes em tests, medições em benchmarks, distribuição em dist/web. Reservas ainda sem implementação. A raiz do artefato web é o / público. A raiz do repositório nunca é raiz de hospedagem.

@@ -1,0 +1,1 @@
+Enviar uma versão saneada, mantendo os históricos originais somente em disco

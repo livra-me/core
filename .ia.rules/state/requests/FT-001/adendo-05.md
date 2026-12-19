@@ -1,0 +1,1 @@
+NOrmatize que, apesar de o targe principal ser web client side, o mesmo produto deve, utilizando o produto web ser plenamente empacotável como app de androi e potencialmente iphone, com a melhor solução em desemepnho como cordova ou outra superior.

@@ -1,0 +1,42 @@
+section.avisos,
+section.termos,
+section.licenca{
+  section{
+    &.titulo{
+      h1{
+        font-size: 3rem;
+        margin-bottom: -.1rem;
+
+        i{
+          &,&:before,&:after{
+            font-size: 2.5rem;
+          }
+        }
+      }
+    }
+
+    big{
+      font-size: .9rem;
+    }
+
+    ul{
+      margin-left: 2.5rem;
+
+      li{
+        &,*{
+          font-size: 1.1rem;
+        }
+      }
+    }
+
+    p.cc{
+      text-align: center !important;
+
+      img.cc{
+        display: inline-block;
+        height: 5rem;
+      }
+    }
+
+  }
+}

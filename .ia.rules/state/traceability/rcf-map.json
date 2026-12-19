@@ -1,0 +1,626 @@
+{
+  "format": "agents-rcf-trace/v1",
+  "schema": 1,
+  "entries": [
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "ab0867d459d3e84b905c83a5",
+      "line": 8,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "debea6ad8818abdf309e45a75d7a13e43a5ecc869acb035ff0af983f4ec129ba",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "b4b1457915be7e6509cc7f0d",
+      "line": 10,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "47a22188db8acc9dd780b1af17bb2d554efe9fc5cf1a1e3c553b46fc11397705",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "b8f7abda4ef5f589ba1f85ea",
+      "line": 12,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "1c0f3a210fb7412a7b110bb33a4b4ffd1e68c9ad352f7066df9b94ff15018e1b",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "ff901bd1d39d02a31b3a1906",
+      "line": 14,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "2929d6373e9bfcbccd64ba714dd49a5628d22c41619339ce4922b49d1e0618fd",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "f90fe0da8e3c0930910a2755",
+      "line": 16,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "53ab4be7c190c9ee7ebc8e3012dfc7bcfd5881386f7a663d7a92427629bfd1f8",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "e4d25403b9d5a5cdf2a2574b",
+      "line": 18,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "5751f354067c89a443f91bfaa4a9ecfcd4202cbba4faa06c585ede9094a621c1",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "714cf3d24e333997f1e6139f",
+      "line": 22,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "55f0300178ad06c39787d180448a496e477da568ef226d451ff2b44d49d568c8",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "3f5d63cfdfaa4b089e36b0a6",
+      "line": 24,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "36ad98e33cb1ad0ea11edcf01d05f2ef0bc75364cceab172f89e5df055be7727",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "a3e09778df0e6caab078bedc",
+      "line": 26,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "5a85a19d535dc469645ce7a3c6a0c16cd6e751d7b62edb520a3ff4ed1db483d5",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "0283c41862a640ea5811878c",
+      "line": 8,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "e616a74e73cd7f5e952fcdc56ad40904dd9de21e6d529fce489e4be2f6b6af05",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "643059df8290ac304be30aae",
+      "line": 12,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "282863bcef1065d74c4e966ca12b93af5feb9de77e43bc48e444602a9469770a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "4aad30891f0f46aef299d9ef",
+      "line": 26,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "872f1277d40db0c69d175b80ab69d71b86f7e18c6c03e3dec2fd51a05835cde9",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "a5ff165a47a6ace86b055516",
+      "line": 30,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "8ef92fa78686db3c24071831db36a79528999ccde9fdccd7ec0c5b840d68023a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "aec2c2098d987a3376672fce",
+      "line": 32,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "40f07a9e862142fdc7c187117ecd8df7c7b273bed6905dbc357980fe8aa6d34f",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "653cf41a3edf07831cc377ca",
+      "line": 34,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "96bce1bb9cb945a287167e3c612f9288e7b07ff51e59138b29dd5c96e27a608a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "630cc04b97b6f75a21ab6ef7",
+      "line": 38,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "779d1476d5eef7dfe344c2cf4a221e49acf5a8d25e3ef7b017a0d1d0129bcfa9",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "50a0b14c478307c3f7e1ad7f",
+      "line": 40,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "da36549a8f38ef4955c41e5bd7aaefb87f3a9ec46f58ef2d67149682caf341b6",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "c207f789e989c72ee5cb7de4",
+      "line": 44,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "b009dcea35bca224d280fd398144b59b91e2c1afe4159b226687a54ce0b05b46",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "839254321633956cf63a8e6e",
+      "line": 46,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "9c2e23f579b7cbf4a58e806dd66cf29aa02f10435720460864467f7e28a4f42c",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "2ee9ed8a6258dc3680685b81",
+      "line": 48,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "0fc5b60db9e311709fbda4fce779b8e7b4b2d980744b078653811f2f129cee96",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "ed965018d7ab4a05cca4e1aa",
+      "line": 6,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "71226cc6417eee81502eb0998dc74301cffc5fb2293cbcbd5be292b99d023207",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "da3ffc9905f12a6031b21701",
+      "line": 8,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "a808ac02678ea33ef52f520513049b5adcdcbe8dd238c2e0ca9a489f616d8f45",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "eada137f2ac74a4bdc23e4cc",
+      "line": 10,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "f918b5def8dab0892ce06ebcfbd448459a0eb9ff5b659dd5d0c1c98d6c9a7102",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "04c820fefd8fcab1b19d8da7",
+      "line": 12,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "ebee9baa308e0de08b7d69113a1ed5238ca038272e7b9d5b66830e9641ee1e8d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "a469f9cceeb4b8f5cd48461f",
+      "line": 14,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "6e801c11c910b5177775f8d262b9581807109469794dda099b09236e1e2102aa",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "f732419e0a0000d3cd04d37f",
+      "line": 6,
+      "rcf": "_RCF/interface.md",
+      "sentenceSha256": "7be39bf8801a5a1fae6ccfb56c49d6d7d6e0ac80e0e52298758ecb541b7626d8",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "7f76863450815bbb2461386f",
+      "line": 8,
+      "rcf": "_RCF/interface.md",
+      "sentenceSha256": "ed57229ee46acd2d97e93a8b6cbe3c3d93143b57fafbc24730b57ad5510efd33",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "362459519ebfc0b09606d65f",
+      "line": 10,
+      "rcf": "_RCF/interface.md",
+      "sentenceSha256": "2a334e33ea1b8bbea3d57c8194247ce825ec300c8b0e343db41b3f3d66dd5dfd",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "2cb37312a8014f47b1b257bc",
+      "line": 12,
+      "rcf": "_RCF/interface.md",
+      "sentenceSha256": "c947fc2ac18da6b827ca428c417f75dc471995156ef7c63116fe756ee595f8e9",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "008616baca82636a71905834",
+      "line": 14,
+      "rcf": "_RCF/interface.md",
+      "sentenceSha256": "87fce91ff8514b08057757801e57505920dfddefd0164320f59cebbd0db7e5ac",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/mobile.json",
+        "mobile/android/build.gradle"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "405cee953736016fca1d2520",
+      "line": 6,
+      "rcf": "_RCF/movel.md",
+      "sentenceSha256": "594a4f8e9ab9796e8ca90c6153fd4b4ec822de8f4f74c539fdea871d9b3eec9a",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/mobile.json",
+        "mobile/android/build.gradle"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "81fe795e614986f788189904",
+      "line": 8,
+      "rcf": "_RCF/movel.md",
+      "sentenceSha256": "0368c387442f674998c97ea7de7d0fdb857aa75c1b60f8b3329464fae1487ce6",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/mobile.json",
+        "mobile/android/build.gradle"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "ec681fe8807c07114709244c",
+      "line": 10,
+      "rcf": "_RCF/movel.md",
+      "sentenceSha256": "63835769e128b04c1a427f9dec9e2f6747d081246296ba5b0004c6636b773895",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/mobile.json",
+        "mobile/android/build.gradle"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "c87ae3a8214994d347bc4a49",
+      "line": 12,
+      "rcf": "_RCF/movel.md",
+      "sentenceSha256": "d138f0e1a87f792c7127f5291f4bd827bc8c7c0e8ddc12474bdaa04e836b6daf",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/mobile.json",
+        "mobile/android/build.gradle"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "7476b001797712b218504b1c",
+      "line": 14,
+      "rcf": "_RCF/movel.md",
+      "sentenceSha256": "cccc063f75338a42cdcc6c56f48558c54e649017d5df709651546fb010cb14af",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "21989c9b5756f04cbf34388c",
+      "line": 6,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "cb628ef81393c1a6a806df5cc51ea653bce10c71cb0ea5566959635ae5bd21e0",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "b49ee5b3ed5db78f910003dd",
+      "line": 8,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "0ca728512081e3c71a4b98cf858e090022d00e3ddfeea342c7094cb0b5ea7416",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "f63ef543e3e41bca0e0de5d2",
+      "line": 10,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "6b8f090d35052a3c10a171bd4191e84b78801fabca38d539cc230b5a6ad3e500",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "5eb14c2b195ff159c09c5aae",
+      "line": 12,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "c651edc06647fbb1a673497a82b020eacddc5513b2a70d417e58ef69a97bd173",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "d7b19737a7a4bf8e79ebdd65",
+      "line": 14,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "2af112f6ca7b340f29409b2f67e5f52d3beba3265c6541c8dc6da1a34d6b1cc6",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "6ef55d2b36cabadff6901319",
+      "line": 16,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "639e159afa40c16c9cb14090efe471a8b46414886847e6289d6ff47bd0c63912",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "36152ae8669d62ab343f90ff",
+      "line": 20,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "6d35ae97841736fc7266d1066424c7b9b201ba807a0e6b0116390508cbc09737",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/index.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "1fbc73dd8b310d4c6935c9f8",
+      "line": 22,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "e006c52bbdecbacfe97466bfd51c6253d0afc892311a81283e09c803ad95fc44",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/contrato.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "4a561644f6486e755a045273",
+      "line": 24,
+      "rcf": "RCF.md",
+      "sentenceSha256": "b20c8419344a580d552b1141f0ceac32118c359a602c7e31ad083b66c6967e9f",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
+        "src/web/contrato.ts"
+      ],
+      "commit": "",
+      "ft": "FT-001",
+      "id": "88fe69378ba02c7dccd92484",
+      "line": 26,
+      "rcf": "RCF.md",
+      "sentenceSha256": "b959c46bc9d32824d664efa1d406cce8e6e0f5554fe17b5c175347deef27a1a1",
+      "state": "pending",
+      "syncCommit": ""
+    }
+  ]
+}

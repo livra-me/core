@@ -1,0 +1,7 @@
+RewriteEngine on
+RewriteRule (^|^\/|\/)(index\.php||assets(/.*)?|calculo(/.*)?)$ - [L]
+RewriteRule (^|^\/)[^\/\.]+\.(ico|png|jpg|svg|webmanifest)/?$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.php [L]
+RewriteRule . /index.php [L]
