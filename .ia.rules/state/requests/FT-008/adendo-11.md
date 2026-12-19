@@ -1,0 +1,1 @@
+O livra-me é projetado para incluir a depreciação da moeda (inflação), mantendo o poder aquisitivo que ela representand em toda as fases, desde a capitalização, até todo o periodo de retirada, de forma perene.

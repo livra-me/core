@@ -52,7 +52,7 @@ dependencias=Suspensa pelo adendo 01 da FT-006. Retomar somente com nova autoriz
 plano=.ia.rules/state/contexts/FT-004/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
 1/5 Contratos e equivalência após autorização [pendente]
-  1/3 Fechar matriz C, operadores e oráculo v2 [pendente]
+  1/3 Fechar matriz C, poder de compra contínuo, operadores e oráculo v2.2 [pendente]
   2/3 Fixar compatibilidade v1 e reversão por consumidor [pendente]
   3/3 Medir TS e Rust/WASM após conformidade [pendente]
 2/5 Identidade e reciprocidade após prova de acesso [pendente]
@@ -88,7 +88,7 @@ resultado=Norma entregue para validação humana. Dez módulos e 70 itens penden
 
 
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 10
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 11
 objetivo=Aguardar avaliação do DEV sobre D6–D11 e a auditoria documental. Manter FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
@@ -99,12 +99,12 @@ aceite=Verificar contratos, projeções, cenários e escopo. Commit e push priva
 2/3 Auditoria após prototipação [concluído]
   1/2 Confrontar normas e evidências [concluído]
   2/2 Verificar escopo da entrega privada e registrar limites [concluído]
-3/3 Revisar tema, identidade, jornada e concorrência [em andamento]
-  1/1 Aplicar e verificar adendos 06 a 10 [em andamento]
+3/3 Revisar tema, identidade, jornada, concorrência e poder de compra nas duas fases [em andamento]
+  1/1 Aplicar e verificar adendos 06 a 11 [em andamento]
 resultado=RCF em 83f0a23, 11 módulos e 90 obrigações futuras. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
 
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 10
+origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 11
 objetivo=Aguardar avaliação do estudo local de 35 telas e dos diferenciais T5. Figma parcial por limite do plano Starter.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
@@ -116,5 +116,5 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem servi�
   1/2 Compor e conectar telas e estados [concluído]
   2/2 Inspecionar quadros e documentar cobertura e limitações [concluído]
 3/3 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [em andamento]
-  1/1 Aplicar e verificar adendos 06 a 10 [em andamento]
+  1/1 Aplicar e verificar adendos 06 a 11 [em andamento]
 resultado=Estudo a79d25d em docs/prototipos/livra. 35 telas em 7 larguras, 9 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.
