@@ -1,0 +1,61 @@
+/* Projeção de tokens.json para abrir o estudo sem servidor. */
+:root {
+  --m-azul: #2b92db;
+  --m-rosa: #d36484;
+  --m-acao: #2348b3;
+  --m-areia: #aca098;
+  --m-neve: #fafafa;
+  --m-gelo: #f5f5f5;
+  --m-branco: #ffffff;
+  --m-noite: #081829;
+  --m-oceano: #17375f;
+  --m-coral: #ffa8bc;
+  --m-brisa: #a6caff;
+  --m-ceu: #87baff;
+  --m-espuma: #e7efff;
+  --m-texto: #132841;
+  --m-secundario: #4b6176;
+  --m-linha: #d9e3ed;
+  --m-nuvem: #f3f7fc;
+  --m-hortela: #dff6eb;
+  --m-verde: #126748;
+  --m-vinho: #9d3755;
+  --m-rose: #ffe8ef;
+  --m-grafite: #102033;
+  --m-placa: #182e46;
+  --m-borda: #32485c;
+  --m-cinza: #b2c6da;
+  --m-luz: #eff6ff;
+  --m-azulescuro: #213e67;
+  --m-musgo: #143d3b;
+  --m-jade: #81e4b6;
+  --m-ameixa: #4b2d43;
+}
+[data-tema="claro"] {
+  --fundo: var(--m-nuvem);
+  --papel: var(--m-branco);
+  --tinta: var(--m-texto);
+  --suave: var(--m-secundario);
+  --filete: var(--m-linha);
+  --acao: var(--m-acao);
+  --inverso: var(--m-branco);
+  --leve: var(--m-espuma);
+  --rosa: var(--m-vinho);
+  --petala: var(--m-rose);
+  --ganho: var(--m-verde);
+  --verde: var(--m-hortela);
+}
+[data-tema="escuro"] {
+  --fundo: var(--m-grafite);
+  --papel: var(--m-placa);
+  --tinta: var(--m-luz);
+  --suave: var(--m-cinza);
+  --filete: var(--m-borda);
+  --acao: var(--m-ceu);
+  --inverso: var(--m-noite);
+  --leve: var(--m-azulescuro);
+  --rosa: var(--m-coral);
+  --petala: var(--m-ameixa);
+  --ganho: var(--m-jade);
+  --verde: var(--m-musgo);
+}
