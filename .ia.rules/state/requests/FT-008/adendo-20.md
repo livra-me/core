@@ -1,0 +1,1 @@
+APLique na normativa que aprimoramentos do nucleo podem e devem ser feitos, DESDE que ele se mantenha cumprindo os objetivos que é garantir o poder de compra, a despeito de um valor X estabelecido, o alvo é o que o valor X de hoje representa ao longo do tempo em que será usado, e resgatado.
