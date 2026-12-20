@@ -90,3 +90,5 @@ Adendo 29 do DEV em 20/12/2026, ../../requests/FT-008/adendo-29.md, SHA-256 e345
 1. FT-008. Conciliar aniversário e paridade mensal C3–4, precisar critérios de fechamento, seleção e impressão e verificar o mapa.
 2. FT-009. Projetar exemplos com aportes anuais e opção fixa, exportar o fluxo selecionado localmente, conferir centavos, totais e gráfico em todas as páginas.
 3. Revalidar navegador e documentos A4 renderizados. Registrar limites de homologação sem pressupor teste físico.
+
+Adendo 29. Norma 17d670b, 101 itens de produto rastreados em 11 módulos. Estudo 1f8acbb. C8–9 e X9 com aceites futuros na FT-005 ainda suspensa. O painel e os relatórios de exemplo foram revalidados conforme docs/prototipos/livra/auditoria-ui.md. Downloads locais no Chrome, conferência decimal independente de 90 dígitos, 12 PDFs, 91 folhas A4, 4031 competências, 4043 pontos e inspeção de renderização com Poppler. O sandbox impediu o evento de download, repetido com sucesso no Chrome local. Sem integração de produto, dados pessoais ou impressão física. Aguardar aceite humano de FT-008 e FT-009, leitores leigos, dispositivos, acessibilidade e primeira publicação de IPCA elegível.

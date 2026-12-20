@@ -1,6 +1,6 @@
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 26 e 28 a 29
-objetivo=Normatizar o extrato A4 e reajustes, preservando D6–D11, G1 e N11. Manter FT-005 suspensa.
+objetivo=Aguardar aceite de D6–D11, I10–11, C8–9 e X8–9. Manter FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
 aceite=Verificar contratos, projeções, cenários e escopo. Commit e push privado em dev.
@@ -16,7 +16,7 @@ aceite=Verificar contratos, projeções, cenários e escopo. Commit e push priva
 4/5 Referência de poder de compra na UI [concluído]
   1/2 Selecionar fonte e regra comercial [concluído]
   2/2 Rastrear e validar a norma [concluído]
-5/5 Relatório e periodicidade dos fluxos [em andamento]
-  1/2 Conciliar reajustes e paridade [em andamento]
-  2/2 Mapear conferência do extrato [pendente]
-resultado=RCF em 5e0d069, 11 módulos e 98 obrigações futuras. G1 e N11 vinculam evolução à prova por data. T6 registra a carga antes de comparar TS e Rust/WASM. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
+5/5 Relatório e periodicidade dos fluxos [concluído]
+  1/2 Conciliar reajustes e paridade [concluído]
+  2/2 Mapear conferência do extrato [concluído]
+resultado=RCF em 17d670b, 11 módulos e 101 obrigações futuras. G1 e N11 vinculam evolução à prova por data. T6 registra a carga antes de comparar TS e Rust/WASM. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.
