@@ -61,3 +61,22 @@ test('C3 · leitura nominal e caminho linear para os prazos de uma fase',()=>{
   expect(alvo.valor).toBe(1440)
   expect(alvo.passos).toBeLessThan(4400)
 })
+
+test('C7 · calendário vinculado recalcula a duração em cada candidato',()=>{
+  const r=projetar({...base,relacao:'renda',vincular:true,horizonteMeses:24,
+    dados:{mi:'0',pm:'100',pa:'100',cm:'0',ca:'0',i:'0'}})
+  expect(r.valor).toBe(12)
+  expect(r.serie).toHaveLength(25)
+  expect(r.pontos.find(p=>p.valor===11)?.viavel).toBe(false)
+})
+test('D6 · deflação e diferença entre o valor real teórico e o publicável',()=>{
+  const r=projetar({...base,relacao:'retirada',criterio:'ultimo',inflacaoMensal:'-0.25',
+    dados:{mi:'1',na:5,i:'0',ca:'0',mf:'0'}})
+  expect(r.estado).toBe('unico')
+  expect(r.serie!.slice(1).every(l=>l.parcelaReal===r.valor)).toBe(true)
+  expect(r.serie!.slice(1).some(l=>l.publicadoReal!==r.valor)).toBe(true)
+})
+test('C1 · vigência do perfil, cobertura incompleta e ausência de inflação',()=>{
+  for(const op of [{perfil:'2.1' as '2.2'},{precos:['0']},{inflacaoMensal:''},{inflacaoMensal:'-1'}])
+    expect(projetar({...base,...op}).estado).toBe('invalido')
+})

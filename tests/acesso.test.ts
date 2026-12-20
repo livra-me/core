@@ -92,3 +92,14 @@ test('D3.8 · reenvio concorrente e franquia desativada',async()=>{
   await expect(acesso(()=>p,b,undefined,Date.now,false).calcular(ok,sinal)).rejects.toThrow('indisponível')
   db.close()
 })
+
+test('D3 · dados adulterados, sem prova ativa e sem débito por cancelamento em voo',async()=>{
+  const p=usuario(),gravar=memoria<Cota>(),a=acesso(()=>p,gravar,undefined,()=>1)
+  await gravar(p.uid,()=>[{versao:2,instante:1,usos:[],bonus:100000},true])
+  expect((await a.consultar()).livre).toBe(false)
+  const c=new AbortController()
+  await expect(a.calcular(async()=>{c.abort();return ok()},c.signal)).rejects.toThrow()
+  expect((await a.consultar()).restam).toBe(3)
+  await gravar(p.uid,()=>[{versao:2,instante:1,usos:[2],bonus:0},true])
+  await expect(a.consultar()).rejects.toThrow('relógio')
+})

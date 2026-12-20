@@ -1,0 +1,58 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+*{box-sizing:border-box}
+html{scroll-padding-top:92px;scroll-padding-bottom:80px}
+body{font:17px/1.55 Roboto,Tahoma,Arial,sans-serif;color:var(--tinta);background:var(--fundo);margin:0;overflow-wrap:anywhere}
+header,nav,.acoes,.links{display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
+header{position:sticky;top:0;z-index:3;padding:.6rem 5vw;background:var(--papel);box-shadow:0 2px 15px #2415070c;justify-content:space-between}
+a{color:var(--acao);text-underline-offset:.25em;font-weight:bold}
+nav a,header a,.botao{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+a:hover{text-decoration:underline}
+nav{gap:clamp(1rem,3vw,3rem);margin-left:auto;margin-right:3vw}
+.capa{background:var(--papel);display:grid;grid-template-columns:47% 53%;min-height:calc(100svh - 70px);position:relative;isolation:isolate;align-items:center;overflow:hidden}
+.chamada{grid-area:1/1;padding:48px 0 60px 10vw;max-width:740px}
+.foto{position:absolute;inset:0 0 0 40%;z-index:-1}
+.foto img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--papel),transparent 28%)}
+[data-tema=escuro] .foto{opacity:.72}
+@media(prefers-reduced-motion:no-preference){.foto{animation:ondas 4s ease-out both}@keyframes ondas{from{transform:scale(1.04)}}button,a{transition:background-color .2s ease}}
+h1,h2,h3{font-weight:800;line-height:1.06;letter-spacing:-.04em;margin:.4em 0}
+h1{font-size:clamp(43px,5.45vw,95px)}
+em,small{color:var(--destaque);font-style:normal}
+small{font-size:.78rem;font-weight:700;letter-spacing:.055em}
+h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:1.5rem;margin-top:1.4rem}
+p{max-width:65ch}
+section{max-width:940px;margin:0 auto;padding:clamp(28px,5vw,66px) clamp(18px,4vw,48px);border-bottom:1px solid var(--leve)}
+section:target{background:var(--papel)}
+button,.botao,select,input{font:inherit;color:inherit;padding:.68em 1em;border-radius:14px;border:1px solid var(--filete);background:var(--papel);min-height:48px;max-width:100%}
+button,.botao{cursor:pointer;font-weight:700;border-color:var(--acao);color:var(--acao)}
+.botao,button[type=submit]{background:var(--acao);color:var(--inverso)}
+button:disabled{opacity:.63;cursor:default}
+:focus-visible{outline:3px solid var(--destaque);outline-offset:4px}
+label{display:grid;gap:5px;font-weight:600;min-width:0}
+input,select{width:100%;font-weight:400;min-width:0}
+label small,figcaption{font-weight:400;letter-spacing:0;color:var(--suave);font-size:.93rem}
+.acoes,.links{margin:1.3em 0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px;margin:20px 0}
+[role=alert]{color:var(--rosa)}
+summary{cursor:pointer;font-weight:bold;padding:12px 0}
+details{margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.65em .42em;border-bottom:1px solid var(--leve);text-align:right}
+th:first-child,td:first-child{text-align:left}
+table.planos{font-size:clamp(.81rem,2vw,1rem);table-layout:fixed}
+.table{max-width:100%;overflow:auto;max-height:60vh}
+figure{margin:1rem 0}
+figure img{max-width:100%;max-height:46vh;border-radius:18px}
+.avatar{border-radius:50%;vertical-align:middle}
+@media(max-width:760px){
+  body{font-size:16px;padding-bottom:80px}
+  nav{position:fixed;bottom:0;left:0;right:0;background:var(--papel);margin:0;padding:8px 3vw calc(8px + env(safe-area-inset-bottom));justify-content:space-around;gap:0;box-shadow:0 -1px 10px #24150715;font-size:.91rem}
+  .capa{grid-template-columns:1fr;align-items:end;min-height:calc(100svh - 126px)}
+  .foto{inset:0 0 46%;}
+  .foto:after{background:linear-gradient(0deg,var(--papel),transparent 60%)}
+  .chamada{padding:clamp(162px,29svh,365px) 6vw 16px}
+  h1{font-size:clamp(37px,11vw,64px)}
+  .planos td,.planos th{padding:.5em .18em}
+  .planos th:first-child{width:30%}
+}

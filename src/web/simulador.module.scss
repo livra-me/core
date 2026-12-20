@@ -1,0 +1,9 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+.painel{padding:clamp(12px,3vw,28px);background:var(--faixa);border-radius:18px}
+.painel fieldset{border:0;margin:0;padding:0;min-width:0}
+.saida{margin-top:24px}
+.saida strong{font-size:clamp(28px,5vw,48px);line-height:1.2;color:var(--ganho)}
+.saida svg{display:block;width:100%;background:var(--papel);border-radius:16px}
+.saida .real{color:var(--ganho)}
+.saida .saldo{color:var(--destaque)}
+.saida td,.saida th{white-space:nowrap}

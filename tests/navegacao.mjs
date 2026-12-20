@@ -1,0 +1,104 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import assert from 'node:assert/strict'
+import {mkdirSync,readFileSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {chromium} from 'playwright-core'
+import {build,preview} from 'vite'
+
+const dir=resolve('tmp/campanha')
+mkdirSync(dir,{recursive:true})
+const browser=await chromium.launch({channel:'chrome',downloadsPath:dir})
+const erros=[]
+/** A fixture existe apenas no artefato isolado, fora da distribuição. */
+async function rodada(fixture){
+  const outDir=resolve(fixture?'tmp/campanha/teste':'dist/web')
+  if(fixture)await build({logLevel:'error',build:{outDir},plugins:[{name:'conta-isolada',enforce:'pre',
+    load(id){
+      if(id.endsWith('/config/produto.json'))return readFileSync(id,'utf8').replace('"apiKey": ""','"apiKey": "teste"')
+        .replace('"projectId": ""','"projectId": "teste"').replace('"authDomain": ""','"authDomain": "teste.firebaseapp.com"').replace('"appId": ""','"appId": "teste"')
+      if(id.endsWith('/integracoes/firebase.ts'))return "export function conectar(c,publicar){return {entrar:async()=>publicar({uid:'sessao-fixture',nome:'Teste',offline:false}),sair:async()=>publicar(null)}}"
+    }}]})
+  const servidor=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
+  try{
+    const base=servidor.resolvedUrls.local[0]
+    for(const width of fixture?[390]:[320,390,768,1366]){
+      const p=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce',colorScheme:'dark'})
+      p.setDefaultTimeout(6500)
+      const urls=[]
+      p.on('pageerror',e=>erros.push(e.message))
+      p.on('request',r=>urls.push(r.url()))
+      await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort())
+      const clicar=nome=>p.getByRole('button',{name:nome,exact:true}).click()
+      const tamanho=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width)
+      await p.goto(base)
+      await p.locator('#calcular').waitFor()
+      assert.equal(await p.locator('html').getAttribute('data-tema'),'claro')
+      assert(!urls.some(s=>/worker|firebase|relatorio|compartilhar|simulador/.test(s)))
+      await tamanho()
+      assert(await p.locator('.foto img').evaluate(n=>n.naturalWidth>0))
+      assert.equal(urls.filter(x=>/praia-.*\.(avif|webp)$/.test(x)).length,1)
+      await p.screenshot({path:dir+'/hero'+width+'.png'})
+      if(!fixture){
+        await clicar('Usar tema escuro');await p.reload()
+        assert.equal(await p.locator('html').getAttribute('data-tema'),'escuro')
+        await clicar('Preparar acesso Google')
+        await p.getByText(/Cálculo indisponível/).waitFor()
+        await clicar('Rever cotação')
+        await clicar('Verificar assinatura')
+        await clicar('Escolher rede social')
+        for(const id of ['instagram','tiktok','linkedin','threads','facebook','x']){
+          await p.locator('#divulgar select').first().selectOption(id)
+          for(const f of ['feed','vertical','previa']){
+            await p.locator('#divulgar select').last().selectOption(f)
+            await p.locator('#divulgar img').evaluate(n=>n.decode())
+            await tamanho()
+          }
+        }
+        assert(!urls.some(s=>/worker|firebase|relatorio/.test(s)))
+      }
+      await p.locator('nav a[href="#calcular"]').click()
+      await p.locator('form select').first().waitFor()
+      for(let i=7;i>=0;i--){
+        await p.locator('form select').first().selectOption(String(i))
+        await tamanho()
+      }
+      await p.screenshot({path:dir+'/form'+width+'.png'})
+      if(fixture){
+        await clicar('Preparar acesso Google')
+        await clicar('Entrar com Google')
+        await p.getByText(/Disponíveis agora/).waitFor()
+        const preencher=async obj=>{for(const [k,v] of Object.entries(obj))await p.fill('input[name="'+k+'"]',v)}
+        await preencher({nm:'12',pm:'100',i:'0',pi:'0'})
+        await p.locator('form summary').click()
+        await preencher({comparar:'1'})
+        await clicar('Calcular meu plano')
+        await p.getByRole('heading',{name:'Comparação'}).waitFor()
+        assert.match(await p.locator('#calcular strong').first().innerText(),/1\.200,00/)
+        assert(!urls.some(s=>s.includes('relatorio')))
+        await p.locator('form select').first().selectOption('4')
+        await preencher({nm:'240',pm:'800',na:'240',i:'0,6',pi:'0,25',comparar:''})
+        await clicar('Calcular meu plano')
+        await p.getByText(/Primeira retirada bruta/).waitFor()
+        await p.locator('#calcular strong').scrollIntoViewIfNeeded()
+        await p.screenshot({path:dir+'/resultado.png'})
+        await tamanho()
+        for(const v of ['fluxo','juros','precos','saldo']){
+          await p.getByLabel('Ver evolução').selectOption(v)
+          assert(!/NaN|Infinity/.test(await p.locator('polyline').first().getAttribute('points')))
+        }
+        for(const tipo of ['anual','mensal']){
+          await p.getByLabel('Extrato do relatório').selectOption(tipo)
+          const [pdf]=await Promise.all([p.waitForEvent('download'),clicar('Baixar PDF A4')])
+          await pdf.saveAs(dir+'/'+tipo+'.pdf')
+        }
+        await clicar('Sair')
+        assert.equal(await p.locator('#calcular strong').count(),0)
+      }
+      assert(!urls.some(s=>s.startsWith('https://')))
+      await p.close()
+      console.log(width,fixture?'sessão isolada':'distribuição',urls.length,'pedidos locais')
+    }
+  }finally{await servidor.close()}
+}
+try{await rodada(false);await rodada(true);assert.deepEqual(erros,[])}
+finally{await browser.close()}
