@@ -144,8 +144,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
+        "config/divulgacao.json",
+        "src/web/compartilhar.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -370,7 +370,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -384,7 +386,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -398,7 +402,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -412,7 +418,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -426,7 +434,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -440,7 +450,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -454,7 +466,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -468,7 +482,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -482,7 +498,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -496,7 +514,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -510,7 +530,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -524,7 +546,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -538,7 +562,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -552,7 +578,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -566,7 +594,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -580,7 +610,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -594,7 +626,9 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
-        "src/core/ts/calculos.ts"
+        "src/core/ts/projecao.ts",
+        "src/core/ts/validar.ts",
+        "tests/projecao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -724,7 +758,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/referencia.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -737,7 +772,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/referencia.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -861,7 +897,9 @@
     },
     {
       "artifacts": [
-        "src/web/index.tsx"
+        "src/web/relatorio.ts",
+        "src/web/simulador.tsx",
+        "tests/integracao.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -930,7 +968,9 @@
     },
     {
       "artifacts": [
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/pagina.scss",
+        "src/web/simulador.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -943,7 +983,9 @@
     },
     {
       "artifacts": [
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/pagina.scss",
+        "src/web/simulador.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -956,7 +998,9 @@
     },
     {
       "artifacts": [
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/pagina.scss",
+        "src/web/simulador.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -969,7 +1013,9 @@
     },
     {
       "artifacts": [
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/pagina.scss",
+        "src/web/simulador.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -982,7 +1028,9 @@
     },
     {
       "artifacts": [
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/pagina.scss",
+        "src/web/simulador.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1079,8 +1127,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1093,8 +1143,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1107,8 +1159,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1121,8 +1175,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1135,8 +1191,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1149,8 +1207,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1163,8 +1223,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1177,8 +1239,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1191,8 +1255,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1205,8 +1271,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1219,8 +1287,10 @@
     },
     {
       "artifacts": [
+        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts"
+        "src/core/ts/index.ts",
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1234,8 +1304,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1249,8 +1319,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1264,8 +1334,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1279,8 +1349,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1294,8 +1364,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1309,8 +1379,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1324,8 +1394,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1339,8 +1409,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1354,8 +1424,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1369,8 +1439,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1384,8 +1454,8 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/integracoes/cambio.ts",
-        "src/web/planos.tsx"
+        "src/integracoes/planos.ts",
+        "src/web/index.tsx"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1398,8 +1468,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1412,8 +1482,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1426,8 +1496,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1440,8 +1510,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1454,8 +1524,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1468,8 +1538,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1482,8 +1552,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1496,8 +1566,8 @@
     },
     {
       "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/assinantes.ts"
+        "src/integracoes/assinantes.ts",
+        "src/integracoes/planos.ts"
       ],
       "commit": "",
       "ft": "FT-005",
