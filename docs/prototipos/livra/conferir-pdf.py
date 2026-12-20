@@ -67,11 +67,48 @@ def conferir(d):
         assert sum(r[i] for r in d['linhas']) == d[k]
 
 
+def ler_colunas(pg, linhas, saldos):
+    """Reconstruir cada registro pela abertura e pelo fluxo assinado impresso."""
+    for lado, x in enumerate((32, 304)):
+        recorte = pg.crop((x, 86, x+259, 754))
+        partes = recorte.extract_text().splitlines()
+        inicio = len(linhas)
+        fim = inicio+len(partes)-3
+        assert partes[0] == f'Meses {inicio+1} a {fim} Abertura R$ '+moeda(saldos[inicio])
+        assert partes[1] == 'Mês Fluxo Correção* Juros Ajuste Saldo'
+        assert 0 < fim-inicio <= 56
+        transporte = 'Para a coluna à direita' if not lado else (
+            'Saldo final' if fim == len(saldos)-1 else 'Para a próxima página')
+        assert partes[-1] == transporte+' R$ '+moeda(saldos[fim])
+        anterior = saldos[inicio]
+        for registro in partes[2:-1]:
+            data, fluxo, cor, juros, ajuste, saldo = registro.split()
+            assert fluxo[0] in '+-'
+            a, s = (fluxo[1:], '0,00') if fluxo[0] == '+' else ('0,00', fluxo[1:])
+            linhas.append([data, moeda(anterior), a, s, cor, juros, ajuste, saldo])
+            def centavos(v):
+                return int(v.replace('.', '').replace(',', ''))
+            anterior += centavos(fluxo)+centavos(juros)+centavos(ajuste)
+            assert anterior == centavos(saldo)
+        assert anterior == saldos[fim]
+        # Separação entre campos e linhas no PDF gerado, em pontos A4.
+        palavras = recorte.extract_words(x_tolerance=1)
+        datas = [p for p in palavras if re.fullmatch(r'\d{2}/\d{4}', p['text'])]
+        assert len(datas) == fim-inicio
+        assert all(b['top']-a['top'] >= 11.04 for a,b in zip(datas,datas[1:]))
+        for data in datas:
+            linha = [p for p in palavras if abs(p['top']-data['top']) < 1]
+            assert len(linha) == 6 and min(p['height'] for p in linha) >= 8.69
+            assert all(b['x0']-a['x1'] >= 3.99 for a,b in zip(linha,linha[1:]))
+
+
 def ler_pdf(arquivo, d):
     saldos = [d['inicial']] + [r[-1] for r in d['linhas']]
     n, pico = len(saldos)-1, max(saldos)
     with pdfplumber.open(arquivo) as pdf:
-        assert len(pdf.pages) == (1 if n <= 15 else 1+(n+51)//52)
+        dupla = d['na'] > 0 and n > 52
+        capacidade = 112 if dupla else 52
+        assert len(pdf.pages) == (1 if n <= 15 else 1+(n+capacidade-1)//capacidade)
         pontos = pdf.pages[0].curves[0]['pts']
         assert len(pontos) == n+1
         for i, (x, y) in enumerate(pontos):
@@ -85,6 +122,10 @@ def ler_pdf(arquivo, d):
             if i == 1:
                 for k in ['inicial','aportes','saques','juros','ajustes','final']:
                     assert moeda(d[k]) in txt, k
+            if dupla and i > 1:
+                ler_colunas(pg, linhas, saldos)
+                pg.close()
+                continue
             bloco = [s.split() for s in txt.splitlines() if re.match(r'^\d\d/\d{4} -?[\d.]+,\d\d ', s)]
             if i > 1:
                 k = len(linhas)

@@ -92,7 +92,13 @@ function extratoPDF(id){
 function gerarPDF(d){
   const largura=595.28,altura=841.89,porFolha=52;
   const curto=d.linhas.length<=15;
-  const folhas=curto?1:1+Math.ceil(d.linhas.length/porFolha);
+  const corpo=8.8,fins=[84,128,172,198,255];
+  const larguraNumero=t=>[...t].reduce((a,c)=>a+('.,'.includes(c)?.278:c==='-'?.333:c==='+'?.584:.556),0);
+  const celulas=([,,a,s,c,j,dif,saldo])=>[(a?'+':'')+dinheiroPDF(a-s),...[c,j,dif,saldo].map(dinheiroPDF)];
+  // Se os dígitos excederem a largura útil, conservar a tabela de página inteira.
+  const dupla=d.na>0&&d.linhas.length>porFolha&&d.linhas.every(linha=>
+    celulas(linha).every((v,i)=>larguraNumero(v)*corpo<=fins[i]-(i?fins[i-1]:35)-4));
+  const folhas=curto?1:1+Math.ceil(d.linhas.length/(dupla?112:porFolha));
   const paginas=[],num=dinheiroPDF,brl=x=>'R$ '+num(x);
   const mar='0.055 0.157 0.278',azul='0.105 0.275 0.655',
     leve='0.943 0.966 0.992',cinza='0.265 0.328 0.400',areia='0.67451 0.62745 0.59608',branco='1 1 1';
@@ -108,8 +114,8 @@ function gerarPDF(d){
     comandos+='BT /F'+fonte+' '+f(tamanho)+' Tf '+cor+' rg '+f(x)+' '+f(altura-y)+' Td ('+seguro+') Tj ET\n';
   };
   const direita=(x,y,t,tam=9,cor=mar,max=178)=>{
-    if(/^[0-9.,-]+$/.test(t)){
-      const em=[...t].reduce((a,c)=>a+('.,'.includes(c)?.278:c==='-'?.333:.556),0);
+    if(/^[+0-9.,-]+$/.test(t)){
+      const em=larguraNumero(t);
       const sz=Math.min(tam,max/em);
       texto(x-em*sz,y,t,sz,1,cor);
     }else{
@@ -190,6 +196,47 @@ function gerarPDF(d){
   ];
   notas.forEach((t,i)=>texto(32,671+i*16,t,9.8,1,cinza));
   terminar();
+  }
+  // C9. Cada saldo publicado também é o anterior da próxima linha.
+  // A abertura repete o transporte ao mudar de coluna ou de folha.
+  function coluna(inicio,fim,lado,passo){
+    const x=32+272*lado,abertura=d.linhas[inicio][1],fecho=d.linhas[fim-1][7];
+    texto(x+2,97,'Meses '+(inicio+1)+' a '+fim,9,2);
+    direita(x+257,97,'Abertura  '+brl(abertura),9,mar,160);
+    rect(x,102,259,16,mar);
+    texto(x+3,113,'Mês',8.6,2,branco);
+    ['Fluxo','Correção*','Juros','Ajuste','Saldo'].forEach((t,i)=>{
+      texto(x+[54,90,145,174,227][i],113,t,8.4,2,branco);
+    });
+    for(let m=inicio;m<fim;m++){
+      const linha=d.linhas[m],y=118+(m-inicio)*passo;
+      if((m-inicio)%2===0)rect(x,y,259,passo,leve);
+      if(m===d.nm||m%12===0)rect(x,y,259,m===d.nm?1:.5,m===d.nm?mar:areia);
+      const base=y+passo/2+3;
+      texto(x+3,base,linha[0],8.7,1,mar);
+      celulas(linha).forEach((valor,j)=>direita(x+fins[j],base,valor,corpo,j===4?azul:mar));
+    }
+    const y=119+(fim-inicio)*passo;
+    rect(x,y,259,.7,mar);
+    texto(x+2,y+12,fim===n?'Saldo final':lado?'Para a próxima página':'Para a coluna à direita',9,2);
+    direita(x+255,y+12,brl(fecho),9.5);
+  }
+  if(dupla){
+    // Balancear a última folha sem reduzir a entrelinha mínima.
+    for(let pag=0;pag<folhas-1;pag++){
+      const inicio=Math.ceil(n*pag/(folhas-1)),fim=Math.ceil(n*(pag+1)/(folhas-1));
+      const meio=Math.ceil((inicio+fim)/2),passo=Math.min(15,620/(meio-inicio));
+      topo(pag+2);
+      texto(32,81,'Extrato mensal',15,2);
+      direita(563,80,'R$   /   Leia cada coluna de cima para baixo, da esquerda para a direita',9,cinza,395);
+      rect(297,92,.6,Math.min(660,43+(meio-inicio)*passo),areia);
+      coluna(inicio,meio,0,passo);
+      coluna(meio,fim,1,passo);
+      texto(32,767,'Saldo anterior + fluxo + juros + ajuste = saldo. Use a abertura na primeira linha e depois o saldo da linha anterior.',9.3);
+      texto(32,781,'Depósito (+) ou saque (-).  * A correção já faz parte do fluxo. O ajuste concilia o arredondamento em centavos.',9.3);
+      terminar();
+    }
+    return empacotarPDF(paginas,largura,altura);
   }
   for(let a=0;a<n;a+=porFolha){
     const bloco=d.linhas.slice(a,a+porFolha),fim=a+bloco.length;
