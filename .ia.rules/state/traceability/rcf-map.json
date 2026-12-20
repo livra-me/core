@@ -641,6 +641,34 @@
     },
     {
       "artifacts": [
+        "src/core/ts/projecao.ts",
+        "src/web/simulador.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "2a9701bcdee4d3fc34def311",
+      "line": 74,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "42e437c3daf047e977e709ad010bb3b7405aa42d9f5ced43961632d6e97ef924",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/ts/projecao.ts",
+        "src/web/simulador.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "4685ee3175c1b45941cbeec1",
+      "line": 76,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "a0dd16844fce275d1785fb6395377934aede13e7726807bced584a1583274709",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "src/integracoes/indices.ts"
       ],
       "commit": "",
