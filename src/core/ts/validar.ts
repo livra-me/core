@@ -2,7 +2,7 @@
 import {campos,independentes,type Entrada,type Campo,type Dados} from './contrato'
 import config from '../../../config/produto.json'
 export const prazo=(k:Campo)=>k==='nm'||k==='na'
-export const taxa=(k:Campo)=>['ir','i','cm','ca'].includes(k)
+export const taxa=(k:Campo)=>['ir','i','cm','ca','pi'].includes(k)
 export function faixa(k:Campo,h:number):[number,number]{
   if(prazo(k)) return [0,h]
   if(taxa(k)) return k==='ir'?[0,1-1e-12]:[-1+1e-12,1]
@@ -18,7 +18,7 @@ export function ler(k:Campo,v:unknown,h:number){
   return x
 }
 
-export function validar(e:Entrada){
+export function validar(e:Entrada,perfil22=false){
   if(!e||e.versao!==config.versao||!['patrimonio','retirada','renda'].includes(e.relacao)||
     !['hoje','futura'].includes(e.base)||!e.dados||typeof e.dados!=='object'||
     [e.vincular,e.liquido,e.serie].some(v=>v!==undefined&&typeof v!=='boolean')||
@@ -26,6 +26,7 @@ export function validar(e:Entrada){
   const h=e.horizonteMeses===undefined?config.meses:ler('nm',e.horizonteMeses,config.meses)
   const inflacao=e.inflacaoMensal===undefined?0:ler('i',e.inflacaoMensal,h)
   const lista=independentes(e.relacao,e.liquido,e.vincular)
+  if(perfil22&&e.alvo==='pi')lista.push('pi')
   const d=Object.fromEntries(campos.map(k=>[k,0])) as Dados
   for(const k of Object.keys(e.dados) as Campo[]){
     if(!lista.includes(k)) throw Error(k)
