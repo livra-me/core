@@ -1,22 +1,25 @@
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 26 e 28 a 29
-objetivo=Aguardar aceite de D6–D11, I10–11, C8–9 e X8–9. Manter FT-005 suspensa.
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 26 e 28 a 29 e 32–33
+objetivo=Revisar prova social, retorno, economia e custo sob demanda. Manter FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
 aceite=Verificar contratos, projeções, cenários e escopo. Commit e push privado em dev.
-1/5 Revisão normativa [concluído]
+1/6 Revisão normativa [concluído]
   1/2 Conciliar frentes, precedências e autorização [concluído]
   2/2 Atualizar RCF e critérios de aceite [concluído]
-2/5 Auditoria após prototipação [concluído]
+2/6 Auditoria após prototipação [concluído]
   1/2 Confrontar normas e evidências [concluído]
   2/2 Verificar escopo da entrega privada e registrar limites [concluído]
-3/5 Revisar tema, identidade, jornada, concorrência, poder de compra e custo dos recálculos [concluído]
+3/6 Revisar tema, identidade, jornada, concorrência, poder de compra e custo dos recálculos [concluído]
   1/2 Aplicar e verificar adendos 06 a 20 [concluído]
   2/2 Revisar U1, U4, X1, X2 e X7 conforme adendos 23 a 26 [concluído]
-4/5 Referência de poder de compra na UI [concluído]
+4/6 Referência de poder de compra na UI [concluído]
   1/2 Selecionar fonte e regra comercial [concluído]
   2/2 Rastrear e validar a norma [concluído]
-5/5 Relatório e periodicidade dos fluxos [concluído]
+5/6 Relatório e periodicidade dos fluxos [concluído]
   1/2 Conciliar reajustes e paridade [concluído]
   2/2 Mapear conferência do extrato [concluído]
+6/6 Prova social, planos e autonomia [em andamento]
+  1/2 Conferir viabilidade e limites externos [em andamento]
+  2/2 Normatizar e validar RCF [pendente]
 resultado=RCF em 17d670b, 11 módulos e 101 obrigações futuras. G1 e N11 vinculam evolução à prova por data. T6 registra a carga antes de comparar TS e Rust/WASM. Ver docs/coerencia-d6-d11.md para domínios, aceites, certificado e pontos de homologação.

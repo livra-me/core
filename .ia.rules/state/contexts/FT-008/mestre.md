@@ -104,3 +104,8 @@ Adendo 31 do DEV, ../../requests/FT-008/adendo-31.md, SHA-256 dd00bbc6804ec3c462
 2. Conferir os arquivos baixados contra meses, saldos, movimentos, transportes e gráfico. Inspecionar paginação e legibilidade e documentar a recomendação.
 
 Adendo 31 e adendos 02–03 da FT-006. Estudo 702066f. O mensal detalhado permanece padrão. O anual sintético de 65 anos ocupa duas páginas A4. Conferidos os 13 pares de arquivos, inclusive anos parciais, mudança de fase, transportes, igualdade de gráficos e consistência dos totais. 118 telas em 2596 combinações, 57 capturas. Ver docs/prototipos/livra/auditoria-ui.md. Portal remoto sem resolução de DNS. Aceite humano, impressão física e homologação de portal pendentes. FT-005 suspensa.
+
+Adendos 32 e 33 do DEV, ../../requests/FT-008/adendo-32.md e adendo-33.md. SHA-256 respectivos 7a36db2c3319e909f62bc9409c436970ac98afd8375cca5e24b03d6ab93fdabe e 6e07a38160bb53b2614d384c36223495490d68fd6aaed113a26a3fc18b7bfbd4. Base 59c13d9. Sem conflito com DEC-20261219-001. FT-005 segue suspensa. Atuar no protótipo isolado e RCF. Não publicar conteúdo nem implementar serviço externo.
+1. FT-008. Conferir fontes oficiais nas seis redes, permissões, incentivo, bibliotecas e limites offline. Conciliar D3, P, A, X e V. Prioridade ao cliente. Delimitar eventual autoridade externa somente onde indispensável, sem uso automático.
+2. FT-009. Preparar textos e peças por rede, previews estáticas, compartilhamento nativo e manual, retorno e conferência sem falsos positivos, revalidação da assinatura e preços derivados. Isolar o custo de geração do PDF e das séries.
+3. Testar evidência, repetição, períodos, estados, acessibilidade, carregamento e preservação do relatório e jornadas. Distinguir testes locais da homologação real.
