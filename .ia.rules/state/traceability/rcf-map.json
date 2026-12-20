@@ -522,6 +522,34 @@
     },
     {
       "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "6e4efcb204a31a1cbdf75e68",
+      "line": 68,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "00d0734e055ed43b8d91c2a71438044ab297afd0dbe041e5537cc5ebbc81d72b",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/calculos.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "954176689aa3d064aa58f69c",
+      "line": 70,
+      "rcf": "_RCF/calculos.md",
+      "sentenceSha256": "67430341e8a93eb3105cd3c362cf26a8e61ff98dfa28bb9e0927a1d922ee2e51",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "src/integracoes/indices.ts"
       ],
       "commit": "",
@@ -771,6 +799,19 @@
       "line": 20,
       "rcf": "_RCF/experiencia.md",
       "sentenceSha256": "c93fcc6811d533c4b60a64e80b6d71ff8f44dc759790ed109a20c9fad7f22a34",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "1dabd5ad6c979403c07d8da7",
+      "line": 22,
+      "rcf": "_RCF/experiencia.md",
+      "sentenceSha256": "2226b9316376a212dd7b741f16ea0dbff060cbdfb0825fee252e189aba5081b8",
       "state": "pending",
       "syncCommit": ""
     },
