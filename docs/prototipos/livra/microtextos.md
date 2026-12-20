@@ -3,6 +3,8 @@
 
 | Contexto | Texto |
 |---|---|
+| Renda do exemplo | Veja como o IPCA atualiza a referência inicial e qual renda escolhemos para os exemplos. |
+| Revisão | A referência mudou. Você pode atualizar o exemplo sem descartar o que digitou. |
 | Aporte | Valor que você guarda no fim de cada mês. |
 | Reajuste | O extra anual começa no mês 13. Você pode manter a parcela fixa mesmo com inflação. |
 | Poder de compra | Compare a reserva com o preço da mesma viagem na data escolhida. |

@@ -65,3 +65,7 @@ O [estudo local](prototipos/livra/README.md) reúne 112 telas, 42 capturas e tr�
 - O ensaio por teclado percorreu 175 pares de página e destino nos links internos do conteúdo principal. Revelou um conflito entre a ajuda dos campos e o exemplo de assinatura expirada. Após a correção, o exemplo abriu e a ajuda continuou acessível.
 - A medição sobre 19 pares de cores de texto e fundo por tema encontrou razões de contraste mínimas de 5,25 para 1 no claro e 6,89 para 1 no escuro. O símbolo e o nome conservaram #aca098 nos 12 traçados. A amostra não certifica conformidade integral de acessibilidade.
 - Valores em reais usam cotação fictícia. As despesas atuais dependem de comprovantes. Figma parcial, sem teste com usuários ou implementação de produto.
+
+## Revisão de 20/12/2026 · FT-008 e FT-009
+
+Os números anteriores registram os respectivos marcos. A [auditoria vigente](prototipos/livra/auditoria-ui.md) abrange 118 telas e registra as limitações. A partir de 5e0d069 são 98 itens de produto em 11 módulos. I10, I11 e X8 individualizam a referência editorial mensal do IBGE. A leitura pública da série na interface de estudo é a única exceção de atualização automática deste adendo. Os demais serviços e a FT-005 continuam suspensos.

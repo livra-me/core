@@ -178,7 +178,7 @@ TELAS.imposto[3].push(destino('Desconto sobre o ganho','Separe capital e lucro.'
 TELAS.sequencia[3].push(destino('Como conferir a resposta?','Confira as hipóteses e o primeiro déficit.','hipoteses','Eye'));
 pagina('inflacao','Inflação · exemplo histórico','Se os preços subirem como em 2024?','O IPCA passou de 4,62% em 2023 para 4,83% em 2024. A alta acelerou 0,21 ponto percentual. Veja o que isso faria com R$ 6 mil em um ano.',[],['Conferir o preço da viagem','custo'],['Comparar minha renda','poder']);
 pagina('custo','Seu sonho em um ano','Você juntou R$ 6 mil. Dá para viajar?','Hoje, sim. Mas se a viagem subir 5%, faltam R$ 300 no dia do embarque. Planeje a viagem pelo que ela vai custar.',[],['Planejar a viagem','sonho'],['E para viver de renda?','poder']);
-pagina('poder','Poder de compra','O último saque vai pagar as mesmas contas?','Você escolheu R$ 3 mil por mês em dinheiro de hoje. Com inflação de 5% ao ano, daqui a 20 anos a mesma cesta custaria R$ 7.959,89. E os preços continuariam mudando.',[],['Até que idade planejar?','longevidade'],['Comparar caminhos','porque']);
+pagina('poder','Poder de compra','O último saque vai pagar as mesmas contas?','Depois de 20 anos guardando, o custo da sua rotina continua mudando. Veja dez anos de saques com inflação de 5% ao ano.',[],['Até que idade planejar?','longevidade'],['Comparar caminhos','porque']);
 pagina('longevidade','Aposentadoria','E se você viver até os 105?','Se parar aos 60, são 45 anos de renda. A média de vida ajuda a começar a conta. A margem dá espaço para viver muito além dela.',[],['Comparar os prazos','calendario'],['Rever o poder de compra','poder']);
 for(const k of ['custo','poder','fontes','janela','indices','correcao'])TELAS[k][3].push(destino('O que o histórico revela?', 'Compare os preços de 2023 e 2024 e o impacto no seu plano.', 'inflacao','ChartNoAxesCombined'));
 for(const k of ['poder','longevidade','indices'])TELAS[k][3].push(destino('Quando a reserva falha?','A mesma rentabilidade em outra ordem.','sequencia','ChartNoAxesCombined'));
@@ -198,12 +198,14 @@ TELAS.atualizacao[3].push(destino('Consulta concluída','Ver o retorno sem alter
 TELAS.calendario[3].push(destino('E se a estimativa não estiver disponível?','Entenda quando informar a idade manualmente.','semEstimativa'));
 TELAS.offline[3].push(destino('Bônus já verificado','Só vale até o fim do prazo original, com sessão e relógio confiáveis. O plano pago exige nova consulta online.','prazoIncerto'));
 TELAS.franquia[3].push(destino('O que conta?','Cada resposta bem-sucedida conta uma vez. Comparar, reabrir, cancelar ou corrigir um erro não gasta a cota.','ajuda'));
+pagina('referencia','Transparência','De onde vem a renda do exemplo?','O IPCA acompanha os preços no Brasil. Usamos esse índice para que a renda do exemplo continue comprando, em média, a mesma cesta de produtos e serviços.',[],['Comparar os saques','porque'],['Entender a inflação','inflacao']);
+TELAS.site[3].push(destino('Renda de referência','Como o IPCA atualiza os exemplos.','referencia'));
 registrarJornadas();
 /* Índice exclusivo da revisão documental. Não faz parte da navegação do produto. */
 if(document.getElementById('revisao')){
  const secoes={
   "Comece aqui": "inicio porque mapa projeto sonho aposentar menu site guia ajuda glossario",
-  "Poder de compra": Object.keys(jornadas).join(" "),
+  "Poder de compra": "referencia "+Object.keys(jornadas).join(" "),
   "Simule uma decisão": "escolha renda livre inversao conferencia cenario avancado login processando resultado detalhes series comparacao salvos",
   "Defina suas premissas": "ajustes preferencias padroes indices janela fontes atualizacao falhaDados correcao aportes sazonal sequencia liquido hipoteses inflacao custo poder longevidade imposto calendario",
   "Conta e privacidade": "conta perfil privacidade direitos armazenamento limpar limpo desvincular exclusao reautenticar confirmarExclusao excluida falhaLogin",

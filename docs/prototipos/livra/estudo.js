@@ -67,8 +67,9 @@ function capa() {
     </div>
     <aside class="custo-vida" aria-label="Exemplo de poder de compra">
       <span class="chamada">A mesma vida, em dois momentos</span>
-      <div class="equivalencia"><span>Hoje<b>R$ 3.000</b></span><span>Em 20 anos<b>R$ 7.959,89</b></span></div>
-      <p>Custo mensal estimado com inflação de 5% ao ano.</p>
+      <div class="equivalencia"><span>Base · ${dataExemplo()}<b>R$ ${rendaTexto()}</b></span><span>Em 20 anos<b>R$ ${saqueRenda(0)}</b></span></div>
+      <p>Exemplo com inflação de 5% ao ano. ${referencia('referencia','Ver referência')}</p>
+      <p class="situacao-ipca" data-situacao-renda role="status">${resumoIndice()}</p>
     </aside></section>`;
 }
 function comparar(nivel) {
@@ -78,14 +79,14 @@ function comparar(nivel) {
   return `<section class="bloco motivo">
     <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${pergunta}?<br><em>${convite}</em></${nivel}>
       <p class="intro">${sub}</p>
-      <p class="diferenca">Se a vida que você quer custa <strong>R$ 3 mil por mês hoje</strong>, quanto vai custar aos 80? O Livra.me estima quanto guardar antes de parar de trabalhar e quanto sacar depois para que a última retirada pague as mesmas contas que a primeira.</p>
+      <p class="diferenca">Se a vida que você quer custa <strong>R$ ${rendaTexto()} por mês hoje</strong>, quanto vai custar aos 80? O Livra.me estima quanto guardar antes de parar de trabalhar e quanto sacar depois para que a última retirada pague as mesmas contas que a primeira.</p>
       ${atalho('roteiroReal','Ver como planejar essa liberdade','Acompanhe os depósitos dos 40 aos 60 e os saques até os 105 anos.')}
     </div>
     <div class="prova vitrine">
       <span class="chamada">Seu poder de compra em reais de hoje</span>
-      <div class="idades" role="group" aria-label="Escolher idade no exemplo">${idadesRenda.map(([rotulo,quando],i)=>botao('idadeDemo',rotulo,'','',quando).replace('<button ',`<button data-idade="${i}" aria-pressed="${i===idadeDemo}" `)).join('')}</div>
+      <div class="idades" role="group" aria-label="Escolher idade no exemplo">${idadesDoExemplo().map(([rotulo,quando],i)=>botao('idadeDemo',rotulo,'','',quando).replace('<button ',`<button data-idade="${i}" aria-pressed="${i===idadeDemo}" `)).join('')}</div>
       <div class="painel-idade" aria-live="polite" aria-atomic="true">${compararIdade()}</div>
-      <p class="nota">Exemplo a partir dos 40 anos, com inflação de 5% ao ano e primeiro saque um mês após os 60. A projeção depende do saldo e dos preços futuros.</p>
+      <p class="nota">Exemplo em ${dataExemplo()}, a partir dos 40 anos, com inflação de 5% ao ano e primeiro saque um mês após os 60. A projeção depende do saldo e dos preços futuros.</p>
     </div>
     </section>
     <section class="bloco trilhas">
@@ -95,10 +96,10 @@ function comparar(nivel) {
     <div class="lista">${atalhosReais.map(entrada=>item(entrada)).join('')}</div></section>
     <section class="bloco argumento">
     <div><span class="chamada">Outra decisão · exemplo sem inflação</span><h2>E se o plano ainda não couber no bolso?</h2>
-    <p class="intro">Você guarda R$ 1 mil por mês e quer parar em 20 anos. Para receber R$ 3 mil mensais por dez anos, ainda faltariam R$ 120 mil.</p>
+    <p class="intro">Você guarda R$ ${cheio(depositoInicial())} por mês e quer parar em 20 anos. Para receber R$ ${rendaTexto()} mensais por dez anos, ainda faltariam R$ ${cheio(alvoInicial()-totalInicial())}.</p>
     <div class="reservas" aria-label="Comparação sem rendimento">
-    <div><span>Você juntaria</span><b>R$ 240 mil</b></div>
-    <div><span>Para viver de renda</span><b>R$ 360 mil</b></div></div>
+    <div><span>Você juntaria</span><b>R$ ${cheio(totalInicial())}</b></div>
+    <div><span>Para viver de renda</span><b>R$ ${cheio(alvoInicial())}</b></div></div>
     <p class="diferenca">Você prefere preservar a data de saída ou a renda que imaginou?</p>${atalho('poder','Compare o primeiro e o último saque','Veja o que sua renda compra depois da aposentadoria.')}</div>
     <div><div class="prova">
     <b>O que você mudaria?</b>
@@ -196,7 +197,7 @@ function bloco(k, nivel='h1') {
     etiqueta=k==='resultado'?'Sua resposta · 3 de 3':'Como chegamos lá';
     titulo=k==='resultado'?resposta:pergunta;
     sub=k==='resultado'?resumo:resposta;
-    lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo · valores brutos em dezembro de 2025. Taxa manual. '+premissas()+'</p>';
+    lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo · valores brutos em '+referenciaExemplo(plano)+'. Taxa manual. '+premissas()+'</p>';
     if(alterado()||Object.keys(dadosDemo).some(id=>!['serie','medida','nota','curtida','enderecoPost'].includes(id)))lado+='<p class="aviso"><strong>Há edições no rascunho</strong>Esta resposta usa os valores originais. '+referencia('cenario','Rever meus dados')+'</p>';
     if(k==='resultado'){
       itens=[['CircleCheck','Conferir os números',pergunta,'detalhes']];
@@ -238,7 +239,7 @@ function bloco(k, nivel='h1') {
     fim=botao('escolha','Ver todas as perguntas','alternativa');
   }
   if(k==='series'){
-    sub=pergunta+' '+premissas()+' Valores brutos, com início ilustrativo em dezembro de 2025. Fluxos negativos indicam retiradas.';
+    sub=pergunta+' '+premissas()+' Valores brutos, com início ilustrativo em '+referenciaExemplo(plano)+'. Fluxos negativos indicam retiradas.';
     acao=plano==='meta'?['Comparar taxas','comparacao']:['Rever premissas','avancado'];
   }
   if(k==='resultado'){
@@ -247,7 +248,7 @@ function bloco(k, nivel='h1') {
     itens.splice(1,0,destino('Evolução no tempo','Saldo, movimentos, juros e inflação.','series','ChartNoAxesCombined'));
     itens.push(renda?atalhosReais[0]:['saldo','meta'].includes(plano)?atalhosReais[2]:atalhosReais[1]);
     lado+=referencia('franquia','Como a cota é contada')+' · '+referencia('doacao','Apoiar o projeto');
-    if(renda)lado+='<p class="nota">Prazo fixo, sem margem de longevidade. A reserva termina no último saque. '+referencia('longevidade','E se eu viver mais?')+'</p>';
+    if(renda)lado+='<p class="nota">Prazo fixo, sem margem de longevidade. O saldo final pode não cobrir outro saque. '+referencia('longevidade','E se eu viver mais?')+'</p>';
     fim=botao('salvar',marcados.has(plano)?'Remover dos guardados':'Guardar nesta visita','alternativa','','Alternar o exemplo na lista desta página.')+
       botao('avaliar','Avaliar o Livra.me','alternativa')+botao('compartilhar','Compartilhar o projeto','alternativa');
   }
@@ -306,7 +307,10 @@ function mostrar() {
   paginaMensal=history.state?.paginaMensal??(k==='saquesReais'?20:0);
   tela = !k?'inicio':Object.hasOwn(TELAS,k)?k:'naoEncontrada';
   quadro.className = tela==='prova'?'prova-social':tela;
-  quadro.innerHTML = topo()+'<main>'+(tela==='inicio'?capa()+bloco('porque','h2')+bloco('mapa','h2'):bloco(tela))+'</main>'+rodape();
+  const rendaVisivel=telasDeRenda.has(tela)||
+    (deRenda(plano)&&['cenario','resultado','detalhes','series','avancado'].includes(tela));
+  const nota=rendaVisivel?'<footer class="referencia-renda">'+referencia('referencia',rotuloRenda())+'<span data-situacao-renda role="status">'+situacaoRenda+'</span></footer>':'';
+  quadro.innerHTML = topo()+'<main>'+(tela==='inicio'?capa()+bloco('porque','h2')+bloco('mapa','h2'):bloco(tela))+nota+'</main>'+rodape();
   quadro.querySelector('.consulta').setAttribute('aria-pressed',String(modoAjuda));
   document.title = quadro.querySelector('h1').innerText.replace(/\n/g,' ')+' · Livra.me · Protótipo';
   atualizarSeletor();
@@ -435,6 +439,11 @@ quadro.addEventListener('click',e=>{
     if(erro)campo.focus();
     return;
   }
+  if(destino==='adotarRenda'&&pendenteRenda){
+    situacaoRenda='Referência adotada · '+competencia(pendenteRenda.mes)+'. Os campos editados foram mantidos.';
+    aplicarRenda(pendenteRenda);return;
+  }
+  if(destino==='reverRenda'){atualizarRenda(true);return;}
   if(acaoLocal(n,destino))return;
   if(destino==='voltar')voltar();
   else if(destino==='tema')alternarTema();
@@ -596,9 +605,16 @@ async function preferencias(revisar=false){
     informar('Preferências indisponíveis. As próximas trocas valerão apenas nesta página.');
   }
 }
+const telasDeRenda=new Set(['porque','poder','longevidade','inflacao','inversao','conferencia','salvos',...Object.keys(textosRenda())]);
+montarExemplos();
 origemLivre=Object.hasOwn(planos,history.state?.origemLivre)?history.state.origemLivre:'';
 idadeDemo=history.state?.idadeDemo??idadeInicial;
 if(Object.hasOwn(planos,history.state?.plano))plano=history.state.plano;
 if(Object.hasOwn(opcoes,history.state?.opcao))opcao=history.state.opcao;
 aguardandoEntrada=!!history.state?.aguardandoEntrada;
 mostrar();
+
+atualizarRenda();
+window.addEventListener('pageshow',()=>atualizarRenda());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizarRenda();});
+setInterval(()=>{if(!document.hidden)atualizarRenda();},60000);

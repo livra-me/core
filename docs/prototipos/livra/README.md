@@ -1,9 +1,11 @@
 <!-- Livra.me | FT-009 | RCF U1–U5 e X1–X7 -->
 # Livra.me · E se toda segunda-feira fosse sua?
 
-[Abrir o protótipo navegável](index.html) · [Catálogo pesquisável de 112 telas](catalogo.html) · [Comparar decisões](index.html#porque) · [Arquivo de design no Figma](https://www.figma.com/design/oVUAqUz5EAGduiVJSAVN1k?node-id=6-98)
+[Abrir o protótipo navegável](index.html) · [Catálogo pesquisável de 118 telas](catalogo.html) · [Comparar decisões](index.html#porque) · [Arquivo de design no Figma](https://www.figma.com/design/oVUAqUz5EAGduiVJSAVN1k?node-id=6-98)
 
-**Tomar café sem pressa. Viajar sem contar os dias de férias.** A abertura convida a imaginar a liberdade de viver de renda. O exemplo mostra o custo de preservar esse estilo de vida. Sob a hipótese de inflação uniforme de 5% ao ano, uma despesa mensal de R$ 3.000 hoje equivaleria a R$ 7.959,89 em 20 anos. A correção é composta, sem previsão de retorno. O [comparador](index.html#porque) continua a história até o último saque.
+[Auditoria por tela, mudanças e limites](auditoria-ui.md) · [Referência mensal do IPCA](index.html#referencia) · [Extrato de 780 meses](index.html#saquesReais)
+
+**Tomar café sem pressa. Viajar sem contar os dias de férias.** A abertura convida a imaginar a liberdade de viver de renda. O exemplo de partida usa dezembro de 2026. A renda da interface acompanha I10, I11 e X8. As ilustrações a seguir registram o ponto de partida. Sob a hipótese de inflação uniforme de 5% ao ano, uma despesa mensal de R$ 3.000 hoje equivaleria a R$ 7.959,89 em 20 anos. A correção é composta, sem previsão de retorno. O [comparador](index.html#porque) continua a história até o último saque.
 
 O [adendo 22](../../../.ia.rules/state/requests/FT-008/adendo-22.md) revisa o hero e restaura o tom areia original do logotipo, #ACA098, nos dois temas. Ver a abertura em [celular](mockups/abertura.webp), [celular compacto](mockups/hero-compacto.webp), [tema escuro](mockups/hero-escuro.webp), [tablet](mockups/hero-tablet.webp), [paisagem](mockups/hero-paisagem.webp) e [desktop](mockups/desktop.webp).
 
@@ -33,9 +35,9 @@ O [adendo 23](../../../.ia.rules/state/requests/FT-008/adendo-23.md) leva o sonh
 - **Viagem.** [Preço projetado](index.html#viagemReal) → [preço na data](index.html#cotacaoMeta) → [revisão do plano](index.html#reverMeta). A [oferta incomparável](index.html#semPrecoMeta) demonstra por que não se pode confirmar a cobertura sem conferir os itens.
 - **Reserva.** [Meses de cobertura](index.html#reservaReal) mostra quanto falta para preservar seis meses de despesas.
 
-Em [jornadas.js](jornadas.js), os valores são exemplos editoriais fixos e a seleção apenas alterna a apresentação. A demonstração da aposentadoria começa sem saldo, com inflação e retorno líquido uniforme de 5% ao ano, movimentos ao fim de cada mês e horizonte ilustrativo de 105 anos. A rentabilidade real é zero. São 240 depósitos equivalentes a R$ 6.750 de hoje e 540 saques equivalentes a R$ 3.000 de hoje. R$ 6.750 × 240 = R$ 3.000 × 540 = R$ 1.620.000 de hoje. Se o depósito nominal ficar fixo, sobram R$ 368,24 de hoje depois de 344 saques. O gráfico compara duas políticas de aporte e o comparador de idades compara duas políticas de retirada.
+Em [jornadas.js](jornadas.js), os exemplos de renda derivam da referência editorial de [referencia.js](referencia.js). Os dados pessoais de edição não alimentam as tabelas demonstrativas. A demonstração da aposentadoria começa sem saldo, com inflação e retorno líquido uniforme de 5% ao ano, movimentos ao fim de cada mês e horizonte ilustrativo de 105 anos. A rentabilidade real é zero. São 240 depósitos equivalentes a R$ 6.750 de hoje e 540 saques equivalentes a R$ 3.000 de hoje. R$ 6.750 × 240 = R$ 3.000 × 540 = R$ 1.620.000 de hoje. Se o depósito nominal ficar fixo, sobram R$ 368,24 de hoje depois de 344 saques. O gráfico compara duas políticas de aporte e o comparador de idades compara duas políticas de retirada.
 
-A conferência decimal externa ao estudo usou 55 dígitos, fator mensal 1,05^(1/12) e saldo atualizado antes de cada movimento. O saldo aos 60 equivale a R$ 4.298.342,28 nominais, aos 80 a R$ 6.335.989,84 nominais e no último vencimento a zero. A tabela visual mostra meses selecionados. A verificação dos 540 saques arredondados recuperou a meta de R$ 3 mil de hoje em todos eles. A projeção é condicional e a vida pode ultrapassar o horizonte.
+A conferência decimal externa ao estudo usou 55 dígitos, fator mensal 1,05^(1/12) e saldo atualizado antes de cada movimento. O saldo aos 60 equivale a R$ 4.298.342,28 nominais, aos 80 a R$ 6.335.989,84 nominais e no último vencimento a zero. A tabela resumida mostra meses selecionados. O extrato permite consultar os 780 meses em blocos de doze. A verificação dos 540 saques arredondados recuperou a meta de R$ 3 mil de hoje em todos eles. A projeção é condicional e a vida pode ultrapassar o horizonte.
 
 ### Outros exemplos independentes
 
@@ -51,7 +53,7 @@ Abra o arquivo local em navegador moderno. Para reproduzir o cookie de sessão, 
 python -m http.server 8765 --bind 127.0.0.1 --directory docs/prototipos/livra
 ```
 
-A demonstração funciona sem instalação de pacotes do produto. As telas de conta, preços, comprovação, câmbio, cálculo e espera são roteiros fictícios. Não há motor, comunicação financeira, login real ou publicação social. Só os links explícitos do autor e do upstream saem do estudo.
+A demonstração funciona sem instalação de pacotes do produto. A partir de fevereiro de 2027, a única consulta externa automática autorizada no estudo é a do IPCA mensal do IBGE, conforme [política de referência](referencia.js). As telas de conta, preços, comprovação, câmbio, cálculo e espera são roteiros fictícios. Não há motor, comunicação financeira, login real ou publicação social. Só o autor e o upstream têm links de navegação externa.
 
 | Caminho | O que observar |
 |---|---|
@@ -63,7 +65,7 @@ A demonstração funciona sem instalação de pacotes do produto. As telas de co
 | [Custos](index.html#custos) ↔ histórico e [Sobre](index.html#sobre) → créditos | Estimativas históricas, autoria, origem e licença. |
 | [Configurações](index.html#ajustes) → preferências → revisar escolhas | Tema, consentimento e revogação. O botão de interrogação ativa a dica do próximo controle por toque. Escape a dispensa. |
 | [Conta](index.html#conta) → exclusão ou [sem rede](index.html#offline) | Distinção entre sair, excluir, apagar dados, perder a rede e verificar um direito. |
-| Menu → [carregamento](index.html#boot) | Abertura, estrutura e conteúdo. Animação indeterminada e avanço manual. Não mede velocidade nem carrega integrações. |
+| Menu → Ajuda → Estados do protótipo → [carregamento](index.html#boot) | Abertura, estrutura e conteúdo. Animação indeterminada e avanço manual. Não mede velocidade nem carrega integrações. |
 
 ### O que conferir nas novas telas
 
@@ -76,11 +78,11 @@ A demonstração funciona sem instalação de pacotes do produto. As telas de co
 | [Modo livre](index.html#inversao) → [conferência](index.html#conferencia) | Mude a fase e indique a incógnita ou apague um campo. O exemplo de resposta não deriva das edições. |
 | [Guia](index.html#guia) → [estados](index.html#estados) · [acesso](index.html#acesso) · [assinatura](index.html#assinatura) | Rotas para revisão de espera, ausência de rede, prova social, recuperação e direitos. Não emitem nem concedem acesso. |
 
-O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiros](roteiros.js) fixa as amostras. [Recursos](recursos.js) agrupa os controles e exemplos. O [tema](tema.js) inicial é claro, inclusive em sistema escuro. O areia #aca098 do logotipo orienta os dois temas. Linho e marfim dão fundo à leitura no tema claro. Castanha e antracito dão fundo à leitura no escuro. O símbolo e o nome preservam o areia original. Azul #2b92db e rosa #d36484 permanecem como acentos.
+O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiros](roteiros.js) reúne metas independentes e [referencia.js](referencia.js) atualiza os exemplos de renda. [Recursos](recursos.js) agrupa os controles e exemplos. O [tema](tema.js) inicial é claro, inclusive em sistema escuro. O areia #aca098 do logotipo orienta os dois temas. Linho e marfim dão fundo à leitura no tema claro. Castanha e antracito dão fundo à leitura no escuro. O símbolo e o nome preservam o areia original. Azul #2b92db e rosa #d36484 permanecem como acentos.
 
 ## Design e reaproveitamento
 
-O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de ferramenta](../../../.ia.rules/state/requests/FT-008/adendo-03.md) permitem avaliar o desenho no próprio navegador. Esta é a referência interativa vigente, com 112 telas e dois temas. O [inventário do Figma](figma.json) guarda 34 quadros móveis claros e 16 escuros, anteriores à revisão de posicionamento. Há 66 variáveis e 43 componentes, incluindo ícones. A interação Calcular da abertura foi conectada e conferida na API. O limite de chamadas do plano Starter interrompeu a conexão integral, a fotografia da capa não persistiu no primeiro quadro e as variantes maiores ficaram no estudo local. Os SVGs da nova apresentação em [celular](vetores/diferencial-celular.svg), [tablet](vetores/diferencial-tablet.svg) e [desktop](vetores/diferencial-desktop.svg) preservam texto e formas. São pranchas estáticas, sem validação de reimportação no Figma.
+O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de ferramenta](../../../.ia.rules/state/requests/FT-008/adendo-03.md) permitem avaliar o desenho no próprio navegador. Esta é a referência interativa vigente, com 118 telas e dois temas. O [inventário do Figma](figma.json) guarda 34 quadros móveis claros e 16 escuros, anteriores à revisão de posicionamento. Há 66 variáveis e 43 componentes, incluindo ícones. A interação Calcular da abertura foi conectada e conferida na API. O limite de chamadas do plano Starter interrompeu a conexão integral, a fotografia da capa não persistiu no primeiro quadro e as variantes maiores ficaram no estudo local. Os SVGs da apresentação anterior em [celular](vetores/diferencial-celular.svg), [tablet](vetores/diferencial-tablet.svg) e [desktop](vetores/diferencial-desktop.svg) preservam texto e formas. São pranchas estáticas, sem validação de reimportação no Figma.
 
 [Tokens](tokens.json) concentram a paleta original, neutros, derivados, raios e espaçamentos. [Cores](cores.css) é a projeção para uso local sem requisição de JSON. Atualizar projeção e variáveis do Figma a partir dos tokens, regenerar capturas e vetores e rever contraste. [Composição](estudo.css), [roteiro](conteudo.js), [estados e componentes](estudo.js) e [microtextos](microtextos.md) são artefatos de design. Nenhum participa do build. Em futura implementação, reaproveitar critérios, conteúdo revisto e tokens, preservando as fronteiras de A7 e A11.
 
@@ -93,7 +95,7 @@ O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de
 
 ### Inventário de sessão do estudo
 
-O responsável técnico pelo estudo é o projeto Livra.me. Tudo fica na origem local da demonstração. A abertura lê somente a chave de aparência. Não grava automaticamente. A biblioteca só é solicitada em Preferências. Nenhum dado é enviado ao produto. O protocolo HTTP pode retransmitir o cookie ao próprio servidor estático no caminho autorizado. Não hospedar junto com o produto.
+O responsável técnico pelo estudo é o projeto Livra.me. A memória de trabalho fica na página. A consulta do IPCA envia ao IBGE apenas a consulta pública, sem conta ou valores de cenário. A abertura lê somente a chave de aparência. Não grava automaticamente. A biblioteca é solicitada em Preferências ou ao conferir uma decisão de sessão durante a troca explícita de tema. Nenhum dado é enviado ao produto. O protocolo HTTP pode retransmitir o cookie ao próprio servidor estático no caminho autorizado. Não hospedar junto com o produto.
 
 | Chave | Finalidade e decisão | Duração e descarte |
 |---|---|---|

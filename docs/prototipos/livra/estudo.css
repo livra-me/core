@@ -434,3 +434,14 @@ fieldset .controle svg{color:var(--acao)}
  .bloco table.mensal th{font-size:.8rem}
  .relatorio .referencia{overflow-wrap:anywhere}
 }
+
+.referencia-renda{max-width:72rem;margin:auto;padding:0 var(--pad) 2rem;font-size:.91rem;color:var(--suave)}
+.referencia-renda span{display:block}
+.custo-vida .referencia{min-height:1.65rem}
+#origemRenda>.linha,#origemRenda>button{margin-bottom:1rem}
+#origemRenda{overflow-wrap:anywhere}
+.equivalencia{flex-wrap:wrap}
+.equivalencia b{white-space:normal;overflow-wrap:normal}
+.situacao-ipca{line-height:1.35}
+.custo-vida .situacao-ipca{font-size:.8rem;margin-top:.15rem}
+.custo-vida .situacao-ipca:empty{display:none}
