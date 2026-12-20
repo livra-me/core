@@ -72,7 +72,7 @@ Evidências em [D3.1–7](../_RCF/acesso.md), [P1–P9](../_RCF/planos.md), [V1�
 
 ### 4.2. Pago e registro estático
 
-**Conservar** USD 12 por ano e USD 3 por mês, preços independentes em reais, sem anúncios, sem cota nem compartilhamento na vigência comprovada. O aplicativo só consulta direitos. Crédito, renovação, estorno, recibo de pagamento e cobrança permanecem externos.
+**Preço revisto pelo [adendo 02](../.ia.rules/state/requests/FT-006/adendo-02.md)** de USD 12 por ano e USD 2 por mês, preços independentes em reais, sem anúncios, sem cota nem compartilhamento na vigência comprovada. O aplicativo só consulta direitos. Crédito, renovação, estorno, recibo de pagamento e cobrança permanecem externos.
 
 | Ponto de bloqueio | Risco e recomendação | Evidência de saída |
 |---|---|---|
@@ -98,7 +98,7 @@ Recomendo manter os tetos de segurança e definir meta operacional menor para a 
 - [I1–I6](../_RCF/dados.md) e P5–P8. Manter três políticas distintas. Séries públicas duram até 30 dias conforme competência. PTAX comercial vence até a próxima meia-noite de São Paulo, vinculada à competência anterior. Assinatura exige nova consulta por uso. Não unificar os três caches. Documentar por fonte unidade, frequência, calendário, chave, transformação, validade, licença, CORS e fallback.
 - **Reprodução histórica.** I2 descarta dados reutilizáveis vencidos, N1 pede instantâneo e A3 guarda simulações. Recomendo preservar sob autorização os parâmetros efetivos, versão, intervalos, origem e referência de integridade necessários à reprodução, respeitando a licença. Se faltar insumo, abrir como histórico e impedir recálculo silencioso. Não promover um instantâneo antigo a cotação atual.
 - **Comparabilidade.** Em I5–I6 fixar interseção de meses completos e a versão das séries. Uma janela de 60 retornos a partir de preços requer 61 preços consecutivos. Definir mês ainda não publicado, lacuna, revisão retroativa, dia de aniversário de poupança sem correspondência e divergência IPCA versus IBGE. Não homologar CDI 4391, B3 ou fonte de ações sem as evidências previstas. Definir comparação v2 por escolha explícita ou padrão identificado, sem importar por acidente o padrão legado de A4.
-- **PTAX.** A [API do BCB](https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios) resolve a consulta. Continua pendente a fonte operacional do calendário e de suspensões. Declarar política para correção de boletim e competência repetida em fins de semana. Reproduzi o exemplo de empate da matriz, 3 × 5,0150 = 15,0450, publicado como R$ 15,04. Manter BRL em destaque e a base USD secundária, sem cifra isolada na falha.
+- **PTAX.** A [API do BCB](https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios) resolve a consulta. Continua pendente a fonte operacional do calendário e de suspensões. Declarar política para correção de boletim e competência repetida em fins de semana. Com o preço revisto, o empate da matriz é 2 × 5,0125 = 10,0250, publicado como R$ 10,02. Manter BRL em destaque e a base USD secundária, sem cifra isolada na falha.
 
 ### 5.2. Interface e segurança
 

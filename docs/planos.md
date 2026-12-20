@@ -20,12 +20,18 @@ A apresentação brasileira privilegia o total em reais. A ausência de câmbio 
 
 A [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) e o [guia da ANPD sobre transparência e proteção de dados](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-transparencia-e-protecao-de-dados.pdf) orientam a distinção entre pseudônimo e anonimização. Não assumir que embaralhar o UID autoriza publicar data, plano e plataforma. Git, cópias e índices públicos dificultam eliminação. A custódia privada e a prova de vínculo não são fornecidas automaticamente pelo Firebase de autenticação. Antes da produção cabe provar que a solução de consulta não permite vinculação ou identificação indevida e que o controlador atende a direitos, retenção e incidentes.
 
+## Encaminhamento para contratação
+
+Os [adendos de preço](../.ia.rules/state/requests/FT-006/adendo-02.md) e [destino](../.ia.rules/state/requests/FT-006/adendo-03.md) atualizam P2 e P9. No estudo, editar somente `comercial.portal` em [comercial.js](prototipos/livra/comercial.js). Usar a URL HTTPS completa, opcionalmente com caminho fixo. Deixar vazia para retirar o link. A mesma configuração fixa USD 2 por mês, USD 12 por ano e a taxa fictícia de demonstração. O período é escolhido no portal.
+
+O link **Ir para contratação** abre outra aba sem referenciador nem parâmetros. O cliente não transmite dados do cenário e não ativa a assinatura no retorno. A consulta de vigência é independente. A implantação do portal depende de outro repositório e da verificação de domínio e certificado em A12. O endereço singular sugerido distingue o portal do plural reservado e do acervo documental de assinantes. Não há contratação operacional nesta entrega.
+
 ## Exemplos sintéticos de aceite
 
 | Situação futura | Resposta esperada |
 |---|---|
-| 1 USD = R$ 5,1234 em data fictícia | R$ 61,48 por ano com base USD 12 e R$ 15,37 por mês com base USD 3. Mesma PTAX de venda e competência em ambas. |
-| Taxa 5,0150, mensal | Produto decimal 15,045 arredondado a R$ 15,04. Nunca arredondar antes da multiplicação. |
+| 1 USD = R$ 5,1234 em data fictícia | R$ 61,48 por ano com base USD 12 e R$ 10,25 por mês com base USD 2. Mesma PTAX de venda e competência em ambas. |
+| Taxa 5,0125, mensal | Produto decimal 10,025 arredondado a R$ 10,02 pelo empate para o par. Nunca arredondar antes da multiplicação. |
 | Segunda com sexta útil ou terça após segunda feriado | Sexta se for a competência anterior confirmada pelo calendário. |
 | Fechamento ausente, duplicado, de outra data ou resposta vazia | Nova tentativa limitada. Sem preço atual em reais nem cifra USD avulsa. Não afetar benefício. |
 | Mudança de data em São Paulo com tela aberta | Invalidar e recalcular a competência antes da apresentação. |
