@@ -1,0 +1,9 @@
+Gostei da proposta. Atualize o RCF do Livra.me para utilizar a gestão centralizada de assinaturas e benefícios multiproduto com Cloudflare Workers e D1, eliminando a dependência do repositório de assinantes. Por enquanto, apenas o RCF.
+
+Cartão de crédito seria o melhor já que deduz um percentual do valor pelo que entendi, e isso é mais adequado do que um valor fixo arbitrário, por exemplo: deduzir R$ 2,00 de USD 2,00 é pior do que deduzir 10% de USD 2,00. Portanto para PIX, seria interassante limitar as condições em que ele é aceito, por exemplo o plano anual,, assim a taxa derecebimento se torna promissora.
+
+Contudo, como a gestão de pagamentos multi produtos não é função deste repositório normatize apenas os conhecimento que este repostório precisa saber.
+
+Crie um RCF, não arbitrário, mas suficientemente indicativo, orientativo, normativo, logico, coeso, coerente, fluido e consolidado, para o novo produto, que é o gestor de assinatura. Dando liberada para a descoberta de soluções melhores. O repositório DEVE ter uma UI totalmente client-side, utilizando os mecanismos já amadurecidos aqui, gestao com backend da cloudflare gratuito, ser escrito em TSX+SCSS+Typescript+HTML, utilizando tanto quanto possível frimerowkr, vite, preact, componentes, iconização, e outrose biliotecas já prontas, que diminuam a necessidade de codificação e implementação própria.
+Biliotecas prontas de integração, que sejam mantidas, segurtas e opensource DEVEM ser priorizadas à implementação própria.
+Crie o RCF com as regras de negócio, algo multi produto, multiplas formas de identificar reciprociudade, multiplas de forma de pagamento, banco de dados e armazemaneto consumível via API, entre outras lacunas ainda existente, mantendo coerência, cosão, adereÊncia e gratuidade.

@@ -1,0 +1,10 @@
+FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=.ia.rules/state/requests/FT-011/request.md e adendo-01.md
+objetivo=Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.
+plano=.ia.rules/state/contexts/FT-011/mestre.md
+dependencias=FT-006, FT-008 e FT-010. Nova decisão de acesso externo prevalece sobre a distribuição estática. FT-005 não implementa o novo contrato nesta etapa.
+aceite=API coerente, preservação de D3 e planos, retirada da dependência, documento portátil, referências e validação normativa.
+1/2 Contrato do consumidor [em andamento]
+  1/1 Conciliar escopo, acesso, vigência e transição [em andamento]
+2/2 Documento transferível [pendente]
+  1/1 Conferir gestor, isolamento, custo, portabilidade e paridade do contrato [pendente]

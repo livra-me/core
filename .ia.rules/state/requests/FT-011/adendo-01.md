@@ -1,0 +1,1 @@
+o RCF do novo produto deve ser disponibilizado para download.

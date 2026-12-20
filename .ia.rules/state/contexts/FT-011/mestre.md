@@ -1,0 +1,6 @@
+# FT-011 · 20/12/2026 · RCFs
+
+DEV, chat desta raiz. SHA-256 de request.md 21be7075412812c04b20e8dbc619a622b22f70c81d8c28ea4b2016ec661849bc e adendo-01.md a5ae44d03b9fd47c442b5bc590d70996b292ebfce23f80070c8cb0b319350845. Registro oficial repetido sob permissão após EPERM no vínculo atômico. Base dev 482e21f, RCF global 38e4f0e, FT-008 83f0a23 e FT-006 76a6ba9. RCF_OK inicial, 11 módulos e 112 pendências. Arquivos de código e testes em trabalho alheio ficam fora. DEC-20261219-001 preservada.
+
+1. Consumidor. Pedido supera a distribuição estática D10. Manter login, benefício por prova, independência do cálculo, tempo e privacidade. Conciliar RCF.md, A12, organização, D3, P, V1–8 e leitores X/M. Reutilizar registro.md no lugar de outro protocolo paralelo. Bloquear ativação sem nova homologação. Nenhuma alteração do repositório externo ou do software.
+2. Gestor. Entregar docs/gestor/RCF.md independente para download. Manter regras internas de tarifas, banco, SDK, segurança, UI e extensibilidade fora da norma consumidora. Cruzar exemplos, contrato, falhas, custos e homologação de provedores. Rodar agent:rcf, links, fronteiras, rastreabilidade, revisão de diff e portabilidade. Aceite humano separado. Sem push, deploy ou criação de repositório.
