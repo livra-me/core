@@ -96,3 +96,5 @@ Adendo 29. Norma 17d670b, 101 itens de produto rastreados em 11 módulos. Estudo
 Adendo 30 do DEV, ../../requests/FT-008/adendo-30.md, SHA-256 55591dbc154d14358bcb333f3112864e6235a0f03ad4a0335321b18af7bfa018. Continuação de FT-009 a partir de 00e09f1, sem conflito com DEC-20261219-001. C9 e X9 mantidos. Somente a apresentação do estudo. FT-005 suspensa.
 1. Comparar com as 16 páginas A4 do adendo 29. Testar leitura vertical em duas colunas, transferências e indicadores separados sem ocultar centavos.
 2. Validar cada fluxo, total, ponto, transição e transporte nos arquivos baixados. Conferir margens, tipografia e renderização e atualizar a amostra e o registro técnico.
+
+Adendo 30. Entrega 7d75b44. A amostra de aposentadoria com 780 meses passou de 16 para 8 páginas. A conferência das duas colunas e da transferência de saldos, com validação decimal, cobriu 12 arquivos, 51 páginas, 4031 meses e 4043 pontos. Sem alterações de cálculo ou da amostra curta. Respeitar retorno automático à tabela larga nos números extensos. Ver docs/prototipos/livra/auditoria-ui.md. Aguardar aceite visual e impressão física. FT-005 suspensa.
