@@ -98,3 +98,7 @@ Adendo 30 do DEV, ../../requests/FT-008/adendo-30.md, SHA-256 55591dbc154d14358b
 2. Validar cada fluxo, total, ponto, transição e transporte nos arquivos baixados. Conferir margens, tipografia e renderização e atualizar a amostra e o registro técnico.
 
 Adendo 30. Entrega 7d75b44. A amostra de aposentadoria com 780 meses passou de 16 para 8 páginas. A conferência das duas colunas e da transferência de saldos, com validação decimal, cobriu 12 arquivos, 51 páginas, 4031 meses e 4043 pontos. Sem alterações de cálculo ou da amostra curta. Respeitar retorno automático à tabela larga nos números extensos. Ver docs/prototipos/livra/auditoria-ui.md. Aguardar aceite visual e impressão física. FT-005 suspensa.
+
+Adendo 31 do DEV, ../../requests/FT-008/adendo-31.md, SHA-256 dd00bbc6804ec3c462c6bb1e3890c6007a6da30341ab79fbd99b7e05606e7a9e. Continuação de FT-009 em 9103ddd. Sem conflito com DEC-20261219-001. Avaliação interativa em estudo isolado sob C8–9 e X9, sem alterar parâmetros do cálculo ou retomar FT-005.
+1. Disponibilizar escolha de extrato no painel A4, preservando o detalhamento mensal padrão. Testar síntese por ano civil, inclusive primeiro e último incompletos e ano com as duas fases. Manter gráfico e totais da série mensal.
+2. Conferir os arquivos baixados contra meses, saldos, movimentos, transportes e gráfico. Inspecionar paginação e legibilidade e documentar a recomendação.

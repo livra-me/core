@@ -1,0 +1,1 @@
+Avalie a possibilidade de oferecer também um extrato anual consolidado, permitindo ao usuário escolher entre o relatório mensal detalhado e o anual sintético, preservando a integridade contábil e o gráfico evolutivo.
