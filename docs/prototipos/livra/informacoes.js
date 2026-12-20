@@ -76,10 +76,10 @@ function tabelaPlanos(){
     <table role="table" class="matriz" aria-describedby="referenciaPTAX"><caption class="leitor">Preços e benefícios por plano</caption>
       <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">O que está incluído</th>${colunas}</tr></thead><tbody role="rowgroup">${linhas}</tbody>
     </table>
-    <p class="fonte" id="referenciaPTAX">Preços ilustrativos. PTAX de venda fictícia de R$ 5,1234 por USD, sem data de referência real. O preço em reais varia com o fechamento do Banco Central do último dia útil anterior. ${referencia('cotacao','Entenda o câmbio')}</p>
+    <p class="fonte" id="referenciaPTAX">Preços ilustrativos. PTAX de venda fictícia de R$ 5,1234 por USD, fechamento simulado de 02/06/2026. O preço em reais varia com o fechamento do Banco Central do último dia útil anterior. ${referencia('cotacao','Entenda o câmbio')}</p>
     <div class="condicoes">
-      <section><h2>No gratuito</h2><p>Os dois limites valem ao mesmo tempo. Você pode aguardar a renovação ou liberar dez dias de uso ilimitado com uma postagem pública verificada online.</p>${referencia('prova','Como funciona a comprovação')}</section>
-      <section><h2>Na assinatura</h2><p>O uso ilimitado vale durante a vigência confirmada online a cada cálculo. Os dois planos pagos têm os mesmos benefícios.</p>${referencia('assinatura','Como consultar a assinatura')}</section>
+      <section><h2>No gratuito</h2><p>Os limites da última hora e das últimas 24 horas valem ao mesmo tempo. Você pode aguardar a renovação ou liberar dez dias de uso ilimitado com uma postagem pública verificada online.</p>${referencia('prova','Como funciona a comprovação')}</section>
+      <section><h2>Na assinatura</h2><p>O uso ilimitado vale durante a vigência confirmada online a cada cálculo. Login não comprova pagamento. A contratação e a gestão serão externas.</p>${referencia('assinatura','Como consultar a assinatura')}</section>
     </div>
     <footer>${referencia('porque','Por que usar o Livra.me?')}${referencia('custos','Transparência e custos de manutenção')}</footer>
   </section>`;

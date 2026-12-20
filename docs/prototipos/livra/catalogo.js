@@ -21,7 +21,7 @@ TELAS.conta[3][1][3]='armazenamento';
 TELAS.conta[3].push(destino('Meu acesso','Franquia, bônus e assinatura.','acesso','BadgeDollarSign'),
   destino('Perfil','Dados fornecidos pela conta Google.','perfil','User'));
 TELAS.conta[2]='Veja o que fica no aparelho e o que depende da conta. Todas as ações de identidade são simuladas.';
-TELAS.ajuda[3][0]=destino('Qual pergunta escolher?','Entenda as duas fases.','guia','PiggyBank');
+TELAS.ajuda[3][0]=destino('Qual pergunta escolher?','Veja as opções para sua meta ou renda.','escolha','PiggyBank');
 TELAS.ajuda[3][1]=destino('O que significam os termos?','Taxas, reajuste e poder de compra.','glossario','BookOpen');
 TELAS.login[3][0][3]='perfil';
 TELAS.limite[2]='Exemplo às 14h. Você usou 3 de 3 na hora e 5 de 7 em 24 horas. A próxima vaga abre às 14h20, no horário de Brasília.';
@@ -73,17 +73,17 @@ pagina('fontes','Indicadores','De onde vêm as taxas?','Catálogo previsto. As r
   destino('Exemplo de atualização','Acompanhar uma tentativa sem bloquear a tela.','atualizacao','Clock'),
   destino('Dados indisponíveis','Escolher uma taxa manual.','falhaDados','WifiOff')
 ],voltarDados);
-pagina('atualizacao','Dados · exemplo','Atualizando a referência','A edição continua disponível. Um dado novo não altera o cenário já conferido sem sua escolha.',[],voltarCenario,['Ver falha simulada','falhaDados']);
+pagina('atualizacao','Dados · exemplo','Atualizando a referência','Você pode continuar editando. Quando a consulta terminar, só você decide se quer atualizar o cenário.',[],voltarCenario,['Ver falha simulada','falhaDados']);
 pagina('falhaDados','Dados · exemplo','Série indisponível','O último período venceu. O índice continua selecionado. Informe uma taxa manual ou tente consultar de novo.',[],['Rever minha taxa','indices'],['Simular nova tentativa','atualizacao']);
 pagina('correcao','Padrões','Dinheiro de hoje ou de amanhã?','Para manter o poder de compra, atualize a meta e cada retirada mês a mês. Um reajuste anual extra muda o plano.',[],['Rever padrões','padroes'],voltarCenario);
 pagina('imposto','Padrões','Quanto sobra após o imposto?','Hipótese simplificada. Com alíquota de 15%, R$ 100 brutos equivalem a R$ 85 líquidos. O desconto se aplica uma vez. Não estima sua obrigação fiscal.',[],['Rever padrões','padroes'],voltarCenario);
 pagina('calendario','Padrões','Quando começa a renda?','Vincule a idade de saída ao prazo de acumulação ou defina uma duração em meses. Compare prazo fixo, idade final ou estimativa com margem de longevidade.',[],['Rever padrões','padroes'],voltarCenario);
-pagina('inversao','Modo livre','Qual valor você procura?','Marque a incógnita ou deixe apenas um campo vazio. Zero é um valor informado. O exemplo mostra como confirmar a pergunta sem executar o cálculo.',[],['Conferir incógnita','conferencia'],['Trocar de fase','livre']);
+pagina('inversao','Modo livre','Qual valor você procura?','Escolha o valor a descobrir ou deixe só esse campo vazio. Zero conta como valor. Aqui você confere a pergunta, sem cálculo real.',[],['Conferir minha pergunta','conferencia'],['Ver exemplos por fase','livre']);
 pagina('conferencia','Modo livre','Confira a pergunta','O rascunho fica separado dos números dos exemplos. Nenhum resultado será atribuído aos dados editados.',[],['Escolher um exemplo guiado','escolha'],['Editar o rascunho','inversao']);
 pagina('series','Detalhes','Evolução da reserva','Exemplo mensal de R$ 78,85 a 1% ao mês durante 12 meses. Capital inicial zero, aportes no fim do mês e valores brutos. Data-base fictícia de dezembro de 2025.',[],['Comparar taxas','comparacao'],['Voltar à resposta','resultado']);
 pagina('comparacao','Detalhes','O que a taxa muda?','Mesmo depósito de R$ 78,85 no fim de cada mês por 12 meses, saldo inicial zero. Duas taxas manuais fictícias, sem inflação ou imposto.',[],['Ver os meses','series'],['Ver outras referências','indices']);
 pagina('salvos','Neste dispositivo','Minhas simulações','Exemplos desta visita. Os rascunhos financeiros não são gravados no navegador.',[],['Novo cenário','escolha'],['Gerenciar dados','armazenamento']);
-pagina('armazenamento','Privacidade','Dados neste aparelho','O estudo mantém cenários e avaliações apenas na memória desta página. O tema é a única preferência visual persistente. Sair preserva a conta.',[
+pagina('armazenamento','Privacidade','Dados neste aparelho','O estudo mantém cenários e avaliações apenas na memória desta página. Sair descarta os rascunhos desta visita e preserva a conta e a preferência de tema.',[
   destino('Preferências de aparência','Manter ou apagar o tema salvo.','preferencias','Moon'),
   destino('Simulações','Consultar os exemplos da visita.','salvos','Layers')
 ],['Revisar limpeza','limpar'],contaVolta);
@@ -112,14 +112,14 @@ pagina('acesso','Conta · demonstração','Seu acesso','Sem anúncios. Consulte 
   destino('Compartilhamento','10 dias após confirmação online.','prova','Share2'),
   destino('Assinatura','Consultar validade do direito pago.','assinatura','ReceiptText')
 ],['Comparar planos','precos'],contaVolta);
-pagina('franquia','Gratuito · exemplo','Mais 2 cálculos nesta hora','Você usou 1 de 3 na última hora e 4 de 7 nas últimas 24 horas. Os dois limites valem ao mesmo tempo neste navegador.',[
+pagina('franquia','Gratuito · exemplo','Mais 2 cálculos nesta hora','Você usou 1 de 3 na última hora e 4 de 7 nas últimas 24 horas. Os limites valem juntos para esta conta neste navegador. No exemplo, às 14h, a próxima vaga da hora abre às 14h20.',[
   destino('Quando a cota acaba','Espere a próxima vaga ou veja o bônus.','limite','Clock'),
-  destino('10 dias sem limite','Publicação pública verificada.','prova','Share2')
+  destino('10 dias sem limite','Postagem pública verificada.','prova','Share2')
 ],['Escolher um cálculo','escolha'],['Ver meu acesso','acesso']);
 pagina('desafio','Publicação · exemplo','Seu código dura 30 minutos','Exemplo sem validade. O texto público não inclui conta, valores ou resultados. Criar novo desafio invalidaria o anterior.',[
   destino('Como compartilhar','Veja o texto e os limites.','compartilhar','Share2')
 ],['Já publiquei · ver próxima etapa','verificar'],['Prefiro esperar','franquia']);
-pagina('verificar','Verificação · demonstração','Confira o endereço da postagem','A rede ainda não está homologada. O endereço abaixo é fictício. Abrir o compartilhamento ou enviar uma captura não comprova a publicação.',[
+pagina('verificar','Verificação · demonstração','Confira o endereço da postagem','A rede ainda não foi aprovada. Abrir a tela de compartilhamento ou enviar uma captura não comprova a publicação. Explore os resultados possíveis abaixo.',[
   destino('Postagem confirmada','Publicação visível e código válido.','bonus','CircleCheck'),
   destino('Código expirado ou repetido','Rever os próximos passos.','provaFalhou','Clock'),
   destino('Rede indisponível','Nenhuma nova concessão sem verificação.','offline','WifiOff')
@@ -146,11 +146,11 @@ pagina('recuperar','Ajuda de acesso','Recupere seu vínculo','Confira se entrou 
 pagina('avaliar','Sua opinião','O exemplo ajudou?','Curta ou escolha de uma a cinco estrelas. A avaliação fica só na memória desta demonstração e não altera os limites.',[],['Voltar à resposta','resultado'],['Conhecer o projeto','sobre']);
 pagina('compartilhar','Divulgação voluntária','Compartilhe a ideia','Prévia da mensagem pública sem dados financeiros. Nenhuma publicação é enviada pelo estudo. O bônus exige o desafio separado.',[],['Entender o bônus','prova'],['Voltar à resposta','resultado']);
 pagina('estados','Guia do protótipo','Explore outras situações','Estes atalhos permitem inspecionar situações de teste sem gerar falhas reais ou perder o cenário.',[
-  destino('Primeira abertura','Splash, estrutura e conteúdo.','boot','Smartphone'),
+  destino('Primeira abertura','Da abertura até a primeira tela.','boot','Smartphone'),
   destino('Espera de cálculo','Cancelar ou avançar para uma resposta ilustrativa.','processando','Calculator'),
   destino('Falha de entrada','Tentar novamente.','falhaLogin','User'),
   destino('Sem conexão','Primeiro acesso e retorno.','offline','WifiOff'),
-  destino('Índices em segundo plano','Rede lenta e contingência.','atualizacao','Clock'),
+  destino('Índices em segundo plano','Veja como continuar se a consulta falhar.','atualizacao','Clock'),
   destino('Resultados excepcionais','Erros, soluções e precisão.','excecoes','Calculator'),
   destino('Verificação de acesso','Gratuito, bônus ou assinatura.','acesso','ShieldCheck'),
   destino('Cotação indisponível','Tentar novamente sem preço antigo.','semcotacao','ReceiptText')
@@ -188,6 +188,16 @@ for(const k of ['sonho','projeto','correcao'])TELAS[k][3].push(destino('Vai dar 
 TELAS.poder[3].push(destino('Ver opções de correção','Diferencie inflação e reajuste.','correcao','SlidersHorizontal'));
 TELAS.correcao[3].push(destino('Compare o poder de compra','Antes e depois da aposentadoria.','poder','Eye'));
 TELAS.aposentar[3].push(destino('E se os preços subirem?','Veja quanto a renda ainda compraria.','poder','Eye'));
+pagina('naoEncontrada','Navegação','Esta tela não existe','Confira o endereço ou use o mapa para retomar o caminho.',[],['Ver o mapa do site','site'],['Ir ao início','inicio']);
+pagina('indicePronto','Dados · exemplo','A referência está pronta','A consulta terminou. Você pode rever a taxa antes de usar outra referência. O cenário anterior continua disponível.',[],['Rever minha taxa','indices'],voltarCenario);
+pagina('semSessao','Acesso · exemplo','Entre de novo para calcular','A sessão não pôde ser confirmada. O cálculo fica bloqueado. Sem configuração de acesso, aguarde a liberação do serviço. Seu rascunho continua aqui.',[],['Rever o acesso','login'],voltarCenario);
+pagina('prazoIncerto','Benefícios · exemplo','Precisamos confirmar o prazo','O relógio mudou ou a sessão restaurada perdeu a validade. Conecte-se para conferir o benefício. Nenhum cálculo foi descontado.',[],['Rever o acesso','acesso'],['Consultar a cota gratuita','franquia']);
+pagina('semEstimativa','Planejamento de renda','Ainda não há prazo estimado','A tábua de sobrevivência ou a margem de segurança ainda não foi validada. Você pode informar uma idade final por conta própria. Ela será uma hipótese do seu plano.',[],['Informar a idade final','calendario'],['Entender a margem','longevidade']);
+TELAS.estados[3].push(destino('Endereço desconhecido','Voltar por outro caminho.','naoEncontrada'),destino('Acesso bloqueado','Sem sessão válida ou configuração.','semSessao'),destino('Prazo incerto','Relógio ou sessão sem confirmação.','prazoIncerto'));
+TELAS.atualizacao[3].push(destino('Consulta concluída','Ver o retorno sem alterar o cenário.','indicePronto'));
+TELAS.calendario[3].push(destino('E se a estimativa não estiver disponível?','Entenda quando informar a idade manualmente.','semEstimativa'));
+TELAS.offline[3].push(destino('Bônus já verificado','Só vale até o fim do prazo original, com sessão e relógio confiáveis. O plano pago exige nova consulta online.','prazoIncerto'));
+TELAS.franquia[3].push(destino('O que conta?','Cada resposta bem-sucedida conta uma vez. Comparar, reabrir, cancelar ou corrigir um erro não gasta a cota.','ajuda'));
 registrarJornadas();
 /* Índice exclusivo da revisão documental. Não faz parte da navegação do produto. */
 if(document.getElementById('revisao')){
@@ -199,7 +209,7 @@ if(document.getElementById('revisao')){
   "Conta e privacidade": "conta perfil privacidade direitos armazenamento limpar limpo desvincular exclusao reautenticar confirmarExclusao excluida falhaLogin",
   "Planos e acesso": "precos cotacao semcotacao acesso franquia limite prova desafio verificar provaFalhou bonus assinatura vigente expirada futura ausente revogada indisponivel recuperar",
   "Sobre e participação": "sobre creditos custos historico avisos termos licenca doacao avaliar compartilhar",
-  "Estados e recuperação": "estados boot skeleton offline excecoes invalida semSolucao semIgualdade multiplas indeterminada inconclusiva cancelada obsoleta"
+  "Estados e recuperação": "estados naoEncontrada indicePronto semSessao prazoIncerto semEstimativa boot skeleton offline excecoes invalida semSolucao semIgualdade multiplas indeterminada inconclusiva cancelada obsoleta"
 };
  const rotas=Object.values(secoes).join(' ').split(' ');
  if(new Set(rotas).size!==rotas.length||rotas.length!==Object.keys(TELAS).length||rotas.some(id=>!Object.hasOwn(TELAS,id)))throw new Error('Confira as rotas do catálogo.');

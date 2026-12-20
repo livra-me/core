@@ -14,12 +14,30 @@
   <script src="roteiros.js" defer></script>
   <script src="jornadas.js" defer></script>
   <script src="catalogo.js" defer></script>
+  <script src="meses.js" defer></script>
   <script src="recursos.js" defer></script>
   <script src="informacoes.js" defer></script>
   <script src="estudo.js" defer></script>
 </head>
 <body>
-  <div id="quadro"><p role="status">Abrindo o estudo visual…</p></div>
+  <div id="quadro">
+    <main class="relatorio">
+      <span class="chamada">Livra.me · Guia de acesso</span>
+      <h1>O que você quer poder fazer amanhã?</h1>
+      <p>Para navegar pelo simulador, habilite JavaScript e recarregue a página. Se os arquivos não abrirem, você ainda pode consultar este guia.</p>
+      <nav aria-label="Mapa do guia"><a class="referencia" href="#guia-inicio">Início</a> · <a class="referencia" href="#guia-objetivos">Objetivos</a> · <a class="referencia" href="#guia-padroes">Padrões</a> · <a class="referencia" href="#guia-termos">Avisos e termos</a> · <a class="referencia" href="#guia-sobre">Sobre e apoio</a></nav>
+      <h2 id="guia-inicio">Por que usar o Livra.me?</h2>
+      <p>Uma viagem, uma pausa no trabalho ou a aposentadoria. Compare quanto custam hoje e o que sua reserva poderá comprar quando chegar a hora.</p>
+      <h2 id="guia-objetivos">Escolha um objetivo</h2>
+      <p>Se a viagem custa R$ 6.000 e fica 5% mais cara, você precisaria de R$ 6.300 em um ano. Confira o preço do mesmo pacote antes de reservar.</p>
+      <h2 id="guia-padroes">Padrões e hipóteses</h2>
+      <p>O plano parte do poder de compra de hoje. Os depósitos podem ficar fixos. Para manter a mesma renda real, cada saque acompanha a inflação projetada. O retorno pode mudar e o saldo pode acabar.</p>
+      <h2 id="guia-termos">Avisos e termos</h2>
+      <p>Estudo educativo sem cálculo real. Os exemplos não garantem resultados. Para calcular será necessário entrar com o Google. O plano gratuito prevê 3 cálculos por hora e 7 em 24 horas. O bônus de 10 dias exige postagem pública verificada. A assinatura confirmada online dispensa limites e publicação.</p>
+      <h2 id="guia-sobre">Sobre e apoio</h2>
+      <p>Projeto de <a class="referencia" href="https://www.jeancarloem.com" rel="noreferrer">Jean Carlo de Elias Moreira</a>. <a class="referencia" href="https://github.com/livra-me/core" rel="noreferrer">Repositório privado</a>. Doação voluntária e independente do acesso, indisponível neste estudo.</p>
+    </main>
+  </div>
   <div id="dica" role="tooltip" hidden></div>
   <div id="estado" role="status" class="leitor"></div>
 </body>

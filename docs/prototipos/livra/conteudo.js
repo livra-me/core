@@ -34,7 +34,7 @@ const TELAS = {
       [
         "BriefcaseBusiness",
         "Construir uma reserva",
-        "Quanto a reserva vai comprar?",
+        "Quantos meses de liberdade ela paga?",
         "projeto"
       ]
     ],
@@ -45,8 +45,8 @@ const TELAS = {
   ],
   "projeto": [
     "Construir uma reserva",
-    "Faça seu dinheiro ganhar tempo.",
-    "Se guardar R$ 400 todo mês durante um ano, quanto vai ter no fim?",
+    "E se você pudesse tirar seis meses para si?",
+    "Comece com R$ 400 por mês durante um ano. Veja quanto consegue juntar e compare com o custo da pausa que imagina.",
     [
       [
         "CalendarDays",
@@ -76,7 +76,7 @@ const TELAS = {
   "sonho": [
     "Realizar um sonho",
     "Quando dá para viajar?",
-    "Sua viagem custa R$ 6 mil hoje. Você pode fixar a data e descobrir a parcela ou fixar a parcela e descobrir a data.",
+    "O pacote custa R$ 6 mil hoje. Escolha entre descobrir quanto guardar até as férias ou quando embarcar com o que cabe no seu mês.",
     [
       [
         "CalendarDays",
@@ -143,7 +143,7 @@ const TELAS = {
   "escolha": [
     "Calcular",
     "Qual é a sua pergunta?",
-    "Comece pelo que você já sabe. Dá para trocar a pergunta depois.",
+    "Escolha o que quer descobrir. O Livra.me mostra quanto seu dinheiro poderá comprar na data que importa para você.",
     [
       [
         "PiggyBank",
@@ -231,7 +231,7 @@ const TELAS = {
   "livre": [
     "Modo livre",
     "O que falta descobrir?",
-    "Neste estudo, escolha a incógnita para explorar um exemplo da fase desejada.",
+    "Se já sabe alguns valores, escolha qual falta. Você pode começar pelos depósitos, pelos saques ou pelos dois.",
     [
       [
         "ChartNoAxesCombined",
@@ -281,13 +281,13 @@ const TELAS = {
       [
         "ShieldCheck",
         "Seus dados",
-        "Usamos o identificador, o nome e a foto.",
+        "O perfil é só para consulta. Usamos o identificador, o apelido e a foto, se disponível.",
         "privacidade"
       ],
       [
         "Heart",
         "Sem anúncios",
-        "3 cálculos por hora e 7 por dia.",
+        "3 cálculos na última hora e 7 nas últimas 24 horas.",
         "precos"
       ]
     ],
@@ -371,7 +371,7 @@ const TELAS = {
   "processando": [
     "Estado de espera",
     "Conferindo o cenário",
-    "Você pode cancelar e voltar aos seus valores sem gastar a franquia.",
+    "Você pode cancelar sem usar sua cota. O rascunho fica guardado nesta visita.",
     [],
     [
       "Cancelar",
@@ -449,14 +449,14 @@ const TELAS = {
     [
       [
         "Clock",
-        "Janela móvel",
+        "Um limite que se renova a cada cálculo que sai do período",
         "Até 7 cálculos nas últimas 24 horas.",
         "ajuda"
       ],
       [
         "Share2",
         "10 dias sem limite",
-        "Exige publicação pública verificada.",
+        "Exige postagem pública verificada.",
         "prova"
       ]
     ],
@@ -501,7 +501,7 @@ const TELAS = {
   "precos": [
     "Demonstração · venda indisponível",
     "Planos e preços",
-    "Todos os planos incluem as mesmas simulações. O que muda é o limite de uso e a necessidade de compartilhar.",
+    "Do primeiro depósito ao último saque, todos os planos mostram o que seu dinheiro poderá comprar. Escolha como quer usar o simulador.",
     []
   ],
   "cotacao": [
@@ -511,13 +511,13 @@ const TELAS = {
     [
       [
         "Globe",
-        "Exemplo sem data real",
-        "1 USD = R$ 5,1234 · taxa fictícia.",
+        "Exemplo · fechamento de 02/06/2026",
+        "1 USD = R$ 5,1234. Consulta fictícia em 03/06/2026 às 10h de Brasília. Fonte prevista · Banco Central. Não representa o valor cobrado, taxas ou tributos.",
         "precos"
       ],
       [
         "WifiOff",
-        "Conversão indisponível",
+        "Conversão em reais indisponível",
         "Os preços em reais aguardam a cotação.",
         "semcotacao"
       ],
@@ -535,7 +535,7 @@ const TELAS = {
   ],
   "semcotacao": [
     "Planos",
-    "Conversão indisponível",
+    "Conversão em reais indisponível",
     "Não há cotação válida para a data necessária. Tente consultar mais tarde.",
     [
       [
@@ -552,7 +552,7 @@ const TELAS = {
       ]
     ],
     [
-      "Tentar novamente",
+      "Rever preços ilustrativos",
       "precos"
     ]
   ],
@@ -765,7 +765,7 @@ const TELAS = {
       ],
       [
         "LockKeyhole",
-        "Desvincular ou excluir",
+        "Excluir conta",
         "Exige nova confirmação de identidade.",
         "exclusao"
       ]
@@ -859,12 +859,12 @@ const TELAS = {
   "offline": [
     "Sem conexão",
     "Você está sem internet",
-    "O primeiro login exige rede. Uma sessão restaurada pode usar a franquia local válida.",
+    "A primeira entrada exige internet. Com uma sessão restaurada válida, você pode usar a cota local. O acesso ainda precisa ser reconfirmado quando a conexão voltar.",
     [
       [
         "WifiOff",
         "Benefícios online",
-        "Sem nova prova social ou paga offline.",
+        "É preciso se conectar para confirmar uma postagem ou consultar a assinatura.",
         "prova"
       ],
       [

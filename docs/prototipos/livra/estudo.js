@@ -29,13 +29,20 @@ function icone(id) {
 function botao(destino, nome, classe='', desenho='', texto='') {
   const ajudaLocal = texto || ajuda[destino] || TELAS[destino]?.[2] || nome;
   return `<button class="${classe}" data-ir="${destino}" data-dica="${ajudaLocal}"
-    aria-label="${nome}" aria-describedby="dica">${desenho || nome}</button>`;
+    aria-label="${nome}">${desenho || nome}</button>`;
+}
+// O destino destacado acompanha as páginas internas da mesma jornada.
+function destinoPrincipal(){
+  if(['projeto','sonho','aposentar',...Object.keys(jornadas)].includes(tela))return 'mapa';
+  if(['login','perfil','salvos','acesso','assinatura','franquia','limite','prova','verificar','desafio','bonus','exclusao','recuperar'].includes(tela))return 'conta';
+  if(['renda','livre','inversao','conferencia','cenario','processando','resultado','detalhes','series','comparacao',...Object.keys(configuracoes)].includes(tela))return 'escolha';
+  return tela;
 }
 function topo() {
   const home = tela === 'inicio';
   return `<header>${home ? '' : botao('voltar','Voltar','icone voltar',icone('ArrowLeft'))}
     ${botao('inicio','Livra.me · início','marca',icone('logo'))}
-    <nav class="topo" aria-label="Principal">${[['inicio','Início'],['mapa','Objetivos'],['escolha','Calcular'],['precos','Planos']].map(a=>botao(...a)).join('')}</nav>
+    <nav class="topo" aria-label="Principal">${[['inicio','Início'],['mapa','Objetivos'],['escolha','Calcular'],['precos','Planos']].map(a=>botao(...a).replace('<button ',a[0]===destinoPrincipal()?'<button aria-current="page" ':'<button ')).join('')}</nav>
     <div class="controles">
     ${botao(acesso?'conta':'login',acesso?'Conta':'Entrar','acesso',icone('User')+(acesso?'Conta':'Entrar'))}
     ${home ? botao('pausa',document.body.classList.contains('pausa')?'Retomar movimento':'Pausar movimento','icone',document.body.classList.contains('pausa')?'▶':'Ⅱ') : ''}
@@ -44,7 +51,7 @@ function topo() {
     ${botao('menu','Menu','icone',icone('Menu'))}</div></header>`;
 }
 function rodape() {
-  const ativo = ['projeto','sonho','aposentar'].includes(tela)?'mapa':['renda','livre','cenario','processando','resultado','detalhes','avancado'].includes(tela) ? 'escolha' : tela;
+  const ativo = destinoPrincipal();
   return '<nav class="navegacao" aria-label="Principal">'+
     [['inicio','Início','House'],['mapa','Objetivos','Route'],['escolha','Calcular','Calculator'],['conta','Conta','User']]
     .map(([k,nome,i])=>botao(k,nome,'',`<span>${icone(i)}</span>${nome}`).replace('<button ', k===ativo?'<button aria-current="page" ':'<button ')).join('')+'</nav>';
@@ -71,7 +78,7 @@ function comparar(nivel) {
   return `<section class="bloco motivo">
     <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${pergunta}?<br><em>${convite}</em></${nivel}>
       <p class="intro">${sub}</p>
-      <p class="diferenca">Se a vida que você quer custa <strong>R$ 3 mil por mês hoje</strong>, quanto vai custar aos 80? O Livra.me considera a inflação para mostrar quanto guardar agora e quanto sacar depois, sem perder poder de compra.</p>
+      <p class="diferenca">Se a vida que você quer custa <strong>R$ 3 mil por mês hoje</strong>, quanto vai custar aos 80? O Livra.me estima quanto guardar antes de parar de trabalhar e quanto sacar depois para que a última retirada pague as mesmas contas que a primeira.</p>
       ${atalho('roteiroReal','Ver como planejar essa liberdade','Acompanhe os depósitos dos 40 aos 60 e os saques até os 105 anos.')}
     </div>
     <div class="prova vitrine">
@@ -100,7 +107,7 @@ function comparar(nivel) {
     ${botao('cenario',acao,'principal',acao+icone('ArrowRight'),planos[opcao][0]).replace('<button ',`<button data-plano="${opcao}" `)}
     </div><p class="nota">Exemplo com saldo inicial zero, sem juros, inflação ou impostos. Não é previsão de retorno.</p>${botao('mapa','Tenho outro objetivo','alternativa')}</div></section>
     <section class="bloco precisao"><div><span class="chamada">Por dentro do cálculo</span><h2>Por que guardar R$ 78,85 se R$ 78,84 parece suficiente?</h2>
-    <p class="intro">O Livra.me mostra os dois resultados. Assim você vê o menor depósito que alcança a meta e quanto faltaria se guardasse um centavo a menos.</p></div>
+    <p class="intro">Em vez de tentar um depósito por vez, diga quanto quer ter e quando. Veja o menor depósito que alcançaria a meta e confira por que um centavo a menos não bastaria.</p></div>
     <div class="prova"><span class="chamada">Meta · R$ 1.000 em 12 meses</span>
     <div class="entre falta"><span>R$ 78,84 por mês</span><strong>R$ 999,89</strong></div><small>Faltam R$ 0,11</small>
     <div class="entre"><span>R$ 78,85 por mês</span><strong>R$ 1.000,02</strong></div><small>Sobram R$ 0,02</small>
@@ -108,8 +115,10 @@ function comparar(nivel) {
     ${botao('cenario','Ver este exemplo','alternativa').replace('<button ','<button data-plano="meta" ')}</div></section>`;
 }
 function campo([id,nome,explicacao],i) {
+  const chave=Object.keys(planos[plano][1])[i];
+  const unidade=['prazo','duracao'].includes(chave)?'meses':chave==='taxa'?'%':'R$';
   return `<div class="campo"><span class="simbolo">${icone(id)}</span>
-    <label>${nome}<input autocomplete="off" data-campo="${i}" inputmode="decimal" maxlength="22" data-dica="${explicacao}" aria-describedby="exp${i}"></label>
+    <label>${nome} (${unidade})<input id="guia-${chave}" autocomplete="off" data-campo="${i}" inputmode="${unidade==='meses'?'numeric':'decimal'}" maxlength="22" data-dica="${explicacao}" aria-describedby="exp${i} erro-guia-${chave}"><span class="erro" id="erro-guia-${chave}" role="alert"></span></label>
     <span class="leitor" id="exp${i}">${explicacao}</span>
     ${botao('exp'+i,'Ajuda sobre '+nome,'icone',icone('CircleHelp'),explicacao)}</div>`;
 }
@@ -139,6 +148,21 @@ function bloco(k, nivel='h1') {
   const espera = ['processando','boot','skeleton'].includes(k);
   let extra = '', fim = '', lado = '';
   if(k==='porque')return comparar(nivel);
+  if(k==='mapa')fim=referencia('porque','Veja por que o mesmo dinheiro pode comprar menos');
+  if(k==='menu')itens=[...itens].sort((a,b)=>Number(destinosOperacionais.has(b[3]))-Number(destinosOperacionais.has(a[3])));
+  if(k==='escolha'||k==='renda'){
+    const grupos=k==='renda'?[['Quando parar ou até quando receber?',['tempo','duracao']],['Quanto ter, guardar ou retirar?',['capital','aporte','renda']]]:
+      [['Quanto e quando acumular?',['meta','prazo','saldo']]];
+    extra=grupos.map(([rotulo,modos])=>'<fieldset class="atalhos-grupo"><legend>'+rotulo+'</legend>'+modos.map(m=>item(itens.find(a=>a[4]===m))).join('')+'</fieldset>').join('');
+    itens=itens.filter(a=>!a[4]);
+  }
+  if(k==='compartilhar'&&history.state?.anterior==='desafio')outra=['Voltar ao desafio','desafio'];
+  if(k==='invalida'){acao=null;outra=null;}
+  if(k==='saquesReais')lado=referencia('ultimoReal','Ir direto ao último saque');
+  if(k==='processando')outra=['Ver resposta ilustrativa','resultado'];
+  if(k==='indices')lado=referencia('comparacao','Compare duas taxas em um exemplo fixo');
+  if(k==='aportes')fim+=botao('cenario','Voltar ao cenário','alternativa');
+  if(k==='perfil')lado='<p class="nota">Sem nome disponível, o perfil mostra “Usuário”. No aplicativo, o acesso usaria o navegador do sistema ou a entrada nativa autorizada.</p>';
   if(k==='precos')return tabelaPlanos();
   if(k==='custos'||k==='historico')return transparencia(k);
   const [pergunta,,resposta,resumo,passo1,passo2]=planos[plano];
@@ -146,13 +170,15 @@ function bloco(k, nivel='h1') {
   if(k==='cenario'){
     etiqueta='Seu cenário · 1 de 3';titulo=pergunta;sub=premissas();
     itens=listaCampos();
-    acao=[acesso?'Ver resultado do exemplo':'Continuar para o acesso',acesso?'processando':'login'];
-    lado='<p class="nota">Use os valores de exemplo para percorrer o protótipo. Edições ficam como rascunho, sem cálculo real.</p>';
-    fim=botao('escolha','Trocar pergunta','alternativa');
+    if(acesso)etiqueta='Seu cenário · acesso já simulado';
+    acao=[acesso?'Calcular · ver exemplo':'Entrar para calcular',acesso?'processando':'login'];
+    lado='<p class="nota">Experimente os campos. A resposta é um exemplo fixo. Suas edições ficam como rascunho.</p><p class="aviso" id="rascunho" role="status" hidden></p>';
+    fim=botao('escolha','Trocar pergunta','alternativa')+botao('restaurar','Restaurar valores do exemplo','alternativa','','Descartar as alterações destes campos e usar o exemplo original.').replace('<button ','<button hidden ');
   }
   if(k==='login'){
     if(aguardandoEntrada){
       etiqueta='Seu acesso · 2 de 3';
+      sub='Para calcular, entre com o Google em qualquer plano. A primeira entrada exige internet.';
       lado=perguntaAtual;
       acao=['Simular entrada com Google','processando'];
       outra=['Rever valores','cenario'];
@@ -163,12 +189,15 @@ function bloco(k, nivel='h1') {
     }
     lado+='<p class="nota">Acesso ilustrativo. Nenhuma conexão com o Google.</p>';
   }
-  if(k==='processando')lado=perguntaAtual;
+  if(k==='falhaLogin'&&aguardandoEntrada)lado=perguntaAtual;
+  if(k==='processando')lado=perguntaAtual+'<p class="nota">Espera ilustrativa. Editar o cenário descarta esta resposta.</p>';
+  if(k==='processando')fim=referencia('offline','Ver o que acontece se a conexão cair');
   if(k==='resultado'||k==='detalhes'){
     etiqueta=k==='resultado'?'Sua resposta · 3 de 3':'Como chegamos lá';
     titulo=k==='resultado'?resposta:pergunta;
     sub=k==='resultado'?resumo:resposta;
-    lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo. '+premissas()+'</p>';
+    lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo · valores brutos em dezembro de 2025. Taxa manual. '+premissas()+'</p>';
+    if(alterado()||Object.keys(dadosDemo).some(id=>!['serie','medida','nota','curtida','enderecoPost'].includes(id)))lado+='<p class="aviso"><strong>Há edições no rascunho</strong>Esta resposta usa os valores originais. '+referencia('cenario','Rever meus dados')+'</p>';
     if(k==='resultado'){
       itens=[['CircleCheck','Conferir os números',pergunta,'detalhes']];
       if(['tempo','renda','aporte','capital','duracao'].includes(plano))itens.push(destino('Renda por dez anos','Compare os saques em um exemplo de prazo fixo.','poder','Eye'));
@@ -185,7 +214,7 @@ function bloco(k, nivel='h1') {
     }
   }
   if(k==='avancado'){
-    lado=perguntaAtual;
+    lado=perguntaAtual+referencia('glossario','Entenda os termos do cálculo');
     itens=[destino('Taxa de rendimento','Manual ou vinculada a um índice.','indices','ChartNoAxesCombined'),
       destino('Calendário de depósitos','Pausas, reforços e correção opcional.','aportes','CalendarDays'),
       destino('Inflação e reajustes','Valor de hoje, depósito e renda.','correcao','SlidersHorizontal'),
@@ -200,7 +229,7 @@ function bloco(k, nivel='h1') {
   }
   if(k==='conta'){
     itens=itens.map(a=>a.slice());
-    itens[0]=acesso?['User','Sair da demonstração','Encerrar o acesso ilustrativo.','sair']:['User','Entrar','Simular o acesso com Google.','login'];
+    itens[0]=acesso?['User','Sair da demonstração','Encerrar o acesso ilustrativo e descartar os rascunhos desta visita.','sair']:['User','Entrar','Simular o acesso com Google.','login'];
     if(acesso)itens.push(['Clock','Minha franquia','Ver um exemplo de limite atingido.','limite']);
   }
   if(k==='livre'){
@@ -215,20 +244,33 @@ function bloco(k, nivel='h1') {
   if(k==='resultado'){
     const renda=['tempo','renda','aporte','capital','duracao'].includes(plano);
     lado+='<p class="decisao">Neste exemplo a inflação é zero. Os valores da época e de hoje coincidem.</p>';
-    itens.unshift(renda?atalhosReais[0]:['saldo','meta'].includes(plano)?atalhosReais[2]:atalhosReais[1]);
-    itens.push(destino('Evolução no tempo','Saldo, movimentos, juros e inflação.','series','ChartNoAxesCombined'));
+    itens.splice(1,0,destino('Evolução no tempo','Saldo, movimentos, juros e inflação.','series','ChartNoAxesCombined'));
+    itens.push(renda?atalhosReais[0]:['saldo','meta'].includes(plano)?atalhosReais[2]:atalhosReais[1]);
+    lado+=referencia('franquia','Como a cota é contada')+' · '+referencia('doacao','Apoiar o projeto');
+    if(renda)lado+='<p class="nota">Prazo fixo, sem margem de longevidade. A reserva termina no último saque. '+referencia('longevidade','E se eu viver mais?')+'</p>';
     fim=botao('salvar',marcados.has(plano)?'Remover dos guardados':'Guardar nesta visita','alternativa','','Alternar o exemplo na lista desta página.')+
       botao('avaliar','Avaliar o Livra.me','alternativa')+botao('compartilhar','Compartilhar o projeto','alternativa');
   }
-  if(k==='detalhes') itens=[destino('Verificar hipóteses','Saldo suficiente em cada mês.','hipoteses','Eye'),destino('Evolução mês a mês','Confira os pontos da simulação.','series','ChartNoAxesCombined')];
+  if(k==='detalhes'){
+    itens=[destino('Evolução mês a mês','Confira a reserva e os movimentos do exemplo.','series','ChartNoAxesCombined'),
+      destino('Como conferir a resposta?', 'Veja como testar se a reserva cobre cada saque.','hipoteses','Eye')];
+    if(plano==='meta')itens.unshift(destino('Comparar taxas','Mantenha o depósito e mude apenas o rendimento.','comparacao'));
+  }
+  if(k==='invalida')fim+=botao('corrigirPrazo','Conferir prazo','principal','','Use meses inteiros. Este teste não altera o cenário.')+referencia('cenario','Voltar ao cenário')+referencia('excecoes','Ver outros casos');
   if(k==='ajuda') fim+=referencia('site','Ver o mapa do site');
   if(k==='conta') fim+=botao('salvos','Minhas simulações','alternativa');
+  if(k==='calendario')lado='<p class="aviso" id="alertaIdade" role="status" hidden></p>';
+  if(k==='indices')lado+='<p class="aviso" id="alertaSerie" role="status" hidden></p>';
   if(k==='cenario') fim+=botao('inversao','Escolher outro campo como alvo','alternativa');
   if(k==='login') fim+=referencia('falhaLogin','Ajuda para entrar');
-  if(k==='conferencia'&&dadosDemo.pergunta){
-    const modo=dadosDemo.fase==='Retirar'?'capital':dadosDemo.fase==='Acumular e retirar'?'renda':'saldo';
-    fim=botao('cenario','Explorar um exemplo desta fase','alternativa','',planos[modo][0]).replace('<button ','<button data-plano="'+modo+'" ');
+  if(k==='conferencia'&&abrirInversao().pergunta){
+    const d=abrirInversao();
+    const corresponde=m=>familia(m)===(d.fase||'Acumular')&&labels[alvos[m]]===d.pergunta;
+    const modo=origemLivre&&corresponde(origemLivre)?origemLivre:Object.keys(alvos).find(corresponde);
+    if(modo)fim=botao('cenario','Ver exemplo fixo · '+planos[modo][0],'alternativa','',planos[modo][0]).replace('<button ','<button data-plano="'+modo+'" ');
+    else lado='<p class="aviso">Esta pergunta ainda não tem resposta ilustrada. Seu rascunho continua disponível para edição.</p>';
   }
+  if(k==='inversao'&&origemLivre)fim=botao('cenario','Voltar à pergunta original','alternativa');
   if(k==='correcao'||k==='imposto'||k==='calendario'||k==='indices'){
     fim+=botao('avancado','Voltar às opções avançadas','alternativa');
   }
@@ -251,42 +293,49 @@ function bloco(k, nivel='h1') {
   const principal=acao?(leitura||paginasDeLeitura.has(acao[1])?referencia(acao[1],acao[0]):botao(acao[1],acao[0],'principal','',k==='processando'?'Cancelar mantém os valores e não consome sua franquia.':'')):'';
   const secundaria=outra?(leitura||paginasDeLeitura.has(outra[1])?referencia(outra[1],outra[0]):botao(outra[1],outra[0],'alternativa')):'';
   return `<section class="bloco" aria-label="${etiqueta}">
-    <div><span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${titulo}</${nivel}>
+    <div>${['cenario','resultado'].includes(k)||k==='login'&&aguardandoEntrada?'<div class="etapas" aria-hidden="true">'+[1,2,3].map(i=>'<i class="'+(i<=({cenario:1,login:2,resultado:3})[k]?'feito':'')+'"></i>').join('')+'</div>':''}<span class="chamada">${etiqueta}</span><${nivel} tabindex="-1">${titulo}</${nivel}>
     <p class="intro">${sub}</p>${lado}</div>
     <div><div class="lista">${extra}${itens.map(k==='cenario'?campo:entrada=>item(entrada,k==='guia')).join('')}</div>
     <div class="acoes">${principal}${secundaria}${fim}</div></div></section>`;
 }
 function mostrar() {
   clearTimeout(timer);
+  estado.classList.add('leitor');
   esconder();
   const k = location.hash.slice(1);
-  tela = Object.hasOwn(TELAS,k) ? k : 'inicio';
-  document.title = 'Livra.me · '+TELAS[tela][0]+' · Protótipo';
-  quadro.className = tela;
+  paginaMensal=history.state?.paginaMensal??(k==='saquesReais'?20:0);
+  tela = !k?'inicio':Object.hasOwn(TELAS,k)?k:'naoEncontrada';
+  quadro.className = tela==='prova'?'prova-social':tela;
   quadro.innerHTML = topo()+'<main>'+(tela==='inicio'?capa()+bloco('porque','h2')+bloco('mapa','h2'):bloco(tela))+'</main>'+rodape();
+  quadro.querySelector('.consulta').setAttribute('aria-pressed',String(modoAjuda));
+  document.title = quadro.querySelector('h1').innerText.replace(/\n/g,' ')+' · Livra.me · Protótipo';
   atualizarSeletor();
   ajustarControles();
-  quadro.querySelectorAll('input[data-campo]').forEach((n,i)=>{ n.value=rascunho()[i]; });
+  quadro.querySelectorAll('input[data-campo]').forEach((n,i)=>{ n.value=rascunho()[i];if(alterado())sinalizar(n,erroDeExemplo(n,n.id.slice(5))); });
   atualizarAcao();
   quadro.querySelector('h1').focus({preventScroll:true});
   scrollTo(0,0);
   if(tela==='preferencias') preferencias();
   else if(window.CookieConsent){ CookieConsent.hide(); CookieConsent.hidePreferences(); }
   const proxima = {boot:'skeleton',skeleton:'inicio',processando:'resultado'}[tela];
-  if(proxima) timer = setTimeout(()=>{if(!modoAjuda) ir(proxima,true);},tela==='processando'?1700:1800);
+  if(proxima) timer = setTimeout(()=>{if(!modoAjuda) ir(proxima,true);else estado.textContent='Exemplo pausado. Use a ação de continuar quando quiser.';},tela==='processando'?1700:1800);
 }
 function atualizarAcao() {
   const n=quadro.querySelector('main .principal');
   if(tela!=='cenario'||!n)return;
   const editado=alterado();
-  const nome=editado?'Restaurar valores do exemplo':acesso?'Ver resultado do exemplo':'Continuar para o acesso';
-  n.dataset.ir=editado?'restaurar':acesso?'processando':'login';
-  n.dataset.dica=editado?'Substitua o rascunho pelos valores do exemplo para seguir.':ajuda[n.dataset.ir];
+  const aviso=document.getElementById('rascunho');
+  aviso.hidden=!editado;
+  aviso.textContent=editado?'O exemplo não reflete suas edições. Confira o rascunho ou restaure os valores originais.':'';
+  quadro.querySelector('[data-ir=restaurar]').hidden=!editado;
+  const nome=editado?'Conferir meu rascunho':acesso?'Calcular · ver exemplo':'Entrar para calcular';
+  n.dataset.ir=editado?'inversao':acesso?'processando':'login';
+  n.dataset.dica=editado?'Revise a pergunta e os dados, sem perder as edições.':ajuda[n.dataset.ir];
   n.setAttribute('aria-label',nome);
   n.textContent=nome;
 }
 function posicao(){
-  return {plano,opcao,idadeDemo,aguardandoEntrada,anterior:history.state?.anterior,indice:history.state?.indice||0,
+  return {plano,opcao,idadeDemo,origemLivre,paginaMensal,aguardandoEntrada,anterior:history.state?.anterior,indice:history.state?.indice||0,
     y:scrollY,foco:[...quadro.querySelectorAll('[data-dica]')].indexOf(document.activeElement)};
 }
 function ir(destino,substituir=false,novoPlano){
@@ -295,10 +344,14 @@ function ir(destino,substituir=false,novoPlano){
   history.replaceState(anterior,'');
   if(novoPlano)plano=novoPlano;
   if(opcoes[plano]&&destino==='cenario')opcao=plano;
-  if(destino==='login'&&tela!=='offline')aguardandoEntrada=tela==='cenario';
+  if(destino==='login'&&!['offline','falhaLogin'].includes(tela))aguardandoEntrada=tela==='cenario'&&!alterado();
+  if(tela==='processando')substituir=true;
+  if(tela==='comparacao'&&destino==='series')plano='meta';
+  if(destino==='login'&&tela==='falhaLogin'&&anterior.anterior==='login'){voltar();return;}
   if(tela==='offline'&&destino==='login'&&anterior.anterior==='login'){voltar();return;}
   if(destino==='cenario'||destino==='resultado')aguardandoEntrada=false;
-  const estadoNovo={plano,opcao,idadeDemo,aguardandoEntrada,anterior:substituir?anterior.anterior:tela,indice:anterior.indice+(substituir?0:1)};
+  if(destino==='inversao'&&tela!=='conferencia')origemLivre=tela==='cenario'?plano:'';
+  const estadoNovo={plano,opcao,idadeDemo,origemLivre,aguardandoEntrada,anterior:substituir?anterior.anterior:tela,indice:anterior.indice+(substituir?0:1)};
   if(substituir)history.replaceState(estadoNovo,'','#'+destino);
   else history.pushState(estadoNovo,'','#'+destino);
   consultar(false);
@@ -311,6 +364,7 @@ function voltar(){
 history.scrollRestoration='manual';
 window.addEventListener('popstate',e=>{
   plano=e.state?.plano||'meta';
+  origemLivre=e.state?.origemLivre||'';
   opcao=e.state?.opcao||'aporte';
   idadeDemo=e.state?.idadeDemo??idadeInicial;
   aguardandoEntrada=!!e.state?.aguardandoEntrada;
@@ -319,22 +373,37 @@ window.addEventListener('popstate',e=>{
   quadro.querySelectorAll('[data-dica]')[e.state?.foco]?.focus({preventScroll:true});
   scrollTo(0,e.state?.y||0);
 });
-function esconder(){dica.hidden=true;origemDica=null;}
+function esconder(){
+  if(origemDica?.getAttribute('aria-describedby')==='dica')origemDica.removeAttribute('aria-describedby');
+  dica.hidden=true;
+  origemDica=null;
+}
 function explicar(n) {
+  esconder();
   origemDica=n;
+  if(!n.hasAttribute('aria-describedby'))n.setAttribute('aria-describedby','dica');
   dica.textContent=n.dataset.dica;
   dica.hidden=false;
   const r=n.getBoundingClientRect();
   dica.style.left=Math.max(6,Math.min(r.left,innerWidth-dica.offsetWidth-8))+'px';
-  dica.style.top=(r.top>dica.offsetHeight+10?r.top-dica.offsetHeight-6:r.bottom+6)+'px';
+  const altura=window.visualViewport?.height||innerHeight;
+  const y=r.top>dica.offsetHeight+10?r.top-dica.offsetHeight-6:r.bottom+6;
+  dica.style.top=Math.max(4,Math.min(y,altura-dica.offsetHeight-6))+'px';
 }
 function consultar(ativo) {
   modoAjuda=ativo;
+  quadro.querySelector('.consulta')?.setAttribute('aria-pressed',String(ativo));
   quadro.dataset.ajuda=ativo?'sim':'nao';
   estado.textContent=ativo?'Toque em um controle para ler a dica.':'Ajuda fechada.';
   esconder();
 }
-quadro.addEventListener('input',e=>{if(e.target.matches('input[data-campo]')){rascunho()[e.target.dataset.campo]=e.target.value;atualizarAcao();}});
+quadro.addEventListener('input',e=>{
+  const n=e.target;
+  if(!n.matches('input[data-campo]'))return;
+  rascunho()[n.dataset.campo]=n.value;
+  sinalizar(n,n.value?erroDeExemplo(n,n.id.slice(5)):'Escolha o valor a descobrir para deixar este campo vazio.');
+  atualizarAcao();
+});
 quadro.addEventListener('click',e=>{
   const n=e.target.closest('[data-dica]');
   if(!n)return;
@@ -354,6 +423,18 @@ quadro.addEventListener('click',e=>{
     caixa.querySelector('.painel-idade').innerHTML=compararIdade();
     return;
   }
+  if(tela==='cenario'&&destino==='inversao'&&n.matches('.principal')){
+    const erro=quadro.querySelector('[aria-invalid=true]');
+    if(erro){erro.focus();return;}
+  }
+  if(destino==='corrigirPrazo'){
+    const campo=quadro.querySelector('#erroPrazo');
+    const erro=erroDeExemplo(campo,'prazo');
+    campo.setAttribute('aria-invalid',String(!!erro));
+    quadro.querySelector('#notaErro').textContent=erro||'Prazo em meses inteiros. Exemplo corrigido sem alterar seu rascunho.';
+    if(erro)campo.focus();
+    return;
+  }
   if(acaoLocal(n,destino))return;
   if(destino==='voltar')voltar();
   else if(destino==='tema')alternarTema();
@@ -371,13 +452,15 @@ quadro.addEventListener('click',e=>{
     esconder();
   }else if(destino==='restaurar'){
     delete rascunhos[plano];
+    inversoes.delete(plano);
     mostrar();
     quadro.querySelector('input').focus();
-  }else if(destino==='sair'){
+  }else if(destino==='sair'||destino==='excluida'){
+    limparVisita();
     acesso=false;
     aguardandoEntrada=false;
-    ir('inicio',true);
-  }else if(tela==='login'&&(destino==='processando'||destino==='escolha')){
+    ir(destino==='sair'?'inicio':'excluida',true);
+  }else if(tela==='login'&&n.matches('main .principal')&&(destino==='processando'||destino==='escolha')){
     acesso=true;
     ir(destino,true);
   }else if(tela==='processando'&&destino==='resultado')ir(destino,true);
@@ -405,12 +488,22 @@ quadro.addEventListener('pointerout',e=>{
   },240);
 });
 dica.addEventListener('pointerleave',esconder);
-window.addEventListener('keydown',e=>{if(e.key==='Escape')consultar(false);});
+window.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(modoAjuda||!dica.hidden)consultar(false);
+  else if(tela==='menu')voltar();
+});
 window.addEventListener('scroll',esconder);
 /* A abertura usa apenas a chave do tema. Controles de privacidade sob demanda. */
+let avisoTema;
 function informar(texto) {
   const alvo=document.querySelector('#situacao');
+  clearTimeout(avisoTema);
   if(alvo) alvo.textContent=texto;
+  else {
+    estado.classList.remove('leitor');
+    avisoTema=setTimeout(()=>estado.classList.add('leitor'),3500);
+  }
   estado.textContent=texto;
 }
 function guardar() {
@@ -453,7 +546,12 @@ function atualizarSeletor(){
   n.dataset.dica=rotulo+(escolhaTema===false?' somente nesta página.':' e lembrar neste navegador. Altere em Preferências.');
   n.innerHTML=icone(proximo==='escuro'?'Moon':'Sun');
   const descricao=quadro.querySelector('.item[data-ir=tema] small');
-  if(descricao)descricao.textContent='Tema atual · '+raiz.dataset.tema+'. '+rotulo+'.';
+  if(descricao){
+    descricao.textContent='Tema atual · '+raiz.dataset.tema+'. '+rotulo+'.';
+    const controle=descricao.closest('button');
+    controle.dataset.dica=n.dataset.dica;
+    controle.setAttribute('aria-label',controle.innerText);
+  }
 }
 function recurso(tipo, arquivo){
   return new Promise((ok,falha)=>{
@@ -494,9 +592,11 @@ async function preferencias(revisar=false){
       CookieConsent.show(true);
     }else informar(temaSalvo()?'Tema salvo neste navegador.':'Tema apenas em memória.');
   }catch{
-    informar('Preferências indisponíveis. Nenhum armazenamento opcional será iniciado.');
+    escolhaTema=false;
+    informar('Preferências indisponíveis. As próximas trocas valerão apenas nesta página.');
   }
 }
+origemLivre=Object.hasOwn(planos,history.state?.origemLivre)?history.state.origemLivre:'';
 idadeDemo=history.state?.idadeDemo??idadeInicial;
 if(Object.hasOwn(planos,history.state?.plano))plano=history.state.plano;
 if(Object.hasOwn(opcoes,history.state?.opcao))opcao=history.state.opcao;
