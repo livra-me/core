@@ -639,6 +639,32 @@
     },
     {
       "artifacts": [
+        "src/integracoes/indices.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "020dc8b18e1607e99899a749",
+      "line": 26,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "a69c744ffe7b61b49389216f432d0620f5da2bb3e02edb5a581c5a1fce7e4c55",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "bdef7a8e2009ac5cc6b7f371",
+      "line": 28,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "3e3fe21fe9786de4136bab49d3152a6ff50b58f5b781293d5879b3344fce0c44",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/index.tsx"
       ],
@@ -732,6 +758,19 @@
       "line": 18,
       "rcf": "_RCF/experiencia.md",
       "sentenceSha256": "e8017a966b77caef450f583ad3fc4a89c20d994cc642e9e3c54cffd454e41de5",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "e0b96619268796d17a5fd40a",
+      "line": 20,
+      "rcf": "_RCF/experiencia.md",
+      "sentenceSha256": "c93fcc6811d533c4b60a64e80b6d71ff8f44dc759790ed109a20c9fad7f22a34",
       "state": "pending",
       "syncCommit": ""
     },
