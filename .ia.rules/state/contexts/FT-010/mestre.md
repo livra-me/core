@@ -11,3 +11,7 @@ Raiz dev limpa 2c267865facb84037be9066274f583b03a47cde6, igual a upstream/dev. G
 3. D3/P/I/V dependentes de provedores. Validar estados negativos, concorrência, adaptadores injetados e identidade. Sem servidor próprio, pagamento, publicação incentivada ou dados reais de teste. Configuração central e isolamento por conta.
 4. A/U/X parciais apenas no estudo 742ff2e. Criar cliente separado, caminhos públicos, formulários, comparação, compartilhamento e relatório, testes de navegador. Aceites humanos, dispositivos e direitos não presumidos. M depende de web homologada. Nenhum deploy.
 5. Repetir gates e confrontar diffs. Baseline npm run lint, check e agent:rcf passam (109 pendentes), agent:security degradado nos dois documentos históricos. test MODULE_NOT_FOUND, build MANIFESTO_FONTE_AUSENTE, agent:typecheck TSCONFIG_AUSENTE. Não alterar runtime recebido. Relatar escopo real por gate.
+
+## Handoff e aceite
+
+Duas consultas autenticadas retornaram lista vazia. Plano 934647a, precedência 38e4f0e, material 3925f01 e bf2cc83, mapa parcial 30ae1c9. Evidência em docs/campanha.md. 42 testes, build, Chrome, PDF, auditoria npm, lint, typecheck e estudo validados nos limites indicados. Sem login real, bônus fictício, entrega externa ou homologação global. Retomar a FT-005 pela ordem de continuidade do relatório. A pergunta adicional sobre reciprocidade solicita explicação, sem alteração de política.

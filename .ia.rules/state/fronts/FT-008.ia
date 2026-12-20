@@ -1,8 +1,8 @@
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 26 e 28 a 29 e 32–36
-objetivo=Aguardar revisão do DEV sobre reciprocidade e descoberta. FT-005 suspensa.
+objetivo=Aguardar revisão do DEV sobre reciprocidade e descoberta. FT-005 retomada pela FT-010.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
-dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
+dependencias=FT-007 aprovada, versão 162451d. FT-005 retomada pela FT-010.
 aceite=Verificar contratos, projeções, cenários e escopo. Commit e push privado em dev.
 1/7 Revisão normativa [concluído]
   1/2 Conciliar frentes, precedências e autorização [concluído]

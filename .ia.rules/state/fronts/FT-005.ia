@@ -4,22 +4,22 @@ objetivo=Implementar o cliente pelo adendo 01 da FT-010, preservando o estudo in
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
-1/5 Contratos e equivalência após autorização [pendente]
-  1/3 Fechar matriz C, poder de compra, longevidade, sazonalidade, C8–9, retorno líquido variável, busca e oráculo v2.2 [pendente]
+1/5 Contratos e equivalência após autorização [em andamento]
+  1/3 Fechar matriz C, poder de compra, longevidade, sazonalidade, C8–9, retorno líquido variável, busca e oráculo v2.2 [em andamento]
   2/3 Exigir G1 e N11 em toda evolução, fixar compatibilidade v1 e reversão por consumidor [pendente]
   3/3 Medir recálculos por pergunta em TS otimizado e Rust/WASM após conformidade e exigir ganho significativo [pendente]
-2/5 Identidade e reciprocidade após prova de acesso [pendente]
-  1/2 Verificar conta, exclusão, sessão e franquia local [pendente]
+2/5 Identidade e reciprocidade após prova de acesso [em andamento]
+  1/2 Verificar conta, exclusão, sessão e franquia local [em andamento]
   2/2 Homologar incentivo, desafio e vigência [pendente]
-3/5 Dados e direitos externos após viabilidade [pendente]
-  1/3 Validar tendência, projeções históricas e sobrevida, verificar séries, licença, PTAX, calendário e cache [pendente]
+3/5 Dados e direitos externos após viabilidade [em andamento]
+  1/3 Validar tendência, projeções históricas e sobrevida, verificar séries, licença, PTAX, calendário e cache [em andamento]
   2/3 Exigir emissor, vínculo, recuperação, privacidade e tempo [pendente]
-  3/3 Separar autorização paga, preço e benefício gratuito [pendente]
-4/5 Experiência web conforme FT-009, aceite visual separado [pendente]
-  1/2 Verificar rotas, temas, consentimento, acessibilidade, X7–8 e relatórios X9 [pendente]
+  3/3 Separar autorização paga, preço e benefício gratuito [em andamento]
+4/5 Experiência web conforme FT-009, aceite visual separado [em andamento]
+  1/2 Verificar rotas, temas, consentimento, acessibilidade, X7–8 e relatórios X9 [em andamento]
   2/2 Verificar custo e entrega estática em 2G [pendente]
 5/5 Distribuição por canal após web [pendente]
   1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
   2/3 Avaliar Play e eventual App Store separadamente [pendente]
   3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
-resultado=Retomada aprovada. Bases isoladas para revisão seletiva, sem merge.
+resultado=Implementação parcial em 3925f01 e bf2cc83. Evidências, limites e próximos testes em docs/campanha.md. Sem deploy.
