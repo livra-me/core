@@ -1,32 +1,36 @@
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 28
-objetivo=Auditar e aprimorar o protótipo integralmente conforme adendos 27 e 28 e RCF vigente. Sem produto.
+origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 29
+objetivo=Gerar e validar PDF dos exemplos selecionados conforme adendo 29. Sem produto.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
-aceite=Revisão visual, vínculos de navegação, tokens e protótipo sem serviço real.
-1/8 Referências e arquitetura visual [concluído]
+aceite=Revisão visual, vínculos de navegação, tokens e protótipo com download local e consulta pública I10.
+1/9 Referências e arquitetura visual [concluído]
   1/2 Conferir legado e práticas de mercado [concluído]
   2/2 Definir tokens, componentes e textos com revisão [concluído]
-2/8 Protótipo e conferência [concluído]
+2/9 Protótipo e conferência [concluído]
   1/2 Compor e conectar telas e estados [concluído]
   2/2 Inspecionar quadros e documentar cobertura e limitações [concluído]
-3/8 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [concluído]
+3/9 Rever cores, persistência e argumento. Completar jornadas e estados do estudo [concluído]
   1/1 Aplicar e verificar adendos 06 a 20 [concluído]
-4/8 Demonstrar o poder de compra ao longo de todo o plano [concluído]
+4/9 Demonstrar o poder de compra ao longo de todo o plano [concluído]
   1/2 Revisar abertura, argumento e telas ausentes [concluído]
   2/2 Validar e registrar cobertura [concluído]
-5/8 Revisar o hero e a cor do logotipo [concluído]
+5/9 Revisar o hero e a cor do logotipo [concluído]
   1/2 Conciliar apelo emocional e premissas financeiras [concluído]
   2/2 Conferir marca, temas e responsividade [concluído]
-6/8 Rever comparador, cores da marca, transparência de custos e matriz de planos [concluído]
+6/9 Rever comparador, cores da marca, transparência de custos e matriz de planos [concluído]
   1/3 Ajustar U1, U4, X1, X7, texto, tokens e distinção visual de ações [concluído]
   2/3 Apresentar custos informativos e comparar planos por benefício em X2 e no protótipo [concluído]
   3/3 Validar contraste, rotas e evidências de design [concluído]
-7/8 Auditoria integral do protótipo vigente [em andamento]
+7/9 Auditoria integral do protótipo vigente [concluído]
   1/3 Inventariar requisitos e barreiras de uso [concluído]
   2/3 Corrigir jornadas, componentes, apresentação e comunicação [concluído]
-  3/3 Revalidar e registrar a cobertura e limites [em andamento]
-8/8 Referência mensal do exemplo de renda após FT-008 [pendente]
-  1/2 Integrar exemplo, atualização e proveniência na UI isolada [pendente]
-  2/2 Revalidar junto à auditoria da etapa 7 [pendente]
-resultado=Estudo 4be567e em docs/prototipos/livra. 112 telas em 7 larguras e 2 temas, 42 capturas e 3 vetores. Figma com 50 quadros móveis iniciais. Sem serviço real ou integração ao produto.
+  3/3 Revalidar e registrar a cobertura e limites [concluído]
+8/9 Referência mensal do exemplo de renda após FT-008 [concluído]
+  1/2 Integrar exemplo, atualização e proveniência na UI isolada [concluído]
+  2/2 Revalidar junto à auditoria da etapa 7 [concluído]
+9/9 PDF A4 no estudo isolado [em andamento]
+  1/3 Integrar seleção, projeções e lançamentos [em andamento]
+  2/3 Gerar gráfico e extrato paginado [pendente]
+  3/3 Verificar reconciliação e impressão [pendente]
+resultado=Estudo f0b64a0, docs/prototipos/livra/auditoria-ui.md. 118 telas, 2596 combinações, 54 capturas. Figma parcial histórico. Sem integração ao produto.

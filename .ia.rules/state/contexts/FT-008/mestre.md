@@ -83,3 +83,10 @@ Adendo 28 do DEV em 20/12/2026, ../../requests/FT-008/adendo-28.md, SHA-256 14a3
 1. FT-008 · Conferir metodologia, API pública, índice, base dezembro de 2026, periodicidade, arredondamento, rastreabilidade e indisponibilidade em I e X. Validar mapa e RCF.
 2. FT-009 · Integrar ao protótipo o exemplo de renda atualizado, texto, campos, séries e tabelas consistentes. Preservar planos pessoais, exemplos independentes, P e D3. Sem produto ou acesso de conta. FT-005 suspensa.
 3. Testar casos simulados de alta e deflação, origem indisponível, consistência, temas e telas após a alteração. Explicitar limites de homologação e registrar evidências com a auditoria do adendo 27.
+
+Adendos 27–28. Revisão em 398d27d, I10–11 e X8 em 5e0d069, integração f0b64a0. Ver docs/prototipos/livra/auditoria-ui.md, 118 telas, 2596 combinações e 54 capturas. IBGE até novembro de 2026. Primeira correção real, aparelhos, leitores e aceite visual pendentes.
+
+Adendo 29 do DEV em 20/12/2026, ../../requests/FT-008/adendo-29.md, SHA-256 e34582731715532d3bac627d0362391dcc3029be0b147cc03162309a8528a2be. Sem conflito com DEC-20261219-001. Manter FT-005 suspensa. A geração local de PDF pertence ao protótipo FT-009. Sem serviço ou cálculo pessoal.
+1. FT-008. Conciliar aniversário e paridade mensal C3–4, precisar critérios de fechamento, seleção e impressão e verificar o mapa.
+2. FT-009. Projetar exemplos com aportes anuais e opção fixa, exportar o fluxo selecionado localmente, conferir centavos, totais e gráfico em todas as páginas.
+3. Revalidar navegador e documentos A4 renderizados. Registrar limites de homologação sem pressupor teste físico.
