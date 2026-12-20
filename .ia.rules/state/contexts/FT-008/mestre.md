@@ -78,3 +78,8 @@ Adendo 27 do DEV em 20/12/2026, ../../requests/FT-008/adendo-27.md, SHA-256 98af
 1. Inventariar rotas, estados, componentes e saídas, relacionando barreiras de uso e inconsistências ao RCF. Referência preservada em 420357d.
 2. Corrigir no estudo isolado a jornada, linguagem, controles e apresentação, sem reduzir capacidades nem ativar serviços. Integrar após confrontar jornadas e estados.
 3. Percorrer catálogo e interações, testar responsividade, temas, teclado e erros. Conservar rastreio regional, evidências posteriores, restrições de automação e aceite humano pendente. Critérios 1–10 do adendo.
+
+Adendo 28 do DEV em 20/12/2026, ../../requests/FT-008/adendo-28.md, SHA-256 14a35b24e3b1eab78ecff3e8dea27bf94974258440c76f705b2a856568410972. Continuação de FT-008/009 após 398d27d. Sem equivalência com DEC-20261219-001. Preservar auditoria e terminar as capturas após revisar a referência.
+1. FT-008 · Conferir metodologia, API pública, índice, base dezembro de 2026, periodicidade, arredondamento, rastreabilidade e indisponibilidade em I e X. Validar mapa e RCF.
+2. FT-009 · Integrar ao protótipo o exemplo de renda atualizado, texto, campos, séries e tabelas consistentes. Preservar planos pessoais, exemplos independentes, P e D3. Sem produto ou acesso de conta. FT-005 suspensa.
+3. Testar casos simulados de alta e deflação, origem indisponível, consistência, temas e telas após a alteração. Explicitar limites de homologação e registrar evidências com a auditoria do adendo 27.
