@@ -1,6 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import Decimal from 'decimal.js'
-const D=Decimal.clone({precision:60,rounding:Decimal.ROUND_HALF_EVEN})
+import Decimal from 'decimal.js-light'
+const D=Decimal.clone({precision:72,rounding:Decimal.ROUND_HALF_EVEN})
 /** C1. Os anos são efetivos, sem divisão linear por doze. */
 export function mensal(anual:string){
   if(!/^-?(0|[1-9]\d*)(\.\d{1,12})?$/.test(anual)||anual.length>22)throw Error('Taxa anual inválida.')
@@ -35,9 +35,4 @@ export function longevidade(a:number,tabua?:Tabua,politica?:Politica,extensao=0)
   const fim=l.find(v=>v.idade===Math.floor(H/12))
   if(H>1440||!fim||Math.ceil(H/12)>=tabua.aberta||l.at(-1)!.idade<Math.ceil(H/12))throw Error('longevidade')
   return {H,na:H-a,media,margem:H-a-media,riscoMaximo:fim.sobreviventes/inicio.sobreviventes}
-}
-/** Sem tabela ou parâmetros aprovados a modalidade não concede um horizonte implícito. */
-export function duracao(atual:number,final:number){
-  if(!Number.isInteger(atual)||!Number.isInteger(final)||atual<0||final>1440||atual>=final)throw Error('Idades incompatíveis.')
-  return final-atual
 }

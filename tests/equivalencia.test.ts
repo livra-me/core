@@ -3,6 +3,7 @@ import {test,expect} from 'vitest'
 import Decimal from 'decimal.js'
 import {projetar,type Pedido} from '../src/core/ts/projecao'
 import {longevidade,mensal} from '../src/core/ts/premissas'
+import {arquivo,lerPlano} from '../src/web/arquivo'
 import {extrato} from '../src/web/relatorio'
 
 const base:Pedido={versao:2,perfil:'2.2',data:'2026-12',aporte:'anual',relacao:'patrimonio',criterio:'igual',
@@ -74,4 +75,20 @@ test('N11 · 780 vencimentos e fronteira do centavo por valor presente em 90 dí
   }
   expect(valor.gte(0)).toBe(true)
   expect(r.pontos.find(p=>p.valor===+(r.valor!-.01).toFixed(2))!.viavel).toBe(false)
+})
+
+test('C11 · idades vinculadas, duração até o último saque e portabilidade sem conta',()=>{
+  const p:Pedido={...base,base:'hoje',relacao:'renda',retorno:'bruto',alvo:'na',minimoRenda:1,criterio:'ultimo',
+    dados:{mi:'1200',pm:'100',nm:12,pa:'100',ca:'0',cm:'0',i:'0'}}
+  const idades={atual:720,aposentadoria:732,final:756}
+  for(const e of [{...p,calcularIdade:'atual' as const,horizonteMeses:756},{...p,calcularIdade:'final' as const,idade:720}]){
+    expect(projetar(e).idades).toEqual(idades)
+    const json=arquivo(e)
+    expect(projetar(lerPlano(json).e).idades).toEqual(idades)
+    expect(()=>lerPlano(JSON.stringify({...e,serie:undefined,uid:'conta'}))).toThrow()
+  }
+  expect(projetar({...p,alvo:'nm',criterio:'primeiro',calcularIdade:'aposentadoria',idade:720,
+    dados:{...p.dados,nm:undefined,na:24}}).estado).toBe('invalido')
+  expect(projetar({...p,alvo:'nm',criterio:'primeiro',calcularIdade:'aposentadoria',idade:720,
+    dados:{mi:'1200',pm:'100',na:24,pa:'100',ca:'0',cm:'0',i:'0'}}).idades).toEqual(idades)
 })

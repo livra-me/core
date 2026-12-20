@@ -1,11 +1,13 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import {useEffect,useRef,useState} from 'preact/hooks'
+import {fechar} from '../core/ts/fechamento'
+import {useEffect,useRef,useState,useMemo} from 'preact/hooks'
 import {independentes,type Campo,type Relacao} from '../core/ts/contrato'
-import {ler,prazo,taxa} from '../core/ts/validar'
+import {ler,prazo,taxa,duracao} from '../core/ts/validar'
 import {acesso,type Perfil,type Cota} from '../integracoes/acesso'
 import {abrirBanco,tabela} from '../integracoes/banco'
 import type {Pedido,Resposta} from '../core/ts/projecao'
 import produto from '../../config/produto.json'
+import type {Serie,Fonte} from './serie'
 import css from './simulador.module.scss'
 
 const perguntas:[string,Relacao,Campo][]=[
@@ -13,10 +15,10 @@ const perguntas:[string,Relacao,Campo][]=[
  ['Quanto guardar por mês?','patrimonio','pm'],['Quanto preciso ter ao me aposentar?','retirada','mi'],
  ['Quanto posso retirar por mês?','renda','pa'],['Por quanto tempo posso retirar?','renda','na'],
  ['Quando posso me aposentar?','renda','nm'],['Simulação livre','renda','pm']]
-export const nomes={mi:'Capital inicial',pm:'Depósito mensal inicial',nm:'Prazo de acumulação',i:'Rendimento mensal',
+export const nomes={pi:'Inflação mensal',mi:'Capital inicial',pm:'Depósito mensal inicial',nm:'Prazo de acumulação',i:'Rendimento mensal',
  cm:'Aumento anual do depósito',pa:'Renda mensal de hoje',na:'Duração da renda',ca:'Aumento real anual da renda',
  mf:'Patrimônio desejado',ir:'Imposto simplificado'}
-const dicas={mi:'Reserva no início do plano.',pm:'Primeiro depósito, no fim do mês.',nm:'Um ano corresponde a 12 meses.',
+const dicas={pi:'Variação mensal dos preços.',mi:'Reserva no início do plano.',pm:'Primeiro depósito, no fim do mês.',nm:'Um ano corresponde a 12 meses.',
  i:'Taxa efetiva por mês. Digite 1 para 1%.',cm:'Primeiro aumento no mês 13.',pa:'Poder de compra desejado por mês, em dinheiro de hoje.',
  na:'Escolha o prazo com margem para viver mais.',ca:'Use zero para manter a renda real constante.',mf:'Na retirada isolada, saldo bruto a preservar ao fim.',ir:'Hipótese sobre a meta ou renda integral. Não é regra tributária.'}
 const unidade=(k:Campo)=>prazo(k)?'meses':taxa(k)?'%':'R$'
@@ -32,28 +34,46 @@ export function normalizar(k:Campo,texto:string){
   return valor
 }
 /** Resultado e comparação pertencem à mesma revisão de formulário. */
-type Lote={resultado:Resposta;comparacao?:Resposta}
+type Lote={resultado:Resposta;comparacao?:Resposta;adversa?:Resposta;recente?:Resposta}
 /** Encerrar o worker cancela inclusive buscas síncronas longas. */
-function executar(entrada:Pedido,sinal:AbortSignal,comparar?:string){
+function executar(entrada:Pedido,sinal:AbortSignal,anual:boolean,comparar?:string,adversa?:string,recente?:string){
   return new Promise<Lote>((resolve,reject)=>{
+    if(sinal.aborted)return reject(Error('Cancelado.'))
     const w=new Worker(new URL('./calculo.worker.ts',import.meta.url),{type:'module'})
     function sair(){w.terminate();sinal.removeEventListener('abort',cancelar)}
     function cancelar(){sair();reject(Error('Cálculo interrompido.'))}
     sinal.addEventListener('abort',cancelar,{once:true})
     w.onerror=cancelar
-    w.onmessage=({data})=>{sair();resolve(data)}
-    w.postMessage({entrada,comparar})
+    w.onmessage=({data})=>{sair();if(data.erro)reject(Error(data.erro));else resolve(data)}
+    w.postMessage({entrada,anual,comparar,adversa,recente})
   })
 }
 const motivos={invalido:'Confira as entradas.',inconclusivo:'O cálculo atingiu o limite de precisão ou execução.',
  nenhum:'Não há solução na grade pedida.',multiplo:'Há mais de uma resposta.',indeterminado:'Os dados não determinam uma resposta única.',
  cancelado:'Cálculo interrompido.',unico:''}
+function Conferencia(){
+  const [preco,mudar]=useState(''),[saldo,definir]=useState(''),[data,datar]=useState('')
+  const [aviso,avisar]=useState('')
+  return <details><summary>Minha reserva já paga o preço real?</summary>
+    <p>Use o preço do mesmo bem e o valor disponível na mesma data. A conferência preserva a projeção original.</p>
+    <div class="grade"><label>Data da consulta<input type="date" value={data} max={new Date().toISOString().slice(0,10)} onInput={e=>{datar(e.currentTarget.value);avisar('')}}/></label>
+      <label>Preço observado (R$)<input inputMode="decimal" value={preco} onInput={e=>{mudar(e.currentTarget.value);avisar('')}}/></label>
+      <label>Saldo disponível (R$)<input inputMode="decimal" value={saldo} onInput={e=>{definir(e.currentTarget.value);avisar('')}}/></label></div>
+    <button onClick={()=>{
+      try{
+        if(!data||data>new Date().toISOString().slice(0,10))throw Error()
+        const custo=Math.round(Number(normalizar('mf',preco))*100),disponivel=Math.round(Number(normalizar('mi',saldo))*100)
+        avisar((custo?'Cobertura de '+exibir('i',disponivel/custo)+'. ':'')+(disponivel<custo?'Faltam ':'Sobram ')+brl(Math.abs(disponivel-custo)/100)+'. Compra não confirmada.')
+      }catch{avisar('Confira a data, o preço e o saldo em reais e centavos.')}
+    }}>Conferir valores</button><p role="status">{aviso}</p></details>
+}
 /** Mesmo instantâneo usado na comparação, gráfico, extrato e download. */
 function Saida({r}:{r:Resposta}){
   const [aviso,dizer]=useState(''),[tipo,mudar]=useState<'anual'|'mensal'>('anual')
   const [ocupado,bloquear]=useState(false)
   const k=r.alvo!,serie=r.serie??[],fim=serie.at(-1),pico=Math.max(1,...serie.flatMap(l=>[l.saldo,l.real]))
   const nm=Number(r.entrada.dados.nm??(k==='nm'?r.valor:0))
+  const totais=useMemo(()=>fim?fechar(serie,nm):undefined,[r])
   const saques=serie.slice(nm+1)
   const desvios=saques.filter(l=>Math.abs(l.publicadoReal-l.parcelaReal)>=.005)
   const prova=r.pontos.find(p=>p.valor===r.valor)
@@ -78,10 +98,22 @@ function Saida({r}:{r:Resposta}){
   }
   return <div class={css.saida}>
     {r.estado!=='unico'?<p role="alert">{motivos[r.estado]} ({r.codigo}) {r.candidatos?.slice(0,5).map(v=>exibir(k,v)).join(' · ')}</p>:
-    fim&&<><h3>{k==='mf'?'Patrimônio ao final':nomes[k]}</h3><strong>{exibir(k,r.valor!)}</strong>
+    fim&&<>{r.entrada.calcularIdade&&r.idades&&<><h3>Idade {r.entrada.calcularIdade==='aposentadoria'?'de aposentadoria':r.entrada.calcularIdade}</h3><strong>{idadeFmt(r.idades[r.entrada.calcularIdade])}</strong></>}<h3>{k==='mf'?'Patrimônio ao final':nomes[k]}</h3><strong>{exibir(k,r.valor!)}</strong>
     <p>Saldo bruto de {brl(fim.fim/100)} no mês {fim.mes}. Em poder de compra de {r.entrada.data}, equivale a {brl(fim.real)}.</p>
-    <p>Hipóteses mensais informadas · retorno {exibir('i',Number(r.entrada.dados.i??r.valor))} · inflação {exibir('i',+r.entrada.inflacaoMensal)}. {r.entrada.liquido?'Meta ou renda líquida. Extrato bruto.':'Valores brutos.'}</p>
+    <p>Retorno {r.entrada.retornos?'variável':exibir('i',Number(r.entrada.dados.i??r.valor))+' ao mês'} · inflação {r.entrada.precos?'variável':exibir('pi',Number(r.entrada.inflacaoMensal??r.valor))+' ao mês'}. {r.entrada.liquido?'Meta ou renda líquida. Extrato bruto.':r.entrada.impostoGanho?'Juros após desconto de '+exibir('ir',Number(r.entrada.impostoGanho))+' sobre ganhos mensais positivos.':r.entrada.retorno==='liquido'?'Retorno informado líquido.':'Retorno bruto.'}</p>
+    {r.entrada.origem&&<p>{r.entrada.origem}. Hipótese projetada com base no passado.</p>}
+    {taxa(k)&&['pi','i'].includes(k)&&<p>Taxa efetiva anual equivalente {exibir(k,Math.expm1(12*Math.log1p(r.valor!)))}.</p>}
+    {prazo(k)&&<p>{idadeFmt(r.valor!)}.</p>}
+    {r.idades&&<p>Início aos {idadeFmt(r.idades.atual)}. Aposentadoria aos {idadeFmt(r.idades.aposentadoria)}. Último mês aos {idadeFmt(r.idades.final)}.</p>}
+    {r.entrada.sazonal&&<p>Pausa regular em {r.entrada.sazonal.pausas.map(m=>mesNomes[m-1]).join(', ')||'nenhum mês'} · extra anual de {brl(+r.entrada.sazonal.reforco)} em {mesNomes[r.entrada.sazonal.mes-1]}.</p>}
+    <dl class="metricas">{[
+      ['Capital inicial',totais!.inicial/100],['Depósitos',totais!.aportes/100],['Total retirado',totais!.saques/100],
+      ['Juros nominais',totais!.juros/100],['Ajustes de centavos',totais!.ajustes/100],['Saldo final',totais!.final/100],
+      ['Ganho real',fim.ganhoReal],[fim.perda<0?'Ganho com deflação':'Perda de poder de compra',Math.abs(fim.perda)],['Principal remanescente',fim.principal]
+    ].map(([nome,v])=><div><dt>{nome}</dt><dd>{brl(Number(v))}</dd></div>)}</dl>
     {r.entrada.relacao==='patrimonio'&&prova&&prova.meta>0&&k!=='mf'&&<p>Cobertura projetada {(100*prova.saldo/prova.meta).toLocaleString('pt-BR',{maximumFractionDigits:2})}%. Custo previsto {brl(prova.meta)}. Diferença {brl(prova.saldo-prova.meta)}. Confira o preço efetivo antes da compra.</p>}
+    {r.entrada.relacao==='patrimonio'&&<Conferencia/>}
+    {!!saques.length&&<p>Na aposentadoria, o saldo de {brl(serie[nm]!.saldo)} equivale a {brl(serie[nm]!.real)} hoje. {Number(r.entrada.dados.ca??(k==='ca'?r.valor:0))!==0?'Há um reajuste real adicional a cada ano.':'A renda planejada mantém o poder de compra a cada mês.'}</p>}
     {!!saques.length&&<p>Primeira retirada bruta {brl(-saques[0]!.mov/100)}. Última {brl(-fim.mov/100)}. Em dinheiro de hoje, a primeira e a última representam {brl(saques[0]!.publicadoReal)} e {brl(fim.publicadoReal)}.</p>}
     {!!desvios.length&&<p role="alert">O arredondamento das retiradas muda o poder de compra em {desvios.length} meses. Compare a renda planejada com a publicada no extrato.</p>}
     {serie.length>1&&<>
@@ -95,41 +127,64 @@ function Saida({r}:{r:Resposta}){
       {medida==='saldo'&&<polyline fill="none" stroke="currentColor" strokeWidth="3" class={css.real}
         strokeDasharray="7 5" points={serie.map(l=>[8+584*l.mes/fim.mes,y(l.real)].join(',')).join(' ')}/>}</svg>
       <figcaption>{medida==='saldo'?'Linha contínua · saldo nominal. Tracejada · poder de compra. ':''}Meses 0 a {fim.mes}. Escala de {medidaFmt(piso)} a {medidaFmt(teto)}.</figcaption></figure>
-    <details><summary>Conferir extrato mensal em reais</summary><div class="table" tabindex={0}><table><thead><tr>{['Mês','Anterior','Fluxo','Juros','Ajuste','Saldo','Real','Inflação','Retirada planejada¹','Publicada¹'].map(c=><th>{c}</th>)}</tr></thead>
+    <details><summary>Conferir extrato mensal em reais</summary><div class="table" tabindex={0}><table><thead><tr>{['Mês','Anterior','Fluxo','Juros','Ajuste','Saldo','Real','Inflação','Retirada planejada¹','Publicada¹','Reforço incluso','Correção inclusa','Imposto sobre ganhos','Principal','Juros da fase','Ganho real'].map(c=><th>{c}</th>)}</tr></thead>
       <tbody>{serie.map(l=><tr><td>{l.mes}</td>{[l.inicio,l.mov,l.juro,l.ajuste,l.fim].map(v=><td>{brl(v/100)}</td>)}<td>{brl(l.real)}</td><td>{exibir('i',l.fator-1)}</td>
-        <td>{l.mes>nm?brl(l.parcelaReal):'—'}</td><td>{l.mes>nm?brl(l.publicadoReal):'—'}</td></tr>)}</tbody></table></div>
+        <td>{l.mes>nm?brl(l.parcelaReal):'—'}</td><td>{l.mes>nm?brl(l.publicadoReal):'—'}</td>{[l.reforco/100,l.correcao/100,l.desconto/100,l.principal,l.acumulados,l.ganhoReal].map(v=><td>{brl(v)}</td>)}</tr>)}</tbody></table></div>
       <p>Ajuste concilia centavos arredondados. A inflação já integra as parcelas corrigidas. ¹ Em dinheiro de hoje.</p></details>
     <label>Extrato do relatório<select value={tipo} disabled={ocupado} onChange={e=>mudar(e.currentTarget.value as typeof tipo)}>
       <option value="anual">Anual sintético</option><option value="mensal">Mensal detalhado</option></select></label>
-    <div class="acoes"><button onClick={baixar} disabled={ocupado}>Baixar PDF A4</button></div><p role="status">{aviso}</p></>}</>}
+    <p>O arquivo de premissas contém valores financeiros. Guarde em local privado. Não inclui conta ou benefícios.</p>
+    <div class="acoes"><button disabled={ocupado} onClick={async()=>{
+      bloquear(true)
+      try{const m=await import('./arquivo');if(!controlador.current.signal.aborted)m.baixarPlano(r.entrada)}
+      catch{dizer('Não foi possível exportar este cenário.')}finally{bloquear(false)}
+    }}>Exportar premissas</button>
+    <button onClick={baixar} disabled={ocupado}>Baixar PDF A4</button></div><p role="status">{aviso}</p></>}</>}
     {r.estado==='unico'&&<details><summary>Esse resultado foi útil?</summary><p>Avaliação opcional só nesta tela. Não altera o acesso.</p>
       <button aria-pressed={gostou} onClick={()=>curtir(!gostou)}>{gostou?'Remover curtida':'Curtir'}</button>
       <label>Nota pessoal<select value={nota} onChange={e=>avaliar(+e.currentTarget.value)}>{[0,1,2,3,4,5].map(n=><option value={n}>{n?'★'.repeat(n):'Sem nota'}</option>)}</select></label>
       {produto.compartilhar&&<a href="#divulgar">Compartilhar o Livra.me</a>}</details>}
     {r.pontos.length>0&&<details><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta)}{!p.viavel&&' · saldo negativo durante o plano'}</p>)}
+    <p>Critério {r.entrada.criterio==='igual'?'igualdade na grade':r.entrada.criterio==='primeiro'?'mínimo suficiente':'máximo financiável'}. {r.residuo!==undefined&&'Diferença antes do arredondamento em reais '+r.residuo.toPrecision(8)+'.'} Grade {r.precisao} {prazo(k)?'mês':taxa(k)?'em fração':'real'}.</p>
     <small>{r.avaliacoes} avaliações · perfil {r.perfil}</small></details>}
   </div>
 }
 /** Preserva o rascunho no login. Saída privada só fica visível na sessão de origem. */
-export function Simulador({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
+const idadeFmt=(m:number)=>Math.floor(m/12)+' anos e '+m%12+' meses'
+const mesNomes=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']
+export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Perfil|null;atalho?:{modo:number}}){
+  const [Historico,abrir]=useState<typeof Serie>()
+  const [fontes,registrar]=useState<Partial<Record<'pi'|'i',Fonte>>>({})
+  const [pausas,pausar]=useState<number[]>([]),[mes,reforcar]=useState(12)
+  const [periodo,medir]=useState('meses'),[frequencia,alterar]=useState('mensal')
+  const [automatico,detectar]=useState(false),[fiscal,regime]=useState('bruto')
+  const [dataPlano,datado]=useState('')
+  const [versoes,guardar]=useState<{lote:Lote;retomar:()=>void;nome:string}[]>([])
+  const [ref,rotulo]=useState(''),resultado=useRef<HTMLDivElement>(null)
   const [modo,escolher]=useState(0),[relacao,ramo]=useState<Relacao>('patrimonio'),[alvo,trocar]=useState<Campo>('mf')
   const [dados,editar]=useState<Record<string,string>>({cm:'0',ca:'0',mi:'0'})
   const [aporte,reajustar]=useState(produto.aporte as Pedido['aporte']),[liquido,tributar]=useState(false)
+  const [alvoIdade,derivar]=useState<Pedido['calcularIdade']>()
   const [vincular,vinculo]=useState(false)
   const [operador,operar]=useState('padrao'),[status,avisar]=useState(''),[cota,informar]=useState('')
   const [ocupado,bloquear]=useState(false),[lote,mostrar]=useState<Lote>()
   const [servico,definir]=useState<ReturnType<typeof acesso>>()
   const pedido=useRef<AbortController>(),titular=useRef<Perfil|null>(null)
   function cancelar(){pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
+  function selecionar(n:number){
+    cancelar();derivar(undefined);escolher(n);ramo(perguntas[n]![1]);trocar(perguntas[n]![2]);operar('padrao');detectar(false)
+  }
+  useEffect(()=>{if(atalho)selecionar(atalho.modo)},[atalho])
+  useEffect(()=>{if(lote){resultado.current?.focus({preventScroll:true});resultado.current?.scrollIntoView({block:'start'})}},[lote])
   function situacao(c:Awaited<ReturnType<ReturnType<typeof acesso>['consultar']>>){
     informar(c.livre?'Bônus até '+new Date(c.ate).toLocaleString('pt-BR'):c.restam?'Disponíveis agora · '+c.restam:
       'Renovação gratuita em '+new Date(c.proximo).toLocaleString('pt-BR'))
   }
   useEffect(()=>{
     cancelar();definir(undefined);informar('')
-    if(titular.current)editar({mi:'0',cm:'0',ca:'0'})
+    if(titular.current&&titular.current.uid!==perfil?.uid){editar({mi:'0',cm:'0',ca:'0'});guardar([]);datado('');registrar({});pausar([]);rotulo('');reforcar(12);regime('bruto');tributar(false);vinculo(false);selecionar(0);alterar('mensal');medir('meses');reajustar(produto.aporte as Pedido['aporte'])}
     titular.current=perfil
-    if(!perfil||!produto.gratuito||perfil.offline)return
+    if(!perfil||!produto.gratuito)return
     let banco:IDBDatabase|undefined,ativo=true
     abrirBanco().then(async db=>{
       if(!ativo){db.close();return}
@@ -140,69 +195,223 @@ export function Simulador({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|nu
     }).catch(()=>{if(ativo)informar('Franquia indisponível. Confira o relógio e o armazenamento.')})
     return ()=>{ativo=false;banco?.close();pedido.current?.abort()}
   },[perfil])
+  useEffect(()=>{
+    if(!servico||!perfil)return
+    let ativo=true
+    async function atualizar(){
+      if(document.hidden||ocupado)return
+      try{
+        const c=await servico!.consultar()
+        if(ativo&&atual()===perfil)situacao(c)
+      }catch{if(ativo)informar('Confira sua sessão e o armazenamento local.')}
+    }
+    window.addEventListener('focus',atualizar)
+    const timer=cota.startsWith('Renovação')?window.setInterval(atualizar,30000):undefined
+    return ()=>{ativo=false;window.clearInterval(timer);window.removeEventListener('focus',atualizar)}
+  },[servico,perfil,ocupado,cota])
   const ligado=vincular&&relacao==='renda'&&modo!==5
   const campos=independentes(relacao,liquido,ligado).filter(k=>k!=='cm'||aporte==='proprio')
-  const chave=campos.includes(alvo)?alvo:campos[0]!
+  campos.push('pi')
+  const vetor=(k:Campo)=>k==='i'?dados.retornos?.trim():k==='pi'?dados.precos?.trim():undefined
+  const faltas=campos.filter(k=>!dados[k]?.trim()&&!vetor(k))
+  const chave=automatico&&faltas.length===1?faltas[0]!:campos.includes(alvo)?alvo:campos[0]!
+  const calcularIdade=!automatico&&relacao==='renda'&&(chave==='na'||chave==='nm')?alvoIdade:undefined
+  const manual=(k:string,v:string)=>{
+    cancelar()
+    editar({...dados,[k]:v})
+    if(k==='pi'||k==='i')registrar({...fontes,[k]:undefined})
+  }
+  function aplicar(k:'pi'|'i',f:Fonte){
+    if(chave===k&&!automatico){avisar('Este é o valor a descobrir. Escolha outro alvo primeiro.');return}
+    if(Date.now()>=f.expira||Date.now()<f.obtido){avisar('Consulte a série novamente.');return}
+    cancelar()
+    const outro=k==='i'?'pi':'i'
+    editar({...dados,[k]:f.valor,[outro]:frequencia==='anual'?'':dados[outro]??'',[k==='i'?'retornos':'precos']:''})
+    registrar({...fontes,[k]:f})
+    alterar('mensal')
+    if(k==='i')regime('bruto')
+  }
   const padrao=taxa(chave)||chave==='mf'?'igual':['pa','na'].includes(chave)?'ultimo':'primeiro'
   const criterio=(operador==='padrao'||taxa(chave)?padrao:operador) as Pedido['criterio']
   const campo=(k:string,label:string,dica:string,opcional=false)=><label key={k}>{label}
-    <input name={k} inputMode="decimal" value={dados[k]??''} required={!opcional} onInput={e=>{cancelar();editar({...dados,[k]:e.currentTarget.value})}}/>
+    <input name={k} inputMode="decimal" value={dados[k]??''} required={!opcional&&!automatico} onInput={e=>manual(k,e.currentTarget.value)}/>
     <small>{dica}</small></label>
+  const tempoCampo=(k:string,label:string,dica:string)=><div>{campo(k,label+' ('+periodo+')',dica)}
+    {periodo==='anos'&&campo(k+'Meses','Meses adicionais','De 0 a 11. Sem complemento, contam os anos completos.',true)}</div>
+  async function importar(file?:File){
+    if(!file||!perfil||ocupado)return
+    cancelar()
+    const c=pedido.current=new AbortController()
+    bloquear(true)
+    try{
+      if(file.size>98304)throw Error()
+      const {lerPlano}=await import('./arquivo')
+      const {e,dados,alvo}=lerPlano(await file.text())
+      if(c.signal.aborted||perfil!==atual())return
+      selecionar(7);derivar(e.calcularIdade);ramo(e.relacao);trocar(alvo);operar(e.criterio);tributar(!!e.liquido)
+      vinculo(!!e.vincular);reajustar(e.aporte);medir('meses');alterar('mensal')
+      regime(e.impostoGanho?'ganhos':e.retorno!);registrar({});editar(dados)
+      pausar(e.sazonal?.pausas??[]);reforcar(e.sazonal?.mes??12);datado(e.data);rotulo('')
+      avisar('Premissas importadas. Revise as taxas e a data antes de calcular.')
+    }catch{if(!c.signal.aborted)avisar('Arquivo inválido ou incompatível. O plano anterior continua disponível para edição.')}
+    finally{if(c===pedido.current)bloquear(false)}
+  }
+  function salvar(){
+    if(!lote||lote.resultado.estado!=='unico')return
+    const nome=ref.trim()||nomes[lote.resultado.alvo!]+' · '+exibir(lote.resultado.alvo!,lote.resultado.valor!)
+    const retomar=()=>{
+      cancelar();derivar(alvoIdade);escolher(modo);ramo(relacao);trocar(alvo);operar(operador);detectar(automatico)
+      datado(lote.resultado.entrada.data);editar(dados);registrar(fontes);pausar(pausas);reforcar(mes);medir(periodo);alterar(frequencia)
+      regime(fiscal);tributar(liquido);vinculo(vincular);reajustar(aporte);rotulo(nome);mostrar(lote)
+    }
+    guardar([...versoes,{lote,retomar,nome}]);rotulo('')
+  }
   async function enviar(){
     if(!perfil||!servico||ocupado||perfil!==atual())return
     cancelar()
     const c=pedido.current=new AbortController()
     bloquear(true)
     try{
+      if(automatico&&faltas.length!==1)throw Error(faltas.length?'Deixe apenas um campo em branco. Faltam '+faltas.map(k=>nomes[k]).join(', ')+'.':'Escolha o que deseja descobrir ou deixe um campo em branco.')
       const v:Pedido['dados']={}
-      for(const k of campos)if(k!==chave)v[k]=normalizar(k,dados[k]??'')
+      const tempo=(k:string)=>{
+        const n=Number(normalizar('nm',dados[k]??''))
+        if(periodo==='meses')return n
+        const resto=Number(normalizar('nm',dados[k+'Meses']||'0'))
+        if(resto>11||12*n+resto>1440)throw Error('Confira os anos e os meses adicionais de 0 a 11.')
+        return 12*n+resto
+      }
+      const taxaBase=(k:'pi'|'i')=>{
+        const lista=vetor(k)
+        if(lista)return String(normalizar(k,lista.split(';')[0]!))
+        const s=dados[k]?.trim().replace(',','.')??''
+        if(frequencia==='mensal')return String(normalizar(k,s))
+        if(!/^-?(0|[1-9]\d*)(\.\d{1,10})?$/.test(s))throw Error('Informe a taxa anual em percentual.')
+        const [a,b='']=s.replace('-','').split('.')
+        return (s.startsWith('-')?'-':'')+(BigInt(a!) / 100n)+'.'+a!.padStart(2,'0').slice(-2)+b.padEnd(10,'0')
+      }
+      for(const k of campos)if(k!==chave&&k!=='pi')v[k]=prazo(k)?tempo(k):k==='i'?taxaBase(k):normalizar(k,dados[k]??'')
       if(relacao!=='retirada'&&aporte!=='proprio')v.cm='0'
-      const horizonte=ligado?Number(normalizar('nm',dados.horizonte??''))-Number(normalizar('nm',dados.idade??'')):undefined
-      if(horizonte!==undefined&&horizonte<=0)throw Error('A idade final precisa superar a idade atual.')
-      const entrada:Pedido={versao:2,perfil:'2.2',data:new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date()).slice(0,7),
-        vincular:ligado,horizonteMeses:horizonte,alvo:chave,relacao,aporte,liquido,criterio,base:chave==='mf'?'futura':'hoje',serie:true,dados:v,inflacaoMensal:String(normalizar('i',dados.pi??''))}
+      const idade=ligado||calcularIdade&&calcularIdade!=='atual'?tempo('idade'):undefined
+      const horizonte=ligado?duracao(idade!,tempo('horizonte')):calcularIdade==='atual'?tempo('horizonte'):undefined
+      const origens=['pi','i'].flatMap(k=>{
+        const f=fontes[k as 'pi'|'i']
+        if(!f||chave===k)return []
+        if(f.expira<=Date.now()||f.obtido>Date.now())throw Error('Atualize o histórico ou informe uma hipótese manual.')
+        return [f.origem]
+      })
+      const entrada:Pedido={versao:2,perfil:'2.2',data:dataPlano||new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date()).slice(0,7),
+        calcularIdade,idade,minimoRenda:relacao==='renda'?1:0,vincular:ligado,horizonteMeses:horizonte,alvo:chave,relacao,aporte,liquido,criterio,
+        base:chave==='mf'&&relacao==='patrimonio'?'futura':'hoje',serie:true,dados:v,inflacaoMensal:chave==='pi'?undefined:taxaBase('pi'),
+        origem:origens.join(' / '),retorno:fiscal==='liquido'?'liquido':'bruto'}
+      if(fiscal==='ganhos')entrada.impostoGanho=String(normalizar('ir',dados.desconto??''))
+      if(relacao!=='retirada'&&(pausas.length||dados.reforco))entrada.sazonal={pausas,mes,reforco:String(normalizar('pm',dados.reforco||'0'))}
+      for(const k of ['precos','retornos'] as const)if(dados[k]?.trim()){
+        if(chave===(k==='precos'?'pi':'i')||fontes[k==='precos'?'pi':'i'])throw Error('Escolha uma única origem. Remova a série histórica ou a sequência manual e confira o alvo.')
+        const lista=dados[k]!.split(';').map(n=>String(normalizar('i',n)))
+        const total=prazo(chave)?horizonte??(1440-(idade??0)):horizonte??Number(v.nm??0)+Number(v.na??0)
+        if(lista.length!==total)throw Error('A sequência de '+(k==='precos'?'inflação':'retornos')+' precisa cobrir '+total+' meses.')
+        entrada[k]=lista
+      }
       const comparar=dados.comparar&&chave!=='i'?String(normalizar('i',dados.comparar)):undefined
+      const adversa=dados.adversa&&chave!=='pi'?String(normalizar('pi',dados.adversa)):undefined
+      const recente=fontes.pi?.recente&&chave!=='pi'?String(normalizar('pi',fontes.pi.recente)):undefined
       let pacote:Lote|undefined
-      const saida=await servico.calcular(async()=>{pacote=await executar(entrada,c.signal,comparar);return pacote.resultado},c.signal)
+      if(c.signal.aborted||perfil!==atual())return
+      const saida=await servico.calcular(async()=>{pacote=await executar(entrada,c.signal,frequencia==='anual',comparar,adversa,recente);return pacote.resultado},c.signal)
       if(!c.signal.aborted&&perfil===atual()){mostrar(pacote);situacao(saida.situacao)}
     }catch(e){if(!c.signal.aborted)avisar(e instanceof Error?e.message:'Erro ao calcular.')}
     finally{if(c===pedido.current)bloquear(false)}
   }
-  return <><form class={css.painel} onSubmit={e=>{e.preventDefault();void enviar()}}>
+  return <>{perfil&&perfil===titular.current&&versoes.length>0&&<aside><h3>Planos desta sessão</h3>
+    <p>Abrir recupera o resultado e substitui o rascunho. Sair apaga a lista.</p>
+    {versoes.map(({retomar,nome,lote},i)=><div class="acoes"><span>{nome} · {lote.resultado.entrada.data}</span>
+      <button disabled={ocupado} onClick={retomar}>Abrir plano {i+1}</button>
+      <button onClick={()=>guardar(versoes.filter((_,j)=>i!==j))}>Excluir plano {i+1}</button></div>)}</aside>}
+    <form id="editar" class={css.painel} onSubmit={e=>{e.preventDefault();void enviar()}}>
     <fieldset disabled={ocupado}>
     <label>Seu objetivo<select value={modo} onChange={e=>{
-      cancelar();const n=Number(e.currentTarget.value);escolher(n);ramo(perguntas[n]![1]);trocar(perguntas[n]![2]);operar('padrao')
+      selecionar(Number(e.currentTarget.value))
     }}>{perguntas.map(([p],i)=><option value={i}>{p}</option>)}</select></label>
     {(modo===7||modo===2)&&<label>Fases<select value={relacao} onChange={e=>{
-      cancelar();const r=e.currentTarget.value as Relacao;ramo(r);trocar(r==='retirada'?'mi':'pm');operar('padrao')
+      cancelar();derivar(undefined);const r=e.currentTarget.value as Relacao;ramo(r);trocar(r==='retirada'?'mi':'pm');operar('padrao')
     }}><option value="patrimonio">Acumulação</option>{modo===7&&<option value="retirada">Só retiradas</option>}
     <option value="renda">Acumulação e retiradas</option></select></label>}
-    <div class="grade"><label>Calcular<select value={chave} onChange={e=>{cancelar();trocar(e.currentTarget.value as Campo);operar('padrao')}}>
+    <div class="grade"><label>Calcular<select value={automatico?'auto':chave} onChange={e=>{cancelar();derivar(undefined);detectar(e.currentTarget.value==='auto');if(e.currentTarget.value!=='auto')trocar(e.currentTarget.value as Campo);operar('padrao')}}>
+      <option value="auto">Descobrir pelo campo vazio</option>
       {campos.map(k=><option value={k}>{nomes[k]}</option>)}</select></label>
     {relacao!=='retirada'&&<label>Reajuste dos depósitos<select value={aporte} onChange={e=>{cancelar();reajustar(e.currentTarget.value as typeof aporte)}}>
       <option value="anual">Inflação anual</option><option value="fixo">Valor fixo</option><option value="mensal">Inflação mensal</option><option value="proprio">Taxa anual própria</option></select></label>}</div>
     {relacao==='renda'&&modo!==5&&<label>Até quando planejar a renda?
-      <select value={ligado?'idade':'prazo'} onChange={e=>{cancelar();vinculo(e.currentTarget.value==='idade')}}>
+      <select value={ligado?'idade':'prazo'} onChange={e=>{cancelar();derivar(undefined);vinculo(e.currentTarget.value==='idade');if(e.currentTarget.value==='idade'&&alvo==='na')trocar('nm')}}>
         <option value="prazo">Por um número de meses</option><option value="idade">Até uma idade escolhida</option>
       </select><small>A estimativa estatística de longevidade ainda não foi homologada.</small></label>}
-    {ligado&&<div class="grade">{campo('idade','Idade atual (meses)','Multiplique os anos completos por 12 e some os meses restantes.')}{campo('horizonte','Idade final (meses)','Por exemplo, 1.200 meses para 100 anos. Máximo de 1.440.')}</div>}
-    <p>{chave==='mf'?'Saldo nominal no vencimento.':'Valores de hoje.'} {relacao!=='patrimonio'&&'Saques corrigidos até cada mês. Informe uma duração manual, com margem para longevidade.'}</p>
-    <div class="grade">{campos.filter(k=>k!==chave).map(k=>campo(k,nomes[k]+' ('+unidade(k)+')',dicas[k]))}
-    {campo('pi','Inflação mensal (%)','Variação dos preços por mês. Use zero só se assumir preços constantes.')}</div>
+    <div class="grade"><label>Unidade de tempo<select value={periodo} onChange={e=>{
+      const unidade=e.currentTarget.value,novo={...dados}
+      for(const k of ['idade','horizonte','na','nm'])if(dados[k]){
+        const n=Number(dados[k]),m=Number(dados[k+'Meses']||0)
+        if(!Number.isInteger(n)||n<0||n>1440||!Number.isInteger(m)||m<0||m>11){avisar('Confira o prazo antes de converter.');e.currentTarget.value=periodo;return}
+        novo[k]=String(unidade==='anos'?Math.floor(n/12):n*12+m);novo[k+'Meses']=String(unidade==='anos'?n%12:0)
+      }
+      cancelar();editar(novo);medir(unidade)
+    }}><option value="meses">Meses</option><option value="anos">Anos e meses</option></select></label>
+    <label>Retorno e inflação<select value={frequencia} onChange={e=>{
+      cancelar();alterar(e.currentTarget.value);registrar({});editar({...dados,pi:'',i:''})
+    }}><option value="mensal">Taxas mensais</option><option value="anual">Taxas anuais efetivas</option></select>
+    <small>Ao mudar, informe as duas taxas de novo.</small></label></div>
+    {relacao==='renda'&&!automatico&&prazo(chave)&&<label>Mostrar também a idade
+      <select value={calcularIdade??''} onChange={e=>{cancelar();derivar(e.currentTarget.value as Pedido['calcularIdade']||undefined)}}>
+      <option value="">Somente o prazo</option>
+      {chave==='nm'?<option value="aposentadoria">Quando começo a retirar?</option>:<>
+        <option value="atual">Com quantos anos preciso começar o plano?</option>
+        <option value="final">Até que idade consigo retirar?</option></>}</select></label>}
+    {!ligado&&calcularIdade&&(calcularIdade==='atual'?tempoCampo('horizonte','Idade final','A duração financiável determina a idade de início.'):
+      tempoCampo('idade','Idade atual','O plano deve terminar até os 120 anos.'))}
+    {ligado&&<div class="grade">{tempoCampo('idade','Idade atual','Idade na data do plano.')}{tempoCampo('horizonte','Idade final','Referência manual de 100 anos. Máximo de 120.')}</div>}
+    <p>{automatico?'Deixe em branco somente o valor que quer descobrir. Zero é um valor.':chave==='mf'?'Saldo nominal no vencimento.':'Valores de hoje.'} {relacao!=='patrimonio'&&'Saques corrigidos até cada mês. Informe uma duração manual, com margem para longevidade.'}</p>
+    <div class="grade">{campos.filter(k=>automatico||k!==chave).map(k=>vetor(k)?<p>{nomes[k]} · sequência mensal em Avançado.</p>:prazo(k)?tempoCampo(k,nomes[k],dicas[k]):
+      campo(k,(k==='pi'||k==='i'?nomes[k].replace('mensal',frequencia):nomes[k])+' ('+unidade(k)+')',k==='i'?'Taxa efetiva. Digite 1 para 1%.':dicas[k]))}</div>
+    {(['pi','i'] as const).map(k=>fontes[k]&&(automatico||chave!==k)&&<p>{fontes[k]!.origem} · Edite a taxa para usar uma hipótese manual.</p>)}
+    {Historico?<Historico usar={aplicar}/>:<button type="button" onClick={()=>import('./serie').then(m=>abrir(()=>m.Serie)).catch(()=>avisar('Não foi possível abrir o histórico. Use taxas manuais.'))}>Consultar IPCA ou Selic</button>}
     <details><summary>Avançado e comparação</summary>
+      <label>Data-base do plano<input type="month" value={dataPlano} onInput={e=>{cancelar();datado(e.currentTarget.value)}}/>
+      <small>Em branco, usa o mês atual em Brasília. O primeiro movimento ocorre no mês seguinte.</small></label>
+      {perfil&&<label>Importar premissas de um plano<input type="file" accept=".json,application/json" onChange={e=>{
+        const arquivo=e.currentTarget.files?.[0];e.currentTarget.value='';void importar(arquivo)
+      }}/><small>Substitui o rascunho e abre para revisão. Taxas importadas são hipóteses manuais, sem atualizar fontes ou consumir a franquia.</small></label>}
       <label>Critério<select disabled={taxa(chave)} value={taxa(chave)?'igual':operador} onChange={e=>{cancelar();operar(e.currentTarget.value)}}>
         <option value="padrao">Padrão · {padrao==='ultimo'?'maior financiável':padrao==='primeiro'?'mínimo suficiente':'exato'}</option>
         <option value="igual">Exatamente</option><option value="primeiro">Menor valor que cobre a meta</option><option value="ultimo">Maior valor que cobre a meta</option></select></label>
-      <label>Base da meta ou renda<select value={liquido?'liquido':'bruto'} onChange={e=>{cancelar();tributar(e.currentTarget.value==='liquido')}}>
+      <label>Tratamento do rendimento<select value={fiscal} onChange={e=>{cancelar();regime(e.currentTarget.value);if(e.currentTarget.value==='ganhos')tributar(false)}}>
+        <option value="bruto">Bruto, sem desconto</option><option value="liquido">Já informado líquido</option>
+        <option value="ganhos">Descontar imposto sobre ganhos positivos</option></select></label>
+      {fiscal==='ganhos'&&campo('desconto','Percentual sobre ganhos (%)','Hipótese por mês, sem compensar perdas. Não representa uma regra fiscal.')}
+      <label>Base da meta ou renda<select disabled={fiscal==='ganhos'} value={liquido?'liquido':'bruto'} onChange={e=>{cancelar();tributar(e.currentTarget.value==='liquido')}}>
         <option value="bruto">Bruta</option><option value="liquido">Líquida com imposto simplificado</option></select></label>
       {chave==='i'&&<p>Para comparar dois rendimentos, escolha outro valor a calcular.</p>}
       {chave!=='i'&&campo('comparar','Outro retorno mensal (%)','Opcional. Compare a mesma meta com outro rendimento.',true)}
-      <p>Taxas manuais. Poupança, Selic, CDI e ações aguardam homologação das séries.</p></details>
+      {chave!=='pi'&&campo('adversa','Outra inflação mensal (%)','Compare isoladamente a variação dos preços.',true)}
+      {relacao!=='retirada'&&<fieldset><legend>Meses sem depósito regular</legend>
+        <div class="acoes">{mesNomes.map((m,j)=><button type="button" aria-pressed={pausas.includes(j+1)}
+          onClick={()=>{cancelar();pausar(pausas.includes(j+1)?pausas.filter(n=>n!==j+1):[...pausas,j+1])}}>{m}</button>)}</div>
+        <div class="grade">{campo('reforco','Depósito extra anual (R$)','Opcional. Valor fixo mesmo nos meses de pausa.',true)}
+        <label>Mês do depósito extra<select value={mes} onChange={e=>{cancelar();reforcar(Number(e.currentTarget.value))}}>
+          {mesNomes.map((m,i)=><option value={i+1}>{m}</option>)}</select></label></div></fieldset>}
+      <h3>Taxas que variam mês a mês</h3>
+      <p>Opcional. Use percentuais separados por ponto e vírgula para todos os meses das duas fases. A sequência substitui a taxa constante. Na busca de prazo, cubra o horizonte inteiro.</p>
+      {(['retornos','precos'] as const).map(k=><label>{k==='precos'?'Inflação':'Rendimento'} por mês (%)
+        <textarea name={k} rows={2} value={dados[k]??''} placeholder="0,4; 0,1; -0,2" onInput={e=>manual(k,e.currentTarget.value)}/></label>)}
+      <p>Poupança, CDI e ações dependem de homologação. Use hipóteses próprias.</p></details>
     </fieldset>
-    {!perfil?<a class="botao" href="#conta">Entrar para calcular</a>:<><p role="status">{perfil.offline?'Reconecte para revalidar a sessão.':!produto.gratuito?'Franquia desativada.':cota}</p>
+    {!perfil?<a class="botao" href="#conta">Entrar para calcular</a>:<><p role="status">{!produto.gratuito?'Franquia desativada.':(perfil.offline?'Sessão local sem revalidação. Apenas franquia disponível no aparelho. ':'')+cota}</p>
     <button type="submit" disabled={!servico||ocupado}>{ocupado?'Calculando…':'Calcular meu plano'}</button></>}
+    {perfil&&cota.startsWith('Renovação')&&<p>Você pode aguardar a renovação com o rascunho aberto. Compartilhar o app é opcional e não libera bônus nas redes atuais.</p>}
     {ocupado&&<button type="button" onClick={cancelar}>Cancelar</button>}
     {status&&<p role="alert">{status}</p>}</form>
-    {perfil===titular.current&&perfil&&lote&&<div aria-live="polite"><Saida r={lote.resultado}/>
+    {perfil===titular.current&&perfil&&lote&&<div ref={resultado} tabindex={-1} aria-live="polite"><Saida key={String(lote.resultado.valor)+'-'+modo} r={lote.resultado}/>
+      {lote.resultado.estado==='unico'&&<><label>Nome do plano nesta sessão<input value={ref} maxLength={70} onInput={e=>rotulo(e.currentTarget.value)}/></label>
+      <div class="acoes"><button disabled={versoes.length>=10||versoes.some(v=>v.lote===lote)} onClick={salvar}>Guardar nesta aba</button><a href="#editar">Rever premissas</a></div></>}
+      {lote.recente&&<><h3>Inflação dos 12 meses mais recentes</h3><Saida r={lote.recente}/></>}
+      {lote.adversa&&<><h3>Outra hipótese de inflação</h3><Saida r={lote.adversa}/></>}
       {lote.comparacao&&<><h3>Comparação</h3><Saida r={lote.comparacao}/></>}</div>}</>
 }

@@ -16,7 +16,7 @@ async function rodada(fixture){
     load(id){
       if(id.endsWith('/config/produto.json'))return readFileSync(id,'utf8').replace('"apiKey": ""','"apiKey": "teste"')
         .replace('"projectId": ""','"projectId": "teste"').replace('"authDomain": ""','"authDomain": "teste.firebaseapp.com"').replace('"appId": ""','"appId": "teste"')
-      if(id.endsWith('/integracoes/firebase.ts'))return "export function conectar(c,publicar){return {entrar:async()=>publicar({uid:'sessao-fixture',nome:'Teste',offline:false}),sair:async()=>publicar(null)}}"
+      if(id.endsWith('/integracoes/firebase.ts'))return "export function conectar(c,publicar){return {entrar:async()=>{publicar({uid:'sessao-fixture',nome:'Teste',offline:false});window.addEventListener('offline',()=>publicar({uid:'sessao-fixture',nome:'Teste',offline:true}))},sair:async()=>publicar(null)}}"
     }}]})
   const servidor=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
   try{
@@ -56,6 +56,11 @@ async function rodada(fixture){
         }
         assert(!urls.some(s=>/worker|firebase|relatorio/.test(s)))
       }
+      for(const [j,rota] of ['xmf','nmo','pm','xai','pa','na','nma','full'].entries()){
+        await p.locator('#mapa a[href="#'+rota+'"]').click()
+        await p.waitForFunction(n=>document.querySelector('form select')?.value===n,String(j))
+        await tamanho()
+      }
       await p.locator('nav a[href="#calcular"]').click()
       await p.locator('form select').first().waitFor()
       for(let i=7;i>=0;i--){
@@ -75,6 +80,13 @@ async function rodada(fixture){
         await p.getByRole('heading',{name:'Comparação'}).waitFor()
         assert.match(await p.locator('#calcular strong').first().innerText(),/1\.200,00/)
         assert(!urls.some(s=>s.includes('relatorio')))
+        await clicar('Guardar nesta aba')
+        await p.getByText('Minha reserva já paga o preço real?').first().click()
+        await p.getByLabel('Data da consulta').first().fill('2025-01-01')
+        await p.getByLabel('Preço observado').first().fill('6600')
+        await p.getByLabel('Saldo disponível').first().fill('6300')
+        await clicar('Conferir valores')
+        await p.getByText(/Faltam R.\s?300,00/).first().waitFor()
         await p.locator('form select').first().selectOption('4')
         await preencher({nm:'240',pm:'800',na:'240',i:'0,6',pi:'0,25',comparar:''})
         await clicar('Calcular meu plano')
@@ -91,7 +103,28 @@ async function rodada(fixture){
           const [pdf]=await Promise.all([p.waitForEvent('download'),clicar('Baixar PDF A4')])
           await pdf.saveAs(dir+'/'+tipo+'.pdf')
         }
+        await clicar('Abrir plano 1')
+        assert.match(await p.locator('#calcular strong').first().innerText(),/1\.200,00/)
+        await p.getByLabel('Unidade de tempo').selectOption('anos')
+        assert.equal(await p.inputValue('input[name=nm]'),'1')
+        await p.getByLabel('Retorno e inflação').selectOption('anual')
+        await p.evaluate(()=>window.dispatchEvent(new Event('offline')))
+        await p.getByText(/Sessão local sem revalidação/).waitFor()
+        await preencher({pm:'500',i:'0',pi:'5',comparar:'',reforco:'1300',adversa:'0,9'})
+        await clicar('Jan');await clicar('Fev')
+        await clicar('Calcular meu plano')
+        await p.getByRole('heading',{name:'Outra hipótese de inflação'}).waitFor()
+        assert.match(await p.locator('#calcular strong').first().innerText(),/6\.300,00/)
+        await tamanho()
+        const [arquivo]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:'Exportar premissas'}).first().click()])
+        const caminho=await arquivo.path()
+        assert(!readFileSync(caminho,'utf8').includes('sessao-fixture'))
+        await p.locator('input[type=file]').setInputFiles(caminho)
+        await p.getByText(/Premissas importadas/).waitFor()
+        assert.equal(await p.inputValue('input[name=nm]'),'12')
+        assert.equal(await p.inputValue('input[name=reforco]'),'1300')
         await clicar('Sair')
+        assert.equal(await p.getByText('Planos desta sessão').count(),0)
         assert.equal(await p.locator('#calcular strong').count(),0)
       }
       assert(!urls.some(s=>s.startsWith('https://')))

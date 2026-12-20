@@ -1,5 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import type {Resposta} from '../core/ts/projecao'
+import {fechar} from '../core/ts/fechamento'
 import marca from './imagens/marca.svg?raw'
 
 /** Data, anterior, depósito, retirada, correção incluída, juros, ajuste e saldo. */
@@ -11,24 +12,21 @@ export function extrato(r:Resposta){
   if(r.estado!=='unico'||!r.serie||r.serie.length<2)throw Error('Sem série')
   const e=r.entrada,v={...e.dados,[r.alvo!]:r.valor!}
   const nm=Number(v.nm??0),na=r.serie.length-1-nm
-  const inicial=r.serie[0]!.fim,ordem=Number(e.data.slice(0,4))*12+Number(e.data.slice(5))
-  let anterior=inicial,aportes=0,saques=0,juros=0,ajustes=0
+  const totais=fechar(r.serie,nm)
+  const ordem=Number(e.data.slice(0,4))*12+Number(e.data.slice(5))
   const linhas:Linha[]=r.serie.slice(1).map((l,i)=>{
     const {inicio,mov,juro,ajuste,fim}=l
-    if(l.mes!==i+1||inicio!==anterior||fim!==inicio+mov+juro+ajuste||Math.abs(ajuste)>2||
-      ![inicio,mov,juro,ajuste,fim].every(Number.isSafeInteger)||fim<0||(i<nm?mov<0:mov>0))throw Error('Lançamento inválido')
     const a=Math.max(0,mov),s=Math.max(0,-mov)
-    aportes+=a;saques+=s;juros+=juro;ajustes+=ajuste;anterior=fim
-    const base=i<nm?Number(v.pm):Number(v.pa)/(1-Number(v.ir??0))
     const data=String((ordem+i)%12+1).padStart(2,'0')+'/'+Math.floor((ordem+i)/12)
-    return [data,inicio,a,s,Math.abs(mov)-Math.round(base*100),juro,ajuste,fim]
+    return [data,inicio,a,s,l.correcao,juro,ajuste,fim]
   })
-  if(inicial+aportes-saques+juros+ajustes!==anterior||![aportes,saques,juros,ajustes].every(Number.isSafeInteger))throw Error('Totais')
   const titulo=na?'Renda de aposentadoria':'Reserva para o objetivo'
   const meta=(na?'Renda inicial em valores de hoje ':e.base==='futura'?'Patrimônio no vencimento ':'Patrimônio desejado em valores de hoje ')+
     'R$ '+dinheiroPDF(Math.round(Number(na?v.pa:v.mf)*100))+(e.liquido?' · líquido · imposto '+pct(Number(v.ir)):' · bruto')
-  return {titulo,meta,nm,na,inicial,final:anterior,linhas,aportes,saques,juros,ajustes,modo:e.aporte,
-    base:e.data.slice(5)+'/'+e.data.slice(0,4),taxa:pct(Number(v.i))+' ao mês',inflacao:pct(Number(e.inflacaoMensal))+' ao mês',
+  return {titulo,meta,nm,na,...totais,linhas,modo:e.aporte,
+    base:e.data.slice(5)+'/'+e.data.slice(0,4),taxa:e.retornos?'Variável':pct(Number(v.i))+' ao mês',inflacao:e.precos?'Variável':pct(Number(e.inflacaoMensal??r.valor))+' ao mês',
+    calendario:e.sazonal?'Pausas '+(e.sazonal.pausas.join(',')||'nenhuma')+' / extra R$ '+dinheiroPDF(Math.round(Number(e.sazonal.reforco)*100))+' no mês '+e.sazonal.mes:'',
+    baseFiscal:e.impostoGanho?'Desconto '+pct(Number(e.impostoGanho))+' nos ganhos positivos.':'Retorno '+(e.retorno==='liquido'?'líquido.':'bruto.'),
     extra:pct(Number(v.ca??0)),proprio:pct(Number(v.cm??0))}
 }
 /** Somar somente movimentos exibidos, preservando as duas pontas de cada ano civil. */
@@ -105,7 +103,7 @@ export function gerarPDF(d:ReturnType<typeof extrato>,tipo='mensal'){
   texto(32,123,d.meta,12,1,azul);
   const taxa=d.taxa;
   const regra={fixo:'fixos',anual:'com reajuste anual desde o mês 13',mensal:'corrigidos mensalmente',proprio:'com aumento anual de '+d.proprio}[d.modo];
-  const dados:[string,string][]=[['PRAZO',d.nm+' depósitos  /  '+d.na+' saques'],['RETORNO',taxa],['INFLAÇÃO',d.inflacao],
+  const dados:[string,string][]=[['PRAZO',d.nm+' meses  /  '+d.na+' saques'],['RETORNO',taxa],['INFLAÇÃO',d.inflacao],
     ['CAPITAL INICIAL',brl(d.inicial)],['PRIMEIRO DEPÓSITO',d.nm?brl(d.linhas[0]![2]):'Sem depósitos'],['PRIMEIRO SAQUE',d.na?brl(d.linhas[d.nm]![3]):'Sem retiradas']];
   rect(32,143,531,99,leve);
   dados.forEach(([nome,valor],i)=>{
@@ -113,6 +111,7 @@ export function gerarPDF(d:ReturnType<typeof extrato>,tipo='mensal'){
     texto(x,y,nome,8,2,cinza);
     texto(x,y+17,valor,11,2,mar,155);
   });
+  texto(32,253,d.baseFiscal+' '+d.calendario,8,1,cinza,530);
   texto(32,270,'Evolução do saldo nominal',15,2);
   direita(563,269,'R$   /   fim de cada mês',9,cinza);
   const saldos=[d.inicial,...d.linhas.map(l=>l[7])];
@@ -154,8 +153,8 @@ export function gerarPDF(d:ReturnType<typeof extrato>,tipo='mensal'){
     'Movimentos no fim do mês. O retorno incide sobre o saldo anterior. Fluxos brutos.',
     d.nm?'Depósitos '+regra+'.':'Sem novos depósitos.',
     d.na?'Saques - base reajustada a cada 12 meses, com inflação até cada vencimento, uma só vez.':'O saldo final representa a reserva antes da compra. O preço futuro pode mudar.',
-    d.na?'Último saque de '+brl(d.linhas.at(-1)![3])+'. Extra anual '+d.extra+'.':'Taxas manuais. A projeção não garante resultados.',
-    'Correção mostra a inflação incluída na parcela sobre seu valor-base. Não a some ao saldo.',
+    d.na?'Último saque de '+brl(d.linhas.at(-1)![3])+'. Extra anual '+d.extra+'.':'A projeção não garante resultados.',
+    'Correção mostra o reajuste já incluído na parcela. Não a some ao saldo.',
     'Os totais somam as linhas impressas. Cada ajuste concilia o arredondamento ao centavo mais próximo,',
     'com empate para o par. A projeção usa precisão interna. Os resultados não são garantidos.'
   ];

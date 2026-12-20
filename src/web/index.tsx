@@ -27,9 +27,12 @@ function Planos({perfil}:{perfil:Perfil|null}){
       {(['mensal','anual'] as const).map(k=><td>{valor?<><b>{brl(valor[k])}</b><br/>USD {produto.planos[k]}</>:'A confirmar'}</td>)}</tr>
       <tr><th>Cálculos</th>{produto.gratuito&&<td>{produto.franquia.hora} por hora e {produto.franquia.dia} em 24 h</td>}<td>Ilimitados</td><td>Ilimitados</td></tr>
       <tr><th>Extrato e gráfico</th>{produto.gratuito&&<td>Sim</td>}<td>Sim</td><td>Sim</td></tr>
+      <tr><th>Conta Google</th>{produto.gratuito&&<td>Obrigatória</td>}<td>Obrigatória</td><td>Obrigatória</td></tr>
+      <tr><th>Vigência</th>{produto.gratuito&&<td>Janelas móveis</td>}<td>Um mês</td><td>Um ano</td></tr>
       <tr><th>Exige postar?</th>{produto.gratuito&&<td>Não</td>}<td>Não</td><td>Não</td></tr></tbody></table>
     {valor&&<p>{brl(valor.equivalente)} por mês no anual (USD 1 equivalente). Economia de {valor.economia}% sobre doze mensalidades. PTAX {valor.competencia} · {valor.taxa}.</p>}
     <p role="status">{mensagem}</p><button onClick={atualizar}>Rever cotação</button>
+    {produto.gratuito&&<p>O acesso básico se renova gratuitamente. O bônus de dez dias exige publicação pública comprovada. Nenhuma das seis redes está habilitada para concedê-lo.</p>}
     <p>Ilimitado apenas com assinatura válida e verificação online. Portal em preparação. Voltar do site não ativa o plano.</p>
     <div class="acoes">{destino&&<a rel="noopener noreferrer" target="_blank" href={destino.href}>Conhecer planos em {destino.host} (nova aba)</a>}
     <button onClick={async()=>{
@@ -60,6 +63,7 @@ function App(){
   const [conta,vincular]=useState<ReturnType<typeof conectar>>()
   const [perfil,identificar]=useState<Perfil|null>(null),atual=useRef<Perfil|null>(null)
   const [aviso,mensagem]=useState(''),[ocupado,esperar]=useState(false)
+  const [atalho,perguntar]=useState<{modo:number}>()
   const [Painel,abrir]=useState<typeof Simulador>()
   const [Social,divulgar]=useState<ComponentType>()
   const [erro,informar]=useState('')
@@ -71,8 +75,15 @@ function App(){
   }
   useEffect(()=>{
     const ir=()=>{
-      if(location.hash==='#calcular')void iniciar()
-      if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+      const id=location.hash.slice(1)
+      const n=['xmf','nmo','pm','xai','pa','na','nma','full'].indexOf(id)
+      const rotas:Record<string,string>={escolha:'mapa',menu:'mais',site:'mais',inicio:'inicio',login:'conta',perfil:'conta',armazenamento:'conta',
+        precos:'planos',assinatura:'planos',cotacao:'planos',acesso:'planos',avisos:'termos',licenca:'sobre',creditos:'sobre',
+        direitos:'privacidade',guia:'ajuda',cenario:'calcular',salvos:'calcular',indices:'calcular',padroes:'calcular',compartilhar:'divulgar'}
+      const destino=n>=0?'calcular':Object.hasOwn(rotas,id)?rotas[id]!:id
+      if(n>=0)perguntar({modo:n})
+      if(destino==='calcular')void iniciar()
+      if(destino)document.getElementById(destino)?.scrollIntoView()
     }
     ir();addEventListener('hashchange',ir)
     return ()=>removeEventListener('hashchange',ir)
@@ -108,10 +119,11 @@ function App(){
   }
   return <>
     <section id="calcular"><small>DO SONHO AO PLANO</small><h2>O que quer descobrir?</h2>
-    {Painel?<Painel perfil={perfil} atual={()=>atual.current}/>:<button class="botao" onClick={iniciar}>Escolher uma pergunta</button>}
+    <p><a href="#mapa">Ver perguntas por objetivo</a></p>
+    {Painel?<Painel atalho={atalho} perfil={perfil} atual={()=>atual.current}/>:<button class="botao" onClick={iniciar}>Escolher uma pergunta</button>}
     <p role="status">{erro}</p></section>
     <section id="conta"><h2>Conta</h2>
-    {perfil?<><p>{perfil.foto&&<img class="avatar" src={perfil.foto} referrerPolicy="no-referrer" width="40" alt=""/>} {perfil.nome} {perfil.offline&&' · Sem revalidação online'}</p>
+    {perfil?<><p>{perfil.foto?<img class="avatar" src={perfil.foto} referrerPolicy="no-referrer" width="40" alt=""/>:<span class="iniciais" aria-hidden="true">{perfil.nome.trim().split(/\s+/).slice(0,2).map(n=>n.charAt(0).toUpperCase()).join('')}</span>} {perfil.nome} {perfil.offline&&' · Sem revalidação online'}</p>
       <div class="acoes"><button disabled={ocupado} onClick={()=>contaAcao('sair')}>Sair</button>
       <button disabled={ocupado} onClick={limpar}>Limpar dados locais e sair</button>
       <button disabled={ocupado} onClick={()=>contaAcao('excluir')}>Excluir conta Firebase</button></div>
@@ -154,7 +166,13 @@ function Referencia(){
     return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',abrir)}
   },[])
   const moeda=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
-  return <><p>Imagine viver com <b>{moeda(r?.valor??3000)}</b> por mês. Quanto terá de sair da reserva daqui a vinte anos para pagar as mesmas contas?</p>
+  const base=r?.valor??3000
+  return <><p>Imagine viver com <b>{moeda(base)}</b> por mês. Quanto terá de sair da reserva daqui a vinte anos para pagar as mesmas contas?</p>
+  <p>Exemplo para quem tem 40 anos e começa a usar a reserva após 20 anos. Com inflação hipotética de 5% ao ano, o mesmo orçamento teria estes valores até os 105 anos.</p>
+  <table><caption>Renda mensal · base {r?.mes??202612}</caption><thead><tr><th>Idade</th><th>Saque</th><th>Poder de compra na base</th></tr></thead>
+  <tbody>{[241,480,780].map(n=><tr><th>{40+Math.floor(n/12)} anos{n%12?' e 1 mês':''}</th><td>{moeda(base*Math.pow(1.05,n/12))}</td><td>{moeda(base)}</td></tr>)}</tbody></table>
+  <p>O valor do saque acompanha os preços desde o primeiro depósito. A duração é ilustrativa e depende do saldo e do rendimento.</p>
+  <div class="links"><a href="#pa">Ajustar minha renda</a><a href="#nma">Rever a idade de aposentadoria</a></div>
   <details><summary>De onde vem esse exemplo?</summary><p>Base de R$ 3.000 em dezembro de 2026. IPCA Brasil · IBGE 1737/2266. A primeira atualização depende de janeiro de 2027.</p>
   {r&&<p>Última competência conferida {r.mes}. Índices {r.inicial} e {r.final}. Equivalente econômico {moeda(r.centavos/100)}. Diferença comercial {moeda(r.valor-r.centavos/100)}. Consulta {r.instante}.</p>}
   {carregando&&<p>Consultando o IBGE…</p>}

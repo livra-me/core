@@ -40,3 +40,9 @@ export function validar(e:Entrada,perfil22=false){
     throw Error('conflito')
   return {d,alvo,h,inflacao}
 }
+
+/** Sem tabela ou parâmetros aprovados a modalidade não concede um horizonte implícito. */
+export function duracao(atual:number,final:number){
+  if(!Number.isInteger(atual)||!Number.isInteger(final)||atual<0||final>1440||atual>=final)throw Error('Idades incompatíveis.')
+  return final-atual
+}

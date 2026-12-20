@@ -1,5 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import Decimal from 'decimal.js'
+import Decimal from 'decimal.js-light'
 import {validar, prazo, taxa, faixa, ler} from './validar'
 import type {Campo, Entrada, Resultado, Linha} from './contrato'
 import {longevidade,type Tabua,type Politica} from './premissas'
@@ -12,6 +12,7 @@ export type Pedido = Omit<Entrada,'criterio'> & {
   inflacaoMensal?:string; precos?:string[]; retornos?:string[]
   sazonal?:{pausas:number[];mes:number;reforco:string}
   retorno?:'bruto'|'liquido'; impostoGanho?:string; origem?:string
+  calcularIdade?:'atual'|'final'|'aposentadoria'
   idade?:number;minimoRenda?:number;estimativa?:{tabua:Tabua;politica:Politica;extensao?:number}
 }
 /** Lançamento publicado. Movimentos, saldos e ajuste em centavos. */
@@ -20,8 +21,9 @@ export type Evento=Linha & {inicio:number;fim:number;mov:number;juro:number;ajus
 export type Ponto={valor:number;saldo:number;meta:number;viavel:boolean}
 /** Saída comum, sem conversão de um resultado inconclusivo em valor. */
 export type Resposta=Omit<Resultado,'serie'> & {perfil:'2.2';serie?:Evento[];pontos:Ponto[];passos:number;entrada:Pedido;final?:number;limites?:[number,number];precisao?:number;
+  idades?:{atual:number;aposentadoria:number;final:number}
   sobrevida?:ReturnType<typeof longevidade>}
-const D=Decimal.clone({precision:55,rounding:Decimal.ROUND_HALF_EVEN})
+const D=Decimal.clone({precision:72,rounding:Decimal.ROUND_HALF_EVEN})
 const zero=new D(0),um=new D(1)
 /** A publicação falha se a representação em centavos perder resolução. */
 function cents(x:Decimal){
@@ -45,6 +47,9 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
     const {d,h,alvo:k}=validar({...e,criterio:'igual'},true)
     alvo=k
     const idade=e.idade??0,minimo=e.minimoRenda??0
+    if(e.calcularIdade!==undefined&&(e.relacao!=='renda'||e.estimativa||!['atual','final','aposentadoria'].includes(e.calcularIdade)||
+        (e.calcularIdade==='atual'?(k!=='na'||e.idade!==undefined||!e.horizonteMeses||e.vincular):
+        (k!==(e.calcularIdade==='final'?'na':'nm')||e.idade===undefined))))throw Error('idade')
     const sazonal=e.sazonal
     const mesBase=Number(e.data.slice(5))
     if(sazonal!==undefined){
@@ -94,6 +99,7 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
       const num=(c:Campo)=>c===k?valor:new D(e.dados[c]??0)
       const nm=k==='nm'?g:d.nm
       const sobrevida=e.estimativa?longevidade(idade+nm,e.estimativa.tabua,e.estimativa.politica,e.estimativa.extensao):undefined
+      if(sobrevida&&(sobrevida.H-idade>teto||sobrevida.na<minimo))throw Error('longevidade')
       const na=sobrevida?.na??(e.vincular?h-nm:k==='na'?g:d.na)
       if(k==='pi')for(let m=1;m<=nm+na;m++)F[m]=F[m-1]!.times(um.plus(valor))
       const mi=num('mi'),pm=num('pm'),i=num('i'),cm=um.plus(num('cm')),ca=um.plus(num('ca'))
@@ -132,7 +138,8 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
           acum=acum.plus(j)
           fluxos=fluxos.plus(fluxo.div(f))
           const real=B.div(f)
-          principal=D.max(0,D.min(B,depositos.minus(saques)))
+          const liquidoDeFluxos=depositos.minus(saques)
+          principal=B.lt(0)||liquidoDeFluxos.lt(0)?zero:B.lt(liquidoDeFluxos)?B:liquidoDeFluxos
           cents(real);cents(depositos);cents(saques)
           const publicadoReal=cents(new D(Math.abs(mov)).div(100).times(r?liquido:1).div(f))/100
           serie.push({mes:m,desconto:cents(desconto),reforco:cents(reforco),correcao:cents(parcela)-cents(regular),publicadoReal,inicio,fim,mov,juro,ajuste,fator:+f,parcelaReal:+fluxo.abs().div(f).times(r?liquido:1),
@@ -178,6 +185,18 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
       const exata=candidatos.find(({r})=>r.erro.isZero())
       if(exata)escolhido=exata.g
       else escolhido=candidatos.filter(({r})=>aceita(r)).sort((a,b)=>a.r.erro.abs().cmp(b.r.erro.abs())||Math.abs(a.g%2)-Math.abs(b.g%2))[0]?.g
+    }else if(k==='nm'&&e.vincular&&!e.estimativa&&d.ca===0&&e.criterio==='primeiro'){
+      // Com H fixo e sem adicional de renda, adiar R troca um saque por um
+      // aporte não negativo. Todos os fluxos seguintes permanecem idênticos.
+      // A evolução do saldo é crescente no saldo anterior, inclusive após IR.
+      let l=min,u=max+1
+      while(l<u){
+        const m=l+Math.floor((u-l)/2)
+        if(aceita(avaliar(m)))u=m
+        else l=m+1
+      }
+      if(l<=max)escolhido=l
+      else incluir(avaliar(max))
     }else if(prazo(k)){
       const opcoes:number[]=[]
       let abaixo:Amostra|undefined,acima:Amostra|undefined
@@ -213,10 +232,11 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
         const inclinacao=fimFaixa.erro.minus(inicio.erro).div(max-min)
         let l=min,u=max+1
         if(!inclinacao.isZero()){
-          const piso=D.max(0,inicio.custo.toDecimalPlaces(2).minus('0.005'))
+          const baseMinima=inicio.custo.toDecimalPlaces(2).minus('0.005')
+          const piso=baseMinima.lt(0)?zero:baseMinima
           const limite=k==='mf'?inicio.disponivel.toDecimalPlaces(2).plus('0.005').neg():piso
           const origem=k==='mf'?inicio.custo.neg():inicio.disponivel
-          const aproximado=limite.minus(origem).div(inclinacao).floor().toNumber()
+          const aproximado=limite.minus(origem).div(inclinacao).toDecimalPlaces(0,D.ROUND_FLOOR).toNumber()
           if(Number.isSafeInteger(aproximado)&&aproximado>=min&&aproximado<=max){
             const inferior=Math.max(min,aproximado-1),superior=Math.min(max,aproximado+2)
             if(!cruzou(avaliar(inferior)))l=inferior+1
@@ -243,7 +263,11 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
     const r=avaliar(escolhido,!!e.serie)
     if(!aceita(r)||!Number.isFinite(r.bruto)||Math.abs(r.bruto)>4e13)throw Error('precisao')
     incluir(r)
-    return fim('unico','verificado',{valor:r.valor,sobrevida:r.sobrevida,final:r.bruto,residuo:r.residuo,...(e.serie?{serie}:{})})
+    const nm=k==='nm'?r.valor:d.nm
+    const na=r.sobrevida?.na??(e.vincular?h-nm:k==='na'?r.valor:d.na)
+    const atual=e.calcularIdade==='atual'?h-nm-na:e.idade
+    const idades=atual===undefined?undefined:{atual,aposentadoria:atual+nm,final:atual+nm+na}
+    return fim('unico','verificado',{idades,valor:r.valor,sobrevida:r.sobrevida,final:r.bruto,residuo:r.residuo,...(e.serie?{serie}:{})})
   }catch(err){
     const codigo=err instanceof Error?err.message:'contrato'
     return fim(sinal?.aborted?'cancelado':['precisao','limite','longevidade'].includes(codigo)?'inconclusivo':

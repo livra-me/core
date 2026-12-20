@@ -28,7 +28,9 @@ for(const file of files){
   total+=body.length
   if(/\.(js|css|html|svg)$/.test(nome)){
     assert.doesNotMatch(body.toString(),/BEGIN [A-Z ]*PRIVATE KEY|github_pat_|ghp_[\w]{36}|docs\/prototipos|sessao-fixture|\.originais\/|sourceMappingURL=/)
-    console.log(nome,gzipSync(body).length,'gzip')
+    const bytes=gzipSync(body).length
+    if(nome.startsWith('calculo.worker-'))assert(bytes<=15000,'A11 · motor excede 15 KB gzip')
+    console.log(nome,bytes,'gzip')
   }
 }
 const html=readFileSync(out+'index.html','utf8')

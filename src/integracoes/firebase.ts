@@ -8,11 +8,13 @@ export function conectar(config:{apiKey:string;appId:string;projectId:string;aut
   publicar:(p:Perfil|null,aviso?:string)=>void){
   const auth=getAuth(initializeApp(config))
   let revisao=0,recusado=false
+  let titular:string|undefined
   async function atualizar(){
     const id=++revisao
     const usuario=auth.currentUser
-    publicar(null)
-    if(!usuario||usuario.isAnonymous||!usuario.providerData.some(p=>p.providerId==='google.com')) return
+    if(titular!==usuario?.uid)publicar(null)
+    titular=usuario?.uid
+    if(!usuario||usuario.isAnonymous||!usuario.providerData.some(p=>p.providerId==='google.com')) return publicar(null)
     const offline=!navigator.onLine
     if(offline&&recusado) return publicar(null,'Reconecte para confirmar a sessão.')
     try{

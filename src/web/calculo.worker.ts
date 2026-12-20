@@ -1,9 +1,18 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {mensal} from '../core/ts/premissas'
 import {projetar,type Pedido} from '../core/ts/projecao'
-/** A comparação varia somente o retorno e integra o mesmo pedido. */
-self.onmessage=({data}:{data:{entrada:Pedido;comparar?:string}})=>{
-  const resultado=projetar(data.entrada)
-  const comparacao=resultado.estado==='unico'&&data.comparar!==undefined&&resultado.alvo!=='i'?
-    projetar({...data.entrada,dados:{...data.entrada.dados,i:data.comparar}}):undefined
-  self.postMessage({resultado,comparacao})
+/** Cada comparação isola uma premissa. A referência não é alterada. */
+self.onmessage=({data}:{data:{entrada:Pedido;anual:boolean;comparar?:string;adversa?:string;recente?:string}})=>{
+  const e=data.entrada
+  if(data.anual)try{
+    if(!e.retornos&&e.dados.i!==undefined)e.dados.i=mensal(String(e.dados.i))
+    if(!e.precos&&e.inflacaoMensal!==undefined)e.inflacaoMensal=mensal(e.inflacaoMensal)
+  }catch{self.postMessage({erro:'Taxa anual fora da faixa de conversão mensal.'});return}
+  const resultado=projetar(e)
+  const ok=resultado.estado==='unico'
+  const comparacao=ok&&data.comparar!==undefined&&resultado.alvo!=='i'?
+    projetar({...e,origem:'Retorno alternativo manual',retornos:undefined,dados:{...e.dados,i:data.comparar}}):undefined
+  const inflacao=(i?:string)=>ok&&i!==undefined&&resultado.alvo!=='pi'?
+    projetar({...e,precos:undefined,inflacaoMensal:i}):undefined
+  self.postMessage({resultado,comparacao,adversa:inflacao(data.adversa),recente:inflacao(data.recente)})
 }
