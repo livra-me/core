@@ -1,20 +1,33 @@
 /* Livra.me · FT-009 · D3.11. Catálogo público, sem dados do cenário. */
 const sitePublico='https://livra.me/';
+const descoberta=Object.freeze({
+  marca:'Livra.me',versao:'v1',
+  titulo:'Livra.me | Simulador de aposentadoria e poder de compra',
+  descricao:'Quanto guardar para uma viagem ou para viver de renda? Veja como a inflação afeta sua meta, dos depósitos ao último saque da aposentadoria.',
+  chamada:['E se toda','segunda-feira','fosse sua?'],
+  apoio:'Planeje o poder de compra do primeiro depósito ao último saque.',
+  formatos:{ampla:[1200,630],cartaoX:[1200,600],quadrada:[1080,1080],retrato:[1080,1350],vertical:[1080,1920],paisagem:[1600,900]}
+});
+const descricaoArte=descoberta.chamada.join(' ')+' Pegadas na praia ao pôr do sol. '+descoberta.apoio;
+function arquivoArte([w,h]){
+  return 'compartilhar/artes/'+descoberta.versao+'-'+w+'x'+h+'.jpg';
+}
 const redesLivra=[
-  ['instagram','Instagram',1080,1350,'O sonho é seu. E o preço amanhã?',
-    'Uma viagem que cabe no orçamento de hoje pode custar mais quando chegar a hora de partir. Veja quanto guardar para ir mesmo assim.','#ffd5b8'],
-  ['tiktok','TikTok',1080,1920,'E se a sua renda ficasse parada no tempo?',
-    'O mesmo saque, vinte anos depois. Ainda paga as mesmas contas? Compare os dois cenários.','#ffe59c'],
-  ['facebook','Facebook',1080,1080,'Qual sonho você quer tirar do papel?',
-    'A viagem em família começa bem antes das malas. Vale comparar o que guardar por mês se os preços mudarem pelo caminho.','#ffc6bb'],
-  ['linkedin','LinkedIn',1200,1200,'O que sua reserva vai poder comprar?',
-    'A meta de patrimônio é só parte do plano. Compare o efeito da inflação nos aportes e nas retiradas da aposentadoria.','#f4c99a'],
-  ['threads','Threads',1080,1350,'Mais tempo para viver do seu jeito.',
-    'Se trabalhar fosse uma escolha, quanto custaria manter a sua rotina? Explore o poder de compra do primeiro ao último saque.','#ffbace'],
-  ['x','X',1600,900,'A meta é viver bem. Por quanto tempo?',
-    'O saldo subiu. Mas a renda futura ainda paga a vida de hoje? Veja o efeito da inflação até o último saque.','#ffd699']
-].map(([id,nome,w,h,titulo,frase,sol])=>({
-  id,nome,titulo,frase,sol,formatos:{feed:[w,h],vertical:[1080,1920],previa:[1200,630]},
+  ['instagram','Instagram','retrato','O sonho é seu. E o preço amanhã?',
+    'Uma viagem que cabe no orçamento de hoje pode custar mais quando chegar a hora de partir. Veja quanto guardar para ir mesmo assim.'],
+  ['tiktok','TikTok','vertical','E se a sua renda ficasse parada no tempo?',
+    'O mesmo saque, vinte anos depois. Ainda paga as mesmas contas? Compare os dois cenários.'],
+  ['facebook','Facebook','quadrada','Qual sonho você quer tirar do papel?',
+    'A viagem em família começa bem antes das malas. Vale comparar o que guardar por mês se os preços mudarem pelo caminho.'],
+  ['linkedin','LinkedIn','quadrada','O que sua reserva vai poder comprar?',
+    'A meta de patrimônio é só parte do plano. Compare o efeito da inflação nos aportes e nas retiradas da aposentadoria.'],
+  ['threads','Threads','retrato','Mais tempo para viver do seu jeito.',
+    'Se trabalhar fosse uma escolha, quanto custaria manter a sua rotina? Explore o poder de compra do primeiro ao último saque.'],
+  ['x','X','paisagem','A meta é viver bem. Por quanto tempo?',
+    'O saldo subiu. Mas a renda futura ainda paga a vida de hoje? Veja o efeito da inflação até o último saque.']
+].map(([id,nome,feed,titulo,frase])=>({
+  id,nome,titulo,frase,formatos:{feed:descoberta.formatos[feed],vertical:descoberta.formatos.vertical,
+    previa:id==='x'?descoberta.formatos.cartaoX:descoberta.formatos.ampla},
   legenda:'Divulgação do Livra.me · '+frase+' '+sitePublico,
   aviso:{
     instagram:'No aplicativo, confira a legenda e a indicação de divulgação. Stories podem expirar.',
@@ -26,7 +39,7 @@ const redesLivra=[
   }[id]
 }));
 function caminhoArte(rede,tipo){
-  return 'compartilhar/'+rede.id+'/'+tipo+'.jpg';
+  return arquivoArte(rede.formatos[tipo]);
 }
 
 
@@ -47,6 +60,10 @@ function prepararRede(painel){
       <select id="formato" data-dica="Carrega apenas a versão escolhida.">
       ${Object.entries(r.formatos).map(([id,[w,h]])=>'<option value="'+id+'">'+rotulos[id]+' · '+w+' × '+h+'</option>').join('')}
       </select></div><figure><img hidden alt=""><figcaption></figcaption></figure>
+      <aside class="cartao-link" hidden><small>Prévia ilustrativa · ${new URL(sitePublico).hostname}</small>
+        <strong>${descoberta.titulo}</strong><p>${descoberta.descricao}</p>
+        <small>A rede pode recortar a arte ou omitir a prévia. A imagem anexada é independente.</small>
+      </aside>
       <blockquote>${r.legenda}</blockquote>
       <button class="alternativa" data-dica="Se a cópia automática falhar, selecione o texto acima." id="copiarTexto">Copiar texto</button>
       <a hidden id="salvarArte" data-dica="Guarde a imagem para anexar à publicação.">Baixar imagem JPEG</a>
@@ -72,7 +89,8 @@ function prepararRede(painel){
       cancelar=()=>{controle.abort();if(objeto)URL.revokeObjectURL(objeto)};
       const tipo=formato.value,url=caminhoArte(r,tipo),nome='livra-me-'+r.id+'-'+tipo+'.jpg';
       img.hidden=salvar.hidden=enviar.hidden=true;
-      img.alt=r.titulo+' Veleiro ao pôr do sol.';
+      buscar('.cartao-link').hidden=tipo!=='previa';
+      img.alt=descricaoArte;
       buscar('figcaption').textContent=r.nome+' · '+r.formatos[tipo].join(' × ')+' px';
       aviso.textContent='Preparando imagem…';
       const nativo=location.protocol!=='file:'&&navigator.canShare&&navigator.share&&isSecureContext;

@@ -1,4 +1,5 @@
 /* FT-009 · somente navegação e estados de demonstração. */
+const tituloInicial=document.title;
 const quadro = document.querySelector('#quadro');
 const dica = document.querySelector('#dica');
 const estado = document.querySelector('#estado');
@@ -327,7 +328,7 @@ function mostrar() {
   const nota=rendaVisivel?'<footer class="referencia-renda">'+referencia('referencia',rotuloRenda())+'<span data-situacao-renda role="status">'+situacaoRenda+'</span></footer>':'';
   quadro.innerHTML = topo()+'<main>'+(tela==='inicio'?capa()+bloco('porque','h2')+bloco('mapa','h2'):bloco(tela))+nota+'</main>'+rodape();
   quadro.querySelector('.consulta').setAttribute('aria-pressed',String(modoAjuda));
-  document.title = quadro.querySelector('h1').innerText.replace(/\n/g,' ')+' · Livra.me · Protótipo';
+  document.title = tela==='inicio'?tituloInicial:quadro.querySelector('h1').innerText.replace(/\n/g,' ')+' · Livra.me · Protótipo';
   atualizarSeletor();
   ajustarControles();
   quadro.querySelectorAll('input[data-campo]').forEach((n,i)=>{ n.value=rascunho()[i];if(alterado())sinalizar(n,erroDeExemplo(n,n.id.slice(5))); });

@@ -3,3 +3,4 @@
 *.woff2 binary !eol
 *.pdf binary !eol
 *.jpg binary !eol
+*.png binary !eol

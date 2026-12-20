@@ -98,13 +98,21 @@ Adendos 32–35, [matriz das redes e alternativas](../../redes.md). O inventári
 
 | Falta ou risco | Correção e norma | Evidência e alcance |
 |---|---|---|
-| Mensagem fictícia genérica e promessa ambígua | [Escolha e prévia](mockups/compartilhar.webp) por rede, texto de divulgação, arquivo, cópia, envio voluntário, retorno distinto de prova. D3.11–12 e X10 | Seis textos, seis conjuntos de metadados, dimensões e transferência simulada dos 18 JPEGs. Conferência visual das proporções. Erro de imagem, cancelamento e alternativa local. Não se publicou nem se comprovou conteúdo real. |
+| Mensagem fictícia genérica e promessa ambígua | [Escolha e prévia](mockups/compartilhar.webp) por rede, texto de divulgação, arquivo, cópia, envio voluntário, retorno distinto de prova. D3.11–12 e X10 | Seis textos, seis conjuntos de metadados, dimensões e transferência simulada das 18 combinações com seis JPEGs. Conferência visual das proporções. Erro de imagem, cancelamento e alternativa local. Não se publicou nem se comprovou conteúdo real. |
 | Endereço de exemplo sugeria uma verificação possível | [Checagem](mockups/checandoPost.webp), pendência, exemplo de recusa, hipótese de sucesso separada. D3.6–13 | Pré-condições locais, autoria, mídia, visibilidade, prazos exatos de 30 min e 240 h, repetição e troca de sessão com dados sintéticos. Não há prova externa, emissão ou consumo global. |
 | Retorno do portal sem caminho de revisão | [Retorno](mockups/retornoPlano.webp), revalidação explícita e [pendência](mockups/planoPendente.webp). P3–4, P9, V2–8 | URL com sucesso forjado ignorada, offline, troca de titular, edição antiga, intervalo semiaberto e revogação em exemplos isolados. Classificação após uma leitura hipotética, sem infraestrutura de assinatura, vínculo ou verificação criptográfica real. |
 | Vantagem anual ausente | [Comparativo](mockups/vantagem.webp) segundo P11 | USD 12 / 12 = USD 1. Economia de 50% sobre USD 24. R$ 5,1234 arredonda para R$ 5,12 na taxa fictícia. Casos sem taxa, preço não positivo ou razão não representável omitem o destaque. |
 | Geração antecipada e dependências opcionais | X11, séries sob demanda, descarte de objetos temporários e módulo de PDF separado | Abertura sem módulos sociais, de verificação, preferências ou exportação e sem construir a série de 780 meses. Nenhuma imagem social antes da escolha. Falha ao carregar o PDF, nova solicitação e saída da tela. Repetido o ensaio dos 26 arquivos, 80 páginas, 4.811 meses, 403 linhas anuais e 4.824 pontos por formato. |
 
 A autorização de campanha por plataforma e formato, a leitura oficial direta, CORS, verificação de consentimento e concorrência real entre aparelhos permanecem pendentes. A indicação de 90 dias ficou apenas em avaliação por decisão do DEV. Não há leitura de código de indicação, rastreamento ou caminho alternativo para receber crédito.
+
+## Descoberta e cartões sociais
+
+[Adendo 36](../../../.ia.rules/state/requests/FT-008/adendo-36.md) · [X12–13](../../../_RCF/experiencia.md) · [Validação repetível](validar-seo.cjs). A raiz não tinha metadados sociais. As páginas auxiliares só declaravam parte dos campos e a imagem anterior divergia do hero. A [nova composição](mockups/previa.webp) usa a praia, a marca areia, a pergunta e o traço rosa originais. Conferimos os seis formatos visualmente e ajustamos o contraste atrás da marca.
+
+No Chrome local, a raiz e seis páginas auxiliares foram lidas com JavaScript desabilitado. Conferimos também o bloco indexável separado, a exclusão do catálogo, a igualdade de canonical e og:url, os grupos de imagem, texto alternativo, Twitter Cards, título após hidratação e ausência de consulta de imagem OG na abertura. O conteúdo cabe nos recortes centrais de 1200 × 627, 1200 × 600 e 630 × 630 da imagem ampla. Duas gerações produziram o mesmo [manifesto](compartilhar/artes/manifesto.json). Os JPEGs passaram de 2.396.882 para 792.078 bytes no conjunto, redução de 66,95%. A regressão do catálogo manteve 124 telas e 2.728 combinações.
+
+Os endereços públicos não passaram na verificação do nome do certificado. Os testes locais não comprovam publicação, rastreamento, índice ou fidelidade da representação dentro de redes reais. [Condições de aceite e operação](../../descoberta.md).
 
 ## Inventário por tela
 

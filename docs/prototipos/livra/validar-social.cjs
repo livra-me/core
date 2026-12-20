@@ -4,6 +4,7 @@
 const {chromium}=require('playwright-core'),vm=require('vm'),path=require('path'),fs=require('fs');
 const assert=require('assert/strict'),sharp=require('sharp');
 const ler=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
+const {arquivoArte,formatos}=vm.runInNewContext(ler('redes.js')+';({arquivoArte,formatos:descoberta.formatos})');
 const {analisarPublicacao:post,analisarPlano:plano,conferirExemplo:ex,janelaBonus}=vm.runInNewContext(
   ler('validar.js')+';({analisarPublicacao,analisarPlano,conferirExemplo,janelaBonus})');
 const t=Date.parse('2026-12-20T12:00:00Z'),sessao='s',sujeito='p';
@@ -85,17 +86,18 @@ assert.equal(plano(a,{...ctx,agora:t+300000}),'não confirmado');
  assert.equal(redes.length,6);
  for(const r of redes){
    const html=ler('compartilhar/'+r.id+'/index.html');
-   assert(html.includes('og:image" content="https://livra.me/compartilhar/'+r.id+'/previa.jpg'));
+   assert(html.includes('og:image" content="https://livra.me/'+arquivoArte(formatos.ampla)));
    assert(html.includes(r.titulo)&&html.includes(r.frase));
    await pagina.selectOption('#rede',r.id);
    for(const [tipo,[w,h]] of Object.entries(r.formatos)){
      if(tipo!=='feed')await pagina.selectOption('#formato',tipo);
      await pagina.waitForSelector('#enviarArte:visible');
-     const meta=await sharp(path.join(__dirname,'compartilhar',r.id,tipo+'.jpg')).metadata();
+     assert.equal(await pagina.isVisible('.cartao-link'),tipo==='previa');
+     const meta=await sharp(path.join(__dirname,arquivoArte([w,h]))).metadata();
      assert.deepEqual([meta.width,meta.height],[w,h]);
      const nome='livra-me-'+r.id+'-'+tipo+'.jpg';
      assert.equal(await pagina.getAttribute('#salvarArte','download'),nome);
-     assert.equal(pedidos.at(-1),'compartilhar/'+r.id+'/'+tipo+'.jpg');
+     assert.equal(pedidos.at(-1),arquivoArte([w,h]));
      await pagina.click('#copiarTexto');
      assert.equal(await pagina.evaluate(()=>window.copia),r.legenda);
      await pagina.click('#enviarArte');
@@ -109,7 +111,7 @@ assert.equal(plano(a,{...ctx,agora:t+300000}),'não confirmado');
  await pagina.evaluate(()=>window.cancelar=true);
  await pagina.click('#enviarArte');
  assert.match(await pagina.innerText('#peca [role=status]'),/cancelado/);
- recusar='compartilhar/x/feed.jpg';
+ recusar=arquivoArte(formatos.paisagem);
  await pagina.selectOption('#formato','feed');
  await pagina.waitForFunction(()=>document.querySelector('#peca [role=status]').textContent.includes('indisponível'));
  assert(await pagina.isHidden('#salvarArte')&&await pagina.isHidden('#enviarArte'));
@@ -131,6 +133,6 @@ assert.equal(plano(a,{...ctx,agora:t+300000}),'não confirmado');
  await pagina.waitForSelector('#salvarArte:visible');
  assert(await pagina.isHidden('#enviarArte'));
  assert.deepEqual(erros,[]);assert.deepEqual(externos,[]);
- console.log('6 redes, 18 arquivos, 6 OG, cancelamento, falhas, file, offline, fronteiras e preços OK. Nenhuma requisição externa.');
+ console.log('6 redes, 18 escolhas, 6 arquivos, 6 OG, cancelamento, falhas, file, offline, fronteiras e preços OK. Nenhuma requisição externa.');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

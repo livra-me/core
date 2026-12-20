@@ -475,3 +475,7 @@ fieldset .controle svg{color:var(--acao)}
 #painelSocial #copiarTexto{border:1px solid var(--filete);border-radius:.75rem}
 #painelSocial #salvarArte{display:flex;justify-content:center;margin-top:.3em}
 #painelSocial #salvarArte[hidden]{display:none}
+
+.cartao-link{border-left:3px solid var(--filete);padding:.3em 1em;font-size:.94rem}
+.cartao-link strong{display:block;margin:.35em 0}
+.cartao-link small{display:block;color:var(--suave);margin-top:.55em}

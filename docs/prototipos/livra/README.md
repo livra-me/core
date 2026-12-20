@@ -103,8 +103,16 @@ O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de
 
 - [Preparar uma publicação](index.html#compartilhar) · [Amostra do Instagram](mockups/compartilhar.webp) · [Conferência](mockups/checandoPost.webp). Escolha a rede e a proporção. No arquivo local use copiar e baixar. Em origem segura compatível, envie pelo aparelho. Só o próprio usuário conclui a publicação. Nenhuma das seis redes concede bônus. [Matriz, alternativas para Facebook e análise da indicação](../../redes.md).
 - [Comparar planos](index.html#precos) · [Vantagem anual](mockups/vantagem.webp) · [Volta do portal](index.html#retornoPlano). A mesma taxa ilustrativa converte as ofertas e o equivalente mensal. Não há compra ou ativação no estudo.
-- [Redes e textos](redes.js), [gerador das artes](gerar-artes.cjs) e [regras locais](validar.js). A partir da raiz, com Chrome e playwright-core, rode `node docs/prototipos/livra/gerar-artes.cjs` após editar o catálogo. O gerador compõe a marca original, Roboto e ilustração vetorial local e grava seis páginas estáticas mais 18 JPEGs. Revise os recortes antes de distribuir. A publicação das páginas Open Graph e o teste nos aplicativos reais seguem pendentes. Renderizar o estudo em arquivo local não publica essas páginas.
+- [Redes e textos](redes.js), [gerador das artes](gerar-artes.cjs) e [regras locais](validar.js). A partir da raiz, com Chrome, playwright-core e sharp, rode `node docs/prototipos/livra/gerar-artes.cjs` após editar o catálogo. O gerador compõe a marca original, Roboto e a fotografia da abertura. Gera o cabeçalho da raiz, seis páginas auxiliares e seis JPEGs comuns às 18 escolhas de rede e formato. Revise os recortes antes de distribuir. A publicação das páginas Open Graph e o teste nos aplicativos reais seguem pendentes. Renderizar o estudo em arquivo local não publica essas páginas.
 - [Painel A4](relatorio.js) e [gerador sob demanda](pdf.js). Gerar ou baixar o relatório não consulta nenhuma rede. O estudo só baixa o módulo de exportação com o primeiro pedido.
+
+### Prévias e descoberta
+
+[Amostra de link](mockups/previa.webp) · [Cartão OG](compartilhar/artes/v1-1200x630.jpg) · [Cartão X](compartilhar/artes/v1-1200x600.jpg) · [Inventário](compartilhar/artes/manifesto.json) · [Decisões e homologação](../../descoberta.md)
+
+O HTML inicial da demonstração usa noindex. Para integrar a raiz pública, o comando `node docs/prototipos/livra/gerar-artes.cjs --cabecalho-publico` fornece o bloco indexável em UTF-8 na saída padrão, sem modificar o estudo. Incluí-lo uma vez no head da aplicação publicada, sem o bloco de demonstração. Servir os arquivos de compartilhar/artes e recursos/marca.png nos mesmos caminhos da raiz. O ícone reproduz o [original de 194 px](../../../legado/www/favicon-194x194.png). Não publicar a árvore do protótipo. As seis páginas de campanha preservam texto por canal e têm noindex. Não apontar o link para uma campanha até a publicação e validação do caminho.
+
+Para verificar a partir da raiz, rode `node docs/prototipos/livra/validar-seo.cjs` e `node docs/prototipos/livra/validar-social.cjs`. Após editar [redes.js](redes.js) ou a composição, gere novamente as peças e o HTML antes dos testes. Incremente a versão da arte ao trocar bytes já publicados e mantenha no destino as versões ainda referenciadas. Cada entrada no manifesto registra dimensões, área de texto em pixels, bytes e SHA-256. A fotografia tem a mesma pendência de direitos da abertura.
 
 ### Inventário de sessão do estudo
 

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ampla",
+    "arquivo": "compartilhar/artes/v1-1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "caixa": [
+      328,
+      81,
+      868,
+      549
+    ],
+    "bytes": 100000,
+    "sha256": "a6da941562e42a516e6d68c6448a3fca367577060c6ff60a17130e47275cf641"
+  },
+  {
+    "id": "cartaoX",
+    "arquivo": "compartilhar/artes/v1-1200x600.jpg",
+    "width": 1200,
+    "height": 600,
+    "caixa": [
+      328,
+      66,
+      868,
+      534
+    ],
+    "bytes": 97584,
+    "sha256": "f12c0708e32fde7505e35bbe070103fbd3f8cb1ee4bf507283faed69cc42cae2"
+  },
+  {
+    "id": "quadrada",
+    "arquivo": "compartilhar/artes/v1-1080x1080.jpg",
+    "width": 1080,
+    "height": 1080,
+    "caixa": [
+      108,
+      369,
+      972,
+      1015
+    ],
+    "bytes": 116940,
+    "sha256": "19c5d3e4ca244f401b576adc41148de69ce2e910939ba99a7818b5dc4abd8991"
+  },
+  {
+    "id": "retrato",
+    "arquivo": "compartilhar/artes/v1-1080x1350.jpg",
+    "width": 1080,
+    "height": 1350,
+    "caixa": [
+      108,
+      623,
+      972,
+      1269
+    ],
+    "bytes": 144247,
+    "sha256": "8216be5fe8a75de0327c98f28e9fd6330bea9999d8f232871888223b82ca82d7"
+  },
+  {
+    "id": "vertical",
+    "arquivo": "compartilhar/artes/v1-1080x1920.jpg",
+    "width": 1080,
+    "height": 1920,
+    "caixa": [
+      108,
+      888,
+      972,
+      1574
+    ],
+    "bytes": 178213,
+    "sha256": "273450c3dc7aaa42b5db01b36cf13300c0a644469e7967e8a85e70959757ec12"
+  },
+  {
+    "id": "paisagem",
+    "arquivo": "compartilhar/artes/v1-1600x900.jpg",
+    "width": 1600,
+    "height": 900,
+    "caixa": [
+      437,
+      138,
+      1157,
+      762
+    ],
+    "bytes": 155094,
+    "sha256": "b74f810d890dd3ef216c42991a2fb2f52ba13a9dc218e2d751146eb4843dc3a3"
+  }
+]
