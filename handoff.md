@@ -8,6 +8,6 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-003** — Envio privado saneado. Aguardar validação do envio privado saneado. Rotação e distribuição continuam separadas.
 - **FT-004** — Decisões D1–D5 e reciprocidade. Validar registro histórico D1–D5, atualizado por FT-006 e FT-008. Serviços sem homologação.
 - **FT-005** — Implementação progressiva Livra.me. Suspensa por decisão do DEV. Não implementar ou incorporar o protótipo. Retomada exige nova autorização explícita.
-- **FT-006** — Planos, câmbio e registro de assinantes. Aguardar aceite documental da política comercial. Separar situação TLS, prova de vínculo e operação.
+- **FT-006** — Planos, câmbio e registro de assinantes. Revisar a base mensal de P2 e as projeções da FT-009. Separar situação TLS, prova de vínculo e operação.
 - **FT-008** — Decisões D6–D11 e auditoria de coerência. Aguardar aceite de D6–D11, I10–11, C8–9 e X8–9. Manter FT-005 suspensa.
 - **FT-009** — Protótipo documental de experiência Livra.me. Avaliar extrato anual consolidado como opção ao PDF mensal. Sem produto.
