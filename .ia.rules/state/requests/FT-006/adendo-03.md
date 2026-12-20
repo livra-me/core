@@ -1,0 +1,1 @@
+Incluir botão/link ou o adequado para contratação do plano, que deerá encaminhar para outro site, gerido por outro repositório. LInk centralizado e customizável facil. Recomendo inicialmente `assinatura.jcem.pro`, para não colidir com `assinaturas.jcem.pro` e se manter com nome adeauado, mas sugira e utilize outro nome mais adequado caso exista.
