@@ -137,7 +137,7 @@ function atualizarRenda(manual=false){
       'Última competência publicada na consulta · '+competencia(nova.mes)+'. Falta o mês anterior à consulta.';
     const proteger=!!document.activeElement?.matches('input,select')||['preferencias','login','processando'].includes(tela)||
       Object.keys(rascunhos).some(id=>rascunhos[id].some((valor,i)=>valor!==Object.values(planos[id][1])[i]))||
-      inversoes.size||marcados.size||Object.keys(dadosDemo).some(id=>!['serie','medida','nota','curtida','enderecoPost'].includes(id));
+      inversoes.size||marcados.size||Object.keys(dadosDemo).some(id=>!['serie','medida','periodicidadePDF','nota','curtida','enderecoPost'].includes(id));
     if(proteger&&(nova.valor!==referenciaAtual.valor||nova.mes!==referenciaAtual.mes)){
       pendenteRenda=nova;
       situacaoRenda='Nova referência disponível. A versão em uso foi mantida.';

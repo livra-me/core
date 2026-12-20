@@ -499,7 +499,7 @@ const TELAS = {
     ]
   ],
   "precos": [
-    "Demonstração · venda indisponível",
+    "Demonstração · contratação externa",
     "Planos e preços",
     "Do primeiro depósito ao último saque, todos os planos mostram o que seu dinheiro poderá comprar. Escolha como quer usar o simulador.",
     []
@@ -512,7 +512,7 @@ const TELAS = {
       [
         "Globe",
         "Exemplo · fechamento de 02/06/2026",
-        "1 USD = R$ 5,1234. Consulta fictícia em 03/06/2026 às 10h de Brasília. Fonte prevista · Banco Central. Não representa o valor cobrado, taxas ou tributos.",
+        "1 USD = R$ "+taxaIlustrativa+". Consulta fictícia em 03/06/2026 às 10h de Brasília. Fonte prevista · Banco Central. Não representa o valor cobrado, taxas ou tributos.",
         "precos"
       ],
       [

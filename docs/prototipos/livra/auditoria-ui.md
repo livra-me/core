@@ -52,11 +52,17 @@ Em Chrome 159.0.8154.110, a matriz cobre 118 rotas em dois temas e 11 janelas CS
 
 Para repetir a parte determinística, na raiz com Chrome e playwright-core disponíveis, execute `node docs/prototipos/livra/validacao.cjs`. O ensaio usa os arquivos do estudo, bloqueia acesso externo, injeta respostas de teste e fixa o relógio. Inclui falha HTTP 503 deliberada, recuperação, concorrência de 20 chamadas numa página, oito verificações de regra, nove rejeições e seis cenários de renda. Os 2.471 registros mensais correspondem à referência inicial dos nove guiados mais os 780 meses do percurso de longo prazo.
 
-A inspeção acionou por eventos do DOM 457 destinos internos e 37 interações locais ou condicionais na área principal, verificou 544 dicas, 48 campos habilitados e 161 opções no estado inicial. A contagem contém repetições por origem. As duas remissões externas foram verificadas sem sair da página. As verificações adicionais no Chrome incluíram mouse e teclado, pausa, troca de rota, foco e Escape, login ilustrativo, erro e cancelamento, rascunhos, salvos, avaliação, exclusão, recusa e revisão de tema em origem local HTTP, falha de armazenamento e da biblioteca, busca no catálogo e guia sem script. A reprodução de 640×400 com densidade 2 e a janela útil reduzida a 390×305 são aproximações de reflow e teclado.
+A inspeção acionou por eventos do DOM 458 destinos internos e 37 interações locais ou condicionais na área principal, verificou 554 dicas, 56 campos habilitados e 177 opções no estado inicial. A contagem contém repetições por origem. As duas referências de autoria e repositório foram verificadas sem sair da página. A terceira, de contratação, foi testada em nova aba com destino interceptado. As verificações adicionais no Chrome incluíram mouse e teclado, pausa, troca de rota, foco e Escape, login ilustrativo, erro e cancelamento, rascunhos, salvos, avaliação, exclusão, recusa e revisão de tema em origem local HTTP, falha de armazenamento e da biblioteca, busca no catálogo e guia sem script. A reprodução de 640×400 com densidade 2 e a janela útil reduzida a 390×305 são aproximações de reflow e teclado.
 
 **Aceite em aberto.** Falta sessão com usuários leigos, leitor de tela, teclado móvel real, zoom nativo a 200%, outros motores e revisão WCAG 2.2 AA completa. A inspeção heurística não demonstra eficácia de marketing. Testar sem ajuda se o leitor distingue custo projetado de preço confirmado, explica o centavo de T5, identifica o último saque real, entende a cota e localiza a fonte da referência. Os SVGs e o Figma preservam estudos anteriores. O HTML e as capturas desta revisão são a referência vigente.
 
 A implementação de produto permanece suspensa. Os estados em tela não homologam login, cobrança, verificação social, proteção de registros, integração de mercado, margem atuarial, operações de motor C/N/T, distribuição A/M, coordenação entre abas ou licenças. Esses requisitos de infraestrutura não têm efeito operacional no protótipo. A entrada livre só confere a pergunta e os dados. Os exemplos com taxa e calendário não resolvem entradas pessoais. O limite de leitura, CORS e a disponibilidade real de dados futuros exigem verificação em cada canal. Sem o mês-base não é possível homologar a primeira atualização real.
+
+## Preço e encaminhamento à contratação
+
+As alterações [do preço mensal](../../../.ia.rules/state/requests/FT-006/adendo-02.md) e [da navegação](../../../.ia.rules/state/requests/FT-006/adendo-03.md) atingem P2, P7, P9, A12 e X2. O estudo gera os preços a partir de [comercial.js](comercial.js) com a mesma PTAX ilustrativa. USD 2 × 5,1234 = R$ 10,2468, exibidos como R$ 10,25. O anual permanece em USD 12 e R$ 61,48. O teste cobre empates em ambos os sentidos. A [ação externa](mockups/contratacao.webp) identifica o domínio e a nova aba. Também é possível chegar à comparação pela [consulta](index.html#assinatura).
+
+Em 20/12/2026 o teste HTTPS de assinatura.jcem.pro não resolveu o nome no DNS. A validação no Chrome interceptou o endereço antes do acesso externo e comprovou a abertura por clique, GET sem parâmetros, corpo ou referenciador, isolamento da janela, manutenção da tela de origem e rejeição de destinos inválidos. A disponibilidade real do portal, titularidade, certificado e operação de contratação permanecem pendentes. Nenhum site externo foi criado ou alterado.
 
 ## Relatório financeiro A4
 
@@ -74,11 +80,17 @@ O [adendo 30](../../../.ia.rules/state/requests/FT-008/adendo-30.md) reduz o exe
 - **X9.** O teste lê cada coluna isoladamente, confere as datas e os sinais, reconstrói todos os centavos e verifica a transferência entre colunas e páginas. A extração exige seis campos por linha e separação horizontal de pelo menos 3,99 pontos, considerando a precisão das coordenadas. Foram inspecionadas a abertura, a transição no mês 241 e a página final em escala de cinza. O exemplo curto permaneceu idêntico byte a byte.
 - **Limite de largura.** A diagramação compacta depende da largura real dos números. Se o espaço for insuficiente, o documento usa o formato largo de uma coluna. Com a mesma hipótese de 5% ao ano, rendas de teste de R$ 3.000, R$ 3.200, R$ 3.500 e R$ 4.100 couberam em oito páginas. R$ 5.000 exigiram a alternativa de 16 páginas para manter os centavos legíveis.
 
+### Escolha entre o extrato mensal e o anual
+
+O [adendo 31](../../../.ia.rules/state/requests/FT-008/adendo-31.md) acrescenta um [seletor no painel A4](mockups/anual.webp). Recomendamos o mensal como padrão para conferir os lançamentos e o [anual sintético](output/pdf/livra-me-aposentadoria-anual.pdf) para comparar períodos. O ajuste dos depósitos é independente da apresentação. Mudar a opção não altera o cenário nem marca o formulário como editado. O nome do arquivo distingue as duas escolhas.
+
+O consolidado usa o ano civil e indica os meses incluídos. Cada linha conserva a primeira abertura, o último fechamento e a soma em centavos de cada movimento mensal publicado, sem outro arredondamento. Depósitos e saques ficam separados inclusive em um ano com as duas fases. A coluna de correção soma valores já incluídos nas parcelas. Para conferir cada lançamento individual, baixar a versão detalhada. No exemplo de 780 meses, o anual ocupa duas páginas, com 14 anos na primeira e 51 na segunda. O gráfico preserva o início e todos os meses.
+
 ### Reprodução da conferência
 
-Na raiz, executar `node docs/prototipos/livra/validar-pdf.cjs` com Chrome e playwright-core disponíveis e permissão de download. Depois executar `python docs/prototipos/livra/conferir-pdf.py` com pdfplumber e as asserções habilitadas. Os arquivos de teste ficam em `tmp/pdfs`. A primeira etapa baixa os nove guiados e três calendários de longo prazo com o relógio em dezembro de 2026. Também verifica a mensagem de bloqueio em caso de saldo deliberadamente incompatível. O download precisou de uma sessão local do Chrome fora do ambiente restrito.
+Na raiz, executar `node docs/prototipos/livra/validar-pdf.cjs` com Chrome e playwright-core disponíveis e permissão de download. Depois executar `python docs/prototipos/livra/conferir-pdf.py` com pdfplumber e as asserções habilitadas. Os arquivos de teste ficam em `tmp/pdfs`. A primeira etapa baixa cada um dos nove guiados e três calendários de longo prazo em ambos os formatos com o relógio em dezembro de 2026. Acrescenta outro par com base fictícia de junho de 2027 para exercitar anos parciais e transição em julho de 2047. Também verifica a mensagem de bloqueio em caso de saldo deliberadamente incompatível. O download precisou de uma sessão local do Chrome fora do ambiente restrito.
 
-A segunda etapa usa Decimal com 90 dígitos, capitalização independente até a transição e fluxo nominal mensal. Confere a parcela vizinha, os 540 saques de cada calendário, calendários civis, centavos, saldos, transportes e totais. No mês 36 da variante mensal, 28.130.287,5 centavos exigem empate para o par. A conferência usa o fator anual exato nessa fronteira para evitar ruído da raiz mensal. A leitura dos 12 PDFs confirmou 4.031 lançamentos e 4.043 coordenadas do gráfico com tolerância geométrica de 0,006 ponto. Todas as 51 páginas têm 595,28 × 841,89 pontos e texto dentro das margens verificadas. Inspeção de páginas renderizadas com Poppler incluiu o plano curto, a abertura, a transição e o fim do plano anual. A validação de impressão foi digital. Impressoras físicas, acessibilidade do PDF com leitor de tela e visualizadores móveis permanecem sem homologação.
+A segunda etapa usa Decimal com 90 dígitos, capitalização independente até a transição e fluxo nominal mensal. Confere a parcela vizinha, os 540 saques de cada calendário, calendários civis, centavos, saldos, transportes e totais. No mês 36 da variante mensal, 28.130.287,5 centavos exigem empate para o par. A conferência usa o fator anual exato nessa fronteira para evitar ruído da raiz mensal. A leitura dos 26 PDFs confirmou 4.811 lançamentos mensais, 403 linhas anuais e 4.824 pontos por formato. A tolerância geométrica em relação à fórmula é de 0,006 ponto. Entre as duas versões de cada par exigimos igualdade exata das coordenadas. Todas as 80 páginas (59 mensais e 21 anuais) têm 595,28 × 841,89 pontos e texto dentro das margens verificadas. Inspeção de páginas renderizadas com Poppler incluiu o plano curto, a abertura, a transição e o fim do plano com reajuste anual. Também foram inspecionados os dois lados da transferência entre páginas no consolidado e o ano misto em escala de cinza. A validação de impressão foi digital. Impressoras físicas, acessibilidade do PDF com leitor de tela e visualizadores móveis permanecem sem homologação.
 
 ## Inventário por tela
 
@@ -102,12 +114,12 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [Preparando os caminhos](index.html#skeleton) | U1/U4, X1–4, X7, A1 | 1 | inicio |
 | [Esta tela não existe](index.html#naoEncontrada) | U1/U4, X1–4, X7, A1 | 2 | site, inicio |
 | [Quanto custa viver no seu ritmo?](index.html#roteiroReal) | U2–3, X7–8, C2–4, I8–11 | 3 | acumularReal, longevidade, referencia |
-| [O que guardar nos próximos 20 anos?](index.html#acumularReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 5 | viradaReal, aporteFixo, referencia |
+| [O que guardar nos próximos 20 anos?](index.html#acumularReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 6 | viradaReal, aporteFixo, referencia |
 | [E se o depósito ficar congelado?](index.html#aporteFixo) | U2–3, X7–8, C2–4, I8–11 | 3 | aportes, acumularReal, referencia |
-| [Chegou aos 60. E agora?](index.html#viradaReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 5 | saquesReais, acumularReal, referencia |
-| [O que cada saque paga?](index.html#saquesReais) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 10 | ultimoReal, saldoReal, porque, referencia |
-| [O saldo aumentou. A renda dura mais?](index.html#saldoReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 6 | roteiroReal, ultimoReal, sequencia, referencia |
-| [A última retirada paga as mesmas contas.](index.html#ultimoReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 5 | escolha, longevidade, referencia |
+| [Chegou aos 60. E agora?](index.html#viradaReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 6 | saquesReais, acumularReal, referencia |
+| [O que cada saque paga?](index.html#saquesReais) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 11 | ultimoReal, saldoReal, porque, referencia |
+| [O saldo aumentou. A renda dura mais?](index.html#saldoReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 7 | roteiroReal, ultimoReal, sequencia, referencia |
+| [A última retirada paga as mesmas contas.](index.html#ultimoReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 6 | escolha, longevidade, referencia |
 | [A viagem de R$ 6 mil ainda vai caber?](index.html#viagemReal) | U2–3, X7–8, C2–4, I8–11 | 2 | cotacaoMeta, sazonal |
 | [O pacote ficou mais caro.](index.html#cotacaoMeta) | U2–3, X7–8, C2–4, I8–11 | 2 | reverMeta, semPrecoMeta |
 | [Ainda não dá para confirmar a compra.](index.html#semPrecoMeta) | U2–3, X7–8, C2–4, I8–11 | 2 | cotacaoMeta, viagemReal |
@@ -127,9 +139,9 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [Quanto guardar por mês?](index.html#cenario) | U2–5, X1–4, C1–5, N2 | 12 | login, avancado, escolha, inversao |
 | [Mais opções](index.html#avancado) | U2–5, X1–4, C1–5, N2 | 10 | glossario, indices, aportes, correcao, imposto, calendario, padroes, cenario |
 | [Conferindo o cenário](index.html#processando) | U2–5, X1–4, C1–5, N2 | 3 | cenario, resultado, offline |
-| [R$ 78,85 por mês](index.html#resultado) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 12 | franquia, doacao, detalhes, series, custo, reservaReal, cenario, escolha, avaliar, compartilhar |
-| [Quanto guardar por mês?](index.html#detalhes) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 6 | comparacao, series, hipoteses, resultado, cenario |
-| [Evolução da reserva](index.html#series) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 8 | comparacao, resultado |
+| [R$ 78,85 por mês](index.html#resultado) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 13 | franquia, doacao, detalhes, series, custo, reservaReal, cenario, escolha, avaliar, compartilhar |
+| [Quanto guardar por mês?](index.html#detalhes) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 7 | comparacao, series, hipoteses, resultado, cenario |
+| [Evolução da reserva](index.html#series) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 9 | comparacao, resultado |
 | [O que a taxa muda?](index.html#comparacao) | U2–5, X1–4, C1–5, N2 | 2 | series, indices |
 | [Minhas simulações](index.html#salvos) | U2–5, X1–4, C1–5, N2 | 3 | escolha, armazenamento, referencia |
 | [Quando não há uma resposta única](index.html#excecoes) | U2–5, X1–4, C1–5, N2 | 9 | invalida, semSolucao, semIgualdade, multiplas, indeterminada, inconclusiva, cancelada, obsoleta, cenario |
@@ -174,7 +186,7 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [A entrada não foi concluída](index.html#falhaLogin) | X5–6, D3, A3, M3 | 2 | login, cenario |
 | [Entre de novo para calcular](index.html#semSessao) | X5–6, D3, A3, M3 | 2 | login, cenario |
 | [Você está sem internet](index.html#offline) | X5–6, D3, A3, M3 | 6 | prova, indisponivel, franquia, prazoIncerto, login, mapa |
-| [Planos e preços](index.html#precos) | P1–10, D3, V1–8 | 5 | cotacao, prova, assinatura, porque, custos |
+| [Planos e preços](index.html#precos) | P1–10, D3, V1–8 | 6 | cotacao, prova, assinatura, porque, custos |
 | [Por que o valor muda?](index.html#cotacao) | P1–10, D3, V1–8 | 3 | semcotacao, assinatura, precos |
 | [Conversão em reais indisponível](index.html#semcotacao) | P1–10, D3, V1–8 | 3 | escolha, cotacao, precos |
 | [Seu acesso](index.html#acesso) | P1–10, D3, V1–8 | 5 | franquia, prova, assinatura, precos, conta |
@@ -185,7 +197,7 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [Confira o endereço da postagem](index.html#verificar) | P1–10, D3, V1–8 | 6 | bonus, provaFalhou, offline, desafio, franquia |
 | [Não conseguimos confirmar](index.html#provaFalhou) | P1–10, D3, V1–8 | 2 | desafio, franquia |
 | [Como ficariam seus 10 dias](index.html#bonus) | P1–10, D3, V1–8 | 2 | franquia, acesso |
-| [Seu plano está válido?](index.html#assinatura) | P1–10, D3, V1–8 | 8 | vigente, expirada, futura, ausente, revogada, indisponivel, recuperar, acesso |
+| [Seu plano está válido?](index.html#assinatura) | P1–10, D3, V1–8 | 9 | vigente, expirada, futura, ausente, revogada, indisponivel, recuperar, acesso, precos |
 | [Plano anual vigente](index.html#vigente) | P1–10, D3, V1–8 | 2 | assinatura, escolha |
 | [A vigência terminou](index.html#expirada) | P1–10, D3, V1–8 | 2 | assinatura, franquia |
 | [Seu plano ainda não começou](index.html#futura) | P1–10, D3, V1–8 | 2 | assinatura, franquia |

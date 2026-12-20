@@ -198,7 +198,7 @@ function bloco(k, nivel='h1') {
     titulo=k==='resultado'?resposta:pergunta;
     sub=k==='resultado'?resumo:resposta;
     lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo · valores brutos em '+referenciaExemplo(plano)+'. Taxa manual. '+premissas()+'</p>';
-    if(alterado()||Object.keys(dadosDemo).some(id=>!['serie','medida','nota','curtida','enderecoPost'].includes(id)))lado+='<p class="aviso"><strong>Há edições no rascunho</strong>Esta resposta usa os valores originais. '+referencia('cenario','Rever meus dados')+'</p>';
+    if(alterado()||Object.keys(dadosDemo).some(id=>!['serie','medida','periodicidadePDF','nota','curtida','enderecoPost'].includes(id)))lado+='<p class="aviso"><strong>Há edições no rascunho</strong>Esta resposta usa os valores originais. '+referencia('cenario','Rever meus dados')+'</p>';
     if(k==='resultado'){
       itens=[['CircleCheck','Conferir os números',pergunta,'detalhes']];
       if(['tempo','renda','aporte','capital','duracao'].includes(plano))itens.push(destino('Renda por dez anos','Compare os saques em um exemplo de prazo fixo.','poder','Eye'));

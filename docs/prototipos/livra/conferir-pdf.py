@@ -1,4 +1,4 @@
-"""FT-009 | Oráculo independente dos downloads de validar-pdf.cjs, base 12/2026."""
+"""FT-009 | Oráculo independente dos downloads de validar-pdf.cjs, bases diversas."""
 from decimal import Decimal as D, getcontext, ROUND_CEILING
 import json
 from pathlib import Path
@@ -39,6 +39,7 @@ def conferir(d):
         nm, na, inicial, aporte, saque = guiados[d['id']]
     assert (d['nm'], d['na'], d['inicial']) == (nm, na, inicial)
     assert len(d['linhas']) == nm+na
+    mes_base, ano_base = map(int, d["base"].split("/"))
     b = D(inicial)
     for m, row in enumerate(d['linhas'], 1):
         fator = D('1.05')**(D(m)/12) if longo else D(1)
@@ -54,7 +55,7 @@ def conferir(d):
             assert abs(exato - fim) < D('1e-75')
             fim = exato
         cor = round(a)-aporte if m <= nm else round(s)-saque
-        ano, mes = divmod((2026 if longo or na else 2025)*12+11+m, 12)
+        ano, mes = divmod(ano_base*12+mes_base-1+m, 12)
         esperado = [f'{mes+1:02d}/{ano}', round(b), round(a), round(s), cor, round(j),
                     round(fim)-round(b)-round(a)+round(s)-round(j), round(fim)]
         assert row == esperado, (d['id'], modo, m, row, esperado)
@@ -139,11 +140,65 @@ def ler_pdf(arquivo, d):
         return len(pdf.pages)
 
 
-paginas = meses = 0
-for nome in [k+'-guiado' for k in guiados]+['roteiroReal-'+m for m in ('anual','fixo','mensal')]:
+def ler_resumo(arquivo, mensal, d):
+    # Agrupamento independente do JS. Datas e centavos já verificados pelo oráculo.
+    grupos = {}
+    for mes in d['linhas']:
+        grupos.setdefault(mes[0][3:], []).append(mes)
+    esperado = []
+    abertura = d['inicial']
+    for ano, periodo in grupos.items():
+        assert periodo[0][1] == abertura
+        soma = [sum(m[i] for m in periodo) for i in range(2,7)]
+        fim = periodo[-1][7]
+        assert fim == abertura+soma[0]-soma[1]+soma[3]+soma[4]
+        esperado.append([ano, periodo[0][0][:2]+'-'+periodo[-1][0][:2]] +
+                        [moeda(v) for v in [abertura, *soma, fim]])
+        abertura = fim
+    assert abertura == d['final']
+    if d['base'] == '06/2027':
+        assert len(grupos) == 66 and len(grupos['2027']) == len(grupos['2092']) == 6
+        assert all(any(m[k] for m in grupos['2047']) for k in (2,3))
+    lidas = []
+    with pdfplumber.open(arquivo) as pdf, pdfplumber.open(mensal) as original:
+        assert len(pdf.pages) == 1+(max(0,len(grupos)-14)+51)//52
+        assert pdf.pages[0].curves[0]['pts'] == original.pages[0].curves[0]['pts']
+        for i, pg in enumerate(pdf.pages, 1):
+            assert abs(pg.width-595.28)<.01 and abs(pg.height-841.89)<.01
+            assert all(c['x0']>=30 and c['x1']<=565 and c['top']>=26 and c['bottom']<815 for c in pg.chars)
+            txt = pg.extract_text()
+            assert 'EXTRATO ANUAL' in txt and f'Página {i} de {len(pdf.pages)}' in txt
+            if i == 1:
+                for k in ['inicial','aportes','saques','juros','ajustes','final']:
+                    assert moeda(d[k]) in txt
+            else:
+                assert 'Abertura R$ '+lidas[-1][-1] in txt
+            bloco = [s.split() for s in txt.splitlines() if re.match(r'^\d{4} \d\d-\d\d ', s)]
+            assert 0 < len(bloco) <= (14 if i == 1 else 52)
+            lidas.extend(bloco)
+            assert ('Saldo final' if i==len(pdf.pages) else 'A transportar')+' R$ '+bloco[-1][-1] in txt
+            palavras = pg.extract_words(x_tolerance=1)
+            anos = [p for p in palavras if re.fullmatch(r'\d{4}', p['text']) and p['x0']==37]
+            assert len(anos) == len(bloco)
+            for ano in anos:
+                linha = [p for p in palavras if abs(p['top']-ano['top'])<1]
+                assert len(linha) == 9 and min(p['height'] for p in linha) >= 8.69
+                assert all(b['x0']-a['x1']>=3.9 for a,b in zip(linha,linha[1:]))
+        assert lidas == esperado
+        return len(pdf.pages),len(lidas)
+
+
+paginas = meses = resumos = anos = 0
+nomes = [k+'-guiado' for k in guiados]+['roteiroReal-'+m for m in ('anual','fixo','mensal','anual-junho')]
+for nome in nomes:
     dados = json.loads((pasta/(nome+'.json')).read_text(encoding='utf8'))
+    assert dados['base'] == ('06/2027' if nome.endswith('junho') else '12/2026' if dados['na'] else '12/2025')
     conferir(dados)
-    paginas += ler_pdf(pasta/(nome+'.pdf'), dados)
+    mensal = pasta/(nome+'.pdf')
+    paginas += ler_pdf(mensal, dados)
+    folhas, registros = ler_resumo(pasta/(nome+'-resumo.pdf'), mensal, dados)
+    resumos += folhas
+    anos += registros
     meses += len(dados['linhas'])
     print(nome, 'OK', flush=True)
-print(paginas, 'folhas A4,', meses, 'meses,', meses+12, 'pontos')
+print(paginas, 'folhas mensais,', resumos, 'folhas anuais,', meses, 'meses,', anos, 'linhas anuais,', meses+len(nomes), 'pontos por formato')

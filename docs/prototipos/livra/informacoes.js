@@ -54,8 +54,8 @@ function transparencia(k){
 }
 const ofertas=[
   ['Gratuito','R$ 0','Sem cobrança',''],
-  ['Mensal','R$ 15,37','por mês','USD 3 / mês'],
-  ['Anual','R$ 61,48','por ano','USD 12 / ano']
+  ['Mensal',precoIlustrativo(comercial.mensalUSD),'por mês','USD '+comercial.mensalUSD+' / mês'],
+  ['Anual',precoIlustrativo(comercial.anualUSD),'por ano','USD '+comercial.anualUSD+' / ano']
 ];
 const beneficios=[
   ['Cálculos sem compartilhar','3 por hora e 7 em 24 h','Ilimitados','Ilimitados'],
@@ -67,6 +67,22 @@ const beneficios=[
   ['Sem anúncios','Sim','Sim','Sim'],
   ['Login com Google','Obrigatório','Obrigatório','Obrigatório']
 ];
+function linkContratacao(){
+  const url=destinoContratacao();
+  if(!url)return '<p class="fonte">O endereço de contratação está indisponível. Você pode continuar no plano gratuito.</p>';
+  const link=document.createElement('a');
+  link.className='principal';
+  link.href=url.href;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.referrerPolicy='no-referrer';
+  link.dataset.dica='Escolha o plano no site externo. Este link não inicia uma cobrança.';
+  link.setAttribute('aria-describedby','destino-contratacao');
+  link.innerHTML='Ir para contratação <span aria-hidden="true">↗</span>';
+  return '<section class="contratacao"><div><h2>Quer calcular sem limites?</h2>'+
+    '<p id="destino-contratacao">A contratação mensal ou anual será feita em <strong>'+url.host+
+    '</strong>. O site está em preparação e abre em nova aba.</p></div>'+link.outerHTML+'</section>';
+}
 function tabelaPlanos(){
   const colunas=ofertas.map(([nome,valor,periodo,base],i)=>`<th role="columnheader" scope="col" id="plano${i}">
     <span>${nome}</span><strong>${valor}</strong><small>${periodo}</small><small>${base}</small></th>`).join('');
@@ -76,10 +92,11 @@ function tabelaPlanos(){
     <table role="table" class="matriz" aria-describedby="referenciaPTAX"><caption class="leitor">Preços e benefícios por plano</caption>
       <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">O que está incluído</th>${colunas}</tr></thead><tbody role="rowgroup">${linhas}</tbody>
     </table>
-    <p class="fonte" id="referenciaPTAX">Preços ilustrativos. PTAX de venda fictícia de R$ 5,1234 por USD, fechamento simulado de 02/06/2026. O preço em reais varia com o fechamento do Banco Central do último dia útil anterior. ${referencia('cotacao','Entenda o câmbio')}</p>
+    <p class="fonte" id="referenciaPTAX">Preços ilustrativos. PTAX de venda fictícia de R$ ${taxaIlustrativa} por USD, fechamento simulado de 02/06/2026. O preço em reais varia com o fechamento do Banco Central do último dia útil anterior. ${referencia('cotacao','Entenda o câmbio')}</p>
+    ${linkContratacao()}
     <div class="condicoes">
       <section><h2>No gratuito</h2><p>Os limites da última hora e das últimas 24 horas valem ao mesmo tempo. Você pode aguardar a renovação ou liberar dez dias de uso ilimitado com uma postagem pública verificada online.</p>${referencia('prova','Como funciona a comprovação')}</section>
-      <section><h2>Na assinatura</h2><p>O uso ilimitado vale durante a vigência confirmada online a cada cálculo. Login não comprova pagamento. A contratação e a gestão serão externas.</p>${referencia('assinatura','Como consultar a assinatura')}</section>
+      <section><h2>Na assinatura</h2><p>O uso ilimitado vale durante a vigência confirmada online a cada cálculo. Login não comprova pagamento.</p>${referencia('assinatura','Como consultar a assinatura')}</section>
     </div>
     <footer>${referencia('porque','Por que usar o Livra.me?')}${referencia('custos','Transparência e custos de manutenção')}</footer>
   </section>`;

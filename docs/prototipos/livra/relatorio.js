@@ -7,6 +7,9 @@ const nomesPDF={meta:'Depósito para a meta',viagem:'Viagem',prazo:'Prazo para v
   capital:'Capital para a renda',aporte:'Depósito para a renda',tempo:'Prazo até a aposentadoria',
   renda:'Renda mensal disponível',duracao:'Duração da renda',roteiroReal:'Dos 40 aos 105 anos'};
 const regrasPDF=()=>({[anual]:'Anual pela inflação',[fixo]:'Sem reajuste',[mensal]:'corrigidos mensalmente'});
+function ajudaExtrato(tipo){
+  return tipo==='anual'?'Uma linha por ano civil. O gráfico mantém todos os meses.':'Uma linha por mês para conferir cada lançamento. O gráfico também é mensal.';
+}
 function painelPDF(k){
   const longo=['acumularReal','saquesReais','ultimoReal','viradaReal','saldoReal'].includes(k);
   if(!longo&&!['resultado','detalhes','series'].includes(k))return '';
@@ -19,13 +22,24 @@ function painelPDF(k){
     '</select><small>A primeira parcela muda com a escolha. A base dos saques é reajustada a cada ano. Entre aniversários, cada saque acompanha os preços do mês.</small></div>':'';
   const aviso=longo&&dadosDemo.regraAporte==='Reajuste anual próprio'?
     '<p>A taxa própria permanece no rascunho. O exemplo abaixo usa a inflação anual.</p>':'';
+  const tipo=dadosDemo.periodicidadePDF||'mensal';
+  const formato='<div class="controle"><label for="periodicidadePDF">Extrato do relatório</label>'+
+    '<select id="periodicidadePDF" aria-describedby="ajudaExtrato" data-dica="Escolha o nível de detalhe do PDF sem alterar o cálculo.">'+
+    '<option value="mensal">Mensal detalhado</option><option value="anual"'+(tipo==='anual'?' selected':'')+'>Anual sintético</option></select>'+
+    '<small id="ajudaExtrato" aria-live="polite">'+ajudaExtrato(tipo)+'</small></div>';
   return '<section class="linha exportar"><b>Relatório financeiro · A4</b>'+aviso+opcao+
     '<p>'+nomesPDF[id]+' · '+dados.length+' meses. '+(longo?'Primeiro depósito de R$ '+dinheiroPDF(dados[0][0])+'. ':'Exemplo exibido, sem as edições do rascunho. ')+
-    'Saldo final de R$ '+dinheiroPDF(dados.at(-1)[1])+'.</p>'+
+    'Saldo final de R$ '+dinheiroPDF(dados.at(-1)[1])+'.</p>'+formato+
     botao('baixarPDF','Baixar extrato e gráfico em PDF','alternativa','','Salve o relatório completo deste exemplo no seu aparelho.').replace('<button ','<button data-cenario="'+id+'" ')+
     '<p role="status"></p></section>';
 }
 document.getElementById('quadro').addEventListener('change',e=>{
+  if(e.target.id==='periodicidadePDF'){
+    dadosDemo.periodicidadePDF=e.target.value;
+    document.getElementById('ajudaExtrato').textContent=ajudaExtrato(e.target.value);
+    e.target.closest('.exportar').querySelector('[role=status]').textContent='';
+    return;
+  }
   if(e.target.id!=='correcaoPDF')return;
   const y=scrollY;
   dadosDemo.regraAporte=e.target.value;
@@ -40,11 +54,11 @@ function baixarPDF(n){
   n.disabled=true;
   status.textContent='Conferindo lançamentos…';
   try{
-    const doc=extratoPDF(n.dataset.cenario);
-    const url=URL.createObjectURL(new Blob([gerarPDF(doc)],{type:'application/pdf'}));
+    const doc=extratoPDF(n.dataset.cenario),tipo=n.closest('.exportar').querySelector('#periodicidadePDF').value;
+    const url=URL.createObjectURL(new Blob([gerarPDF(doc,tipo)],{type:'application/pdf'}));
     const a=document.createElement('a');
     a.href=url;
-    a.download='livra-me-'+doc.id+'-'+doc.base.replace('/','-')+'-'+doc.modo+'.pdf';
+    a.download='livra-me-'+doc.id+'-'+doc.base.replace('/','-')+'-extrato-'+tipo+(doc.longo?'-aporte-'+doc.modo:'')+'.pdf';
     document.body.append(a);
     try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
     status.textContent='PDF preparado. Se o navegador abrir uma prévia, escolha Salvar ou Imprimir em A4.';
@@ -87,18 +101,48 @@ function extratoPDF(id){
   return {id,titulo,meta,base,inicial,modo,nm,na,linhas,aportes,saques,juros,ajustes,final:anterior,longo};
 }
 
+// A projeção permanece mensal. Um ano civil pode conter depósitos e saques.
+function consolidarAnos(d){
+  const anos=[],somas=[0,0,0,0,0];
+  let anterior=d.inicial,ordem=Number(d.base.slice(3))*12+Number(d.base.slice(0,2));
+  for(const [data,inicio,a,s,c,j,ajuste,saldo] of d.linhas){
+    const mes=data.slice(0,2),ano=data.slice(3);
+    const valores=[a,s,c,j,ajuste];
+    if(data!==String(ordem%12+1).padStart(2,'0')+'/'+Math.floor(ordem/12)||
+       inicio!==anterior||inicio+a-s+j+ajuste!==saldo)throw Error('Mês fora de sequência');
+    ordem++;
+    if(anos.at(-1)?.ano!==ano)anos.push({ano,de:mes,abertura:inicio,totais:[0,0,0,0,0]});
+    const linha=anos.at(-1);
+    linha.ate=mes;
+    linha.saldo=anterior=saldo;
+    valores.forEach((v,i)=>{
+      linha.totais[i]+=v;
+      somas[i]+=v;
+      if(!Number.isSafeInteger(linha.totais[i])||!Number.isSafeInteger(somas[i]))throw Error('Soma fora do limite');
+    });
+  }
+  if(!anos.length||anterior!==d.final||somas[0]!==d.aportes||somas[1]!==d.saques||
+     somas[3]!==d.juros||somas[4]!==d.ajustes)throw Error('Fechamento anual divergente');
+  return anos.map(({ano,de,ate,abertura,totais,saldo})=>{
+    const [a,s,,j,ajuste]=totais;
+    if(abertura+a-s+j+ajuste!==saldo)throw Error('Saldo divergente em '+ano);
+    return [ano+'  '+de+'-'+ate,abertura,...totais,saldo];
+  });
+}
+
 // PDF 1.4, pontos a partir do canto superior esquerdo. Conteúdo limitado ao
 // vocabulário do estudo, codificado em WinAnsi, com fontes padrão de impressão.
-function gerarPDF(d){
+function gerarPDF(d,tipo='mensal'){
   const largura=595.28,altura=841.89,porFolha=52;
-  const curto=d.linhas.length<=15;
+  const anos=tipo==='anual'?consolidarAnos(d):null;
+  const naCapa=14,curto=d.linhas.length<=15;
   const corpo=8.8,fins=[84,128,172,198,255];
   const larguraNumero=t=>[...t].reduce((a,c)=>a+('.,'.includes(c)?.278:c==='-'?.333:c==='+'?.584:.556),0);
   const celulas=([,,a,s,c,j,dif,saldo])=>[(a?'+':'')+dinheiroPDF(a-s),...[c,j,dif,saldo].map(dinheiroPDF)];
   // Se os dígitos excederem a largura útil, conservar a tabela de página inteira.
-  const dupla=d.na>0&&d.linhas.length>porFolha&&d.linhas.every(linha=>
+  const dupla=!anos&&d.na>0&&d.linhas.length>porFolha&&d.linhas.every(linha=>
     celulas(linha).every((v,i)=>larguraNumero(v)*corpo<=fins[i]-(i?fins[i-1]:35)-4));
-  const folhas=curto?1:1+Math.ceil(d.linhas.length/(dupla?112:porFolha));
+  const folhas=anos?1+Math.ceil(Math.max(0,anos.length-naCapa)/porFolha):curto?1:1+Math.ceil(d.linhas.length/(dupla?112:porFolha));
   const paginas=[],num=dinheiroPDF,brl=x=>'R$ '+num(x);
   const mar='0.055 0.157 0.278',azul='0.105 0.275 0.655',
     leve='0.943 0.966 0.992',cinza='0.265 0.328 0.400',areia='0.67451 0.62745 0.59608',branco='1 1 1';
@@ -128,10 +172,10 @@ function gerarPDF(d){
     rect(32,28,83,29,mar);
     comandos+='q '+areia+' rg 68.4 0 0 24.3 39 787.24 cm /Marca Do Q\n';
     texto(124,46,'PLANEJAMENTO FINANCEIRO',8,2,cinza);
-    direita(563,46,'EXEMPLO   /   '+d.base+'   /   R$',9);
+    direita(563,46,(anos?'EXTRATO ANUAL':'EXEMPLO')+'   /   '+d.base+'   /   R$',9);
     rect(32,61,531,1,areia);
     rect(32,790,531,.7,areia);
-    texto(32,806,d.titulo+'   /   '+d.modo+'   /   Simulação ilustrativa',8.5,1,cinza,390);
+    texto(32,806,d.titulo+'   /   '+(anos&&d.longo?'Reajuste '+(d.modo==='fixo'?'desligado':d.modo):d.modo)+'   /   Simulação ilustrativa',8.5,1,cinza,390);
     direita(563,806,'Página '+p+' de '+folhas,9);
   };
   const terminar=()=>{paginas.push(comandos);comandos=''};
@@ -167,7 +211,7 @@ function gerarPDF(d){
   direita(555,450,d.linhas.at(-1)[0],9,cinza);
   texto(32,475,d.na?(d.nm?'Último depósito em '+d.linhas[d.nm-1][0]+'   /   '+brl(saldos[d.nm])+'      ·      ':'')+'Saques de '+d.linhas[d.nm][0]+' a '+d.linhas.at(-1)[0]:
     'Acumulação até '+d.linhas.at(-1)[0]+'   /   '+(d.id==='saldo'?'Sem meta mínima.':'Meta de '+(d.id==='meta'?'R$ 1.000,00':'R$ 6.000,00')+'.'),10,2);
-  if(curto){
+  if(curto||anos){
     rect(32,486,531,42,mar);
     const resumo=[['Depósitos',d.aportes],['Saques',d.saques],['Juros',d.juros],['Ajustes',d.ajustes],['Saldo final',d.final]];
     resumo.forEach(([nome,v],i)=>{
@@ -197,6 +241,48 @@ function gerarPDF(d){
   notas.forEach((t,i)=>texto(32,671+i*16,t,9.8,1,cinza));
   terminar();
   }
+  if(anos){
+    // Reservar 14 períodos na capa e até 52 em cada folha seguinte.
+    let inicio=0;
+    for(let pagina=1;pagina<=folhas;pagina++){
+      const capa=pagina===1;
+      const bloco=anos.slice(inicio,inicio+(capa?naCapa:porFolha));
+      const fim=inicio+bloco.length,ultimo=fim===anos.length;
+      if(capa){
+        const aportes=d.nm?'Depósitos '+regra+'. ':'Sem depósitos. ';
+        texto(32,543,aportes+(d.na?'Saques com base anual e inflação até cada vencimento.':'A reserva é medida antes da compra.'),9,1,cinza);
+        texto(32,555,'Juros antes do movimento mensal. Sem imposto adicional. Projeção ilustrativa, sem garantia de retorno.',9,1,cinza);
+      }else{
+        topo(pagina);
+        texto(32,86,'Extrato anual',16,2);
+        direita(563,85,'Abertura   '+brl(bloco[0][1]),10,mar,245);
+        texto(32,104,d.titulo+'   /   '+(d.nm?'Depósitos '+regra:'Sem depósitos')+'   /   Valores em reais',9,1,cinza);
+      }
+      const y=capa?562:115,passo=Math.min(16,(735-y-18)/bloco.length);
+      const pos=[37,160,226,292,358,425,484,558];
+      rect(32,y,531,18,mar);
+      texto(37,y+12,'Ano / meses',8.5,2,branco);
+      ['Abertura','Depósitos','Saques','Correção*','Juros','Ajustes','Saldo'].forEach((t,i)=>
+        direita(pos[i+1],y+12,t,8.7,branco));
+      bloco.forEach((linha,i)=>{
+        const topoLinha=y+18+passo*i,base=topoLinha+passo/2+3;
+        if(i%2===0)rect(32,topoLinha,531,passo,leve);
+        if(linha[3]&&!(anos[inicio+i-1]?.[3]))rect(32,topoLinha,531,.8,mar);
+        texto(37,base,linha[0],8.9,1);
+        for(let j=1;j<8;j++)direita(pos[j],base,num(linha[j]),9.1,j===7?azul:mar,j===1?64:pos[j]-pos[j-1]-6);
+      });
+      const fimY=y+18+passo*bloco.length;
+      rect(32,fimY,531,.7,mar);
+      texto(32,fimY+13,ultimo?'Fechamento do plano':'Continua na página '+(pagina+1),9,2);
+      direita(562,fimY+13,(ultimo?'Saldo final   ':'A transportar   ')+brl(bloco.at(-1)[7]),9.5,mar,250);
+      texto(32,fimY+29,'Abertura + depósitos - saques + juros + ajustes = saldo. Os ajustes somam as diferenças de centavos de cada mês.',9,1,cinza);
+      texto(32,fimY+43,'* Correção já incluída nos depósitos e saques. Cada ano civil soma apenas os meses indicados. O gráfico é mensal.',9,1,cinza);
+      terminar();
+      inicio=fim;
+    }
+    return empacotarPDF(paginas,largura,altura);
+  }
+
   // C9. Cada saldo publicado também é o anterior da próxima linha.
   // A abertura repete o transporte ao mudar de coluna ou de folha.
   function coluna(inicio,fim,lado,passo){

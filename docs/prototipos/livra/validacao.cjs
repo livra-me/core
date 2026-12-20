@@ -1,4 +1,4 @@
-/* Livra.me · FT-009 · verificação local de U1–U5, X1–X8, I10–I11.
+/* Livra.me · FT-009 · verificação local de U1–U5, X1–X9, I10–I11, P2, P7 e P9.
  * github.com/livra-me/core · sem licença geral declarada.
  * Rodar na raiz com node docs/prototipos/livra/validacao.cjs
  * Chrome e playwright-core já instalados. Não envia dados, não grava arquivos.
@@ -14,6 +14,34 @@ const go=async id=>p.evaluate(id=>{history.replaceState({},'','#'+id);mostrar()}
 await p.clock.install({time:new Date('2026-12-20T12:00:00Z')});
 await p.route('https://**/*',r=>r.abort());
 await p.goto(file);await p.waitForTimeout(120); const routes=await p.evaluate(()=>Object.keys(TELAS));
+
+// A nova aba recebe uma página de teste interceptada, sem contato com o portal.
+await go('precos');
+const portal=await p.evaluate(()=>comercial.portal);
+assert.equal(await p.locator('#plano1 strong').innerText(),'R$ 10,25');
+assert.equal(await p.locator('#plano2 strong').innerText(),'R$ 61,48');
+assert.match(await p.locator('#plano1').innerText(),/USD 2 \/ mês/);
+assert.match(await p.locator('#plano2').innerText(),/USD 12 \/ ano/);
+assert.deepEqual(await p.evaluate(()=>[50125,50175].map(t=>precoIlustrativo(2,t))),['R$ 10,02','R$ 10,04']);
+assert(await p.evaluate(()=>['','http://example.org','javascript:alert(1)','https://nome@example.org/',
+ 'https://example.org/?id=1','https://example.org/#id','https://assinantes.livra.me/','https://'].every(v=>!destinoContratacao(v))
+ &&destinoContratacao('https://example.org/planos').pathname==='/planos'));
+const link=p.locator('.contratacao a');
+assert.equal(await link.getAttribute('href'),portal);
+let requisicoes=[];
+await p.context().route(portal,async r=>{
+ const req=r.request();
+ requisicoes.push([req.method(),req.url(),req.headers().referer||'',req.postData()]);
+ await r.fulfill({contentType:'text/html',body:'<title>Portal de teste</title>'});
+});
+const [aba]=await Promise.all([p.waitForEvent('popup',{timeout:5000}),link.click()]);
+await aba.waitForLoadState();
+assert.equal(await aba.title(),'Portal de teste');
+assert(await aba.evaluate(()=>!window.opener&&!document.referrer));
+assert.deepEqual(requisicoes,[['GET',portal,'',null]]);
+await aba.close();
+assert.equal(await p.evaluate(()=>tela),'precos');
+console.log('Preços, empates e encaminhamento externo verificados com destino interceptado.');
 
 // Cada botão do conteúdo recebe ajuda e é acionado a partir de uma tela limpa.
 await p.setViewportSize({width:320,height:568});
