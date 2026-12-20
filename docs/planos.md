@@ -12,6 +12,10 @@ A [FT-006](../.ia.rules/state/requests/FT-006/request.md) e o [adendo de escopo]
 | 5 | V2–V5 e [R1–R10](https://github.com/livra-me/assinantes/blob/5af03cfc075260c3cdfe94ddcdcf01ff47f600f3/RCF.md) | Oito campos privados, busca por titular, versão, inclusão e ausência autenticadas, expurgo |
 | 6 | A10, V4 e R11–R12 | Avaliação de impacto, reidentificação, custódia, retenção, titularidade e revisão jurídica |
 
+## Vantagem anual e retorno
+
+P11 compara USD 12 com doze pagamentos de USD 2. A diferença anual de USD 12 representa 50% do total mensalizado de USD 24. Equivalente de USD 1 ao mês, sem parcelamento. Exibir primeiro em reais conforme P7. Não dividir valores BRL já arredondados nem inferir o valor cobrado. Na volta ao estudo, [revalidar](prototipos/livra/index.html#retornoPlano) conforme P3–4 e V2–8. Sem emissor homologado o acesso fica não confirmado.
+
 ## Decisões técnicas para validação
 
 A PTAX de venda do boletim final constitui uma referência reproduzível. O [catálogo do BCB](https://dadosabertos.bcb.gov.br/dataset/taxas-de-cambio-todos-os-boletins-diarios) e a [especificação da API](https://www.bcb.gov.br/conteudo/dadosabertos/BCBDepin/gnastportal-dados-abertostaxas-de-cambio---todos-os-boletins-diarios.pdf) identificam os boletins. Fechamento e Fechamento Interbancário são categorias distintas. Confirmar o calendário oficial de fechamento, fuso e cobertura de suspensões extraordinárias antes de automatizar. Não deduzir dia útil pelo último dado disponível.
@@ -35,7 +39,7 @@ O link **Ir para contratação** abre outra aba sem referenciador nem parâmetro
 | Segunda com sexta útil ou terça após segunda feriado | Sexta se for a competência anterior confirmada pelo calendário. |
 | Fechamento ausente, duplicado, de outra data ou resposta vazia | Nova tentativa limitada. Sem preço atual em reais nem cifra USD avulsa. Não afetar benefício. |
 | Mudança de data em São Paulo com tela aberta | Invalidar e recalcular a competência antes da apresentação. |
-| Quarto cálculo na hora ou oitavo nas 24 horas | Espera gratuita ou compartilhamento comprovado online. Sem bônus fictício. |
+| Quarto cálculo na hora ou oitavo nas 24 horas | Espera gratuita. Nenhuma das [seis redes](redes.md) está habilitada. Só há bônus mediante prova autorizada D3.11–13. |
 | Bônus expira com assinatura válida | Nenhuma cobrança de cota ou exigência de postagem. |
 | Assinatura no início, um segundo antes do fim e exatamente no fim | Vigente nos dois primeiros se efetivada e verificada. Vencida no último. |
 | Renovação, pagamento futuro, repetição ou vigências sobrepostas | Evento distinto por renovação, sem ativação antecipada, sem duplicação ou soma de vigências. |

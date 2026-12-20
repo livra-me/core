@@ -13,14 +13,19 @@ const {chromium}=require('playwright-core'),path=require('path'),fs=require('fs'
  await p.route('https://**/*',r=>r.abort());
  await p.clock.setFixedTime(new Date('2026-12-20T12:00:00Z'));
  await p.goto(require('url').pathToFileURL(path.join(__dirname,'index.html')).href);
+ assert.equal(await p.evaluate(()=>typeof gerarPDF),'undefined');
+ await p.evaluate(()=>{history.replaceState({},'','#resultado');mostrar()});
+ assert.equal(await p.evaluate(()=>typeof gerarPDF),'undefined');
  const baixar=async (id,sufixo='')=>{
-   const doc=await p.evaluate(id=>{const d=extratoPDF(id);gerarPDF(d);return d},id);
-   const f=path.join(base,id+'-'+doc.modo+sufixo);
+   let doc,f;
    for(const tipo of ['mensal','anual']){
    await p.selectOption('#periodicidadePDF',tipo);
    assert.match(await p.locator('#ajudaExtrato').innerText(),tipo==='anual'?/ano civil/:/por mês/);
-   assert.deepEqual(await p.evaluate(id=>extratoPDF(id),id),doc);
    const [save]=await Promise.all([p.waitForEvent('download',{timeout:12000}),p.locator('[data-ir=baixarPDF]').click()]);
+   const atual=await p.evaluate(id=>extratoPDF(id),id);
+   if(doc)assert.deepEqual(atual,doc);
+   doc=atual;
+   f=path.join(base,id+'-'+doc.modo+sufixo);
    await save.saveAs(f+(tipo==='anual'?'-resumo':'')+'.pdf');
    await save.delete();
    assert(save.suggestedFilename().includes(id)&&save.suggestedFilename().includes('extrato-'+tipo));

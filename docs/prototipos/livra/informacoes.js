@@ -60,7 +60,7 @@ const ofertas=[
 const beneficios=[
   ['Cálculos sem compartilhar','3 por hora e 7 em 24 h','Ilimitados','Ilimitados'],
   ['Uso ilimitado sem publicação','Não','Sim','Sim'],
-  ['Bônus por publicação comprovada','10 dias','Dispensado','Dispensado'],
+  ['Bônus de 10 dias','Indisponível','Dispensado','Dispensado'],
   ['Simulações de metas e renda','Sim','Sim','Sim'],
   ['Projeção do poder de compra','Sim','Sim','Sim'],
   ['Comparação de cenários','Sim','Sim','Sim'],
@@ -84,19 +84,23 @@ function linkContratacao(){
     '</strong>. O site está em preparação e abre em nova aba.</p></div>'+link.outerHTML+'</section>';
 }
 function tabelaPlanos(){
+  const v=vantagemAnual();
+  const destaque=v?'<aside class="vantagem"><strong>'+v.reais+' por mês no anual</strong> <b>'+v.economia+'% de economia</b>'+
+    '<p>Pagamento anual único. Equivale a USD '+v.usd+'/mês, comparado com 12 mensalidades de USD '+comercial.mensalUSD+'. Câmbio ilustrativo.</p></aside>':'';
   const colunas=ofertas.map(([nome,valor,periodo,base],i)=>`<th role="columnheader" scope="col" id="plano${i}">
     <span>${nome}</span><strong>${valor}</strong><small>${periodo}</small><small>${base}</small></th>`).join('');
   const linhas=beneficios.map(([nome,...opcoes],i)=>`<tr role="row"><th role="rowheader" id="recurso${i}" scope="row">${nome}</th>
     ${opcoes.map((valor,j)=>`<td role="cell" headers="recurso${i} plano${j}">${valor==='Sim'||valor==='Não'?'<span class="'+(valor==='Sim'?'incluido':'ausente')+'"><span aria-hidden="true">'+(valor==='Sim'?'✓':'×')+'</span> '+valor+'</span>':valor}</td>`).join('')}</tr>`).join('');
   return `<section class="ofertas">${inicioDeLeitura('precos')}
+    ${destaque}
     <table role="table" class="matriz" aria-describedby="referenciaPTAX"><caption class="leitor">Preços e benefícios por plano</caption>
       <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">O que está incluído</th>${colunas}</tr></thead><tbody role="rowgroup">${linhas}</tbody>
     </table>
     <p class="fonte" id="referenciaPTAX">Preços ilustrativos. PTAX de venda fictícia de R$ ${taxaIlustrativa} por USD, fechamento simulado de 02/06/2026. O preço em reais varia com o fechamento do Banco Central do último dia útil anterior. ${referencia('cotacao','Entenda o câmbio')}</p>
     ${linkContratacao()}
     <div class="condicoes">
-      <section><h2>No gratuito</h2><p>Os limites da última hora e das últimas 24 horas valem ao mesmo tempo. Você pode aguardar a renovação ou liberar dez dias de uso ilimitado com uma postagem pública verificada online.</p>${referencia('prova','Como funciona a comprovação')}</section>
-      <section><h2>Na assinatura</h2><p>O uso ilimitado vale durante a vigência confirmada online a cada cálculo. Login não comprova pagamento.</p>${referencia('assinatura','Como consultar a assinatura')}</section>
+      <section><h2>No gratuito</h2><p>Os limites da última hora e das últimas 24 horas valem ao mesmo tempo. Aguarde a renovação da cota. Nenhuma rede está habilitada para o bônus de dez dias.</p>${referencia('prova','Como funciona a comprovação')}</section>
+      <section><h2>Na assinatura</h2><p>O uso ilimitado vale durante a vigência confirmada online a cada cálculo. Login não comprova pagamento.</p>${referencia('retornoPlano','Voltei do portal de assinatura')}${referencia('assinatura','Como consultar a assinatura')}</section>
     </div>
     <footer>${referencia('porque','Por que usar o Livra.me?')}${referencia('custos','Transparência e custos de manutenção')}</footer>
   </section>`;

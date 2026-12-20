@@ -109,22 +109,22 @@ pagina('excluida','Exemplo de resposta','Conta excluída no exemplo','O próximo
 pagina('falhaLogin','Acesso · demonstração','A entrada não foi concluída','Janela fechada ou sessão vencida. O rascunho continua disponível e você não gastou sua franquia.',[],['Tentar entrar novamente','login'],voltarCenario);
 pagina('acesso','Conta · demonstração','Seu acesso','Sem anúncios. Consulte o limite, veja como comprovar a publicação ou confira o estado do plano.',[
   destino('Gratuito','Franquia local e próximo horário.','franquia','Clock'),
-  destino('Compartilhamento','10 dias após confirmação online.','prova','Share2'),
+  destino('Compartilhar o projeto','Escolha a rede, o texto e a imagem. Sem recompensa.','compartilhar','Share2'),
   destino('Assinatura','Consultar validade do direito pago.','assinatura','ReceiptText')
 ],['Comparar planos','precos'],contaVolta);
 pagina('franquia','Gratuito · exemplo','Mais 2 cálculos nesta hora','Você usou 1 de 3 na última hora e 4 de 7 nas últimas 24 horas. Os limites valem juntos para esta conta neste navegador. No exemplo, às 14h, a próxima vaga da hora abre às 14h20.',[
   destino('Quando a cota acaba','Espere a próxima vaga ou veja o bônus.','limite','Clock'),
-  destino('10 dias sem limite','Postagem pública verificada.','prova','Share2')
+  destino('Bônus indisponível','Veja os requisitos para uma futura verificação.','prova','Share2')
 ],['Escolher um cálculo','escolha'],['Ver meu acesso','acesso']);
-pagina('desafio','Publicação · exemplo','Seu código dura 30 minutos','Exemplo sem validade. O texto público não inclui conta, valores ou resultados. Criar novo desafio invalidaria o anterior.',[
+pagina('desafio','Publicação · exemplo','Como funcionaria o código?','Exemplo sem validade. O texto público não inclui conta, valores ou resultados. Criar novo desafio invalidaria o anterior.',[
   destino('Como compartilhar','Veja o texto e os limites.','compartilhar','Share2')
-],['Já publiquei · ver próxima etapa','verificar'],['Prefiro esperar','franquia']);
-pagina('verificar','Verificação · demonstração','Confira o endereço da postagem','A rede ainda não foi aprovada. Abrir a tela de compartilhamento ou enviar uma captura não comprova a publicação. Explore os resultados possíveis abaixo.',[
-  destino('Postagem confirmada','Publicação visível e código válido.','bonus','CircleCheck'),
+],['Ver exemplo de retorno','retornoSocial'],['Prefiro esperar','franquia']);
+pagina('verificar','Verificação · demonstração','Como verificar uma postagem?','Nenhuma rede está habilitada. Abrir a tela de compartilhamento ou enviar uma captura não comprova a publicação. Explore os resultados possíveis abaixo.',[
+  destino('Se a confirmação fosse concluída','Publicação visível e código válido.','bonus','CircleCheck'),
   destino('Código expirado ou repetido','Rever os próximos passos.','provaFalhou','Clock'),
   destino('Rede indisponível','Nenhuma nova concessão sem verificação.','offline','WifiOff')
-],['Voltar ao desafio','desafio'],['Ver franquia','franquia']);
-pagina('provaFalhou','Verificação · exemplo','Não conseguimos confirmar','O código pode ter expirado, já ter sido usado ou estar em uma publicação restrita. Nenhum bônus foi concedido.',[],['Ver novo desafio','desafio'],['Usar a franquia','franquia']);
+],['Conferir disponibilidade','checandoPost'],['Ver franquia','franquia']);
+pagina('provaFalhou','Verificação · exemplo','Não conseguimos confirmar','Neste exemplo, a publicação já foi usada. Um código vencido ou uma publicação privada também impediriam a confirmação. Nenhum bônus foi concedido.',[],['Rever código de exemplo','desafio'],['Usar a franquia','franquia']);
 pagina('bonus','Direito ilustrativo','Como ficariam seus 10 dias','Exemplo de validação em 01/06/2026 às 10h de Brasília. Até 11/06/2026 às 10h, sem débito de cota. O prazo não se acumula. Nenhum bônus foi ativado.',[],['Ver a cota após o fim','franquia'],['Meu acesso','acesso']);
 pagina('assinatura','Somente consulta','Seu plano está válido?','A verificação exige internet e vínculo privado com o emissor. Escolha uma resposta ilustrativa. A contratação ocorre fora do aplicativo.',[
   destino('Vigente','Modalidade e fim da validade.','vigente','CircleCheck'),
@@ -133,7 +133,7 @@ pagina('assinatura','Somente consulta','Seu plano está válido?','A verificaç�
   destino('Ausência confirmada','Nenhum registro ativo no exemplo.','ausente','Info'),
   destino('Revogada','Comprovação específica do emissor.','revogada','LockKeyhole'),
   destino('Não foi possível confirmar','Rede, vínculo, integridade ou tempo incerto.','indisponivel','WifiOff')
-],['Recuperar acesso','recuperar'],['Ver meu acesso','acesso']);
+],['Validar ou revalidar plano','validandoPlano'],['Recuperar acesso','recuperar']);
 for(const [id,titulo,desc] of [
   ['vigente','Plano anual vigente','Exemplo consultado em 01/06/2026 às 12h. De 01/03/2026 às 9h até 01/03/2027 às 9h de Brasília, sem incluir o instante final. Sem cota nem compartilhamento.'],
   ['expirada','A vigência terminou','Exemplo de plano mensal encerrado em 01/06/2026 às 9h de Brasília. Confirme seu vínculo antes de tentar novamente.'],
@@ -144,7 +144,13 @@ for(const [id,titulo,desc] of [
 ])pagina(id,'Consulta simulada',titulo,desc,[],['Rever consulta','assinatura'],id==='vigente'?['Explorar um cálculo','escolha']:['Ver alternativa gratuita','franquia']);
 pagina('recuperar','Ajuda de acesso','Recupere seu vínculo','Confira se entrou na conta certa. Caso o vínculo esteja ausente, a recuperação caberá ao emissor externo. Não envie comprovantes nem credenciais ao simulador.',[],['Conferir meu perfil','perfil'],['Rever consulta','assinatura']);
 pagina('avaliar','Sua opinião','O exemplo ajudou?','Curta ou escolha de uma a cinco estrelas. A avaliação fica só na memória desta demonstração e não altera os limites.',[],['Voltar à resposta','resultado'],['Conhecer o projeto','sobre']);
-pagina('compartilhar','Divulgação voluntária','Compartilhe a ideia','Prévia da mensagem pública sem dados financeiros. Nenhuma publicação é enviada pelo estudo. O bônus exige o desafio separado.',[],['Entender o bônus','prova'],['Voltar à resposta','resultado']);
+pagina('compartilhar','Divulgação voluntária','Que sonho vale planejar?','Escolha uma rede para preparar o texto e a imagem. Seu cálculo fica de fora. Compartilhar não dá bônus.',[],['Voltei da rede','retornoSocial'],['Voltar ao resultado','resultado']);
+pagina('retornoSocial','Retorno da rede','Seu acesso continua igual','Só você pode conferir no aplicativo se a publicação foi concluída. Nenhuma rede está habilitada para conceder benefícios.',[],['Entender a verificação','verificar'],['Rever o material','compartilhar']);
+pagina('checandoPost','Verificação de postagem','É possível conferir a publicação?','Conferimos primeiro a disponibilidade da verificação. Nenhum dado pessoal é enviado.',[],['Entender a pendência','pendenteSocial'],['Voltar','verificar']);
+pagina('pendenteSocial','Publicação não confirmada','Nenhum bônus concedido','Não há rede aprovada. Não repita a postagem nem envie capturas. Você pode usar a cota disponível após entrar.',[],['Consultar franquia','franquia'],['Rever as regras','prova']);
+pagina('retornoPlano','Retorno do portal','Já voltou da contratação?','Voltar do portal não confirma o pagamento. A consulta exige internet e a mesma conta vinculada ao plano. Não envie recibos.',[],['Conferir meu plano','validandoPlano'],['Rever planos','precos']);
+pagina('validandoPlano','Consulta de assinatura','Conferir o acesso pago','Antes de consultar a validade, conferimos se há conexão e uma fonte autorizada de registros.',[],['Entender a pendência','planoPendente'],['Voltar','assinatura']);
+pagina('planoPendente','Verificação pendente','Direito não confirmado','A consulta está indisponível neste estudo. Isso não significa que o plano venceu. Não pague de novo. Não consumimos sua cota.',[],['Tentar verificar novamente','validandoPlano'],['Ver estados da assinatura','assinatura']);
 pagina('estados','Guia do protótipo','Explore outras situações','Estes atalhos permitem inspecionar situações de teste sem gerar falhas reais ou perder o cenário.',[
   destino('Primeira abertura','Da abertura até a primeira tela.','boot','Smartphone'),
   destino('Espera de cálculo','Cancelar ou avançar para uma resposta ilustrativa.','processando','Calculator'),
@@ -209,7 +215,7 @@ if(document.getElementById('revisao')){
   "Simule uma decisão": "escolha renda livre inversao conferencia cenario avancado login processando resultado detalhes series comparacao salvos",
   "Defina suas premissas": "ajustes preferencias padroes indices janela fontes atualizacao falhaDados correcao aportes sazonal sequencia liquido hipoteses inflacao custo poder longevidade imposto calendario",
   "Conta e privacidade": "conta perfil privacidade direitos armazenamento limpar limpo desvincular exclusao reautenticar confirmarExclusao excluida falhaLogin",
-  "Planos e acesso": "precos cotacao semcotacao acesso franquia limite prova desafio verificar provaFalhou bonus assinatura vigente expirada futura ausente revogada indisponivel recuperar",
+  "Planos e acesso": "precos cotacao semcotacao acesso franquia limite prova desafio retornoSocial verificar checandoPost pendenteSocial provaFalhou bonus assinatura retornoPlano validandoPlano planoPendente vigente expirada futura ausente revogada indisponivel recuperar",
   "Sobre e participação": "sobre creditos custos historico avisos termos licenca doacao avaliar compartilhar",
   "Estados e recuperação": "estados naoEncontrada indicePronto semSessao prazoIncerto semEstimativa boot skeleton offline excecoes invalida semSolucao semIgualdade multiplas indeterminada inconclusiva cancelada obsoleta"
 };

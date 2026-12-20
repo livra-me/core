@@ -456,3 +456,22 @@ fieldset .controle svg{color:var(--acao)}
 .contratacao p{line-height:1.5;overflow-wrap:anywhere}
 .contratacao .principal{width:auto;max-width:100%;padding-inline:24px}
 @media(max-width:620px){.contratacao{margin-inline:6px}.contratacao .principal{width:100%}}
+
+.vantagem{margin:1rem 0;padding:.85rem 0;border-block:1px solid var(--filete);font-variant-numeric:tabular-nums}
+.vantagem strong,.vantagem b{display:inline-block;font-size:1.14rem;margin-right:1em}
+.vantagem b{color:var(--ganho)}
+.vantagem p{margin:.35em 0 0;color:var(--suave);font-size:.94rem}
+
+#painelSocial{min-width:0}
+#painelSocial figure{margin:1em 0}
+#painelSocial img{display:block;max-width:100%;width:auto;max-height:40vh;margin:auto;border-radius:.5rem}
+#painelSocial figcaption{color:var(--suave);font-size:.9rem;text-align:center;margin:.4rem 0}
+#painelSocial blockquote{margin:1rem 0;padding-left:1em;border-left:3px solid var(--sinal);user-select:all;overflow-wrap:anywhere}
+#painelSocial [hidden]{display:none}
+#painelSocial a{color:var(--acao);display:inline-flex;align-items:center;min-height:44px}
+#painelSocial [role=status]{color:var(--suave)}
+
+#peca>p{margin-block:.85rem}
+#painelSocial #copiarTexto{border:1px solid var(--filete);border-radius:.75rem}
+#painelSocial #salvarArte{display:flex;justify-content:center;margin-top:.3em}
+#painelSocial #salvarArte[hidden]{display:none}

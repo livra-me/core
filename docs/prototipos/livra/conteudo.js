@@ -455,8 +455,8 @@ const TELAS = {
       ],
       [
         "Share2",
-        "10 dias sem limite",
-        "Exige postagem pública verificada.",
+        "Bônus de 10 dias indisponível",
+        "Nenhuma rede foi habilitada.",
         "prova"
       ]
     ],
@@ -471,8 +471,8 @@ const TELAS = {
   ],
   "prova": [
     "Compartilhamento",
-    "Como liberar 10 dias",
-    "O bônus é opcional. A rede de publicação ainda precisa de aprovação.",
+    "Por que o bônus está indisponível?",
+    "O bônus de 10 dias exige autorização da rede e comprovação online. Nenhuma rede atende hoje a todos os requisitos.",
     [
       [
         "Share2",

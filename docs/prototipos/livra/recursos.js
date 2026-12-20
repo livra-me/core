@@ -280,13 +280,21 @@ function recursos(k){
  case 'glossario':return linha('Cota de cálculos','Quantidade de respostas disponíveis na última hora e nas últimas 24 horas. Os dois limites valem juntos.')+linha('Inflação e IPCA','A inflação indica como os preços mudam. O IPCA acompanha uma cesta de produtos e serviços no Brasil. Seu sonho pode ter um preço diferente.')+linha('Selic e CDI','A Selic é a taxa básica de juros. O CDI serve de referência para aplicações de renda fixa. Nenhum dos dois garante quanto você vai ganhar.')+linha('Aporte e retirada','O aporte entra na reserva. A retirada sai dela para financiar sua renda.')+linha('Bruto e líquido','O valor líquido é o que resta depois do desconto ilustrado.')+linha('Valores de hoje','Indicam o que a quantia compra na data de referência.')+linha('Taxa equivalente','Mantém o efeito composto sobre o período escolhido.');
  case 'fontes':return linha('Se faltar uma referência','Use uma taxa manual ou um histórico datado e autorizado quando disponível. A comparação pode ficar indisponível sem impedir o cenário principal. Nenhuma série é baixada no estudo.')+linha('Banco Central · SGS','Poupança 195, Selic 4390, CDI 4391 e IPCA 433. Conferir IPCA com o IBGE.')+linha('Bolsa · B3','Ibovespa de retorno total. Não adicionar dividendos de novo.');
  case 'atualizacao':return '<div role="status">Consulta ilustrativa em andamento…<div class="espera"></div></div>';
- case 'desafio':return linha('Prévia pública · código inválido','Estou planejando meu futuro com o Livra.me. https://livra.me · DEMO-SEM-VALIDADE');
- case 'verificar':return controle(['enderecoPost','Endereço fictício da publicação',['https://rede.invalid/post/123','Publicação privada','Código vencido'],'Escolha um exemplo. Não insira dados pessoais.'])+'<p class="aviso" role="status" id="previaPost"></p>'+
-  linha('O que seria conferido?','Na mesma sessão, o serviço da rede precisa confirmar uma publicação pública, feita dentro dos 30 minutos, com o código inteiro e o endereço do Livra.me. Não cole seu link real aqui.')+
-  linha('Depois da confirmação','O código não identifica o autor da postagem. O texto não fica guardado e a publicação não é monitorada.');
+ case 'desafio':return linha('Código de demonstração · sem validade','DEMO-SEM-VALIDADE. Não publique este exemplo. Nenhum código é emitido aqui.');
+ case 'verificar':return linha('O que seria conferido?','Uma rede autorizada teria de confirmar autoria, acesso público, horário, código, texto, link e imagem. Não precisamos do seu endereço de postagem neste estudo.')+
+  linha('Uma vez por publicação','O mesmo post não pode ser usado de novo. Durante 240 horas após uma confirmação, outra publicação não prolongaria o prazo, mesmo em outra rede.');
+ case 'bonus':
+ case 'provaFalhou':
+ case 'vigente':
+ case 'revogada':
+ case 'ausente':
+ case 'expirada':
+ case 'futura':
+ case 'indisponivel':
+ case 'checandoPost':
+ case 'validandoPlano':return '<div id="consultaDireito" class="linha" role="status">Conferindo requisitos…</div>';
  case 'perfil':return '<div class="pessoa"><i>AL</i><strong>Alex · Perfil ilustrativo</strong></div>';
- case 'compartilhar':return linha('Mensagem de exemplo',history.state?.anterior==='desafio'?'Estou planejando meu futuro com o Livra.me. https://livra.me · DEMO-SEM-VALIDADE':'Quanto falta para viver de renda? Explore as possibilidades em https://livra.me')+
-  linha('Envio pelo aparelho','O produto oferecerá compartilhar ou copiar o texto. Se você cancelar, nada muda. Se o envio falhar, poderá tentar novamente. Nenhuma dessas ações comprova a postagem.');
+ case 'compartilhar':return '<div id="painelSocial" aria-busy="true">Preparando opções de divulgação…</div>';
  case 'avaliar':return '<div class="linha">'+botao('curtir',dadosDemo.curtida?'Curtido · desfazer':'Curtir','alternativa',icone('Heart')+(dadosDemo.curtida?'Curtido · desfazer':'Curtir'),'Alternar curtida nesta visita.')+'<div class="estrelas" role="group" aria-label="Nota de uma a cinco estrelas">'+[1,2,3,4,5].map(i=>botao('nota',i+' de 5 estrelas','',i<=dadosDemo.nota?'★':'☆','Dar nota '+i+' nesta visita.').replace('<button ','<button data-nota="'+i+'" aria-pressed="'+(i===dadosDemo.nota)+'" ')).join('')+'</div><p role="status">'+(dadosDemo.nota?'Sua nota é '+dadosDemo.nota+' de 5.':'Escolha uma nota.')+'</p></div>';
  case 'salvos':return marcados.size?[...marcados].map(m=>item(destino(planos[m][0],planos[m][2],'resultado','Layers',m))).join(''):linha('Nenhum exemplo guardado','Em um resultado, escolha guardar o exemplo nesta visita.');
  case 'invalida':return '<div class="controle"><label for="erroPrazo">Prazo em meses</label><input id="erroPrazo" value="12,5" aria-invalid="true" aria-describedby="notaErro" data-dica="Edite o prazo de exemplo e escolha Conferir prazo." inputmode="numeric"><small role="status" id="notaErro">Use um número inteiro de meses.</small></div>';
@@ -295,8 +303,6 @@ function recursos(k){
 }
 function ajustarControles(){
  const d=dadosAtuais();
- const previa=document.getElementById('previaPost');
- if(previa)previa.textContent=(!d.enderecoPost||d.enderecoPost.startsWith('https:'))?'Exemplo de endereço público. Ainda seria necessária a verificação online.':'Esta publicação não daria direito ao bônus. Verifique a visibilidade e o prazo do código.';
  const avisoIdade=document.getElementById('alertaIdade');
  if(avisoIdade){
    avisoIdade.hidden=d.modo!=='Longevidade estimada';

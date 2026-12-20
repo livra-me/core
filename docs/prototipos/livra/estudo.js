@@ -34,7 +34,7 @@ function botao(destino, nome, classe='', desenho='', texto='') {
 // O destino destacado acompanha as páginas internas da mesma jornada.
 function destinoPrincipal(){
   if(['projeto','sonho','aposentar',...Object.keys(jornadas)].includes(tela))return 'mapa';
-  if(['login','perfil','salvos','acesso','assinatura','franquia','limite','prova','verificar','desafio','bonus','exclusao','recuperar'].includes(tela))return 'conta';
+  if(['login','perfil','salvos','acesso','assinatura','retornoPlano','validandoPlano','planoPendente','retornoSocial','checandoPost','pendenteSocial','franquia','limite','prova','verificar','desafio','bonus','exclusao','recuperar'].includes(tela))return 'conta';
   if(['renda','livre','inversao','conferencia','cenario','processando','resultado','detalhes','series','comparacao',...Object.keys(configuracoes)].includes(tela))return 'escolha';
   return tela;
 }
@@ -198,7 +198,7 @@ function bloco(k, nivel='h1') {
     titulo=k==='resultado'?resposta:pergunta;
     sub=k==='resultado'?resumo:resposta;
     lado=(plano==='meta'?grafico():'')+'<p class="nota">Exemplo fixo · valores brutos em '+referenciaExemplo(plano)+'. Taxa manual. '+premissas()+'</p>';
-    if(alterado()||Object.keys(dadosDemo).some(id=>!['serie','medida','periodicidadePDF','nota','curtida','enderecoPost'].includes(id)))lado+='<p class="aviso"><strong>Há edições no rascunho</strong>Esta resposta usa os valores originais. '+referencia('cenario','Rever meus dados')+'</p>';
+    if(alterado()||Object.keys(dadosDemo).some(id=>!['serie','medida','periodicidadePDF','nota','curtida'].includes(id)))lado+='<p class="aviso"><strong>Há edições no rascunho</strong>Esta resposta usa os valores originais. '+referencia('cenario','Rever meus dados')+'</p>';
     if(k==='resultado'){
       itens=[['CircleCheck','Conferir os números',pergunta,'detalhes']];
       if(['tempo','renda','aporte','capital','duracao'].includes(plano))itens.push(destino('Renda por dez anos','Compare os saques em um exemplo de prazo fixo.','poder','Eye'));
@@ -299,13 +299,28 @@ function bloco(k, nivel='h1') {
     <div><div class="lista">${extra}${itens.map(k==='cenario'?campo:entrada=>item(entrada,k==='guia')).join('')}</div>
     <div class="acoes">${principal}${secundaria}${fim}</div></div></section>`;
 }
+const modulos=new Map();
+function carregarModulo(nome){
+  if(!modulos.has(nome))modulos.set(nome,new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=nome+'.js';
+    script.onload=()=>resolve();
+    script.onerror=()=>{script.remove();modulos.delete(nome);reject(Error('Recurso indisponível'))};
+    document.head.append(script);
+  }));
+  return modulos.get(nome);
+}
+let encerrarMaterial;
 function mostrar() {
+  encerrarMaterial?.();
+  encerrarMaterial=undefined;
   clearTimeout(timer);
   estado.classList.add('leitor');
   esconder();
   const k = location.hash.slice(1);
   paginaMensal=history.state?.paginaMensal??(k==='saquesReais'?20:0);
   tela = !k?'inicio':Object.hasOwn(TELAS,k)?k:'naoEncontrada';
+  if(['acumularReal','viradaReal','saquesReais','saldoReal','ultimoReal'].includes(tela))void mesesIlustrados.roteiroReal;
   quadro.className = tela==='prova'?'prova-social':tela;
   const rendaVisivel=telasDeRenda.has(tela)||
     (deRenda(plano)&&['cenario','resultado','detalhes','series','avancado'].includes(tela));
@@ -321,6 +336,18 @@ function mostrar() {
   scrollTo(0,0);
   if(tela==='preferencias') preferencias();
   else if(window.CookieConsent){ CookieConsent.hide(); CookieConsent.hidePreferences(); }
+  const social=document.getElementById('painelSocial'),consulta=document.getElementById('consultaDireito');
+  if(social||consulta){
+    const alvo=social||consulta;
+    carregarModulo(social?'redes':'validar').then(()=>{
+      if(!alvo.isConnected)return;
+      if(social)encerrarMaterial=prepararRede(alvo);
+      else consultarDireito(alvo,tela);
+    }).catch(()=>{
+      alvo.removeAttribute('aria-busy');
+      alvo.textContent='Recurso indisponível. Confira a conexão e reabra esta tela para tentar de novo.';
+    });
+  }
   const proxima = {boot:'skeleton',skeleton:'inicio',processando:'resultado'}[tela];
   if(proxima) timer = setTimeout(()=>{if(!modoAjuda) ir(proxima,true);else estado.textContent='Exemplo pausado. Use a ação de continuar quando quiser.';},tela==='processando'?1700:1800);
 }

@@ -124,6 +124,7 @@ const tr=all('.mensal tbody tr');out.rows+=tr.length;
 },routes);
 const {grafo,coverage,...resumo}=res;
 console.log(browser.version(),routes.length,resumo);
+if(process.argv.includes('--inventario'))console.log(JSON.stringify({grafo,coverage}));
 assert.deepEqual(res.orfaos,[]);assert.deepEqual(res.issues,[]);assert.deepEqual(errors,[]);
 await p.evaluate(()=>{limparVisita();plano='meta';acesso=false;origemLivre='';});
 // Dimensões CSS em retrato, paisagem e janela reduzida. Cabeçalho e destino de cada ação.

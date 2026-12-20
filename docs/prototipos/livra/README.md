@@ -1,7 +1,7 @@
 <!-- Livra.me | FT-009 | RCF U1–U5 e X1–X7 -->
 # Livra.me · E se toda segunda-feira fosse sua?
 
-[Abrir o protótipo navegável](index.html) · [Catálogo pesquisável de 118 telas](catalogo.html) · [Comparar decisões](index.html#porque) · [Arquivo de design no Figma](https://www.figma.com/design/oVUAqUz5EAGduiVJSAVN1k?node-id=6-98)
+[Abrir o protótipo navegável](index.html) · [Catálogo pesquisável de 124 telas](catalogo.html) · [Comparar decisões](index.html#porque) · [Arquivo de design no Figma](https://www.figma.com/design/oVUAqUz5EAGduiVJSAVN1k?node-id=6-98)
 
 [Auditoria por tela, mudanças e limites](auditoria-ui.md) · [Referência mensal do IPCA](index.html#referencia) · [Extrato de 780 meses](index.html#saquesReais)
 
@@ -59,7 +59,7 @@ Abra o arquivo local em navegador moderno. Para reproduzir o cookie de sessão, 
 python -m http.server 8765 --bind 127.0.0.1 --directory docs/prototipos/livra
 ```
 
-A demonstração funciona sem instalação de pacotes do produto. A partir de fevereiro de 2027, a única consulta externa automática autorizada no estudo é a do IPCA mensal do IBGE, conforme [política de referência](referencia.js). As telas de conta, preços, comprovação, câmbio, cálculo e espera são roteiros fictícios. Não há motor, comunicação financeira, login real ou publicação social. Só o autor e o upstream têm links de navegação externa.
+A demonstração funciona sem instalação de pacotes do produto. A partir de fevereiro de 2027, a única consulta externa automática autorizada no estudo é a do IPCA mensal do IBGE, conforme [política de referência](referencia.js). As telas de conta, preços, comprovação, câmbio, cálculo e espera são roteiros fictícios. Sem motor de produção, comunicação financeira, login real ou publicação automática. Há links para o autor, upstream e portal externo. A transferência ao aplicativo escolhido depende do usuário.
 
 | Caminho | O que observar |
 |---|---|
@@ -67,7 +67,7 @@ A demonstração funciona sem instalação de pacotes do produto. A partir de fe
 | [Por que usar o Livra.me?](index.html#porque) → escolher uma alternativa | Compare primeiro o mesmo saque em três idades. Trocar depósito, prazo ou renda abre o cenário correspondente. T5 demonstra o centavo vizinho. |
 | [Calcular](index.html#escolha) → perguntas ou livre → cenário → opções avançadas → acesso | Sete atalhos, modo livre e nove roteiros com resultados fixos. Edite só dados fictícios e confira o rascunho ao voltar. A edição não muda os resultados. |
 | [Espera](index.html#processando) → cancelar ou aguardar → resultado → detalhes | Um único pedido visual, cancelamento, gráfico, tabela e vizinho. Os tempos ilustram a interação. |
-| [Franquia](index.html#limite) → comprovação → planos → cotação → indisponível | 3 por hora e 7 por 24 horas após login. Para uso gratuito acima da cota, prova social online. Assinatura dispensa o compartilhamento. Mesmo rigor de cálculo nos dois planos. |
+| [Franquia](index.html#limite) → comprovação → planos → cotação → indisponível | 3 por hora e 7 por 24 horas após login. Acima da cota, aguarde a renovação. Bônus indisponível nas seis redes. Assinatura dispensa o compartilhamento. Mesmo rigor de cálculo nos dois planos. |
 | [Custos](index.html#custos) ↔ histórico e [Sobre](index.html#sobre) → créditos | Estimativas históricas, autoria, origem e licença. |
 | [Configurações](index.html#ajustes) → preferências → revisar escolhas | Tema, consentimento e revogação. O botão de interrogação ativa a dica do próximo controle por toque. Escape a dispensa. |
 | [Conta](index.html#conta) → exclusão ou [sem rede](index.html#offline) | Distinção entre sair, excluir, apagar dados, perder a rede e verificar um direito. |
@@ -88,7 +88,7 @@ O [catálogo](catalogo.js) confere a unicidade e a cobertura das rotas. [Roteiro
 
 ## Design e reaproveitamento
 
-O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de ferramenta](../../../.ia.rules/state/requests/FT-008/adendo-03.md) permitem avaliar o desenho no próprio navegador. Esta é a referência interativa vigente, com 118 telas e dois temas. O [inventário do Figma](figma.json) guarda 34 quadros móveis claros e 16 escuros, anteriores à revisão de posicionamento. Há 66 variáveis e 43 componentes, incluindo ícones. A interação Calcular da abertura foi conectada e conferida na API. O limite de chamadas do plano Starter interrompeu a conexão integral, a fotografia da capa não persistiu no primeiro quadro e as variantes maiores ficaram no estudo local. Os SVGs da apresentação anterior em [celular](vetores/diferencial-celular.svg), [tablet](vetores/diferencial-tablet.svg) e [desktop](vetores/diferencial-desktop.svg) preservam texto e formas. São pranchas estáticas, sem validação de reimportação no Figma.
+O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de ferramenta](../../../.ia.rules/state/requests/FT-008/adendo-03.md) permitem avaliar o desenho no próprio navegador. Esta é a referência interativa vigente, com 124 telas e dois temas. O [inventário do Figma](figma.json) guarda 34 quadros móveis claros e 16 escuros, anteriores à revisão de posicionamento. Há 66 variáveis e 43 componentes, incluindo ícones. A interação Calcular da abertura foi conectada e conferida na API. O limite de chamadas do plano Starter interrompeu a conexão integral, a fotografia da capa não persistiu no primeiro quadro e as variantes maiores ficaram no estudo local. Os SVGs da apresentação anterior em [celular](vetores/diferencial-celular.svg), [tablet](vetores/diferencial-tablet.svg) e [desktop](vetores/diferencial-desktop.svg) preservam texto e formas. São pranchas estáticas, sem validação de reimportação no Figma.
 
 [Tokens](tokens.json) concentram a paleta original, neutros, derivados, raios e espaçamentos. [Cores](cores.css) é a projeção para uso local sem requisição de JSON. Atualizar projeção e variáveis do Figma a partir dos tokens, regenerar capturas e vetores e rever contraste. [Composição](estudo.css), [roteiro](conteudo.js), [estados e componentes](estudo.js) e [microtextos](microtextos.md) são artefatos de design. Nenhum participa do build. Em futura implementação, reaproveitar critérios, conteúdo revisto e tokens, preservando as fronteiras de A7 e A11.
 
@@ -98,6 +98,13 @@ O [pedido](../../../.ia.rules/state/requests/FT-008/adendo-01.md) e o [adendo de
 - [Navegação adaptativa Android](https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation) orienta a mudança da barra inferior para navegação ampla. [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/) orienta foco e Escape. No toque há também interrogação explícita.
 - [Carregamento da Apple](https://developer.apple.com/design/human-interface-guidelines/loading) e [orientação de LCP](https://web.dev/articles/optimize-lcp) fundamentam a apresentação por etapas e a prioridade da imagem inicial no projeto futuro. Não atrasar a abertura só para exibir uma animação.
 - O [guia da ANPD](https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf) orienta minimização e escolha. A [configuração](https://cookieconsent.orestbida.com/reference/configuration-reference.html) e a [API](https://cookieconsent.orestbida.com/reference/api-reference.html) de vanilla-cookieconsent permitem preferências granulares, revisão e exibição sob demanda. A biblioteca não decide base legal, não bloqueia sozinha todo acesso a armazenamento nem assegura conformidade.
+
+### Compartilhamento, assinaturas e desempenho
+
+- [Preparar uma publicação](index.html#compartilhar) · [Amostra do Instagram](mockups/compartilhar.webp) · [Conferência](mockups/checandoPost.webp). Escolha a rede e a proporção. No arquivo local use copiar e baixar. Em origem segura compatível, envie pelo aparelho. Só o próprio usuário conclui a publicação. Nenhuma das seis redes concede bônus. [Matriz, alternativas para Facebook e análise da indicação](../../redes.md).
+- [Comparar planos](index.html#precos) · [Vantagem anual](mockups/vantagem.webp) · [Volta do portal](index.html#retornoPlano). A mesma taxa ilustrativa converte as ofertas e o equivalente mensal. Não há compra ou ativação no estudo.
+- [Redes e textos](redes.js), [gerador das artes](gerar-artes.cjs) e [regras locais](validar.js). A partir da raiz, com Chrome e playwright-core, rode `node docs/prototipos/livra/gerar-artes.cjs` após editar o catálogo. O gerador compõe a marca original, Roboto e ilustração vetorial local e grava seis páginas estáticas mais 18 JPEGs. Revise os recortes antes de distribuir. A publicação das páginas Open Graph e o teste nos aplicativos reais seguem pendentes. Renderizar o estudo em arquivo local não publica essas páginas.
+- [Painel A4](relatorio.js) e [gerador sob demanda](pdf.js). Gerar ou baixar o relatório não consulta nenhuma rede. O estudo só baixa o módulo de exportação com o primeiro pedido.
 
 ### Inventário de sessão do estudo
 

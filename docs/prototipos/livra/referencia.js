@@ -135,9 +135,9 @@ function atualizarRenda(manual=false){
     if(nova.mes<referenciaAtual.mes)throw Error('Consulta anterior à referência');
     situacaoRenda=nova.mes===anteriorMes(mes)?'IPCA conferido até '+competencia(nova.mes)+'.':
       'Última competência publicada na consulta · '+competencia(nova.mes)+'. Falta o mês anterior à consulta.';
-    const proteger=!!document.activeElement?.matches('input,select')||['preferencias','login','processando'].includes(tela)||
+    const proteger=!!document.activeElement?.matches('input,select')||['preferencias','login','processando','compartilhar','validandoPlano','checandoPost'].includes(tela)||
       Object.keys(rascunhos).some(id=>rascunhos[id].some((valor,i)=>valor!==Object.values(planos[id][1])[i]))||
-      inversoes.size||marcados.size||Object.keys(dadosDemo).some(id=>!['serie','medida','periodicidadePDF','nota','curtida','enderecoPost'].includes(id));
+      inversoes.size||marcados.size||Object.keys(dadosDemo).some(id=>!['serie','medida','periodicidadePDF','nota','curtida'].includes(id));
     if(proteger&&(nova.valor!==referenciaAtual.valor||nova.mes!==referenciaAtual.mes)){
       pendenteRenda=nova;
       situacaoRenda='Nova referência disponível. A versão em uso foi mantida.';
@@ -168,7 +168,8 @@ const deRenda=id=>['capital','renda','tempo','aporte','duracao'].includes(id);
 const dataExemplo=()=>competencia(referenciaAtual.mes);
 const rendaAtual=()=>referenciaAtual.valor;
 const fatorRenda=m=>politicaRenda.futuro**(m/12);
-const saqueRenda=m=>moeda(m&&typeof mesesIlustrados!=='undefined'&&mesesIlustrados.roteiroReal?-mesesIlustrados.roteiroReal[239+m][0]/100:rendaAtual()*fatorRenda(240+m));
+let serieLonga;
+const saqueRenda=m=>moeda(m&&serieLonga?-serieLonga[239+m][0]/100:rendaAtual()*fatorRenda(240+m));
 const rendaTexto=()=>cheio(rendaAtual());
 const aporteReal=()=>rendaAtual()*540/240;
 const fixoReal=()=>aporteReal()*(1-1/fatorRenda(240))/(fatorRenda(1)-1);
@@ -231,6 +232,10 @@ function extratoCorrigido(modo=modoDeposito()){
 const referenciaExemplo=id=>deRenda(id)?dataExemplo():'12/2025';
 
 /** Substitui os cinco quadros de renda em conjunto com suas respostas e fluxos. */
+function sobDemanda(objeto,chave,produzir){
+ let valor;
+ Object.defineProperty(objeto,chave,{configurable:true,enumerable:true,get:()=>valor??=produzir()});
+}
 function montarExemplos(){
  const r=rendaAtual(),d=depositoInicial(),capital=alvoInicial(),total=totalInicial(),parcela=capital/240;
  const prazo=Math.ceil(centavosUI(capital)/centavosUI(d)),meses=Math.floor(centavosUI(total)/centavosUI(r));
@@ -263,21 +268,28 @@ function montarExemplos(){
  for(const id of Object.keys(respostas))respostas[id]=respostas[id].replace('.',',');
  for(const [id,antes,depois,entrada,saida] of [['capital',0,120,0,r],['aporte',240,120,parcela,r],['tempo',prazo,120,d,r],['renda',240,120,d,d*2],['duracao',240,meses,d,r]]){
    const inicial=id==='capital'?capital:0,maximo=inicial+antes*entrada;
-   const dados=Array.from({length:antes+depois},(_,i)=>{
+   sobDemanda(mesesIlustrados,id,()=>Array.from({length:antes+depois},(_,i)=>{
      const m=i+1,a=inicial+Math.min(m,antes)*entrada,b=Math.max(0,m-antes)*saida;
      return [m<=antes?entrada:-saida,a-b,a,b,a-b,0,0,a-b,0].map(centavosUI);
-   });
-   mesesIlustrados[id]=dados;
+   }));
    const marcos=n=>[1,2,3,4].map(i=>Math.ceil(i*n/4));
-   pontos[id]=[...new Set([...(antes?marcos(antes):[0]),...marcos(depois).map(m=>m+antes)])].map(m=>{
-     const [mov,saldo]=m?dados[m-1]:[0,centavosUI(inicial)];
+   sobDemanda(pontos,id,()=>[...new Set([...(antes?marcos(antes):[0]),...marcos(depois).map(m=>m+antes)])].map(m=>{
+     const [mov,saldo]=m?mesesIlustrados[id][m-1]:[0,centavosUI(inicial)];
      return [m,[moeda(saldo/100),Math.round(saldo/maximo)],[moeda(mov/100),Math.round(Math.abs(mov)/Math.max(entrada,saida))],['0,00',0],['0,00',0]];
-   });
+   }));
  }
  // Painel de 45 anos. Os fluxos reais constantes permitem calcular cada saldo
  // diretamente na data, sem carregar arredondamentos do mês anterior.
- mesesIlustrados.roteiroReal=extratoCorrigido();
- for(const [id,conteudo] of Object.entries(textosRenda(mesesIlustrados.roteiroReal,modoDeposito()))){
+ serieLonga=undefined;
+ sobDemanda(mesesIlustrados,'roteiroReal',()=>{
+   serieLonga=extratoCorrigido();
+   atualizarJornadas();
+   return serieLonga;
+ });
+ atualizarJornadas();
+}
+function atualizarJornadas(){
+ for(const [id,conteudo] of Object.entries(textosRenda(serieLonga,modoDeposito()))){
    const itens=TELAS[id]?.[3]||[];
    jornadas[id]=conteudo;
    const [secao,titulo,sub,,acao,outra]=conteudo;

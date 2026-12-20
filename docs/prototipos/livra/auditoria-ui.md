@@ -20,7 +20,7 @@ Ciclo de 20/12/2026. Comparamos a referência preservada em `420357d` com o estu
 | Aposentadoria | C2b, C4, I8–9. A amostra de saques não permitia conferir meses intermediários ou ausência de base atuarial. | 240 depósitos e 540 saques inspecionáveis. Com a mesma hipótese de 5% de retorno e inflação, a renda real permanece constante. [Na falta de estimativa](mockups/semEstimativa.webp), a idade manual é explicitamente uma hipótese. |
 | Viagem | C4b, X7. Era preciso juntar informações de diferentes trechos. | Preço, reserva, cobertura e diferença assinada na mesma [tabela](mockups/cobertura.webp). Preço incomparável fica [sem dado](mockups/semPrecoMeta.webp), sem inferir compra. |
 | Configuração e índices | A4, I1–9. Não era possível distinguir a conclusão da atualização da alteração da taxa. | Taxa de comparação, retorno independente, campos inativos e motivos, período de comparação e [referência pronta](mockups/indicePronto.webp). Sem série de mercado autorizada, a referência continua ilustrativa. |
-| Cota, assinatura e postagem | P1–10, D3, V1–8. Dia civil ambíguo, cotação sem competência, perda do código ao conferir a mensagem e estados incompletos. | Última hora e últimas 24 horas, competência e consulta fictícias com fuso, código de demonstração preservado, consulta paga explícita e [prazo incerto](mockups/prazoIncerto.webp). Sem concessão ou envio. |
+| Cota, assinatura e postagem | P1–10, D3, V1–8. Dia civil ambíguo, cotação sem competência, perda do código ao conferir a mensagem e estados incompletos. | Última hora e últimas 24 horas, competência e consulta fictícias com fuso, código de demonstração preservado, consulta paga explícita e [prazo incerto](mockups/prazoIncerto.webp). Sem concessão ou envio automático. |
 | Endereços e falha de script | A1, M3. Abertura podia ficar presa e endereço inválido parecia início. | [Destino desconhecido](mockups/naoEncontrada.webp) e guia HTML sem JavaScript com cinco âncoras. A migração das URLs de produção e os pacotes móveis ficam na FT-005. |
 | Valor de renda | I10–11, X8. O número ficava repetido em várias superfícies, sem uma data econômica comum. | [Origem](mockups/referencia.webp), [política central](referencia.js), chamadas, dados de entrada ilustrativos, alternativas, séries e extrato na mesma edição. Casos econômicos abaixo. |
 
@@ -48,11 +48,11 @@ Desde fevereiro de 2027, consulta ao abrir, retomar ou passar para outro dia ele
 
 ## Validação e limites
 
-Em Chrome 159.0.8154.110, a matriz cobre 118 rotas em dois temas e 11 janelas CSS, com 2.596 combinações. Tamanhos em pares de largura e altura, em px, 320×568, 390×844, 610×856, 768×1024, 880×570, 1024×768, 1440×900, 844×390, 568×320, 640×400 e 320×275. Sem estouro horizontal da página, sobreposição dos controles do cabeçalho ou nome de ação ausente nas verificações. O catálogo é verificado à parte. A matriz não garante ausência de toda sobreposição em qualquer navegador.
+Em Chrome 159.0.8154.110, a matriz cobre 124 rotas em dois temas e 11 janelas CSS, com 2.728 combinações. Tamanhos em pares de largura e altura, em px, 320×568, 390×844, 610×856, 768×1024, 880×570, 1024×768, 1440×900, 844×390, 568×320, 640×400 e 320×275. Sem estouro horizontal da página, sobreposição dos controles do cabeçalho ou nome de ação ausente nas verificações. O catálogo é verificado à parte. A matriz não garante ausência de toda sobreposição em qualquer navegador.
 
 Para repetir a parte determinística, na raiz com Chrome e playwright-core disponíveis, execute `node docs/prototipos/livra/validacao.cjs`. O ensaio usa os arquivos do estudo, bloqueia acesso externo, injeta respostas de teste e fixa o relógio. Inclui falha HTTP 503 deliberada, recuperação, concorrência de 20 chamadas numa página, oito verificações de regra, nove rejeições e seis cenários de renda. Os 2.471 registros mensais correspondem à referência inicial dos nove guiados mais os 780 meses do percurso de longo prazo.
 
-A inspeção acionou por eventos do DOM 458 destinos internos e 37 interações locais ou condicionais na área principal, verificou 554 dicas, 56 campos habilitados e 177 opções no estado inicial. A contagem contém repetições por origem. As duas referências de autoria e repositório foram verificadas sem sair da página. A terceira, de contratação, foi testada em nova aba com destino interceptado. As verificações adicionais no Chrome incluíram mouse e teclado, pausa, troca de rota, foco e Escape, login ilustrativo, erro e cancelamento, rascunhos, salvos, avaliação, exclusão, recusa e revisão de tema em origem local HTTP, falha de armazenamento e da biblioteca, busca no catálogo e guia sem script. A reprodução de 640×400 com densidade 2 e a janela útil reduzida a 390×305 são aproximações de reflow e teclado.
+A inspeção acionou por eventos do DOM 471 destinos internos e 37 interações locais ou condicionais na área principal, verificou 566 dicas, 55 campos habilitados e 174 opções no estado inicial. A contagem contém repetições por origem. As duas referências de autoria e repositório foram verificadas sem sair da página. A terceira, de contratação, foi testada em nova aba com destino interceptado. As verificações adicionais no Chrome incluíram mouse e teclado, pausa, troca de rota, foco e Escape, login ilustrativo, erro e cancelamento, rascunhos, salvos, avaliação, exclusão, recusa e revisão de tema em origem local HTTP, falha de armazenamento e da biblioteca, busca no catálogo e guia sem script. A reprodução de 640×400 com densidade 2 e a janela útil reduzida a 390×305 são aproximações de reflow e teclado.
 
 **Aceite em aberto.** Falta sessão com usuários leigos, leitor de tela, teclado móvel real, zoom nativo a 200%, outros motores e revisão WCAG 2.2 AA completa. A inspeção heurística não demonstra eficácia de marketing. Testar sem ajuda se o leitor distingue custo projetado de preço confirmado, explica o centavo de T5, identifica o último saque real, entende a cota e localiza a fonte da referência. Os SVGs e o Figma preservam estudos anteriores. O HTML e as capturas desta revisão são a referência vigente.
 
@@ -69,7 +69,7 @@ Em 20/12/2026 o teste HTTPS de assinatura.jcem.pro não resolveu o nome no DNS. 
 O [adendo 29](../../../.ia.rules/state/requests/FT-008/adendo-29.md) acrescentou C8, C9 e X9 em 17d670b. O extrato anterior terminava na tela. Agora [o painel](mockups/pdf.webp) do [plano de aposentadoria](index.html#acumularReal), os resultados guiados e a evolução permitem baixar o exemplo selecionado. Rascunhos, autenticação e cálculo personalizado permanecem fora dos arquivos. A geração é local e não grava o relatório no serviço. Um arquivo salvo no dispositivo fica sob controle do leitor.
 
 - [Projeção](referencia.js). Para 5% ao ano de inflação e de retorno líquido, a meta de 540 saques de R$ 3.000 em moeda da base exige, em 240 depósitos, R$ 6.930,09 iniciais com reajuste anual padrão ou R$ 10.592,16 fixos. A opção mensal reproduz o cenário anterior. O cálculo desconta cada depósito para a data inicial, dimensiona a parcela e mantém precisão interna. A base dos saques incorpora cada ano já transcorrido. Até o vencimento soma-se apenas a inflação residual por composição. Sem repetir a inflação na virada.
-- [Apresentação](relatorio.js). Horizonte, taxas, contribuição inicial, primeira retirada, transportes entre folhas e fechamento são derivados da mesma série da tela. A coluna de correção mostra quanto já está incorporado à parcela em relação à origem. Os juros publicados, movimentos arredondados e saldos podem produzir um centavo de diferença mensal. O ajuste é separado, limitado e nunca reinvestido. Em T5 o ganho de R$ 53,82 compreende R$ 53,81 de juros mensais impressos e R$ 0,01 de conciliação. O mesmo princípio explica a soma dos lançamentos no exemplo longo.
+- [Apresentação](relatorio.js) e [exportação](pdf.js). Horizonte, taxas, contribuição inicial, primeira retirada, transportes entre folhas e fechamento são derivados da mesma série da tela. A coluna de correção mostra quanto já está incorporado à parcela em relação à origem. Os juros publicados, movimentos arredondados e saldos podem produzir um centavo de diferença mensal. O ajuste é separado, limitado e nunca reinvestido. Em T5 o ganho de R$ 53,82 compreende R$ 53,81 de juros mensais impressos e R$ 0,01 de conciliação. O mesmo princípio explica a soma dos lançamentos no exemplo longo.
 - [Acumulação](output/pdf/livra-me-sonho.pdf). Até 15 meses em uma única página. [Aposentadoria](output/pdf/livra-me-aposentadoria.pdf). Uma página de leitura seguida de sete páginas de extrato em duas colunas, com até 112 lançamentos por página. O gráfico inclui o capital inicial e cada saldo de fechamento em escala linear, com marco no último aporte. No exemplo anual, após o saque 540 sobram R$ 30,34 nominais por causa da escolha inicial em centavos. Esse valor é diferente da soma dos ajustes de apresentação.
 
 ### Extrato em duas colunas
@@ -91,6 +91,20 @@ O consolidado usa o ano civil e indica os meses incluídos. Cada linha conserva 
 Na raiz, executar `node docs/prototipos/livra/validar-pdf.cjs` com Chrome e playwright-core disponíveis e permissão de download. Depois executar `python docs/prototipos/livra/conferir-pdf.py` com pdfplumber e as asserções habilitadas. Os arquivos de teste ficam em `tmp/pdfs`. A primeira etapa baixa cada um dos nove guiados e três calendários de longo prazo em ambos os formatos com o relógio em dezembro de 2026. Acrescenta outro par com base fictícia de junho de 2027 para exercitar anos parciais e transição em julho de 2047. Também verifica a mensagem de bloqueio em caso de saldo deliberadamente incompatível. O download precisou de uma sessão local do Chrome fora do ambiente restrito.
 
 A segunda etapa usa Decimal com 90 dígitos, capitalização independente até a transição e fluxo nominal mensal. Confere a parcela vizinha, os 540 saques de cada calendário, calendários civis, centavos, saldos, transportes e totais. No mês 36 da variante mensal, 28.130.287,5 centavos exigem empate para o par. A conferência usa o fator anual exato nessa fronteira para evitar ruído da raiz mensal. A leitura dos 26 PDFs confirmou 4.811 lançamentos mensais, 403 linhas anuais e 4.824 pontos por formato. A tolerância geométrica em relação à fórmula é de 0,006 ponto. Entre as duas versões de cada par exigimos igualdade exata das coordenadas. Todas as 80 páginas (59 mensais e 21 anuais) têm 595,28 × 841,89 pontos e texto dentro das margens verificadas. Inspeção de páginas renderizadas com Poppler incluiu o plano curto, a abertura, a transição e o fim do plano com reajuste anual. Também foram inspecionados os dois lados da transferência entre páginas no consolidado e o ano misto em escala de cinza. A validação de impressão foi digital. Impressoras físicas, acessibilidade do PDF com leitor de tela e visualizadores móveis permanecem sem homologação.
+
+## Divulgação e conferência sob demanda
+
+Adendos 32–35, [matriz das redes e alternativas](../../redes.md). O inventário conta o primeiro quadro síncrono de cada rota. O seletor de rede e os controles que dependem de material são exercitados à parte. Para repetir com Chrome, playwright-core e sharp disponíveis, execute `node docs/prototipos/livra/validar-social.cjs`. O teste reproduz uma origem segura interceptada, sem sair da máquina, e uma abertura em arquivo local.
+
+| Falta ou risco | Correção e norma | Evidência e alcance |
+|---|---|---|
+| Mensagem fictícia genérica e promessa ambígua | [Escolha e prévia](mockups/compartilhar.webp) por rede, texto de divulgação, arquivo, cópia, envio voluntário, retorno distinto de prova. D3.11–12 e X10 | Seis textos, seis conjuntos de metadados, dimensões e transferência simulada dos 18 JPEGs. Conferência visual das proporções. Erro de imagem, cancelamento e alternativa local. Não se publicou nem se comprovou conteúdo real. |
+| Endereço de exemplo sugeria uma verificação possível | [Checagem](mockups/checandoPost.webp), pendência, exemplo de recusa, hipótese de sucesso separada. D3.6–13 | Pré-condições locais, autoria, mídia, visibilidade, prazos exatos de 30 min e 240 h, repetição e troca de sessão com dados sintéticos. Não há prova externa, emissão ou consumo global. |
+| Retorno do portal sem caminho de revisão | [Retorno](mockups/retornoPlano.webp), revalidação explícita e [pendência](mockups/planoPendente.webp). P3–4, P9, V2–8 | URL com sucesso forjado ignorada, offline, troca de titular, edição antiga, intervalo semiaberto e revogação em exemplos isolados. Classificação após uma leitura hipotética, sem infraestrutura de assinatura, vínculo ou verificação criptográfica real. |
+| Vantagem anual ausente | [Comparativo](mockups/vantagem.webp) segundo P11 | USD 12 / 12 = USD 1. Economia de 50% sobre USD 24. R$ 5,1234 arredonda para R$ 5,12 na taxa fictícia. Casos sem taxa, preço não positivo ou razão não representável omitem o destaque. |
+| Geração antecipada e dependências opcionais | X11, séries sob demanda, descarte de objetos temporários e módulo de PDF separado | Abertura sem módulos sociais, de verificação, preferências ou exportação e sem construir a série de 780 meses. Nenhuma imagem social antes da escolha. Falha ao carregar o PDF, nova solicitação e saída da tela. Repetido o ensaio dos 26 arquivos, 80 páginas, 4.811 meses, 403 linhas anuais e 4.824 pontos por formato. |
+
+A autorização de campanha por plataforma e formato, a leitura oficial direta, CORS, verificação de consentimento e concorrência real entre aparelhos permanecem pendentes. A indicação de 90 dias ficou apenas em avaliação por decisão do DEV. Não há leitura de código de indicação, rastreamento ou caminho alternativo para receber crédito.
 
 ## Inventário por tela
 
@@ -186,18 +200,18 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [A entrada não foi concluída](index.html#falhaLogin) | X5–6, D3, A3, M3 | 2 | login, cenario |
 | [Entre de novo para calcular](index.html#semSessao) | X5–6, D3, A3, M3 | 2 | login, cenario |
 | [Você está sem internet](index.html#offline) | X5–6, D3, A3, M3 | 6 | prova, indisponivel, franquia, prazoIncerto, login, mapa |
-| [Planos e preços](index.html#precos) | P1–10, D3, V1–8 | 6 | cotacao, prova, assinatura, porque, custos |
+| [Planos e preços](index.html#precos) | P1–11, D3, V1–8, X10–11 | 7 | cotacao, prova, retornoPlano, assinatura, porque, custos |
 | [Por que o valor muda?](index.html#cotacao) | P1–10, D3, V1–8 | 3 | semcotacao, assinatura, precos |
 | [Conversão em reais indisponível](index.html#semcotacao) | P1–10, D3, V1–8 | 3 | escolha, cotacao, precos |
-| [Seu acesso](index.html#acesso) | P1–10, D3, V1–8 | 5 | franquia, prova, assinatura, precos, conta |
+| [Seu acesso](index.html#acesso) | P1–11, D3, V1–8, X10–11 | 5 | franquia, compartilhar, assinatura, precos, conta |
 | [Mais 2 cálculos nesta hora](index.html#franquia) | P1–10, D3, V1–8 | 5 | limite, prova, ajuda, escolha, acesso |
 | [Uma pausa na cota](index.html#limite) | P1–10, D3, V1–8 | 4 | franquia, prova, precos, cenario |
-| [Como liberar 10 dias](index.html#prova) | P1–10, D3, V1–8 | 4 | verificar, privacidade, desafio, franquia |
-| [Seu código dura 30 minutos](index.html#desafio) | P1–10, D3, V1–8 | 3 | compartilhar, verificar, franquia |
-| [Confira o endereço da postagem](index.html#verificar) | P1–10, D3, V1–8 | 6 | bonus, provaFalhou, offline, desafio, franquia |
-| [Não conseguimos confirmar](index.html#provaFalhou) | P1–10, D3, V1–8 | 2 | desafio, franquia |
-| [Como ficariam seus 10 dias](index.html#bonus) | P1–10, D3, V1–8 | 2 | franquia, acesso |
-| [Seu plano está válido?](index.html#assinatura) | P1–10, D3, V1–8 | 9 | vigente, expirada, futura, ausente, revogada, indisponivel, recuperar, acesso, precos |
+| [Por que o bônus está indisponível?](index.html#prova) | P1–11, D3, V1–8, X10–11 | 4 | verificar, privacidade, desafio, franquia |
+| [Como funcionaria o código?](index.html#desafio) | P1–11, D3, V1–8, X10–11 | 3 | compartilhar, retornoSocial, franquia |
+| [Como verificar uma postagem?](index.html#verificar) | P1–11, D3, V1–8, X10–11 | 5 | bonus, provaFalhou, offline, checandoPost, franquia |
+| [Não conseguimos confirmar](index.html#provaFalhou) | P1–11, D3, V1–8, X10–11 | 2 | desafio, franquia |
+| [Como ficariam seus 10 dias](index.html#bonus) | P1–11, D3, V1–8, X10–11 | 2 | franquia, acesso |
+| [Seu plano está válido?](index.html#assinatura) | P1–11, D3, V1–8, X10–11 | 9 | precos, vigente, expirada, futura, ausente, revogada, indisponivel, validandoPlano, recuperar |
 | [Plano anual vigente](index.html#vigente) | P1–10, D3, V1–8 | 2 | assinatura, escolha |
 | [A vigência terminou](index.html#expirada) | P1–10, D3, V1–8 | 2 | assinatura, franquia |
 | [Seu plano ainda não começou](index.html#futura) | P1–10, D3, V1–8 | 2 | assinatura, franquia |
@@ -215,4 +229,10 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [O que você pode reutilizar](index.html#licenca) | U3–4, X2, A5, A10 | 3 | creditos, sobre, avisos |
 | [Ajude a manter o Livra.me](index.html#doacao) | U3–4, X2, A5, A10 | 2 | avisos, custos |
 | [O exemplo ajudou?](index.html#avaliar) | U3–4, X2, A5, A10 | 8 | resultado, sobre |
-| [Compartilhe a ideia](index.html#compartilhar) | U3–4, X2, A5, A10 | 2 | prova, resultado |
+| [Que sonho vale planejar?](index.html#compartilhar) | P1–11, D3, V1–8, X10–11 | 2 | retornoSocial, resultado |
+| [Seu acesso continua igual](index.html#retornoSocial) | P1–11, D3, V1–8, X10–11 | 2 | verificar, compartilhar |
+| [É possível conferir a publicação?](index.html#checandoPost) | P1–11, D3, V1–8, X10–11 | 2 | pendenteSocial, verificar |
+| [Nenhum bônus concedido](index.html#pendenteSocial) | P1–11, D3, V1–8, X10–11 | 2 | franquia, prova |
+| [Já voltou da contratação?](index.html#retornoPlano) | P1–11, D3, V1–8, X10–11 | 2 | validandoPlano, precos |
+| [Conferir o acesso pago](index.html#validandoPlano) | P1–11, D3, V1–8, X10–11 | 2 | planoPendente, assinatura |
+| [Direito não confirmado](index.html#planoPendente) | P1–11, D3, V1–8, X10–11 | 2 | validandoPlano, assinatura |
