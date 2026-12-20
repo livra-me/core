@@ -1,0 +1,1 @@
+Importante, o RCF do gestor DEVE ser capaz de disponibilizar condições (planos) diferentres por produto.

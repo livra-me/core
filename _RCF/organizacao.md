@@ -16,7 +16,7 @@ A organização mantém a árvore PHP indivisa e o par de irmãos esperado por c
 
 ## Evolução reservada
 
-Fontes de produto em src/web, src/core/ts, src/core/rust e src/integracoes. Configuração compartilhada em config, testes em tests, medições em benchmarks, distribuição em dist/web. Implementação reativada pela FT-010, sem merge de branches locais ou implantação pública. O repositório independente [livra-me/assinantes](https://github.com/livra-me/assinantes) mantém documentação própria V5, sem checkout aninhado, submódulo, dados operacionais ou cópia do núcleo privado. A raiz do artefato web é o / público. A raiz do repositório nunca é raiz de hospedagem.
+Fontes de produto em src/web, src/core/ts, src/core/rust e src/integracoes. Configuração compartilhada em config, testes em tests, medições em benchmarks, distribuição em dist/web. Implementação reativada pela FT-010, sem merge de branches locais ou implantação pública. O gestor multiproduto tem repositório, dados, implantação e ciclo de aprovação próprios. Aqui residem somente a especificação do consumo, a futura integração cliente e o [RCF portátil do gestor](../docs/gestor/RCF.md) como entrega documental externa ao produto. Sem submódulo, checkout aninhado, banco ou dependência de repositório de assinantes. A raiz do artefato web é o / público. A raiz do repositório nunca é raiz de hospedagem.
 
 
 A FT-003 substituiu onze valores em seis arquivos na dev saneada. A identidade da FT-002 refere-se ao material anterior ao saneamento. Os hashes acima identificam as origens e não ancestrais da dev. Consultar [verificações](../docs/verificacoes.md). docs/prototipos/livra preserva a especificação visual, evidências e demonstrações sem vínculo com a distribuição. A12 delimita repositórios futuros.

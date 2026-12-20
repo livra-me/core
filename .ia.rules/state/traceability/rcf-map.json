@@ -78,11 +78,11 @@
         "src/integracoes/firebase.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "3a002f2ec32960641180b1fa",
+      "ft": "FT-011",
+      "id": "6b8019e16ae3105343b9199a",
       "line": 16,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "07a34f4f7c29caaa2703279c8d7753de4a5d282ad3d07756367dffeb9aa578fe",
+      "sentenceSha256": "6ea674bc5e79b30a1a80e8352b57a32359190b8ebf09519f4a8feaa201bf2648",
       "state": "pending",
       "syncCommit": ""
     },
@@ -134,11 +134,11 @@
         "src/integracoes/firebase.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "547020c300c55eaaea290741",
+      "ft": "FT-011",
+      "id": "b6c3c42daa8bc2ee086f872c",
       "line": 24,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "b0f46e8061a0dea104480d84c3a2d9369364abd4c24e9d1934a9427fa4ee5799",
+      "sentenceSha256": "caa6d69c40d871345e553506a2ac4caabbc2955d13d8587a6116af2e993fa116",
       "state": "pending",
       "syncCommit": ""
     },
@@ -162,11 +162,11 @@
         "src/integracoes/firebase.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "27e08100614d865d86d7c604",
+      "ft": "FT-011",
+      "id": "e0eb3ad241d94d86a4a4d1d3",
       "line": 28,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "681a34837ae3eb57255c054ed6fab40ecd3e2c8f730697c3a2fadd5d670b7a9c",
+      "sentenceSha256": "3f3416fd92bcce1b205625e21e50f64822ae961c669bb0734c18b819c8e1c721",
       "state": "pending",
       "syncCommit": ""
     },
@@ -176,11 +176,11 @@
         "src/integracoes/firebase.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "0c580257d005b4c5003f2cec",
+      "ft": "FT-011",
+      "id": "32ea70a2810eb23d35063a20",
       "line": 30,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "17ef12261955e53903ac965e2d79b936299177f7c362fa9f2c7bd37ecea0e201",
+      "sentenceSha256": "060518b707c96315ea3844ebcbc23baa0c1b6a3774d8624b71d8330cc84c9fda",
       "state": "pending",
       "syncCommit": ""
     },
@@ -362,11 +362,11 @@
         "src/web/index.tsx"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "4e8b3729a1072fab6b9b30b6",
+      "ft": "FT-011",
+      "id": "2a1af3157962c65c296313be",
       "line": 32,
       "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "85c21c8346247f322c5801348a7071eb90312e3d43f3da96fc853a0ea67b0b13",
+      "sentenceSha256": "999242d573c0c99e6981bc84699582aa8a45c5fddbe7983e1bdd3712f278998e",
       "state": "pending",
       "syncCommit": ""
     },
@@ -948,11 +948,11 @@
         "tests/navegacao.mjs"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "6c3a98789fc6d5ead1a390ec",
+      "ft": "FT-011",
+      "id": "70c23a5bec5a9939857fbaa3",
       "line": 8,
       "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "c461becac3816c6a1025f847d8e2a4f5a5aa1a2e83d41e177772cceaf8a16745",
+      "sentenceSha256": "13a9d82f36a6fb850febd9c6bdfa98740ab46239dc29580d0065973a67b1e53d",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1077,11 +1077,11 @@
         "src/web/index.tsx"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "e527e9e8274c3737502c5b03",
+      "ft": "FT-011",
+      "id": "bf3768a5a4753cf9650217e0",
       "line": 24,
       "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "96680584254b5b9f024676c171d38fddac2ebc8b5bc4a33c50a8248491d15a0d",
+      "sentenceSha256": "633b5b0fcaea2cfdf23f1a8d29054aae8f1aaef0407dcf1ed3d39584ad4e1ffc",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1521,11 +1521,11 @@
         "src/web/index.tsx"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "43ae2b7958181c88325f5052",
+      "ft": "FT-011",
+      "id": "a82110cf178b72af9df20c61",
       "line": 12,
       "rcf": "_RCF/planos.md",
-      "sentenceSha256": "d7f04a7b43c4d2a7a8969fd66f63bdb3ddfddf9556f5ecb0d37ce84fe891efc6",
+      "sentenceSha256": "83fe34cc0358790d2d1ebb1c9df259f338423a009665b5233faa6f102fadf6be",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1611,11 +1611,11 @@
         "src/web/index.tsx"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "80d8fa199c2e40ecc8c63b1f",
+      "ft": "FT-011",
+      "id": "c090cb7f280a3f53656cee4a",
       "line": 37,
       "rcf": "_RCF/planos.md",
-      "sentenceSha256": "21b885c96da2b9148d1bd2c5b2adc87782725ee9734c22bf8f9e3853518b2253",
+      "sentenceSha256": "f66b52904a1cc06c69a171d9fcab9df5dfb238756b6136144b87b06d7adfe579",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1651,113 +1651,129 @@
     },
     {
       "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "86c491b315d1cfe6b2cd753e",
-      "line": 6,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "2e1748d356f9e55371a08396b1c50e9274a841c71007d36fd1bc2dab046b1531",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "747d3b2d9d6e194ebfd4ef30",
+      "ft": "FT-011",
+      "id": "a6548be9393318c0817d4011",
       "line": 8,
       "rcf": "_RCF/registro.md",
-      "sentenceSha256": "d8c6c334c9f2c9d2029c009a10b3352d68f0929609a4b4d5e71f0fb11ae151d8",
+      "sentenceSha256": "d22f88132853ebca0c44684bfee3944324451f269e516bf22d83340510f5e77e",
       "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "e5c4ab0705d551308a88ff7d",
+      "ft": "FT-011",
+      "id": "06abafde8b8ad998a3563467",
       "line": 10,
       "rcf": "_RCF/registro.md",
-      "sentenceSha256": "294e592c631e1974da47a9dafc9b83b5d6d295ae063a647e97c83e3765534432",
+      "sentenceSha256": "2efeb1965d6dd5c60862a96dc50c3b2adfd716f82fcad0ba107bbf24e6febc46",
       "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "69ddab7c6b354f500e556722",
-      "line": 12,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "c3e6fbd74ac56ecdd128fefdf960adfaf532bf615c9c3f73ba8d0440da3affcc",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "ccca6ab74724d67486635004",
+      "ft": "FT-011",
+      "id": "155f64e446257a335802a9aa",
       "line": 14,
       "rcf": "_RCF/registro.md",
-      "sentenceSha256": "4c2068e9ecb1622fc2ef3f1ad26fd21e48fc1f805d2a41324b515211c03bb027",
+      "sentenceSha256": "bcdc5fa71923ff4aac11d5730fdfd1921ffb2214a4f21e2cb5d0ac4acc4c3cd7",
       "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "8528985415e0acb1900aba32",
+      "ft": "FT-011",
+      "id": "f40941d00eb68411955f2103",
       "line": 16,
       "rcf": "_RCF/registro.md",
-      "sentenceSha256": "00b77bda2dd7dfd46fc232edabf1a2b3dbb9d6b07964ab8cbf985a44e600f997",
+      "sentenceSha256": "e00f29a8e5ad5f92a3631d4714291556c70d160c56d97f7c13c73826c5c74239",
       "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "d5dc65840e19dbe4ca1830dd",
+      "ft": "FT-011",
+      "id": "9471005f4f6a839d369d435e",
       "line": 18,
       "rcf": "_RCF/registro.md",
-      "sentenceSha256": "197b3ceb396e38d47f8de905d9848ff72bf70908307c65ead03a70ea1825e980",
+      "sentenceSha256": "dee6851a8cbc92a08ce59e3a5f288232446893a6b2ecc53ed4365f1d79382900",
       "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/integracoes/assinantes.ts",
-        "src/integracoes/planos.ts"
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "de50bd732cbf089b9c7983b8",
-      "line": 20,
+      "ft": "FT-011",
+      "id": "c01eb887d1537ce27c616a2e",
+      "line": 22,
       "rcf": "_RCF/registro.md",
-      "sentenceSha256": "a8f27102cdcbce97aa6341e989e64b771d0c4fff5749eeda16d7f7813a4f63af",
+      "sentenceSha256": "ae93c329a95916cf44bebb6c76efbe5f12545ab65426df4b8cf2c056adbc60a7",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "1d6698ad8397722e0617af55",
+      "line": 24,
+      "rcf": "_RCF/registro.md",
+      "sentenceSha256": "420e6b3cf1a510f1752fb657fd3ee974eb1e508d700dd557bf3d33ba0341954f",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/acesso.ts",
+        "src/integracoes/firebase.ts",
+        "src/integracoes/planos.ts",
+        "tests/integracao.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-011",
+      "id": "66bcef70a09745eeda2e3c89",
+      "line": 26,
+      "rcf": "_RCF/registro.md",
+      "sentenceSha256": "1f1b2194225bffa5cabffb1d24c8555cd29c6efcdf23a417c56f2f850e2b4bbe",
       "state": "pending",
       "syncCommit": ""
     },
