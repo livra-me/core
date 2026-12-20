@@ -92,3 +92,7 @@ Adendo 29 do DEV em 20/12/2026, ../../requests/FT-008/adendo-29.md, SHA-256 e345
 3. Revalidar navegador e documentos A4 renderizados. Registrar limites de homologação sem pressupor teste físico.
 
 Adendo 29. Norma 17d670b, 101 itens de produto rastreados em 11 módulos. Estudo 1f8acbb. C8–9 e X9 com aceites futuros na FT-005 ainda suspensa. O painel e os relatórios de exemplo foram revalidados conforme docs/prototipos/livra/auditoria-ui.md. Downloads locais no Chrome, conferência decimal independente de 90 dígitos, 12 PDFs, 91 folhas A4, 4031 competências, 4043 pontos e inspeção de renderização com Poppler. O sandbox impediu o evento de download, repetido com sucesso no Chrome local. Sem integração de produto, dados pessoais ou impressão física. Aguardar aceite humano de FT-008 e FT-009, leitores leigos, dispositivos, acessibilidade e primeira publicação de IPCA elegível.
+
+Adendo 30 do DEV, ../../requests/FT-008/adendo-30.md, SHA-256 55591dbc154d14358bcb333f3112864e6235a0f03ad4a0335321b18af7bfa018. Continuação de FT-009 a partir de 00e09f1, sem conflito com DEC-20261219-001. C9 e X9 mantidos. Somente a apresentação do estudo. FT-005 suspensa.
+1. Comparar com as 16 páginas A4 do adendo 29. Testar leitura vertical em duas colunas, transferências e indicadores separados sem ocultar centavos.
+2. Validar cada fluxo, total, ponto, transição e transporte nos arquivos baixados. Conferir margens, tipografia e renderização e atualizar a amostra e o registro técnico.

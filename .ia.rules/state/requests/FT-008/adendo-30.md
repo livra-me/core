@@ -1,0 +1,1 @@
+O relatório de aposentadoria ficou muito extenso. Avalie a diagramação do extrato em duas colunas por página A4, reduzindo a quantidade de páginas sem comprometer a legibilidade e a integridade contábil.
