@@ -1,25 +1,28 @@
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 26 e 28 a 29 e 32–35
-objetivo=Aguardar revisão do DEV da matriz de redes, regras e viabilidade. FT-005 suspensa.
+origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 26 e 28 a 29 e 32–36
+objetivo=Descoberta e reciprocidade. Sem ativação de serviços.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
 aceite=Verificar contratos, projeções, cenários e escopo. Commit e push privado em dev.
-1/6 Revisão normativa [concluído]
+1/7 Revisão normativa [concluído]
   1/2 Conciliar frentes, precedências e autorização [concluído]
   2/2 Atualizar RCF e critérios de aceite [concluído]
-2/6 Auditoria após prototipação [concluído]
+2/7 Auditoria após prototipação [concluído]
   1/2 Confrontar normas e evidências [concluído]
   2/2 Verificar escopo da entrega privada e registrar limites [concluído]
-3/6 Revisar tema, identidade, jornada, concorrência, poder de compra e custo dos recálculos [concluído]
+3/7 Revisar tema, identidade, jornada, concorrência, poder de compra e custo dos recálculos [concluído]
   1/2 Aplicar e verificar adendos 06 a 20 [concluído]
   2/2 Revisar U1, U4, X1, X2 e X7 conforme adendos 23 a 26 [concluído]
-4/6 Referência de poder de compra na UI [concluído]
+4/7 Referência de poder de compra na UI [concluído]
   1/2 Selecionar fonte e regra comercial [concluído]
   2/2 Rastrear e validar a norma [concluído]
-5/6 Relatório e periodicidade dos fluxos [concluído]
+5/7 Relatório e periodicidade dos fluxos [concluído]
   1/2 Conciliar reajustes e paridade [concluído]
   2/2 Mapear conferência do extrato [concluído]
-6/6 Prova social, planos e autonomia [concluído]
+6/7 Prova social, planos e autonomia [concluído]
   1/2 Conferir viabilidade e limites externos [concluído]
   2/2 Normatizar e validar RCF [concluído]
+7/7 Descoberta e reciprocidade [em andamento]
+  1/2 Investigar canais e limites [em andamento]
+  2/2 Normatizar OG e SEO [pendente]
 resultado=RCF 4c4c81d, 11 módulos e 107 obrigações futuras. Ver docs/redes.md para D3.11–13, P11 e X10–11. Divulgação voluntária, bônus bloqueado nas seis redes. Indicação avaliada sem adoção. Aceite humano e homologações pendentes.
