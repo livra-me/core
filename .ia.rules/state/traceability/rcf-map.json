@@ -187,6 +187,21 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/acesso.ts",
+        "src/web/index.tsx"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "5729ddc3df68613c0d1b870b",
+      "line": 32,
+      "rcf": "_RCF/acesso.md",
+      "sentenceSha256": "5785b6668e5241484763c7e92cc03da0dbbbe4b1ef4ea63668edde12e0b85b5d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/produto.json",
         "src/web/index.tsx"
       ],
       "commit": "",
