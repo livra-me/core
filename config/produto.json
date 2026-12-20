@@ -1,0 +1,31 @@
+{
+  "versao": 2,
+  "horizonte": 100,
+  "janela": 60,
+  "meses": 1440,
+  "moeda": "BRL",
+  "idioma": "pt-BR",
+  "limiteAvaliacoes": 1500,
+  "perfil": "2.2",
+  "gratuito": true,
+  "compartilhar": true,
+  "provas": [],
+  "franquia": {
+    "hora": 3,
+    "dia": 7,
+    "bonusHoras": 240
+  },
+  "planos": {
+    "mensal": 2,
+    "anual": 12,
+    "portal": "https://assinatura.jcem.pro/"
+  },
+  "aporte": "anual",
+  "limitePassos": 2200000,
+  "firebase": {
+    "apiKey": "",
+    "authDomain": "",
+    "projectId": "",
+    "appId": ""
+  }
+}
