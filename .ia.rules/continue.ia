@@ -93,7 +93,7 @@ resultado=P2, P9, A12 e X2 em c5e97ef. USD 2 mensais, USD 12 anuais. Link extern
 
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/request.md e adendos 01 a 20 e 23 a 26 e 28 a 29 e 32–36
-objetivo=Descoberta e reciprocidade. Sem ativação de serviços.
+objetivo=Aguardar revisão do DEV sobre reciprocidade e descoberta. FT-005 suspensa.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-007 aprovada, versão 162451d. FT-005 suspensa.
 aceite=Verificar contratos, projeções, cenários e escopo. Commit e push privado em dev.
@@ -115,14 +115,14 @@ aceite=Verificar contratos, projeções, cenários e escopo. Commit e push priva
 6/7 Prova social, planos e autonomia [concluído]
   1/2 Conferir viabilidade e limites externos [concluído]
   2/2 Normatizar e validar RCF [concluído]
-7/7 Descoberta e reciprocidade [em andamento]
-  1/2 Investigar canais e limites [em andamento]
-  2/2 Normatizar OG e SEO [pendente]
-resultado=RCF 4c4c81d, 11 módulos e 107 obrigações futuras. Ver docs/redes.md para D3.11–13, P11 e X10–11. Divulgação voluntária, bônus bloqueado nas seis redes. Indicação avaliada sem adoção. Aceite humano e homologações pendentes.
+7/7 Descoberta e reciprocidade [concluído]
+  1/2 Investigar canais e limites [concluído]
+  2/2 Normatizar OG e SEO [concluído]
+resultado=RCF 9e0d293. 11 módulos, 109 obrigações futuras. X12–13 e D3.11, docs/descoberta.md. Sem mudança de bônus, ativação de rede ou integração externa.
 
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 36
-objetivo=Prévias multiplataforma. Sem ativação de serviços.
+objetivo=Aguardar revisão visual e homologação pública. Sem ativação real.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo com download local e consulta pública I10.
@@ -165,7 +165,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
   1/3 Preparar meios e peças de divulgação [concluído]
   2/3 Integrar checagens, planos e custo sob demanda [concluído]
   3/3 Medir e conferir jornadas e limites [concluído]
-13/13 Prévias multiplataforma [em andamento]
-  1/2 Gerar HTML e ativos do hero [em andamento]
-  2/2 Validar metadados e apresentação [pendente]
-resultado=Estudo 77b9644, docs/prototipos/livra/auditoria-ui.md. 124 telas, 2728 combinações, 62 capturas. 18 artes e 6 páginas OG. Preços, retornos e recursos sob demanda testados localmente. 26 PDFs, 80 páginas e 4811 meses. Figma parcial histórico. Sem homologação externa ou integração ao produto.
+13/13 Prévias multiplataforma [concluído]
+  1/2 Gerar HTML e ativos do hero [concluído]
+  2/2 Validar metadados e apresentação [concluído]
+resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. HTTPS incompatível na raiz e em www. Publicação, direitos da foto e homologação pendentes.

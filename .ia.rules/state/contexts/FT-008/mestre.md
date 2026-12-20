@@ -117,3 +117,5 @@ Adendos 32–35. RCF 4c4c81d, protótipo 77b9644. 107 obrigações futuras, 124 
 Adendo 36, ../../requests/FT-008/adendo-36.md, SHA-256 8f95ddbaa830775cfc9e87203d6cba348d89ff8a609f6af851d8701c4cb6569a. Base 5faf33a. D3 e DEC-20261219-001 preservados, alternativas em avaliação. Sem publicação ou retomada da FT-005.
 1. FT-008. Verificar fontes e condições de descoberta, estabelecer contrato de metadados e ativos partilhados, separar estudo de implantação futura.
 2. FT-009. Evoluir o gerador existente, implementar cartões vinculados ao hero, HTML inicial e rotas de campanha. Testar extração sem JavaScript, consistência, recortes, peso e regressão. Identificar limites externos.
+
+Adendo 36. RCF 9e0d293, estudo 742ff2e. 109 obrigações futuras, 124 telas, 2728 combinações e 63 capturas. Duas gerações com manifesto idêntico. Conferência local sem JavaScript, seis formatos com 792078 bytes, prévia e retorno. Ver docs/descoberta.md e docs/prototipos/livra/auditoria-ui.md. Certificado apresentado para *.github.io incompatível com livra.me e www.livra.me. Sem implantação ou homologação real. Decisão sobre bônus preservada.
