@@ -1,6 +1,6 @@
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 31
-objetivo=Avaliar extrato anual consolidado como opção ao PDF mensal. Sem produto.
+objetivo=Aguardar aceite visual dos formatos de extrato e dos planos. Sem produto.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo com download local e consulta pública I10.
@@ -36,7 +36,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 10/11 Compactação do extrato de aposentadoria [concluído]
   1/2 Diagramar sem perder movimentos e transportes [concluído]
   2/2 Conferir o PDF e atualizar evidências [concluído]
-11/11 Extrato anual sintético opcional [em andamento]
-  1/2 Permitir escolha e consolidar por ano civil [em andamento]
-  2/2 Conferir equivalência entre os PDFs e registrar evidências [pendente]
-resultado=Estudo 7d75b44, docs/prototipos/livra/auditoria-ui.md. 118 telas, 2596 combinações, 55 capturas. Aposentadoria em 8 páginas. 12 PDFs, 51 páginas, 4031 meses e 4043 pontos conferidos digitalmente. Figma parcial histórico. Sem integração ao produto.
+11/11 Extrato anual sintético opcional [concluído]
+  1/2 Permitir escolha e consolidar por ano civil [concluído]
+  2/2 Conferir equivalência entre os PDFs e registrar evidências [concluído]
+resultado=Estudo 702066f, docs/prototipos/livra/auditoria-ui.md. 118 telas, 2596 combinações, 57 capturas. Aposentadoria em 8 páginas mensais ou 2 anuais. 26 PDFs, 80 páginas, 4811 meses, 403 consolidações anuais e 4824 pontos por formato conferidos digitalmente. Figma parcial histórico. Sem integração ao produto.

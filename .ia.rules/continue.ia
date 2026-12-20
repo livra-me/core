@@ -73,7 +73,7 @@ resultado=Protótipo anterior preservado somente em local/ft005-prototipo e stas
 
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendos 01–03
-objetivo=Revisar P2, P9, A12, X2 e o painel da FT-009. Separar situação TLS, prova de vínculo e operação.
+objetivo=Aguardar aceite documental da política comercial e homologação do portal. Separar situação TLS, prova de vínculo e operação.
 dependencias=FT-004, FT-005 suspensa, autorização explícita para novo repositório na organização.
 plano=.ia.rules/state/contexts/FT-006/mestre.md
 aceite=RCF, governança de assinantes, evidências GitHub, critérios de integridade, LGPD e PTAX com rastreio e limites documentados.
@@ -84,11 +84,11 @@ aceite=RCF, governança de assinantes, evidências GitHub, critérios de integri
   1/2 Registrar governança, RCF e condições de Pages [concluído]
   2/2 Conferir rastreio e escopo sem operação [concluído]
 
-3/3 Plano de USD 2 ao mês [em andamento]
-  1/3 Ajustar P2 e rastreabilidade [em andamento]
-  2/3 Conciliar P9, A12 e X2 e configurar o portal [pendente]
-  3/3 Verificar exemplos, preços, remissão e capturas [pendente]
-resultado=Norma entregue para validação humana. Dez módulos e 70 itens pendentes de implementação. livra-me/assinantes em 5659df5708af889b90a32ebe27c8e50145086cd6, sete arquivos conferidos e Pages documental em assinantes.livra.me. Conferir certificado de origem. FT-005 continua suspensa. Sem produto, pagamento ou cadastro publicado.
+3/3 Plano de USD 2 ao mês [concluído]
+  1/3 Ajustar P2 e rastreabilidade [concluído]
+  2/3 Conciliar P9, A12 e X2 e configurar o portal [concluído]
+  3/3 Verificar exemplos, preços, remissão e capturas [concluído]
+resultado=P2, P9, A12 e X2 em c5e97ef. USD 2 mensais, USD 12 anuais. Link externo no estudo em 702066f. Portal sem resolução DNS no teste. 11 módulos e 101 itens pendentes de implementação. livra-me/assinantes em 5659df5708af889b90a32ebe27c8e50145086cd6, sete arquivos conferidos e Pages documental em assinantes.livra.me. Conferir certificado de origem. FT-005 continua suspensa. Sem produto, pagamento ou cadastro publicado.
 
 
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
@@ -116,7 +116,7 @@ resultado=RCF em 17d670b, 11 módulos e 101 obrigações futuras. G1 e N11 vincu
 
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 31
-objetivo=Avaliar extrato anual consolidado como opção ao PDF mensal. Sem produto.
+objetivo=Aguardar aceite visual dos formatos de extrato e dos planos. Sem produto.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo com download local e consulta pública I10.
@@ -152,7 +152,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 10/11 Compactação do extrato de aposentadoria [concluído]
   1/2 Diagramar sem perder movimentos e transportes [concluído]
   2/2 Conferir o PDF e atualizar evidências [concluído]
-11/11 Extrato anual sintético opcional [em andamento]
-  1/2 Permitir escolha e consolidar por ano civil [em andamento]
-  2/2 Conferir equivalência entre os PDFs e registrar evidências [pendente]
-resultado=Estudo 7d75b44, docs/prototipos/livra/auditoria-ui.md. 118 telas, 2596 combinações, 55 capturas. Aposentadoria em 8 páginas. 12 PDFs, 51 páginas, 4031 meses e 4043 pontos conferidos digitalmente. Figma parcial histórico. Sem integração ao produto.
+11/11 Extrato anual sintético opcional [concluído]
+  1/2 Permitir escolha e consolidar por ano civil [concluído]
+  2/2 Conferir equivalência entre os PDFs e registrar evidências [concluído]
+resultado=Estudo 702066f, docs/prototipos/livra/auditoria-ui.md. 118 telas, 2596 combinações, 57 capturas. Aposentadoria em 8 páginas mensais ou 2 anuais. 26 PDFs, 80 páginas, 4811 meses, 403 consolidações anuais e 4824 pontos por formato conferidos digitalmente. Figma parcial histórico. Sem integração ao produto.
