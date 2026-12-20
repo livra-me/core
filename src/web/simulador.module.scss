@@ -7,3 +7,17 @@
 .saida .real{color:var(--ganho)}
 .saida .saldo{color:var(--destaque)}
 .saida td,.saida th{white-space:nowrap}
+
+.campo{min-width:0;margin-bottom:.7rem}
+.rotulo,.entrada{display:flex;align-items:center;gap:.5rem}
+.rotulo{justify-content:space-between;margin-bottom:5px}
+.rotulo button{font-size:.9rem;border-radius:100%;min-height:34px;min-width:34px;padding:0}
+.entrada{position:relative}
+.entrada span{position:absolute;left:.8em;color:var(--suave);pointer-events:none;font-variant-numeric:tabular-nums}
+.entrada input{padding-left:3em}
+.entrada input[aria-invalid=true]{border:2px solid var(--rosa)}
+.campo small{color:var(--suave);font-weight:400;letter-spacing:0;font-size:.92rem}
+@media(prefers-reduced-motion:no-preference){
+  .saida,.painel{animation:entrada .18s ease-out}
+  @keyframes entrada{from{opacity:.65;transform:translateY(4px)}}
+}

@@ -144,7 +144,7 @@ function Saida({r}:{r:Resposta}){
       <button aria-pressed={gostou} onClick={()=>curtir(!gostou)}>{gostou?'Remover curtida':'Curtir'}</button>
       <label>Nota pessoal<select value={nota} onChange={e=>avaliar(+e.currentTarget.value)}>{[0,1,2,3,4,5].map(n=><option value={n}>{n?'★'.repeat(n):'Sem nota'}</option>)}</select></label>
       {produto.compartilhar&&<a href="#divulgar">Compartilhar o Livra.me</a>}</details>}
-    {r.pontos.length>0&&<details><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta)}{!p.viavel&&' · saldo negativo durante o plano'}</p>)}
+    {r.pontos.length>0&&<details><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta)}{p.deficit?' · primeiro déficit no mês '+p.deficit.mes+' de '+(p.deficit.falta<.005?'menos de um centavo':brl(p.deficit.falta)):!p.viavel&&' · saldo negativo durante o plano'}</p>)}
     <p>Critério {r.entrada.criterio==='igual'?'igualdade na grade':r.entrada.criterio==='primeiro'?'mínimo suficiente':'máximo financiável'}. {r.residuo!==undefined&&'Diferença antes do arredondamento em reais '+r.residuo.toPrecision(8)+'.'} Grade {r.precisao} {prazo(k)?'mês':taxa(k)?'em fração':'real'}.</p>
     <small>{r.avaliacoes} avaliações · perfil {r.perfil}</small></details>}
   </div>
@@ -154,6 +154,8 @@ const idadeFmt=(m:number)=>Math.floor(m/12)+' anos e '+m%12+' meses'
 const mesNomes=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']
 export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Perfil|null;atalho?:{modo:number}}){
   const [Historico,abrir]=useState<typeof Serie>()
+  const [ajuda,explicar]=useState(''),[invalido,apontar]=useState('')
+  const [padroes,memorizar]=useState<{aporte:Pedido['aporte'];periodo:string;frequencia:string}>()
   const [fontes,registrar]=useState<Partial<Record<'pi'|'i',Fonte>>>({})
   const [pausas,pausar]=useState<number[]>([]),[mes,reforcar]=useState(12)
   const [periodo,medir]=useState('meses'),[frequencia,alterar]=useState('mensal')
@@ -170,7 +172,7 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
   const [ocupado,bloquear]=useState(false),[lote,mostrar]=useState<Lote>()
   const [servico,definir]=useState<ReturnType<typeof acesso>>()
   const pedido=useRef<AbortController>(),titular=useRef<Perfil|null>(null)
-  function cancelar(){pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
+  function cancelar(){apontar('');pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
   function selecionar(n:number){
     cancelar();derivar(undefined);escolher(n);ramo(perguntas[n]![1]);trocar(perguntas[n]![2]);operar('padrao');detectar(false)
   }
@@ -182,7 +184,7 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
   }
   useEffect(()=>{
     cancelar();definir(undefined);informar('')
-    if(titular.current&&titular.current.uid!==perfil?.uid){editar({mi:'0',cm:'0',ca:'0'});guardar([]);datado('');registrar({});pausar([]);rotulo('');reforcar(12);regime('bruto');tributar(false);vinculo(false);selecionar(0);alterar('mensal');medir('meses');reajustar(produto.aporte as Pedido['aporte'])}
+    if(titular.current&&titular.current.uid!==perfil?.uid){memorizar(undefined);explicar('');editar({mi:'0',cm:'0',ca:'0'});guardar([]);datado('');registrar({});pausar([]);rotulo('');reforcar(12);regime('bruto');tributar(false);vinculo(false);selecionar(0);alterar('mensal');medir('meses');reajustar(produto.aporte as Pedido['aporte'])}
     titular.current=perfil
     if(!perfil||!produto.gratuito)return
     let banco:IDBDatabase|undefined,ativo=true
@@ -233,9 +235,19 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
   }
   const padrao=taxa(chave)||chave==='mf'?'igual':['pa','na'].includes(chave)?'ultimo':'primeiro'
   const criterio=(operador==='padrao'||taxa(chave)?padrao:operador) as Pedido['criterio']
-  const campo=(k:string,label:string,dica:string,opcional=false)=><label key={k}>{label}
-    <input name={k} inputMode="decimal" value={dados[k]??''} required={!opcional&&!automatico} onInput={e=>manual(k,e.currentTarget.value)}/>
-    <small>{dica}</small></label>
+  const campo=(k:string,label:string,dica:string,opcional=false)=>{
+    const ativo=ajuda===k
+    const simbolo=/^(nm|na|idade|horizonte)|Meses$/.test(k)?'◷':/^(mi|pm|pa|mf|reforco)$/.test(k)?'R$':'%'
+    return <div key={k} class={css.campo} onKeyDown={e=>{if(e.key==='Escape')explicar('')}}>
+      <div class={css.rotulo}><label for={'valor-'+k}>{label}</label>
+        <button type="button" title={'Ajuda sobre '+label} aria-expanded={ativo} aria-label={'Ajuda sobre '+label}
+          aria-controls={'dica-'+k} onClick={()=>explicar(ativo?'':k)}>?</button></div>
+      <div class={css.entrada}><span aria-hidden="true">{simbolo}</span>
+        <input id={'valor-'+k} aria-invalid={invalido===k} aria-describedby={'dica-'+k+(invalido===k?' erro-formulario':'')}
+          name={k} inputMode={simbolo==='◷'?'numeric':'decimal'} value={dados[k]??''} required={!opcional&&!automatico}
+          onFocus={()=>explicar(k)} onInput={e=>manual(k,e.currentTarget.value)}/></div>
+      <small id={'dica-'+k} hidden={!ativo&&invalido!==k}>{dica}</small></div>
+  }
   const tempoCampo=(k:string,label:string,dica:string)=><div>{campo(k,label+' ('+periodo+')',dica)}
     {periodo==='anos'&&campo(k+'Meses','Meses adicionais','De 0 a 11. Sem complemento, contam os anos completos.',true)}</div>
   async function importar(file?:File){
@@ -271,17 +283,21 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
     cancelar()
     const c=pedido.current=new AbortController()
     bloquear(true)
+    let onde=''
     try{
       if(automatico&&faltas.length!==1)throw Error(faltas.length?'Deixe apenas um campo em branco. Faltam '+faltas.map(k=>nomes[k]).join(', ')+'.':'Escolha o que deseja descobrir ou deixe um campo em branco.')
       const v:Pedido['dados']={}
       const tempo=(k:string)=>{
+        onde=k
         const n=Number(normalizar('nm',dados[k]??''))
         if(periodo==='meses')return n
+        onde=k+'Meses'
         const resto=Number(normalizar('nm',dados[k+'Meses']||'0'))
         if(resto>11||12*n+resto>1440)throw Error('Confira os anos e os meses adicionais de 0 a 11.')
         return 12*n+resto
       }
       const taxaBase=(k:'pi'|'i')=>{
+        onde=k
         const lista=vetor(k)
         if(lista)return String(normalizar(k,lista.split(';')[0]!))
         const s=dados[k]?.trim().replace(',','.')??''
@@ -290,10 +306,11 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
         const [a,b='']=s.replace('-','').split('.')
         return (s.startsWith('-')?'-':'')+(BigInt(a!) / 100n)+'.'+a!.padStart(2,'0').slice(-2)+b.padEnd(10,'0')
       }
-      for(const k of campos)if(k!==chave&&k!=='pi')v[k]=prazo(k)?tempo(k):k==='i'?taxaBase(k):normalizar(k,dados[k]??'')
+      for(const k of campos)if(k!==chave&&k!=='pi'){onde=k;v[k]=prazo(k)?tempo(k):k==='i'?taxaBase(k):normalizar(k,dados[k]??'')}
       if(relacao!=='retirada'&&aporte!=='proprio')v.cm='0'
       const idade=ligado||calcularIdade&&calcularIdade!=='atual'?tempo('idade'):undefined
       const horizonte=ligado?duracao(idade!,tempo('horizonte')):calcularIdade==='atual'?tempo('horizonte'):undefined
+      onde=''
       const origens=['pi','i'].flatMap(k=>{
         const f=fontes[k as 'pi'|'i']
         if(!f||chave===k)return []
@@ -304,8 +321,11 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
         calcularIdade,idade,minimoRenda:relacao==='renda'?1:0,vincular:ligado,horizonteMeses:horizonte,alvo:chave,relacao,aporte,liquido,criterio,
         base:chave==='mf'&&relacao==='patrimonio'?'futura':'hoje',serie:true,dados:v,inflacaoMensal:chave==='pi'?undefined:taxaBase('pi'),
         origem:origens.join(' / '),retorno:fiscal==='liquido'?'liquido':'bruto'}
+      onde='desconto'
       if(fiscal==='ganhos')entrada.impostoGanho=String(normalizar('ir',dados.desconto??''))
+      onde='reforco'
       if(relacao!=='retirada'&&(pausas.length||dados.reforco))entrada.sazonal={pausas,mes,reforco:String(normalizar('pm',dados.reforco||'0'))}
+      onde=''
       for(const k of ['precos','retornos'] as const)if(dados[k]?.trim()){
         if(chave===(k==='precos'?'pi':'i')||fontes[k==='precos'?'pi':'i'])throw Error('Escolha uma única origem. Remova a série histórica ou a sequência manual e confira o alvo.')
         const lista=dados[k]!.split(';').map(n=>String(normalizar('i',n)))
@@ -313,14 +333,20 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
         if(lista.length!==total)throw Error('A sequência de '+(k==='precos'?'inflação':'retornos')+' precisa cobrir '+total+' meses.')
         entrada[k]=lista
       }
+      onde='comparar'
       const comparar=dados.comparar&&chave!=='i'?String(normalizar('i',dados.comparar)):undefined
+      onde='adversa'
       const adversa=dados.adversa&&chave!=='pi'?String(normalizar('pi',dados.adversa)):undefined
+      onde=''
       const recente=fontes.pi?.recente&&chave!=='pi'?String(normalizar('pi',fontes.pi.recente)):undefined
       let pacote:Lote|undefined
       if(c.signal.aborted||perfil!==atual())return
       const saida=await servico.calcular(async()=>{pacote=await executar(entrada,c.signal,frequencia==='anual',comparar,adversa,recente);return pacote.resultado},c.signal)
       if(!c.signal.aborted&&perfil===atual()){mostrar(pacote);situacao(saida.situacao)}
-    }catch(e){if(!c.signal.aborted)avisar(e instanceof Error?e.message:'Erro ao calcular.')}
+    }catch(e){if(!c.signal.aborted){
+      avisar(e instanceof Error?e.message:'Erro ao calcular.');apontar(onde)
+      requestAnimationFrame(()=>{if(!c.signal.aborted)(document.getElementById('valor-'+onde)??document.getElementById('erro-formulario'))?.focus()})
+    }}
     finally{if(c===pedido.current)bloquear(false)}
   }
   return <>{perfil&&perfil===titular.current&&versoes.length>0&&<aside><h3>Planos desta sessão</h3>
@@ -374,6 +400,13 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
     {(['pi','i'] as const).map(k=>fontes[k]&&(automatico||chave!==k)&&<p>{fontes[k]!.origem} · Edite a taxa para usar uma hipótese manual.</p>)}
     {Historico?<Historico usar={aplicar}/>:<button type="button" onClick={()=>import('./serie').then(m=>abrir(()=>m.Serie)).catch(()=>avisar('Não foi possível abrir o histórico. Use taxas manuais.'))}>Consultar IPCA ou Selic</button>}
     <details><summary>Avançado e comparação</summary>
+      <p>Guarde o reajuste e as unidades de tempo e taxas como padrões para um novo plano nesta aba.</p>
+      <div class="acoes"><button type="button" onClick={()=>memorizar({aporte,periodo,frequencia})}>Usar estas preferências</button>
+      {padroes&&<><button type="button" onClick={()=>{
+        if(!confirm('Começar outro plano? O rascunho será substituído.'))return
+        selecionar(0);editar({mi:'0',cm:'0',ca:'0'});reajustar(padroes.aporte);medir(padroes.periodo);alterar(padroes.frequencia)
+        registrar({});pausar([]);reforcar(12);regime('bruto');tributar(false);vinculo(false);datado('');rotulo('')
+      }}>Novo plano com preferências</button><button type="button" onClick={()=>memorizar(undefined)}>Esquecer preferências</button></>}</div>
       <label>Data-base do plano<input type="month" value={dataPlano} onInput={e=>{cancelar();datado(e.currentTarget.value)}}/>
       <small>Em branco, usa o mês atual em Brasília. O primeiro movimento ocorre no mês seguinte.</small></label>
       {perfil&&<label>Importar premissas de um plano<input type="file" accept=".json,application/json" onChange={e=>{
@@ -407,7 +440,7 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
     <button type="submit" disabled={!servico||ocupado}>{ocupado?'Calculando…':'Calcular meu plano'}</button></>}
     {perfil&&cota.startsWith('Renovação')&&<p>Você pode aguardar a renovação com o rascunho aberto. Compartilhar o app é opcional e não libera bônus nas redes atuais.</p>}
     {ocupado&&<button type="button" onClick={cancelar}>Cancelar</button>}
-    {status&&<p role="alert">{status}</p>}</form>
+    {status&&<p id="erro-formulario" tabindex={-1} role="alert">{status}</p>}</form>
     {perfil===titular.current&&perfil&&lote&&<div ref={resultado} tabindex={-1} aria-live="polite"><Saida key={String(lote.resultado.valor)+'-'+modo} r={lote.resultado}/>
       {lote.resultado.estado==='unico'&&<><label>Nome do plano nesta sessão<input value={ref} maxLength={70} onInput={e=>rotulo(e.currentTarget.value)}/></label>
       <div class="acoes"><button disabled={versoes.length>=10||versoes.some(v=>v.lote===lote)} onClick={salvar}>Guardar nesta aba</button><a href="#editar">Rever premissas</a></div></>}

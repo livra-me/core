@@ -21,7 +21,7 @@ async function rodada(fixture){
   const servidor=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
   try{
     const base=servidor.resolvedUrls.local[0]
-    for(const width of fixture?[390]:[320,390,768,1366]){
+    for(const width of fixture?[390]:[320,390,610,768,880,1024,1366,1440]){
       const p=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce',colorScheme:'dark'})
       p.setDefaultTimeout(6500)
       const urls=[]
@@ -68,6 +68,17 @@ async function rodada(fixture){
         await tamanho()
       }
       await p.screenshot({path:dir+'/form'+width+'.png'})
+      const ajuda=p.getByRole('button',{name:/Ajuda sobre Capital inicial/}).first()
+      await ajuda.click()
+      assert.equal(await ajuda.getAttribute('aria-expanded'),'true')
+      await ajuda.press('Escape')
+      assert.equal(await ajuda.getAttribute('aria-expanded'),'false')
+      await p.setViewportSize({width:Math.max(820,width),height:Math.min(820,width)})
+      await tamanho()
+      await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+      await tamanho()
+      await p.evaluate(()=>document.documentElement.style.fontSize='')
+      await p.setViewportSize({width,height:820})
       if(fixture){
         await clicar('Preparar acesso Google')
         await clicar('Entrar com Google')

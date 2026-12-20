@@ -55,3 +55,9 @@ test('N · 1.440 meses vinculados, fronteira e custo da busca',()=>{
   expect(r.pontos.find(p=>p.valor===719)?.viavel).toBe(false)
   expect(r.serie!.at(-1)!.fim).toBe(0)
 })
+
+test('N11 · déficit no último vencimento conserva o mês e a insuficiência',()=>{
+  const r=projetar({...perfil,relacao:'retirada',criterio:'ultimo',dados:{mi:'1200',ca:'0',na:12,i:'0',mf:'0'}})
+  expect(r.valor).toBe(100)
+  expect(r.pontos.find(v=>v.valor===100.01)?.deficit).toEqual({mes:12,falta:.12})
+})

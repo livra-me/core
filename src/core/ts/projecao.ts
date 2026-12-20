@@ -18,7 +18,7 @@ export type Pedido = Omit<Entrada,'criterio'> & {
 /** Lançamento publicado. Movimentos, saldos e ajuste em centavos. */
 export type Evento=Linha & {inicio:number;fim:number;mov:number;juro:number;ajuste:number;fator:number;parcelaReal:number;publicadoReal:number;desconto:number;reforco:number;correcao:number}
 /** Evidência da posição vizinha e da resposta. */
-export type Ponto={valor:number;saldo:number;meta:number;viavel:boolean}
+export type Ponto={valor:number;saldo:number;meta:number;viavel:boolean;deficit?:{mes:number;falta:number}}
 /** Saída comum, sem conversão de um resultado inconclusivo em valor. */
 export type Resposta=Omit<Resultado,'serie'> & {perfil:'2.2';serie?:Evento[];pontos:Ponto[];passos:number;entrada:Pedido;final?:number;limites?:[number,number];precisao?:number;
   idades?:{atual:number;aposentadoria:number;final:number}
@@ -91,7 +91,7 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
     limites=[min/escala,max/escala];precisao=1/escala
     const serie:Evento[]=[]
     // Ao variar só o fim da mesma trajetória, continuar do mês anterior evita custo quadrático.
-    let prefixo:{n:number;B:Decimal;extra:Decimal;viavel:boolean}|undefined
+    let prefixo:{n:number;B:Decimal;extra:Decimal;viavel:boolean;deficit?:Ponto['deficit']}|undefined
     /** Avalia a grade inteira, conservando o resíduo bruto até a decisão. */
     function avaliar(g:number,emitir=false){
       if(++avaliacoes>config.limiteAvaliacoes||sinal?.aborted)throw Error('limite')
@@ -106,12 +106,12 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
       const liquido=um.minus(num('ir'))
       const pa=num('pa').div(liquido)
       let B=mi,principal=mi,depositos=mi,saques=zero,fluxos=mi,acum=zero,extra=um
-      let viavel=true
+      let viavel=true,deficit:Ponto['deficit']
       if(emitir)serie.push({mes:0,saldo:+B,real:+B,principal:+B,fluxo:0,juros:0,acumulados:0,
         ganhoReal:0,perda:0,depositos:+B,saques:0,inicio:cents(B),fim:cents(B),mov:0,juro:0,ajuste:0,fator:1,parcelaReal:0,publicadoReal:0,desconto:0,reforco:0,correcao:0})
       let primeiro=1
       if(!emitir&&prefixo&&prefixo.n+1===nm+na){
-        B=prefixo.B;extra=prefixo.extra;viavel=prefixo.viavel;primeiro=nm+na
+        B=prefixo.B;extra=prefixo.extra;viavel=prefixo.viavel;deficit=prefixo.deficit;primeiro=nm+na
       }
       for(let m=primeiro;m<=nm+na;m++){
         if(++passos>config.limitePassos)throw Error('limite')
@@ -129,7 +129,10 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
         const desconto=bruto.gt(0)?bruto.times(irGanho):zero
         const j=bruto.minus(desconto)
         B=B.plus(j).plus(fluxo)
-        if(B.lt(0))viavel=false
+        if(B.lt(0)){
+          viavel=false
+          if(!deficit&&Number.isFinite(+B))deficit={mes:m,falta:-(+B)}
+        }
         if(emitir){
           const inicio=cents(anterior),fim=cents(B),mov=cents(fluxo),juro=cents(j)
           const ajuste=fim-inicio-mov-juro
@@ -147,17 +150,17 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
             perda:+B.minus(real),depositos:+depositos,saques:+saques})
         }
       }
-      if(!emitir&&(k==='na'||k==='nm'&&e.relacao==='patrimonio'))prefixo={n:nm+na,B,extra,viavel}
+      if(!emitir&&(k==='na'||k==='nm'&&e.relacao==='patrimonio'))prefixo={n:nm+na,B,extra,viavel,deficit}
       const saldo=e.relacao==='patrimonio'?B.times(liquido):B
       const meta=num('mf').times(e.base==='hoje'&&e.relacao==='patrimonio'?F[nm]!:um)
       if(!taxa(k)&&!Number.isFinite(+B))throw Error('precisao')
       const diff=saldo.toDecimalPlaces(2).cmp(meta.toDecimalPlaces(2))
-      return {valor:+valor,sobrevida,disponivel:saldo,custo:meta,erro:saldo.minus(meta),publicado:k==='mf'?cents(saldo):0,saldo:+saldo,meta:+meta,bruto:+B,viavel,diff,residuo:+saldo.minus(meta)}
+      return {valor:+valor,deficit,sobrevida,disponivel:saldo,custo:meta,erro:saldo.minus(meta),publicado:k==='mf'?cents(saldo):0,saldo:+saldo,meta:+meta,bruto:+B,viavel,diff,residuo:+saldo.minus(meta)}
     }
     type Amostra=ReturnType<typeof avaliar>
     const incluir=(r:Amostra)=>{
       if(Number.isFinite(r.saldo)&&Number.isFinite(r.meta)&&!pontos.some(p=>p.valor===r.valor))
-        pontos.push({valor:r.valor,saldo:r.saldo,meta:r.meta,viavel:r.viavel})
+        pontos.push({valor:r.valor,saldo:r.saldo,meta:r.meta,viavel:r.viavel,deficit:r.deficit})
     }
     const aceita=(r:Amostra)=>r.viavel&&(e.criterio==='igual'?r.diff===0:r.diff>=0)
     let escolhido:number|undefined
@@ -174,7 +177,7 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
       const sinal=(r:Amostra)=>r.erro.cmp(0)*(cresce?1:-1)
       const esq=avaliar(min),dir=avaliar(max)
       if(sinal(esq)===0&&sinal(dir)===0)return fim('indeterminado','identidade')
-      if(sinal(esq)>0||sinal(dir)<0)return fim('nenhum','fora-da-faixa')
+      if(sinal(esq)>0||sinal(dir)<0){incluir(esq);incluir(dir);return fim('nenhum','fora-da-faixa')}
       let l=min,u=max
       while(l<u){
         const m=l+Math.floor((u-l)/2)
