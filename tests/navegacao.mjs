@@ -21,6 +21,7 @@ async function rodada(fixture){
   const servidor=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
   try{
     const base=servidor.resolvedUrls.local[0]
+    if(fixture)await jornadas(base)
     for(const width of fixture?[390]:[320,390,610,768,880,1024,1366,1440]){
       const p=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce',colorScheme:'dark'})
       p.setDefaultTimeout(6500)
@@ -143,6 +144,48 @@ async function rodada(fixture){
       console.log(width,fixture?'sessão isolada':'distribuição',urls.length,'pedidos locais')
     }
   }finally{await servidor.close()}
+}
+// Uma conta e armazenamento sintéticos isolados por pergunta. Prova dois modos por pergunta.
+async function jornadas(base){
+  const casos=[
+    ['xmf','mf',{pm:'100',nm:'12'},/1\.200,00/],
+    ['nmo','nm',{pm:'100',mf:'1200'},/^12 meses/],
+    ['pm','pm',{nm:'12',mf:'1200'},/100,00/],
+    ['xai','mi',{na:'12',pa:'100',mf:'0'},/1\.200,00/],
+    ['pa','pa',{pm:'100',nm:'12',na:'12'},/100,00/],
+    ['na','na',{pm:'100',nm:'12',pa:'100'},/^12 meses/],
+    ['nma','nm',{pm:'100',pa:'100',na:'12'},/^12 meses/],
+    ['full','pm',{pa:'100',na:'12',nm:'12'},/100,00/]
+  ]
+  for(const [rota,alvo,valores,esperado] of casos){
+    const p=await browser.newPage({viewport:{width:610,height:900}})
+    p.setDefaultTimeout(8000)
+    p.on('pageerror',e=>erros.push(e.message))
+    await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort())
+    await p.goto(base+'#'+rota)
+    const clicar=nome=>p.getByRole('button',{name:nome,exact:true}).click()
+    await clicar('Preparar acesso Google');await clicar('Entrar com Google')
+    await p.getByText(/Disponíveis agora/).waitFor()
+    const escolher=p.locator('select').filter({has:p.locator('option[value=auto]')})
+    assert.equal(await escolher.inputValue(),alvo)
+    for(const [k,v] of Object.entries({...valores,i:'0',pi:'0'}))await p.fill('input[name="'+k+'"]',v)
+    for(const modo of ['guiado','auto']){
+      if(modo==='auto'){
+        await escolher.selectOption('auto')
+        await p.fill('input[name="'+alvo+'"]','')
+      }
+      await clicar('Calcular meu plano')
+      const texto=await p.locator('#calcular strong').first().innerText()
+      assert.match(texto,esperado,rota+' '+modo)
+      if(rota==='pm'&&modo==='guiado'){
+        const [pdf]=await Promise.all([p.waitForEvent('download'),clicar('Baixar PDF A4')])
+        await pdf.saveAs(dir+'/sonho.pdf')
+      }
+    }
+    await p.getByText(/Disponíveis agora · 1/).waitFor()
+    await p.close()
+    console.log(rota,'ok · escolha direta e omissão')
+  }
 }
 try{await rodada(false);await rodada(true);assert.deepEqual(erros,[])}
 finally{await browser.close()}

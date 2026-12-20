@@ -9,7 +9,8 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
 2/3 Evidência integrada da FT-005 [concluído]
   1/1 Conferir resultados e limites [concluído]
 3/3 Equivalência e envio privado [em andamento]
-  1/3 Ampliar análise numérica e regressão independente [em andamento]
-  2/3 Confrontar jornadas do cliente e do estudo [pendente]
-  3/3 Verificar build e referência remota dev [pendente]
-resultado=Inventário vazio confirmado duas vezes. D3.14, mapa e avaliação educativa registrados. FT-005 em execução parcial, aceite humano pendente.
+  1/4 Ampliar análise numérica e regressão independente [concluído]
+  2/4 Confrontar jornadas do cliente e do estudo [concluído]
+  3/4 Verificar build e referência remota dev [concluído]
+  4/4 Homologar equivalência após evidências externas e aceite do DEV [pendente]
+resultado=Inventário remoto sem Issues. Código publicado em dev, 5fcfe93 confirmado. Matriz financeira e campanhas de UI em docs/campanha.md. Homologação integral segue aberta.

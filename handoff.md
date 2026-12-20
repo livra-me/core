@@ -12,3 +12,4 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-008** — Decisões D6–D11 e auditoria de coerência. Aguardar revisão do DEV sobre reciprocidade e descoberta. FT-005 retomada pela FT-010.
 - **FT-009** — Protótipo documental de experiência Livra.me. Aguardar revisão visual e homologação pública. Sem ativação real.
 - **FT-010** — Campanha consolidada de evolução Livra.me. Reconciliar inventário, reciprocidade opcional e autorização da implementação FT-005.
+- **FT-011** — RCFs de integração e gestão multiproduto. Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.

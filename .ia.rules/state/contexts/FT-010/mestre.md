@@ -23,3 +23,7 @@ SHA-256 d4122ed407f27a79502095d49599a2ee2375da6faa5612d19faea6cac660f5f4. Base 8
 1. FT-010 compatibiliza precedência com G1 e G2. FT-005 confere C1–9, N e I. Reproduzir os atalhos do estudo e verificar a série com referência independente. Tratar calendário, longevidade, taxas, sazonalidade, inversões, vizinhos, domínios e estados.
 2. FT-005 integra U/X, cenários, exemplos pedagógicos, preferências, privacidade, rotas, resultados e PDF com a mesma entrada. Verificar ponta a ponta distribuição e estudo independentemente. Não distribuir a simulação de provedores da FT-009.
 3. Verificar regressões, segurança, evidência de integração e restrições externas. Revisar alterações, commits e confirmar SHA remoto por refspec restrito. Não presumir aceite de integrações, lojas ou disponibilização pública.
+
+## Conferência da retomada
+
+a8a25f8, 3a25f5f e 482e21f integram cálculo e cliente. 6c8b00e e 5fcfe93 ampliam diagnósticos, ajuda, regressão e rastreio. O remoto privado confirmou 482e21f5cc9f49850208d2aeeceb47148099b74a e depois 5fcfe93999db0073508bde5adfad65f30a6f147d. A outra sessão abriu a FT-011 sobre 482e21f. O DEV autorizou explicitamente incluir o commit registrado 3006cc5 na dev, deixando arquivos em edição de fora. As verificações da campanha dizem respeito ao RCF de 482e21f. A FT-011 cuida de sua própria revisão normativa. Sem substituição do legado, homologação de serviços, publicação móvel ou deploy público. Ver docs/campanha.md.
