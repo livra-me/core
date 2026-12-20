@@ -1,5 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · FT-005 I10–11 */
-const politicaRenda=Object.freeze({
+export const politicaRenda=Object.freeze({
   base:202612, reais:3000, limite:2, passos:[10000,5000,1000,500,100,1],
   url:'https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/all/variaveis/2266?localidades=N1%5Ball%5D',
   zona:'America/Sao_Paulo', versao:'IPCA-1737/2266 · v1', futuro:1.05
@@ -11,7 +11,7 @@ function par(n:bigint,d:bigint){
   return q+BigInt(r>d||(r===d&&q%2n===1n));
 }
 /** Extrai números-índices decimais nacionais e compara cada passo com a fração original. */
-export function apurarRenda(texto:string,mesCivil:number){
+export function nacional(texto:string){
   const dados=JSON.parse(texto);
   const v=dados?.[0],grupo=v?.resultados?.[0],br=grupo?.series?.[0];
   if(!Array.isArray(dados)||dados.length!==1||v.id!=='2266'||v.unidade!=='Número-índice'||
@@ -20,7 +20,11 @@ export function apurarRenda(texto:string,mesCivil:number){
   const chaves=[...texto.matchAll(/"(\d{6})"\s*:/g)].map(m=>m[1]!);
   if(chaves.length!==Object.keys(br.serie).length||new Set(chaves).size!==chaves.length)throw Error('Competências repetidas');
   if(!chaves.length||chaves.some((k,i)=>!/^\d{4}(0[1-9]|1[0-2])$/.test(k)||(i&&k<=chaves[i-1]!)))throw Error('Calendário inválido');
-  const meses=chaves.filter(k=>Number(k)>=politicaRenda.base);
+  return {chaves,serie:br.serie as Record<string,string>}
+}
+export function apurarRenda(texto:string,mesCivil:number){
+  const br=nacional(texto)
+  const meses=br.chaves.filter(k=>Number(k)>=politicaRenda.base);
   if(meses[0]!==String(politicaRenda.base))throw Error('Base ainda indisponível');
   const valores=meses.map((k,i)=>{
     const raw=br.serie[k];
@@ -36,7 +40,7 @@ export function apurarRenda(texto:string,mesCivil:number){
     if(c>0&&100n*erro<=BigInt(politicaRenda.limite)*n){
       if(c>100000000n)throw Error('Fora da escala deste estudo');
       return {mes,valor:Number(c)/100,centavos:Number(par(n,d)),passo:passo/100,
-        inicial:br.serie[politicaRenda.base],final:br.serie[mes],instante:new Date().toISOString()};
+        inicial:br.serie[politicaRenda.base]!,final:br.serie[mes]!,instante:new Date().toISOString()};
     }
   }
   throw Error('Sem referência comercial compatível');
@@ -48,9 +52,8 @@ export function mesCivil(){
 }
 let voo:Promise<ReturnType<typeof apurarRenda>>|undefined
 /** Recebe no máximo 128 KiB. Não persiste valores de conta. */
-async function consultar(){
-  const mes=mesCivil()
-  const r=await fetch(politicaRenda.url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000)})
+export async function lerFonte(url:string){
+  const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000)})
   if(!r.ok||!r.body||!r.headers.get('content-type')?.includes('application/json'))throw Error('Resposta inválida')
   const reader=r.body.getReader(),buf=new Uint8Array(131072)
   let n=0
@@ -60,7 +63,11 @@ async function consultar(){
     if(n+p.value.length>buf.length){await reader.cancel();throw Error('Limite da consulta')}
     buf.set(p.value,n);n+=p.value.length
   }
-  return apurarRenda(new TextDecoder().decode(buf.subarray(0,n)),mes)
+  return new TextDecoder("utf-8",{fatal:true}).decode(buf.subarray(0,n))
+}
+async function consultar(){
+  const mes=mesCivil()
+  return apurarRenda(await lerFonte(politicaRenda.url),mes)
 }
 /** Um pedido simultâneo por página. A apresentação conserva a última referência válida. */
 export function atualizar(){

@@ -6,5 +6,5 @@ export default defineConfig({
   publicDir: 'public',
   worker: { format: 'es' },
   build: { rollupOptions:{output:{banner:'/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · RCF.md FT-005 */'}}, outDir: '../../dist/web', emptyOutDir: true, assetsInlineLimit: 0 },
-  server: { host: '127.0.0.1', fs: { allow: ['src', 'config', 'node_modules'] } }
+  server: { host: '127.0.0.1', fs: { allow: ['..', '../../config', '../../node_modules'] } }
 })
