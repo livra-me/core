@@ -15,3 +15,11 @@ Raiz dev limpa 2c267865facb84037be9066274f583b03a47cde6, igual a upstream/dev. G
 ## Handoff e aceite
 
 Duas consultas autenticadas retornaram lista vazia. Plano 934647a, precedência 38e4f0e, material 3925f01 e bf2cc83, mapa parcial 30ae1c9. Evidência em docs/campanha.md. 42 testes, build, Chrome, PDF, auditoria npm, lint, typecheck e estudo validados nos limites indicados. Sem login real, bônus fictício, entrega externa ou homologação global. Retomar a FT-005 pela ordem de continuidade do relatório. A pergunta adicional sobre reciprocidade solicita explicação, sem alteração de política.
+
+## Retomada do DEV · adendo 02 de 20/12/2026
+
+SHA-256 d4122ed407f27a79502095d49599a2ee2375da6faa5612d19faea6cac660f5f4. Base 8410e59 limpa à frente de upstream/dev por seis commits. Autoriza publicar em dev sem tags, produção, alterações no domínio ou terceiros. DEC-20261219-001 segue aplicável. Preservar homologações de terceiros pendentes sem crédito ou login fictício.
+
+1. FT-010 compatibiliza precedência com G1 e G2. FT-005 confere C1–9, N e I. Reproduzir os atalhos do estudo e verificar a série com referência independente. Tratar calendário, longevidade, taxas, sazonalidade, inversões, vizinhos, domínios e estados.
+2. FT-005 integra U/X, cenários, exemplos pedagógicos, preferências, privacidade, rotas, resultados e PDF com a mesma entrada. Verificar ponta a ponta distribuição e estudo independentemente. Não distribuir a simulação de provedores da FT-009.
+3. Verificar regressões, segurança, evidência de integração e restrições externas. Revisar alterações, commits e confirmar SHA remoto por refspec restrito. Não presumir aceite de integrações, lojas ou disponibilização pública.

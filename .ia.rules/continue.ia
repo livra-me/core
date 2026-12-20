@@ -47,7 +47,7 @@ resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados
 
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Implementar o cliente pelo adendo 01 da FT-010, preservando o estudo independente.
+objetivo=Completar o motor e a experiência conforme adendos 01–02 da FT-010 e publicar em dev.
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
@@ -171,13 +171,17 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. HTTPS incompatível na raiz e em www. Publicação, direitos da foto e homologação pendentes.
 
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendo-01.md
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–02
 objetivo=Reconciliar inventário, reciprocidade opcional e autorização da implementação FT-005.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
-1/2 Inventário e normas [concluído]
+1/3 Inventário e normas [concluído]
   1/2 Consultar integralmente GitHub e TODO [concluído]
   2/2 Compatibilizar autorização e módulos opcionais [concluído]
-2/2 Evidência integrada da FT-005 [concluído]
+2/3 Evidência integrada da FT-005 [concluído]
   1/1 Conferir resultados e limites [concluído]
+3/3 Equivalência e envio privado [em andamento]
+  1/3 Ampliar análise numérica e regressão independente [em andamento]
+  2/3 Confrontar jornadas do cliente e do estudo [pendente]
+  3/3 Verificar build e referência remota dev [pendente]
 resultado=Inventário vazio confirmado duas vezes. D3.14, mapa e avaliação educativa registrados. FT-005 em execução parcial, aceite humano pendente.

@@ -1,11 +1,15 @@
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendo-01.md
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–02
 objetivo=Reconciliar inventário, reciprocidade opcional e autorização da implementação FT-005.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
-1/2 Inventário e normas [concluído]
+1/3 Inventário e normas [concluído]
   1/2 Consultar integralmente GitHub e TODO [concluído]
   2/2 Compatibilizar autorização e módulos opcionais [concluído]
-2/2 Evidência integrada da FT-005 [concluído]
+2/3 Evidência integrada da FT-005 [concluído]
   1/1 Conferir resultados e limites [concluído]
+3/3 Equivalência e envio privado [em andamento]
+  1/3 Ampliar análise numérica e regressão independente [em andamento]
+  2/3 Confrontar jornadas do cliente e do estudo [pendente]
+  3/3 Verificar build e referência remota dev [pendente]
 resultado=Inventário vazio confirmado duas vezes. D3.14, mapa e avaliação educativa registrados. FT-005 em execução parcial, aceite humano pendente.
