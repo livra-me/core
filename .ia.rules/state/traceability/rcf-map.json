@@ -230,7 +230,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/arquivo.ts",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -370,8 +373,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -386,8 +393,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -402,8 +413,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -418,8 +433,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -434,8 +453,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -450,8 +473,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -466,8 +493,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -482,8 +513,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -498,8 +533,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -514,8 +553,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -530,8 +573,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -546,8 +593,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -562,8 +613,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -578,8 +633,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -594,8 +653,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -610,8 +673,12 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -626,8 +693,11 @@
     {
       "artifacts": [
         "src/core/rust/src/lib.rs",
+        "src/core/ts/fechamento.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
+        "src/web/relatorio.ts",
+        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -641,8 +711,11 @@
     },
     {
       "artifacts": [
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
-        "src/web/simulador.tsx"
+        "src/web/calculo.worker.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -655,8 +728,11 @@
     },
     {
       "artifacts": [
+        "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
-        "src/web/simulador.tsx"
+        "src/web/calculo.worker.ts",
+        "src/web/simulador.tsx",
+        "tests/equivalencia.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -669,7 +745,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -682,7 +762,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -695,7 +779,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -708,7 +796,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -721,7 +813,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -734,7 +830,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -747,7 +847,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -760,7 +864,9 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/core/ts/premissas.ts",
+        "src/integracoes/indices.ts",
+        "tests/equivalencia.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -773,7 +879,11 @@
     },
     {
       "artifacts": [
-        "src/integracoes/indices.ts"
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/referencia.ts",
+        "src/web/serie.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -815,7 +925,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/index.html",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -829,7 +942,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/index.html",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -843,7 +959,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/index.html",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -857,7 +976,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/index.html",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -871,7 +993,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/index.html",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -885,7 +1010,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/index.html",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -899,7 +1027,10 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/web/index.html",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -925,9 +1056,11 @@
     },
     {
       "artifacts": [
+        "src/core/ts/fechamento.ts",
         "src/web/relatorio.ts",
         "src/web/simulador.tsx",
-        "tests/integracao.test.ts"
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -996,9 +1129,13 @@
     },
     {
       "artifacts": [
+        "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
-        "src/web/simulador.tsx"
+        "src/web/serie.tsx",
+        "src/web/simulador.module.scss",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1011,9 +1148,13 @@
     },
     {
       "artifacts": [
+        "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
-        "src/web/simulador.tsx"
+        "src/web/serie.tsx",
+        "src/web/simulador.module.scss",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1026,9 +1167,13 @@
     },
     {
       "artifacts": [
+        "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
-        "src/web/simulador.tsx"
+        "src/web/serie.tsx",
+        "src/web/simulador.module.scss",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1041,9 +1186,13 @@
     },
     {
       "artifacts": [
+        "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
-        "src/web/simulador.tsx"
+        "src/web/serie.tsx",
+        "src/web/simulador.module.scss",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1056,9 +1205,13 @@
     },
     {
       "artifacts": [
+        "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
-        "src/web/simulador.tsx"
+        "src/web/serie.tsx",
+        "src/web/simulador.module.scss",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1318,7 +1471,9 @@
         "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
         "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "src/core/ts/projecao.ts",
+        "tests/equivalencia.test.ts",
+        "tests/matriz.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
