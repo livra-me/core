@@ -16,7 +16,7 @@ const configuracoes = {
  ],
  janela:[['janela','Meses completos',['60','12','36','120','Personalizado'],'Período usado para comparar taxas equivalentes.'],
    ['periodo','Período personalizado','01/2021 a 12/2025','Use mês e ano iniciais e finais.']],
- aportes:[['regraAporte','Como guardar?',['Valor nominal fixo','Acompanhar a inflação','Reajuste anual próprio'],'Manter a parcela fixa reduz o esforço em dinheiro de hoje se os preços subirem.'],
+ aportes:[['regraAporte','Como guardar?',[anual,fixo,mensal,'Reajuste anual próprio'],'O padrão reajusta o depósito pela inflação no mês 13 e a cada 12 meses. A opção fixa desliga o reajuste. A taxa própria fica apenas no rascunho.'],
    ['frequencia','Meses de depósito',['Todos os meses','Pausar em janeiro e fevereiro','Escolher calendário'],'Os meses sem depósito continuam contando no prazo.'],
    ['mesesAtivos','Meses escolhidos','mar a dez','Rascunho de calendário anual.'],
    ['reforco','Extra em dezembro (R$)','0','Valor nominal independente da parcela mensal. Use zero se não houver.']],
@@ -201,13 +201,14 @@ function mesesDoExemplo(){
   const medida=dadosDemo.medida||0;
   const linhas=dados.slice(primeiro,primeiro+12).map((registro,i)=>{
     const [mov,saldo,real]=registro;
-    const indicador=medida?registro[medida+(renda?2:1)]:saldo;
+    const indicador=!renda&&medida===5?dados.slice(0,primeiro+i+1).reduce((s,r)=>s+r[5],0):
+      medida?registro[medida+(renda?2:1)]:saldo;
     return '<tr><th scope="row">'+(primeiro+i+1)+'</th><td>'+numero(mov)+'</td>'+
     (renda?'<td>'+numero(real)+'</td>':'')+'<td>'+numero(indicador)+'</td></tr>';
   }).join('');
   const navegar=(id,texto,dica,limite)=>botao(id,texto,'','',dica).replace('<button ',limite?'<button disabled ':'<button ');
   return '<section class="linha extrato" aria-label="Extrato mensal">'+
-   '<p>Valores em reais. Entradas aumentam a reserva. O sinal de menos indica saída. O saldo já inclui o movimento do mês.</p>'+
+   '<p>Valores em reais. Entradas aumentam a reserva. O sinal de menos indica saída. O saldo já inclui o movimento do mês. O PDF detalha os ajustes de arredondamento.</p>'+
    (renda?'<p>Referência de '+dataExemplo()+'. Inflação e retorno líquido de 5% ao ano. Até o mês 240 você guarda. A partir do mês 241, recebe.</p>':'')+
    '<div class="controle"><label for="medida">O que mais quer acompanhar?</label><select id="medida" aria-describedby="descricao-medida" data-dica="Veja o rendimento, as entradas e o que restou em cada mês.">'+medidasMensais.map((nome,i)=>'<option value="'+i+'" '+(medida===i?'selected':'')+'>'+nome+'</option>').join('')+'</select><small id="descricao-medida">'+notasMensais[medida]+'</small></div>'+
    '<div class="paginador">'+navegar('anteriorAno','Anterior','Volte doze meses.',!pagina)+
@@ -228,6 +229,7 @@ function dadosSerie(){
  const coluna=Math.max(0,nomes.indexOf(dadosDemo.serie))+1;
  const rows=pontos[plano],unidade=coluna===4?'%':'R$';
  return controle(['serie','Indicador',nomes,'Use a tabela para conferir o valor em cada mês destacado.'])+
+ (plano==='meta'&&coluna===3?'<p>O gráfico mostra o ganho acumulado com os ajustes de centavos. A tabela mensal separa os juros do ajuste detalhado no PDF.</p>':'')+
  '<div class="linha"><b>'+nomes[coluna-1]+' · '+unidade+'</b><div class="grafico serie" aria-hidden="true">'+rows.map(r=>'<div><meter min="0" max="100" value="'+r[coluna][1]+'"></meter><small>'+r[0]+'</small></div>').join('')+'</div><small>Meses desde o início · barras em magnitude. O sinal aparece na tabela.</small>'+
  '<table><caption>'+nomes[coluna-1]+' em '+unidade+'</caption><thead><tr><th>Mês</th><th>Valor</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r[0]+'</th><td>'+r[coluna][0]+'</td></tr>').join('')+'</tbody></table></div>';
 }
@@ -274,7 +276,7 @@ function recursos(k){
   linha('Uma hipótese, sem garantia', 'Tábua IBGE 2025, ambos os sexos, extrapolação ajustada do MPS acima de 90 anos. A idade de 105 é ilustrativa. Você pode viver mais. Reavalie o prazo e o saldo.');
  case 'series':return dadosSerie()+mesesDoExemplo();
  case 'saquesReais':return mesesDoExemplo();
- case 'comparacao':return linha('Comparação independente','Apenas o rendimento muda. No modo compatível, compare com a Selic ou, se já a escolheu, com o Ibovespa. Se procura a taxa, compare os saldos para o mesmo prazo e os mesmos depósitos.')+linha('Taxa manual de 1% ao mês','R$ 1.000,02 de saldo bruto. R$ 53,82 de juros.')+linha('Taxa manual de 0% ao mês','R$ 946,20 de saldo bruto. Faltariam R$ 53,80 para a meta de R$ 1.000.')+linha('Diferença de R$ 53,82','Período ilustrativo de janeiro a dezembro de 2026, saldo inicial zero. Nenhuma taxa é previsão de mercado.');
+ case 'comparacao':return linha('Comparação independente','Apenas o rendimento muda. No modo compatível, compare com a Selic ou, se já a escolheu, com o Ibovespa. Se procura a taxa, compare os saldos para o mesmo prazo e os mesmos depósitos.')+linha('Taxa manual de 1% ao mês','R$ 1.000,02 de saldo bruto. Os juros mensais exibidos somam R$ 53,81. O ajuste de R$ 0,01 completa o ganho de R$ 53,82.')+linha('Taxa manual de 0% ao mês','R$ 946,20 de saldo bruto. Faltariam R$ 53,80 para a meta de R$ 1.000.')+linha('Diferença de R$ 53,82','Período ilustrativo de janeiro a dezembro de 2026, saldo inicial zero. Nenhuma taxa é previsão de mercado.');
  case 'glossario':return linha('Cota de cálculos','Quantidade de respostas disponíveis na última hora e nas últimas 24 horas. Os dois limites valem juntos.')+linha('Inflação e IPCA','A inflação indica como os preços mudam. O IPCA acompanha uma cesta de produtos e serviços no Brasil. Seu sonho pode ter um preço diferente.')+linha('Selic e CDI','A Selic é a taxa básica de juros. O CDI serve de referência para aplicações de renda fixa. Nenhum dos dois garante quanto você vai ganhar.')+linha('Aporte e retirada','O aporte entra na reserva. A retirada sai dela para financiar sua renda.')+linha('Bruto e líquido','O valor líquido é o que resta depois do desconto ilustrado.')+linha('Valores de hoje','Indicam o que a quantia compra na data de referência.')+linha('Taxa equivalente','Mantém o efeito composto sobre o período escolhido.');
  case 'fontes':return linha('Se faltar uma referência','Use uma taxa manual ou um histórico datado e autorizado quando disponível. A comparação pode ficar indisponível sem impedir o cenário principal. Nenhuma série é baixada no estudo.')+linha('Banco Central · SGS','Poupança 195, Selic 4390, CDI 4391 e IPCA 433. Conferir IPCA com o IBGE.')+linha('Bolsa · B3','Ibovespa de retorno total. Não adicionar dividendos de novo.');
  case 'atualizacao':return '<div role="status">Consulta ilustrativa em andamento…<div class="espera"></div></div>';
@@ -340,15 +342,18 @@ document.getElementById('quadro').addEventListener('change',e=>{
  if(!id)return;
  const d=dadosAtuais();
  d[id]=e.target.value;
+ if(id==='regraAporte')montarExemplos();
  if(['fase','poder','liquido','vincular'].includes(id)&&!ativosLivres().some(k=>labels[k]===d.alvo))delete d.alvo;
  if(['fase','poder','liquido','vincular','alvo','serie'].includes(id)){
-   quadro.querySelector('.lista').innerHTML=recursos(tela);
+   quadro.querySelector('.lista').innerHTML=painelPDF(tela)+recursos(tela);
    ajustarControles();
    document.getElementById('valor-'+id).focus({preventScroll:true});
  }else ajustarControles();
 });
 function limparVisita(){
+ const modoAnterior=modoDeposito();
  for(const obj of [dadosDemo,rascunhos])Object.keys(obj).forEach(k=>delete obj[k]);
+ if(modoAnterior!==anual)montarExemplos();
  marcados.clear();
  inversoes.clear();
 }

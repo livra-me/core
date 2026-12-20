@@ -69,3 +69,5 @@ O [estudo local](prototipos/livra/README.md) reúne 112 telas, 42 capturas e tr�
 ## Revisão de 20/12/2026 · FT-008 e FT-009
 
 Os números anteriores registram os respectivos marcos. A [auditoria vigente](prototipos/livra/auditoria-ui.md) abrange 118 telas e registra as limitações. A partir de 5e0d069 são 98 itens de produto em 11 módulos. I10, I11 e X8 individualizam a referência editorial mensal do IBGE. A leitura pública da série na interface de estudo é a única exceção de atualização automática deste adendo. Os demais serviços e a FT-005 continuam suspensos.
+
+O adendo 29 em 17d670b amplia a cobertura a 101 itens em 11 módulos. C8–9 e X9 definem reajustes e reconciliação para o relatório A4. O [ensaio de download e conferência](prototipos/livra/auditoria-ui.md#relatório-financeiro-a4) valida os exemplos do estudo. A implementação de produto em FT-005 continua suspensa.

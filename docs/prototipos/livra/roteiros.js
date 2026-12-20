@@ -11,7 +11,7 @@ const campos = {
 const planos = {
   meta:['Quanto guardar por mês?', {meta:'R$ 1.000',reserva:'R$ 0',prazo:'12 meses',taxa:'1%'},
     'R$ 78,85 por mês','Você chega a R$ 1.000,02. Com um centavo a menos por mês, faltariam R$ 0,11.',
-    ['12 depósitos de R$ 78,85','R$ 946,20 guardados.'],['Rendimento bruto','R$ 53,82 em 12 meses.']],
+    ['12 depósitos de R$ 78,85','R$ 946,20 guardados.'],['Rendimento bruto','R$ 53,82 no período. No extrato, R$ 53,81 em juros e R$ 0,01 de ajuste de centavos.']],
   viagem:['Quanto guardar para viajar?',{meta:'R$ 6.000',prazo:'12 meses'},
     'R$ 500 por mês','Em um ano, você tem os R$ 6 mil da viagem. Se R$ 500 apertar, compare com uma parcela de R$ 400.',
     ['12 depósitos de R$ 500','R$ 6.000 para viajar.'],['Com R$ 400 por mês','Você viaja três meses depois.']],

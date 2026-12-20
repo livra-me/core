@@ -423,7 +423,7 @@ const TELAS = {
       [
         "ChartNoAxesCombined",
         "Rendimento nominal",
-        "R$ 53,82 no período.",
+        "R$ 53,82 no período. No extrato, R$ 53,81 em juros e R$ 0,01 de ajuste de centavos.",
         "ajuda"
       ],
       [

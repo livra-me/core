@@ -445,3 +445,7 @@ fieldset .controle svg{color:var(--acao)}
 .situacao-ipca{line-height:1.35}
 .custo-vida .situacao-ipca{font-size:.8rem;margin-top:.15rem}
 .custo-vida .situacao-ipca:empty{display:none}
+
+.exportar .controle,.exportar .alternativa{margin-block:12px}
+.exportar .alternativa{border:1px solid currentColor;border-radius:14px}
+.exportar p:empty{display:none}

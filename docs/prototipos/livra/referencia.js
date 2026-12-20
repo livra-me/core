@@ -177,25 +177,55 @@ const totalInicial=()=>depositoInicial()*240;
 const alvoInicial=()=>rendaAtual()*120;
 const duracaoTexto=n=>[n>=12?Math.floor(n/12)+(n<24?' ano':' anos'):'',n%12?(n%12)+(n%12===1?' mês':' meses'):''].filter(Boolean).join(' e ');
 const centavosUI=n=>Math.round(n*100);
-/** O fluxo ilustrado de 5% tem momentos de exatamente meio centavo.
- * Mantém 60 casas no fator mensal e recompõe cada aniversário pelo quociente 21/20.
+/** FT-009 · C8 · O único cenário com inflação futura tem preços e retorno
+ * de 5% a.a. Guardamos 60 casas, sem reinvestir o arredondamento de exibição.
  */
-function extratoCorrigido(){
-  const unidade=10n**60n, mensal=1004074123783648301605419602672107163586579529409794109869327n;
-  const renda=BigInt(centavosUI(rendaAtual())),escala=4n*unidade;
-  const cent=n=>Number(n<0n?-par(-n,escala):par(n,escala));
-  let fator=unidade,entradas=0n,saidas=0n,juros=0n;
+const anual='Inflação anual',fixo='Valor nominal fixo',mensal='Acompanhar a inflação';
+function modoDeposito(){
+  const escolha=dadosDemo.regraAporte;
+  return [mensal,fixo].includes(escolha)?escolha:anual;
+}
+function extratoCorrigido(modo=modoDeposito()){
+  const u=10n**60n,q=1004074123783648301605419602672107163586579529409794109869327n;
+  const f=[u],r=BigInt(centavosUI(rendaAtual()));
+  const cent=n=>Number(n<0n?-par(-n,u):par(n,u));
+  for(let i=1;i<=780;i++){
+    const ano=BigInt(i/12|0);
+    f.push(i%12?par(f[i-1]*q,u):par(u*21n**ano,20n**ano));
+  }
+  const aniversario=i=>12*Math.floor((i-1)/12);
+  const indice=i=>modo===fixo?u:modo===mensal?f[i]:f[aniversario(i)];
+  // Valor presente dos 240 aportes de uma unidade. Menor parcela inteira
+  // em centavos que financia os 540 saques. A variante mensal é analítica.
+  let peso=0n;
+  for(let i=1;i<=240;i++)peso+=par(indice(i)*u,f[i]);
+  const deposito=(540n*r*u+peso-1n)/peso;
+  let entradas=0n,saidas=0n,real=0n,saldo=0n;
+  let somaA=0,somaR=0,somaJ=0;
   return Array.from({length:780},(_,i)=>{
-    const m=BigInt(i+1),antes=fator,anos=m/12n;
-    fator=m%12n?par(fator*mensal,unidade):par(unidade*21n**anos,20n**anos);
-    const mov=m<=240n?9n*renda:-4n*renda;
-    const real=m<=240n?m*9n*renda:(780n-m)*4n*renda;
-    const saldo=real*fator,fluxo=mov*fator,j=(real-mov)*(fator-antes);
-    if(m===241n)juros=0n;
-    juros+=j;
-    if(fluxo>0n)entradas+=fluxo;else saidas-=fluxo;
-    const restante=entradas>saidas?entradas-saidas:0n;
-    return [fluxo,saldo,mov*unidade,entradas,saidas,restante<saldo?restante:saldo,j,juros,real*unidade,saldo-real*unidade].map(cent);
+    const m=i+1,antes=saldo;
+    let fluxo,parcela;
+    if(m<=240){
+      fluxo=modo===mensal?par(9n*r*f[m],4n):deposito*indice(m);
+      parcela=modo===mensal?9n*r*u/4n:par(fluxo*u,f[m]);
+      entradas+=fluxo;
+    }else{
+      // Base renovada anualmente. A razão residual corrige só até o vencimento.
+      const k=240+aniversario(m-240),base=r*f[k];
+      fluxo=-par(base*f[m],f[k]);
+      parcela=-r*u;
+      saidas-=fluxo;
+      if(m===241)somaJ=0;
+    }
+    real+=parcela;
+    saldo=par(real*f[m],u);
+    const j=saldo-antes-fluxo;
+    // As colunas de totais somam exatamente os centavos publicados no PDF.
+    somaA+=Math.max(0,cent(fluxo));
+    somaR+=Math.max(0,-cent(fluxo));
+    somaJ+=cent(j);
+    const liquido=entradas>saidas?entradas-saidas:0n;
+    return [cent(fluxo),cent(saldo),cent(parcela),somaA,somaR,cent(liquido<saldo?liquido:saldo),cent(j),somaJ,cent(real),cent(saldo-real)];
   });
 }
 const referenciaExemplo=id=>deRenda(id)?dataExemplo():'12/2025';
@@ -247,7 +277,7 @@ function montarExemplos(){
  // Painel de 45 anos. Os fluxos reais constantes permitem calcular cada saldo
  // diretamente na data, sem carregar arredondamentos do mês anterior.
  mesesIlustrados.roteiroReal=extratoCorrigido();
- for(const [id,conteudo] of Object.entries(textosRenda())){
+ for(const [id,conteudo] of Object.entries(textosRenda(mesesIlustrados.roteiroReal,modoDeposito()))){
    const itens=TELAS[id]?.[3]||[];
    jornadas[id]=conteudo;
    const [secao,titulo,sub,,acao,outra]=conteudo;

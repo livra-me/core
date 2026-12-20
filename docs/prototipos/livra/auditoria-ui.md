@@ -1,4 +1,4 @@
-<!-- Livra.me · FT-008 e FT-009 · 20/12/2026 · adendos 27 e 28 -->
+<!-- Livra.me · FT-008 e FT-009 · 20/12/2026 · adendos 27 a 29 -->
 # Auditoria do protótipo Livra.me
 
 [Abrir o estudo](index.html) · [Buscar uma tela](catalogo.html) · [Conferir o IPCA](index.html#referencia) · [Verificação repetível](validacao.cjs)
@@ -52,11 +52,25 @@ Em Chrome 159.0.8154.110, a matriz cobre 118 rotas em dois temas e 11 janelas CS
 
 Para repetir a parte determinística, na raiz com Chrome e playwright-core disponíveis, execute `node docs/prototipos/livra/validacao.cjs`. O ensaio usa os arquivos do estudo, bloqueia acesso externo, injeta respostas de teste e fixa o relógio. Inclui falha HTTP 503 deliberada, recuperação, concorrência de 20 chamadas numa página, oito verificações de regra, nove rejeições e seis cenários de renda. Os 2.471 registros mensais correspondem à referência inicial dos nove guiados mais os 780 meses do percurso de longo prazo.
 
-A inspeção acionou por eventos do DOM 457 destinos internos e 29 interações locais ou condicionais na área principal, verificou 531 dicas, 43 campos habilitados e 145 opções no estado inicial. A contagem contém repetições por origem. As duas remissões externas foram verificadas sem sair da página. As verificações adicionais no Chrome incluíram mouse e teclado, pausa, troca de rota, foco e Escape, login ilustrativo, erro e cancelamento, rascunhos, salvos, avaliação, exclusão, recusa e revisão de tema em origem local HTTP, falha de armazenamento e da biblioteca, busca no catálogo e guia sem script. A reprodução de 640×400 com densidade 2 e a janela útil reduzida a 390×305 são aproximações de reflow e teclado.
+A inspeção acionou por eventos do DOM 457 destinos internos e 37 interações locais ou condicionais na área principal, verificou 544 dicas, 48 campos habilitados e 161 opções no estado inicial. A contagem contém repetições por origem. As duas remissões externas foram verificadas sem sair da página. As verificações adicionais no Chrome incluíram mouse e teclado, pausa, troca de rota, foco e Escape, login ilustrativo, erro e cancelamento, rascunhos, salvos, avaliação, exclusão, recusa e revisão de tema em origem local HTTP, falha de armazenamento e da biblioteca, busca no catálogo e guia sem script. A reprodução de 640×400 com densidade 2 e a janela útil reduzida a 390×305 são aproximações de reflow e teclado.
 
 **Aceite em aberto.** Falta sessão com usuários leigos, leitor de tela, teclado móvel real, zoom nativo a 200%, outros motores e revisão WCAG 2.2 AA completa. A inspeção heurística não demonstra eficácia de marketing. Testar sem ajuda se o leitor distingue custo projetado de preço confirmado, explica o centavo de T5, identifica o último saque real, entende a cota e localiza a fonte da referência. Os SVGs e o Figma preservam estudos anteriores. O HTML e as capturas desta revisão são a referência vigente.
 
 A implementação de produto permanece suspensa. Os estados em tela não homologam login, cobrança, verificação social, proteção de registros, integração de mercado, margem atuarial, operações de motor C/N/T, distribuição A/M, coordenação entre abas ou licenças. Esses requisitos de infraestrutura não têm efeito operacional no protótipo. A entrada livre só confere a pergunta e os dados. Os exemplos com taxa e calendário não resolvem entradas pessoais. O limite de leitura, CORS e a disponibilidade real de dados futuros exigem verificação em cada canal. Sem o mês-base não é possível homologar a primeira atualização real.
+
+## Relatório financeiro A4
+
+O [adendo 29](../../../.ia.rules/state/requests/FT-008/adendo-29.md) acrescentou C8, C9 e X9 em 17d670b. O extrato anterior terminava na tela. Agora [o painel](mockups/pdf.webp) do [plano de aposentadoria](index.html#acumularReal), os resultados guiados e a evolução permitem baixar o exemplo selecionado. Rascunhos, autenticação e cálculo personalizado permanecem fora dos arquivos. A geração é local e não grava o relatório no serviço. Um arquivo salvo no dispositivo fica sob controle do leitor.
+
+- [Projeção](referencia.js). Para 5% ao ano de inflação e de retorno líquido, a meta de 540 saques de R$ 3.000 em moeda da base exige, em 240 depósitos, R$ 6.930,09 iniciais com reajuste anual padrão ou R$ 10.592,16 fixos. A opção mensal reproduz o cenário anterior. O cálculo desconta cada depósito para a data inicial, dimensiona a parcela e mantém precisão interna. A base dos saques incorpora cada ano já transcorrido. Até o vencimento soma-se apenas a inflação residual por composição. Sem repetir a inflação na virada.
+- [Apresentação](relatorio.js). Horizonte, taxas, contribuição inicial, primeira retirada, transportes entre folhas e fechamento são derivados da mesma série da tela. A coluna de correção mostra quanto já está incorporado à parcela em relação à origem. Os juros publicados, movimentos arredondados e saldos podem produzir um centavo de diferença mensal. O ajuste é separado, limitado e nunca reinvestido. Em T5 o ganho de R$ 53,82 compreende R$ 53,81 de juros mensais impressos e R$ 0,01 de conciliação. O mesmo princípio explica a soma dos lançamentos no exemplo longo.
+- [Acumulação](output/pdf/livra-me-sonho.pdf). Até 15 meses em uma única página. [Aposentadoria](output/pdf/livra-me-aposentadoria.pdf). Uma página de leitura seguida de 15 folhas de 52 lançamentos. O gráfico inclui o capital inicial e cada saldo de fechamento em escala linear, com marco no último aporte. No exemplo anual, após o saque 540 sobram R$ 30,34 nominais por causa da escolha inicial em centavos. Esse valor é diferente da soma dos ajustes de apresentação.
+
+### Reprodução da conferência
+
+Na raiz, executar `node docs/prototipos/livra/validar-pdf.cjs` com Chrome e playwright-core disponíveis e permissão de download. Depois executar `python docs/prototipos/livra/conferir-pdf.py` com pdfplumber e as asserções habilitadas. Os arquivos de teste ficam em `tmp/pdfs`. A primeira etapa baixa os nove guiados e três calendários de longo prazo com o relógio em dezembro de 2026. Também verifica a mensagem de bloqueio em caso de saldo deliberadamente incompatível. O download precisou de uma sessão local do Chrome fora do ambiente restrito.
+
+A segunda etapa usa Decimal com 90 dígitos, capitalização independente até a transição e fluxo nominal mensal. Confere a parcela vizinha, os 540 saques de cada calendário, calendários civis, centavos, saldos, transportes e totais. No mês 36 da variante mensal, 28.130.287,5 centavos exigem empate para o par. A conferência usa o fator anual exato nessa fronteira para evitar ruído da raiz mensal. A leitura dos 12 PDFs confirmou 4.031 lançamentos e 4.043 coordenadas do gráfico com tolerância geométrica de 0,006 ponto. Todas as 91 páginas têm 595,28 × 841,89 pontos e texto dentro das margens verificadas. Inspeção de páginas renderizadas com Poppler incluiu o plano curto, a abertura, a transição e o fim do plano anual. A validação de impressão foi digital. Impressoras físicas, acessibilidade do PDF com leitor de tela e visualizadores móveis permanecem sem homologação.
 
 ## Inventário por tela
 
@@ -80,12 +94,12 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [Preparando os caminhos](index.html#skeleton) | U1/U4, X1–4, X7, A1 | 1 | inicio |
 | [Esta tela não existe](index.html#naoEncontrada) | U1/U4, X1–4, X7, A1 | 2 | site, inicio |
 | [Quanto custa viver no seu ritmo?](index.html#roteiroReal) | U2–3, X7–8, C2–4, I8–11 | 3 | acumularReal, longevidade, referencia |
-| [O que guardar nos próximos 20 anos?](index.html#acumularReal) | U2–3, X7–8, C2–4, I8–11 | 3 | viradaReal, aporteFixo, referencia |
+| [O que guardar nos próximos 20 anos?](index.html#acumularReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 5 | viradaReal, aporteFixo, referencia |
 | [E se o depósito ficar congelado?](index.html#aporteFixo) | U2–3, X7–8, C2–4, I8–11 | 3 | aportes, acumularReal, referencia |
-| [Chegou aos 60. E agora?](index.html#viradaReal) | U2–3, X7–8, C2–4, I8–11 | 3 | saquesReais, acumularReal, referencia |
-| [O que cada saque paga?](index.html#saquesReais) | U2–3, X7–8, C2–4, I8–11 | 8 | ultimoReal, saldoReal, porque, referencia |
-| [O saldo aumentou. A renda dura mais?](index.html#saldoReal) | U2–3, X7–8, C2–4, I8–11 | 4 | roteiroReal, ultimoReal, sequencia, referencia |
-| [A última retirada paga as mesmas contas.](index.html#ultimoReal) | U2–3, X7–8, C2–4, I8–11 | 3 | escolha, longevidade, referencia |
+| [Chegou aos 60. E agora?](index.html#viradaReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 5 | saquesReais, acumularReal, referencia |
+| [O que cada saque paga?](index.html#saquesReais) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 10 | ultimoReal, saldoReal, porque, referencia |
+| [O saldo aumentou. A renda dura mais?](index.html#saldoReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 6 | roteiroReal, ultimoReal, sequencia, referencia |
+| [A última retirada paga as mesmas contas.](index.html#ultimoReal) | U2–3, X7–8, C2–4, I8–11, X9, C8–9 | 5 | escolha, longevidade, referencia |
 | [A viagem de R$ 6 mil ainda vai caber?](index.html#viagemReal) | U2–3, X7–8, C2–4, I8–11 | 2 | cotacaoMeta, sazonal |
 | [O pacote ficou mais caro.](index.html#cotacaoMeta) | U2–3, X7–8, C2–4, I8–11 | 2 | reverMeta, semPrecoMeta |
 | [Ainda não dá para confirmar a compra.](index.html#semPrecoMeta) | U2–3, X7–8, C2–4, I8–11 | 2 | cotacaoMeta, viagemReal |
@@ -105,9 +119,9 @@ Os controles incluem botões, links, seletores e entradas visíveis em main na a
 | [Quanto guardar por mês?](index.html#cenario) | U2–5, X1–4, C1–5, N2 | 12 | login, avancado, escolha, inversao |
 | [Mais opções](index.html#avancado) | U2–5, X1–4, C1–5, N2 | 10 | glossario, indices, aportes, correcao, imposto, calendario, padroes, cenario |
 | [Conferindo o cenário](index.html#processando) | U2–5, X1–4, C1–5, N2 | 3 | cenario, resultado, offline |
-| [R$ 78,85 por mês](index.html#resultado) | U2–5, X1–4, C1–5, N2 | 11 | franquia, doacao, detalhes, series, custo, reservaReal, cenario, escolha, avaliar, compartilhar |
-| [Quanto guardar por mês?](index.html#detalhes) | U2–5, X1–4, C1–5, N2 | 5 | comparacao, series, hipoteses, resultado, cenario |
-| [Evolução da reserva](index.html#series) | U2–5, X1–4, C1–5, N2 | 7 | comparacao, resultado |
+| [R$ 78,85 por mês](index.html#resultado) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 12 | franquia, doacao, detalhes, series, custo, reservaReal, cenario, escolha, avaliar, compartilhar |
+| [Quanto guardar por mês?](index.html#detalhes) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 6 | comparacao, series, hipoteses, resultado, cenario |
+| [Evolução da reserva](index.html#series) | U2–5, X1–4, C1–5, N2, X9, C8–9 | 8 | comparacao, resultado |
 | [O que a taxa muda?](index.html#comparacao) | U2–5, X1–4, C1–5, N2 | 2 | series, indices |
 | [Minhas simulações](index.html#salvos) | U2–5, X1–4, C1–5, N2 | 3 | escolha, armazenamento, referencia |
 | [Quando não há uma resposta única](index.html#excecoes) | U2–5, X1–4, C1–5, N2 | 9 | invalida, semSolucao, semIgualdade, multiplas, indeterminada, inconclusiva, cancelada, obsoleta, cenario |

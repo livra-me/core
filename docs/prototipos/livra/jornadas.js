@@ -27,7 +27,10 @@ const atalhosReais=[
   ['ChartNoAxesCombined','Quero entender a alta dos preços','Confira o histórico e o que pode mudar no seu plano.','inflacao']
 ];
 // Seção, título, introdução, pares de evidências, próxima ação e alternativa.
-function textosRenda(){return {
+function textosRenda(serie,modo){
+ const quantia=(mes,col=1)=>moeda(serie?serie[mes-1][col]/100:0);
+ const regra=modo===fixo?'A parcela fica fixa, por isso você começa guardando mais.':modo===mensal?'O valor muda todo mês para acompanhar os preços.':'O valor sobe 5% a cada 12 depósitos, a partir do 13º.';
+ return {
   roteiroReal:['Renda · 1 de 6','Quanto custa viver no seu ritmo?',
     `Imagine ter 40 anos e querer trabalhar só se quiser a partir dos 60. Se a vida que escolheu custa R$ ${rendaTexto()} por mês hoje, o plano precisa manter esse poder de compra até os 105, no exemplo.`,
     [[`R$ ${rendaTexto()} de hoje`,'Essa é a renda mensal que queremos preservar. O valor do saque vai mudar com os preços.'],
@@ -35,20 +38,20 @@ function textosRenda(){return {
      ['Como ler os números','Inflação e retorno líquido de 5% ao ano, uniformes. Saldo inicial zero. Entradas e saídas no fim do mês. Sem desconto adicional.']],
     ['Ver quanto guardar','acumularReal'],['Entender o prazo','longevidade']],
   acumularReal:['Renda · 2 de 6','O que guardar nos próximos 20 anos?',
-    `Com o investimento rendendo o mesmo que a inflação, o ganho real é zero. Cada depósito precisa comprar o equivalente a R$ ${cheio(aporteReal())} de hoje.`,
-    [[`R$ ${cheio(aporteReal())} de hoje por mês`,`São 240 depósitos para financiar 540 meses de R$ ${rendaTexto()}. A parcela acompanha os preços.`],
-     [`R$ ${moeda(aporteReal()*fatorRenda(1))} no primeiro mês`,`No último depósito, aos 60, seriam R$ ${moeda(aporteReal()*fatorRenda(240))}. O esforço em poder de compra é o mesmo.`],
-     ['E se a parcela ficar fixa?','Ela compraria menos a cada ano. O objetivo continua sendo pagar as mesmas contas. Confira a diferença antes de decidir.']],
-    ['Chegar à aposentadoria','viradaReal'],['Comparar depósito fixo','aporteFixo']],
+    `Para manter a renda de R$ ${rendaTexto()} em dinheiro de hoje, o primeiro depósito seria de R$ ${quantia(1,0)}. ${regra}`,
+    [[`240 depósitos para 540 retiradas`,'Se o reajuste mudar, o valor inicial também muda para financiar a mesma renda.'],
+     [`R$ ${quantia(13,0)} no mês 13`,`No último depósito, aos 60, seriam R$ ${quantia(240,0)}.`],
+     ['O que muda com a inflação?', 'Compare com um depósito fixo menor para entender por que a renda pode acabar antes.']],
+    ['Chegar à aposentadoria','viradaReal'],['Ver outro depósito fixo','aporteFixo']],
   aporteFixo:['Aportes · comparação',`E se o depósito ficar congelado?`,
-    `São 240 depósitos de R$ ${cheio(aporteReal())}, sem reajuste, com o mesmo retorno de 5% ao ano.`,
+    `Em outro cenário, são 240 depósitos de R$ ${cheio(aporteReal())}, sem reajuste, com o mesmo retorno de 5% ao ano.`,
     [['O 345º saque já não cabe',`O depósito fixo forma R$ ${moeda(fixoReal())} em dinheiro de hoje. Depois de 344 saques de R$ ${rendaTexto()}, restam só R$ ${moeda(fixoReal()-344*rendaAtual())} nessa mesma base.`],
      ['Por que a renda acaba antes?',`Aos 60, os R$ ${cheio(aporteReal())} do último depósito compram o equivalente a R$ ${moeda(aporteReal()/fatorRenda(240))} de hoje. A parcela perdeu força enquanto o custo de vida subia.`],
      ['O que você pode rever','Compare o esforço de corrigir os depósitos, fazer reforços ou adiar a saída. Nenhuma dessas mudanças é automática.']],
-    ['Rever os depósitos','aportes'],['Voltar ao exemplo corrigido','acumularReal']],
+    ['Rever os depósitos','aportes'],['Voltar ao meu exemplo','acumularReal']],
   viradaReal:['Renda · 3 de 6','Chegou aos 60. E agora?',
     'O último depósito entra na reserva. Os aportes terminam, o saldo continua investido e a primeira retirada vence no mês seguinte.',
-    [[`R$ ${moeda(rendaAtual()*540*fatorRenda(240))} acumulados`,`Equivalem a R$ ${cheio(540*rendaAtual())} de hoje, o suficiente para 540 retiradas no cenário adotado.`],
+    [[`R$ ${quantia(240)} acumulados`,`Equivalem a R$ ${quantia(240,8)} de hoje, o suficiente para 540 retiradas no cenário adotado.`],
      [`R$ ${saqueRenda(0)} na data da aposentadoria`,'É o custo das contas nesse dia. Ainda não saiu dinheiro da reserva.'],
      [`R$ ${saqueRenda(1)} no mês seguinte`,'O primeiro saque já inclui mais um mês de inflação.']],
     ['Acompanhar as retiradas','saquesReais'],['Rever os 20 anos','acumularReal']],
@@ -58,12 +61,12 @@ function textosRenda(){return {
     ['Conferir quanto ainda resta','saldoReal'],['Comparar com saque congelado','porque']],
   saldoReal:['Renda · 5 de 6','O saldo aumentou. A renda dura mais?',
     'Aos 80, o extrato mostra mais dinheiro que aos 60. Só que os preços também subiram e você já usou 20 anos da reserva.',
-    [[`R$ ${moeda(300*rendaAtual()*fatorRenda(480))} no extrato aos 80`,`Em poder de compra da simulação, restam R$ ${cheio(300*rendaAtual())}. São mais 300 saques, ou 25 anos de renda.`],
-     ['Aos 100, faltam cinco anos',`Restam R$ ${cheio(60*rendaAtual())} em dinheiro de hoje para as 60 retiradas finais.`],
+    [[`R$ ${quantia(480)} no extrato aos 80`,`Em poder de compra da simulação, restam R$ ${quantia(480,8)}. São mais 300 saques, ou 25 anos de renda.`],
+     ['Aos 100, faltam cinco anos',`Restam R$ ${quantia(720,8)} em dinheiro de hoje para as 60 retiradas finais.`],
      ['Com retornos irregulares','Uma queda logo nos primeiros resgates pode esgotar o saldo antes da hora. Confira essa hipótese separadamente.']],
     ['Ver o último saque','ultimoReal'],['Testar outra sequência','sequencia']],
   ultimoReal:['Renda · 6 de 6','A última retirada paga as mesmas contas.',
-    `Neste exemplo, aos 105 anos, o saque de R$ ${saqueRenda(540)} equivale aos R$ ${rendaTexto()} escolhidos aos 40. Depois dele, a reserva zera.`,
+    `Neste exemplo, aos 105 anos, o saque de R$ ${saqueRenda(540)} equivale aos R$ ${rendaTexto()} escolhidos aos 40. Depois dele, restam R$ ${quantia(780)} na reserva.`,
     [['540 de 540 saques previstos','Primeiro, intermediários e último mantêm a mesma cesta nas condições do exemplo.'],
      ['E se a vida for mais longa?','O plano não cobre o mês 541. Rever o prazo, a renda e os aportes ajuda a avaliar esse risco. A idade final não é garantia.']],
     ['Escolher minha pergunta','escolha'],['Examinar a margem','longevidade']],

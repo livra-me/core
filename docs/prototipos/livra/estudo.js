@@ -275,7 +275,7 @@ function bloco(k, nivel='h1') {
   if(k==='correcao'||k==='imposto'||k==='calendario'||k==='indices'){
     fim+=botao('avancado','Voltar às opções avançadas','alternativa');
   }
-  extra+=painelDaJornada(k)+recursos(k);
+  extra+=painelDaJornada(k)+painelPDF(k)+recursos(k);
   if(k==='sobre') fim+=referencia('porque','Por que usar o Livra.me?');
   if(['menu','sobre','site','doacao'].includes(k))fim+=referencia('custos','Transparência e custos de manutenção');
   if(k==='preferencias'){
@@ -420,6 +420,7 @@ quadro.addEventListener('click',e=>{
     e.preventDefault();
   }
   esconder();
+  if(destino==='baixarPDF'){baixarPDF(n);return;}
   if(destino==='idadeDemo'){
     idadeDemo=Number(n.dataset.idade);
     const caixa=n.closest('.vitrine');

@@ -139,7 +139,7 @@ for(const [v,arred] of [['3201.17',3200],['3475',3500],['3150',3200],['3250',320
 for(const s of [sample('0'),sample('0.0'),sample('-2'),sample('NaN'),sample('101').replace('"2266"','"433"'),body({202612:'10',202702:'11'}),body({202701:'22'}),sample("110").replace('"202701"', '"202701":"111","202701"'),'{']){
  assert(await p.evaluate(s=>{try{apurarRenda(s,202702);return false}catch{return true}},s))
 }
-const real=await p.evaluate(()=>mesesIlustrados.roteiroReal[47][1]);assert.equal(real,39382402);
+const real=await p.evaluate(()=>extratoCorrigido(mensal)[47][1]);assert.equal(real,39382402);
 const now=await p.evaluate(()=>hojeSP());console.log('today',now);
 const url='https://servicodados.ibge.gov.br/**';let calls=0,answer=sample('3201.17'),code=200;
 await p.route(url,async r=>{calls++;assert.equal(r.request().method(),'GET');assert(!r.request().headers()['referer']);await r.fulfill({status:code,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:answer})});
@@ -175,7 +175,7 @@ await p.setViewportSize({width:320,height:620});const result=await p.evaluate(ro
    for(const [m,s,f] of pontos[id])if(m&&(moeda(serie[m-1][0]/100)!==f[0]||moeda(serie[m-1][1]/100)!==s[0]))issues.push([id,v,'grafico']);
   }
   const real=mesesIlustrados.roteiroReal;
-  if(real.length!==780||real.at(-1)[1]!==0||real.slice(240).some((r,i)=>r[2]!==-v*100||saqueRenda(i+1)!==moeda(-r[0]/100)))issues.push([v,'saques']);
+  if(real.length!==780||real.at(-1)[1]<0||real.at(-1)[1]>=Math.ceil(240*fatorRenda(780))||real.slice(240).some((r,i)=>r[2]!==-v*100||saqueRenda(i+1)!==moeda(-r[0]/100)))issues.push([v,'saques']);
  }
  return issues;
 },routes);assert.deepEqual(result,[]);assert.equal(calls,4);assert.deepEqual(errors.filter(e=>!e.includes('503')),[]);console.log('Referência comercial e séries conferidas. HTTP 503 simulado.');
