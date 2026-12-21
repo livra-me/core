@@ -76,7 +76,7 @@ module.exports=async function publicar(){
   if(!pages.cname)repo('/pages','PUT',{cname:dominio})
   for(let i=0;i<18;i++){
     const r=await fetch('https://'+dominio+'/',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(9000)}).catch(()=>null)
-    if(r?.ok&&(await r.text()).includes(modulo)){
+    if(r?.ok&&Buffer.from(await r.arrayBuffer()).equals(arquivos.get('index.html').body)){
       const estado=repo('/pages')
       assert.equal(estado.cname,dominio)
       if(!estado.https_enforced&&estado.https_certificate?.state==='approved')repo('/pages','PUT',{https_enforced:true})

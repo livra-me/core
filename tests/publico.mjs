@@ -21,6 +21,15 @@ try{
     pedidos.push(url)
     return url.startsWith(base)&&r.request().method()==='GET'?r.continue():r.abort()
   })
+  if(!online){
+    // Exercita o endereço HTTP com o HTML compilado, sem tocar no domínio real.
+    const aba=await browser.newPage()
+    await aba.route('**/*',r=>r.request().url()==='http://livra.me/?teste=1'?
+      r.fulfill({path:'dist/web/index.html',contentType:'text/html'}):r.fulfill({contentType:'text/html',body:'OK'}))
+    await aba.goto('http://livra.me/?teste=1#xmf',{waitUntil:'commit'})
+    await aba.waitForURL('https://livra.me/?teste=1#xmf',{timeout:7000})
+    await aba.close()
+  }
   const inicial=await p.goto(base+'#xmf')
   assert.equal(inicial.status(),200)
   const modulo=readFileSync('dist/web/index.html','utf8').match(/src="(\/assets\/index-[\w-]+\.js)"/)[1]
