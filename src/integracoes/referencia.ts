@@ -52,9 +52,9 @@ export function mesCivil(){
 }
 let voo:Promise<ReturnType<typeof apurarRenda>>|undefined
 /** Recebe no máximo 128 KiB. Não persiste valores de conta. */
-export async function lerFonte(url:string){
+export async function lerFonte(url:string,tipo='application/json'){
   const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000)})
-  if(!r.ok||!r.body||!r.headers.get('content-type')?.includes('application/json'))throw Error('Resposta inválida')
+  if(!r.ok||!r.body||r.headers.get('content-type')?.split(';')[0]?.trim()!==tipo)throw Error('Resposta inválida')
   const reader=r.body.getReader(),buf=new Uint8Array(131072)
   let n=0
   for(;;){

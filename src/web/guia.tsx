@@ -18,12 +18,13 @@ const grupos:Record<string,Record<string,Item>>={
  'Premissas':{
   avancado:['Opções do cenário','Defina os impostos, o calendário e a taxa de comparação. Uma mudança cria outra versão do plano.','opcoes','Abrir opções'],
   padroes:['Padrões desta aba','Escolha unidades e reajustes antes de iniciar outro plano. A preferência não muda os resultados guardados.','opcoes','Escolher preferências'],
+  participar:['Divulgue seu produto na seleção de rentabilidade','O Livra.me oferece uma participação comercial identificada. A inclusão depende de análise, contratação e cadastro manual pelo desenvolvedor.','calcular','Voltar à calculadora'],
   indices:['Qual taxa usar?','O IPCA representa a inflação geral. A Selic é uma referência de juros. Nenhum deles garante um preço ou retorno.','dados-publicos','Escolher indicador'],
   janela:['Compare períodos completos','Escolha de 1 a 120 meses encerrados. Para comparar dois anos seguidos, use ao menos 24.','dados-publicos','Definir período'],
   fontes:['De onde vêm as taxas?','O Banco Central publica as séries 433 e 4390. Para o IPCA, o cliente confere também o índice nacional do IBGE. As demais fontes exigem hipóteses manuais.','dados-publicos','Ver indicadores'],
   atualizacao:['Consulta dos indicadores','Somente o indicador e as datas seguem para a fonte pública. Você decide se quer aplicar a taxa ao plano.','dados-publicos','Abrir consulta'],
   falhaDados:['Quando falta uma observação','Uma série incompleta impede a consulta. Tente outro período ou digite uma taxa manual.','dados-publicos','Rever o período'],
-  indicePronto:['Antes de usar uma referência','Confira o intervalo, a média e a taxa equivalente. Aplicar uma hipótese substitui a taxa desse campo.','dados-publicos','Consultar histórico'],
+  indicePronto:['Antes de usar uma referência','Confira o intervalo, a média e a taxa equivalente. Aplicar uma hipótese substitui a taxa desse campo.','dados-publicos','Ver histórico'],
   correcao:['Dinheiro de hoje ou de amanhã?','A meta acompanha a inflação mesmo se o depósito for fixo. Nas retiradas, o valor de hoje é convertido a cada mês.','calcular','Rever o reajuste'],
   imposto:['Quanto sobra após o imposto?','Na hipótese de desconto integral, R$ 100 brutos com 15% deixam R$ 85 líquidos. O desconto apenas nos ganhos é outra hipótese.','opcoes','Ver as bases de cálculo'],
   liquido:['Quanto do ganho você conserva?','Uma hipótese de imposto sobre ganhos positivos reduz os juros do mês. Evite repetir o desconto se o rendimento informado já for líquido.','opcoes','Selecionar incidência'],
@@ -155,7 +156,7 @@ if(!acessoWeb.aberto){
 if(!acessoWeb.assinatura){
  indisponiveis('cotacao semcotacao assinatura vigente expirada futura ausente revogada indisponivel recuperar retornoPlano validandoPlano planoPendente prazoIncerto',
    ['Assinaturas desativadas','Não há contratação ou verificação de assinatura nesta versão.','planos','Ver acesso'])
- itens.set('precos',['Acesso ao Livra.me',acessoWeb.aberto?'Simulações e relatórios gratuitos, sem anúncios.':'Confira as condições desta versão.','planos','Ver condições'])
+ itens.set('precos',['Acesso ao Livra.me',acessoWeb.aberto?'Simulações e relatórios gratuitos.':'Confira as condições desta versão.','planos','Ver condições'])
 }
 if(!acessoWeb.bonus)indisponiveis('prova desafio verificar checandoPost provaFalhou pendenteSocial bonus retornoSocial',
  ['Divulgação voluntária','Compartilhar não altera o acesso e não concede bônus.','planos','Ver condições'])
@@ -213,6 +214,14 @@ export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void
  <div class="cabecalho"><small>{exemplo?'EXEMPLO ILUSTRATIVO':mapa?'LIVRA.ME':'ORIENTAÇÃO'}</small><button onClick={fechar}>Fechar</button></div>
  <h2 id="titulo-guia" tabindex={-1}>{titulo}</h2><p>{descricao}</p>
  {!ocultas.has(id)&&atalhos[id]&&<div class="links">{Object.entries(atalhos[id]!).filter(([k])=>!ocultas.has(k)).map(([rota,texto])=><a href={'#'+rota}>{texto}</a>)}</div>}
+ {id==='participar'&&<>
+   <h3>O que enviar</h3>
+   <p>Envie à equipe o nome da empresa e do produto, contato responsável, logotipo autorizado, página oficial em HTTPS e condições públicas de remuneração, prazos, custos e riscos.</p>
+   <h3>Como aparece</h3>
+   <p>A opção identifica a participação comercial e a taxa de referência usada no cálculo. Ao escolher o produto, a pessoa vê a marca, o aviso e o link para conhecê-lo.</p>
+   <p>O desenvolvedor escolhe a referência compatível e redige o aviso de forma independente. O anunciante não fornece o texto. A contratação não altera a opção padrão nem dá acesso aos dados das simulações.</p>
+   <a href="https://www.jeancarloem.com" target="_blank" rel="noreferrer noopener">Visitar o site do desenvolvedor (nova aba)</a>
+ </>}
  {mapa&&<Mapa estados={id==='estados'}/>}
  {exemplo&&/^(roteiroReal|acumularReal|aporteFixo|viradaReal|saquesReais|saldoReal|ultimoReal|poder)$/.test(id)&&<Renda id={id} base={base}/>}
  {acessoWeb.conta&&id==='desvincular'&&<a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer noopener">Conexões da conta Google (nova aba)</a>}

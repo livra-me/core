@@ -1,47 +1,143 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {useRef,useState,useEffect} from 'preact/hooks'
-import {buscar,ultimo,type derivar} from '../integracoes/mercado'
+import type {ComponentChildren} from 'preact'
+import {ultimo} from '../integracoes/mercado'
+import {padrao,produtos,referencias,referencia,series,projetarSerie,taxaProjetada,type Codigo,type Historico,type Janela} from '../integracoes/rentabilidade'
 import produto from '../../config/produto.json'
-const pct=(n:number)=>n.toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:6})
+import css from './simulador.module.scss'
+
+const pct=(n:number,d=2)=>n.toLocaleString('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:d})
+type Leituras=Partial<Record<Codigo,Historico|null>>
+type Escolha={id:string;manual:boolean;janela:Janela}
+export const inicio=():Escolha=>({id:padrao,manual:false,janela:{fim:ultimo(),meses:produto.janela}})
+const campo=(n:number)=>(n*100).toFixed(10).replace('.',',')
+const nome=(k:Codigo)=>k==='433'?'IPCA':referencias.find(r=>r.serie===k)!.nome
 export type Fonte={origem:string;expira:number;obtido:number;valor:string;recente?:string}
-const campo=(i:number)=>(100*i).toFixed(10).replace('.',',')
-export function Serie({usar}:{usar:(k:'pi'|'i',f:Fonte)=>void}){
-  const [serie,selecionar]=useState<'433'|'4390'>('433')
-  const [fim,definir]=useState(ultimo),[meses,periodo]=useState(String(produto.janela))
-  const [resultado,mostrar]=useState<ReturnType<typeof derivar>>(),[erro,informar]=useState('')
-  const [ocupado,aguardar]=useState(false),id=useRef(0)
-  const ipca=serie==='433'
-  const limpar=()=>{id.current++;mostrar(undefined);informar('');aguardar(false)}
-  useEffect(()=>()=>{id.current++},[])
-  async function carregar(){
-    limpar()
-    const atual=id.current
-    aguardar(true)
-    try{
-      const dados=await buscar({serie,fim,meses:Number(meses)})
-      if(id.current===atual)mostrar(dados)
-    }catch{if(id.current===atual)informar('Histórico indisponível ou incompleto. Confira a janela e tente uma competência anterior ou informe sua hipótese manualmente.')}
-    finally{if(id.current===atual)aguardar(false)}
+
+/** Uma revisão por janela. A confirmação relê apenas as séries que afetam o resultado. */
+export function useSeries(janela:Janela){
+  const [dados,definir]=useState<Leituras>({})
+  const revisao=useRef(0)
+  async function obter(serie:Codigo,id:number){
+    let r:Historico|null=null
+    try{r=await projetarSerie(serie,janela)}
+    catch{ /* Uma falha local à opção não invalida as demais. */ }
+    if(id===revisao.current)definir(antes=>({...antes,[serie]:r}))
+    return r
   }
-  const r=resultado
-  return <aside id="dados-publicos"><h3>O que aconteceu nos últimos anos?</h3>
-    <p>Escolha um período completo. A taxa equivalente reproduz o efeito acumulado do passado. O futuro pode ser diferente.</p>
-    <div class="grade"><label>Indicador<select value={serie} onChange={e=>{limpar();selecionar(e.currentTarget.value as typeof serie)}}>
-      <option value="433">IPCA · inflação</option><option value="4390">Selic · juros</option></select></label>
-    <label>Último mês<input type="month" value={fim} max={ultimo()} onInput={e=>{limpar();definir(e.currentTarget.value)}}/></label>
-    <label>Meses de histórico<input type="number" min="1" max="120" list="janelas" value={meses} onInput={e=>{limpar();periodo(e.currentTarget.value)}}/>
-    <datalist id="janelas">{[12,36,60,120].map(n=><option value={n}/>)}</datalist></label></div>
-    <p>BCB · SGS {serie} (ODbL){ipca?' e conferência com IBGE · IPCA Brasil 1737/2266':''}. Somente a janela e a série são consultadas. Dados públicos reutilizados por até 30 dias.</p>
-    <button type="button" disabled={ocupado} onClick={carregar}>{ocupado?'Consultando…':'Consultar histórico'}</button>
-    {erro&&<p role="alert">{erro}</p>}
-    {r&&<div role="status"><p>{r.origem} {r.temporario&&'· Cache apenas em memória.'}</p>
-    <p>Equivalente de <b>{pct(r.mensal)} ao mês</b> ou {pct(r.anual)} ao ano. Média simples mensal {pct(r.media)}.
-    {ipca&&' Variação anual do poder de compra de uma quantia fixa '+pct(-r.perda)+'.'}</p>
-    <p>{r.recente!==undefined?'Últimos 12 meses '+pct(r.recente)+'. ':''}{r.tendencia===undefined?'Para comparar dois anos completos, consulte pelo menos 24 meses.':
-      'Diferença sobre os 12 meses anteriores '+(r.tendencia*100).toLocaleString('pt-BR',{maximumFractionDigits:3})+' pontos percentuais.'}</p>
-    <button type="button" onClick={()=>usar(ipca?'pi':'i',{origem:r.origem,expira:r.expira,obtido:r.obtido,valor:campo(r.mensal),recente:r.recente===undefined?undefined:campo(Math.expm1(Math.log1p(r.recente)/12))})}>
-      Usar como hipótese de {ipca?'inflação':'retorno bruto'}</button>
-    <details><summary>Ver dados observados</summary><div class="table" tabindex={0}><table><thead><tr><th>Mês</th><th>Variação</th></tr></thead>
-      <tbody>{r.amostra.map(v=><tr><td>{v.mes}</td><td>{pct(v.taxa)}</td></tr>)}</tbody></table></div></details></div>}
-  </aside>
+  useEffect(()=>{
+    const id=++revisao.current
+    definir({})
+    for(const serie of series)void obter(serie,id)
+    return ()=>{revisao.current++}
+  },[janela])
+  useEffect(()=>{
+    const horas=Object.values(dados).flatMap(r=>r?[r.expira]:[])
+    if(!horas.length)return
+    const verificar=()=>{
+      for(const serie of series){
+        const r=dados[serie]
+        if(r&&(Date.now()>=r.expira||Date.now()<r.obtido)){
+          definir(antes=>({...antes,[serie]:undefined}))
+          void obter(serie,revisao.current)
+        }
+      }
+    }
+    const timer=setTimeout(verificar,Math.min(2147483647,Math.max(0,Math.min(...horas)-Date.now())))
+    window.addEventListener('focus',verificar)
+    return ()=>{clearTimeout(timer);window.removeEventListener('focus',verificar)}
+  },[dados,janela])
+  async function resolver(id:string,inflacao:boolean){
+    const ref=referencia(id)
+    const fontes:Partial<Record<'i'|'pi',Fonte>>={}
+    const necessarias=new Set<Codigo>()
+    if(inflacao)necessarias.add('433')
+    if(ref)necessarias.add(ref.serie)
+    await Promise.all([...necessarias].map(async k=>{
+      const r=await obter(k,revisao.current)
+      if(!r)throw Error(nome(k)+' indisponível. '+(k==='433'?'Abra Inflação e informe uma taxa. Para o retorno, escolha outra referência ou Customizada.':'Escolha outra referência ou use Customizada.'))
+      const base={obtido:r.obtido,expira:r.expira}
+      if(k==='433'&&inflacao)fontes.pi={...base,valor:campo(r.mensal),origem:'IPCA · '+r.origem,
+        recente:r.recente===undefined?undefined:campo(Math.expm1(Math.log1p(r.recente)/12))}
+      if(ref?.serie===k)fontes.i={...base,valor:campo(taxaProjetada(ref,r)),origem:ref.nome+' · '+r.origem}
+    }))
+    return fontes
+  }
+  return {dados,resolver}
+}
+
+/** Markdown editorial restrito. Preact escapa todo texto, sem HTML ou links embutidos. */
+function Aviso({texto}:{texto:string}){
+  return <p>{texto.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*|\x60[^\x60\n]+\x60|\n)/).map(t=>
+    t==='\n'?<br/>:t.startsWith('**')?<strong>{t.slice(2,-2)}</strong>:t.startsWith('*')?<em>{t.slice(1,-1)}</em>:
+    t.startsWith('\x60')?<code>{t.slice(1,-1)}</code>:t)}</p>
+}
+type Props={escolha:Escolha;dados:Leituras;alterar:(x:Escolha)=>void;alvo:string;entrada:ComponentChildren;inflacao:ComponentChildren}
+export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
+  const {id,janela,manual}=escolha
+  const ref=referencia(id),item=produtos.find(p=>p.id===id)
+  const ipca=dados['433']
+  const n=series.filter(s=>dados[s]!==undefined).length
+  const [ver,selecionar]=useState<Codigo>('433')
+  const [meses,periodo]=useState(String(janela.meses))
+  const [fim,definir]=useState(janela.fim)
+  const r=dados[ver]
+  const taxa=(k:string)=>{
+    const ref=referencia(k)!
+    const h=dados[ref.serie]
+    return h?pct(taxaProjetada(ref,h))+' a.m.':h===null?'indisponível':'estimando…'
+  }
+  const inversa=alvo==='i'
+  const prazo=Number(meses)
+  const valida=Number.isInteger(prazo)&&prazo>0&&prazo<=120&&fim>='1995-01'&&fim<=ultimo()
+  useEffect(()=>{
+    if(!valida||prazo===janela.meses&&fim===janela.fim)return
+    const timer=setTimeout(()=>alterar({...escolha,janela:{meses:prazo,fim}}),450)
+    return ()=>clearTimeout(timer)
+  },[meses,fim,escolha,valida])
+  useEffect(()=>{periodo(String(janela.meses));definir(janela.fim)},[janela])
+  return <div class={css.projecoes}>
+    <label for="rentabilidade">Rentabilidade</label>
+    <select id="rentabilidade" value={id} onChange={e=>alterar({...escolha,id:e.currentTarget.value})}>
+      {referencias.map(x=><option value={x.id}>{x.nome} — {taxa(x.id)}</option>)}
+      <option value="manual">Customizada</option>
+      {produtos.length>0&&<optgroup label="Produtos · participação comercial">
+        {produtos.map(x=><option value={x.id}>{x.nome} — {taxa(x.id)}</option>)}</optgroup>}
+    </select>
+    {inversa?<p>Você está calculando a rentabilidade necessária. A seleção serve apenas para consulta.</p>:entrada}
+    {item&&<div class={css.produto}>
+      <img width="46" height="46" src={item.logo} alt="" loading="lazy"/>
+      <div><b>{item.nome}</b> · Participação comercial<br/>{ref!.nome} · {taxa(id)}
+        <Aviso texto={item.aviso}/><a href={item.url} rel="sponsored noopener noreferrer" target="_blank">Conhecer o produto em nova aba</a></div>
+    </div>}
+    {ref?.realAnual&&<small>Hipótese de juro real composto com o IPCA histórico. Não é uma cotação do Tesouro.</small>}
+    <small>Estimativas mensais. O rendimento passado não garante o futuro.</small>
+    <div class={css.andamento} role="status">{n<series.length?<><progress max={series.length} value={n}/> Atualizando referências · {n}/{series.length}</>:
+      <>{Object.values(dados).includes(null)?'Há referências indisponíveis. Use taxas próprias ou outra modalidade.':'Média geométrica · '+janela.meses+' meses'}</>}</div>
+    {!inversa&&ref&&dados[ref.serie]===null&&<p role="alert">Sem taxa para esta opção. Escolha outra modalidade ou Customizada.</p>}
+    {alvo==='pi'?<p>O cálculo vai descobrir a inflação.</p>:<details id="inflacao">
+      <summary>Inflação · {manual?'informada por você':ipca?'IPCA '+pct(ipca.mensal)+' a.m.':ipca===null?'indisponível · informar taxa':'estimando…'}</summary>
+      <label>Origem da inflação<select value={manual?'manual':'ipca'} onChange={e=>alterar({...escolha,manual:e.currentTarget.value==='manual'})}>
+        <option value="ipca">IPCA histórico</option><option value="manual">Informar minha taxa</option></select></label>
+      {manual?inflacao:ipca&&<label>Inflação mensal (%)<input name="pi-auto" readOnly value={campo(ipca.mensal)}/></label>}
+      <small>O IPCA estima a variação geral dos preços. Seu objetivo pode variar de outra forma.</small>
+    </details>}
+    <details id="dados-publicos"><summary>Histórico e período de referência</summary>
+      <div class="grade"><label>Ver indicador<select value={ver} onChange={e=>selecionar(e.currentTarget.value as Codigo)}>
+        {series.map(k=><option value={k}>{nome(k)}</option>)}</select></label>
+      <label>Último mês<input type="month" value={fim} max={ultimo()} onInput={e=>definir(e.currentTarget.value)}/></label>
+      <label>Meses de histórico<input type="number" min="1" max="120" list="janelas" value={meses} onInput={e=>periodo(e.currentTarget.value)}/>
+      <datalist id="janelas">{[12,36,60,120].map(x=><option value={x}/>)}</datalist></label></div>
+      {!valida&&<p role="alert">Informe um mês encerrado e de 1 a 120 meses. A janela anterior continua ativa.</p>}
+      <p>BCB · SGS {ver} (ODbL){ver==='433'?' e IBGE 1737/2266':ver==='195'?' · poupança nova, aniversário no dia 1º':''}. Reutilização por até 30 dias.</p>
+      {r&&<><p>{r.origem} {r.temporario&&'· Apenas em memória.'}</p>
+        <p>Equivalente de {pct(r.mensal,6)} ao mês ou {pct(r.anual,6)} ao ano. Média simples mensal {pct(r.media,6)}.
+          {ver==='433'&&' Variação anual do poder de compra de um valor fixo '+pct(-r.perda)+'.'}</p>
+        <p>{r.recente!==undefined?'Últimos 12 meses '+pct(r.recente)+'. ':''}{r.tendencia===undefined?'Compare dois anos com pelo menos 24 meses.':
+          'Diferença sobre os 12 meses anteriores '+(r.tendencia*100).toLocaleString('pt-BR',{maximumFractionDigits:3})+' pontos percentuais.'}</p>
+        <details><summary>Ver dados observados</summary><div class="table" tabindex={0}><table><thead><tr><th>Mês</th><th>Variação</th></tr></thead>
+          <tbody>{r.amostra.map(v=><tr><td>{v.mes}</td><td>{pct(v.taxa,6)}</td></tr>)}</tbody></table></div></details></>}
+    </details>
+    <a class={css.convite} href="#participar">Divulgue seu produto nesta seleção</a>
+  </div>
 }

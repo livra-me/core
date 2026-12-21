@@ -32,7 +32,7 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
     catch{dizer('Conversão em reais indisponível. Calendário de publicação em homologação.')}
   }
   const brl=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
-  if(!acessoWeb.assinatura)return <section id="planos"><small>SEM ANÚNCIOS</small>
+  if(!acessoWeb.assinatura)return <section id="planos"><small>ACESSO AO SIMULADOR</small>
     <h2>{acessoWeb.aberto?'Simule quantas vezes quiser':'Acesso ao simulador'}</h2>
     {acessoWeb.aberto?<><p>Compare planos, mude os depósitos e veja até quando a renda dura. O acesso é gratuito, sem login, assinatura ou publicação obrigatória.</p>
       <p>Gráficos, extratos e relatório em PDF estão incluídos.</p></>:
@@ -40,7 +40,7 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
       <p>Acesso básico desativado.</p>}
     {acessoWeb.bonus&&<p>Use a conta vinculada para consultar um bônus já confirmado.</p>}
     <div class="acoes"><a class="botao" href="#calcular">Simular meu plano</a><a href="#custos">Custos do projeto</a></div></section>
-  return <section id="planos"><small>SEM ANÚNCIOS</small><h2>O mesmo cálculo em todos os planos</h2>
+  return <section id="planos"><small>ACESSO AO SIMULADOR</small><h2>O mesmo cálculo em todos os planos</h2>
     <table class="planos"><thead><tr><th>Incluído</th>{produto.gratuito&&<th>Gratuito</th>}<th>Mensal</th><th>Anual</th></tr></thead>
     <tbody><tr><th>Preço</th>{produto.gratuito&&<td>R$ 0</td>}
       {(['mensal','anual'] as const).map(k=><td>{valor?<><b>{brl(valor[k])}</b><br/>USD {produto.planos[k]}</>:'A confirmar'}</td>)}</tr>

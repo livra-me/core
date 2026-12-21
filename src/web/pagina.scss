@@ -129,3 +129,19 @@ header nav svg{display:none}
   .chamada small{font-size:.65rem}
   .amostra b{font-size:1rem}
 }
+
+/* X14 · A faixa acompanha o cabeçalho nos dois temas. */
+header{row-gap:.3rem}
+.risco{flex:1 0 100%;margin:0;padding-top:.32rem;border-top:1px solid var(--leve);font-size:clamp(.72rem,1.1vw,.85rem);line-height:1.35;color:var(--suave);text-align:center;text-wrap:balance}
+html{scroll-padding-top:138px}
+@media(max-width:760px){
+  header{padding-block:.28rem}
+  .risco{font-size:.72rem}
+  html{scroll-padding-top:130px}
+}
+@media(max-height:460px) and (orientation:landscape){
+  header{position:static}
+  .risco{position:fixed;top:0;left:0;width:100%;padding:.25rem;background:var(--papel);z-index:4}
+  body{padding-top:2.5rem}
+  html{scroll-padding-top:3rem}
+}

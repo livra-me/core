@@ -1,4 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {registrosPrivados} from './privacidade.mjs'
 import assert from 'node:assert/strict'
 import {mkdirSync,readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -67,6 +68,7 @@ async function rodada(fixture){
         await tamanho()
       }
       await p.screenshot({path:dir+'/form'+width+'.png'})
+      await p.locator('#ajustes-plano>summary').click()
       const ajuda=p.getByRole('button',{name:/Ajuda sobre Capital inicial/}).first()
       await ajuda.click()
       assert.equal(await ajuda.getAttribute('aria-expanded'),'true')
@@ -84,8 +86,11 @@ async function rodada(fixture){
         await p.getByText(/Disponíveis agora/).waitFor()
         if(fixture)await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
         const preencher=async obj=>{for(const [k,v] of Object.entries(obj))await p.fill('input[name="'+k+'"]',v)}
+        await p.locator('#rentabilidade').selectOption('manual')
+        await p.locator('#inflacao>summary').click()
+        await p.getByLabel('Origem da inflação').selectOption('manual')
         await preencher({nm:'12',pm:'100',i:'0',pi:'0'})
-        await p.locator('form summary').click()
+        await p.locator('#opcoes>summary').click()
         await preencher({comparar:'1'})
         await clicar('Calcular meu plano')
         await p.getByRole('heading',{name:'Comparação'}).waitFor()
@@ -137,7 +142,7 @@ async function rodada(fixture){
         assert.match(await p.locator('#calcular strong').first().innerText(),/1\.200,00/)
         await p.getByLabel('Unidade de tempo').selectOption('anos')
         assert.equal(await p.inputValue('input[name=nm]'),'1')
-        await p.getByLabel('Retorno e inflação').selectOption('anual')
+        await p.getByLabel('Período da taxa customizada').selectOption('anual')
         await p.evaluate(()=>window.dispatchEvent(new Event('offline')))
         await p.getByText(/Sessão local sem revalidação/).waitFor()
         assert.equal(await p.getByLabel('Usar neste cálculo').inputValue(),'gratuito')
@@ -158,9 +163,9 @@ async function rodada(fixture){
         assert.equal(await p.getByText('Planos desta sessão').count(),0)
         assert.equal(await p.locator('#calcular strong').count(),0)
       }
-      assert(!urls.some(s=>s.startsWith('https://')))
+      assert(urls.filter(s=>s.startsWith('https://')).every(s=>['api.bcb.gov.br','servicodados.ibge.gov.br'].includes(new URL(s).hostname)))
       await p.close()
-      console.log(width,fixture?'sessão isolada':'distribuição',urls.length,'pedidos locais')
+      console.log(width,fixture?'sessão isolada':'distribuição',urls.length,'pedidos observados')
     }
   }finally{await servidor.close()}
 }
@@ -202,6 +207,10 @@ async function jornadas(base,fixture){
     const escolher=p.locator('select').filter({has:p.locator('option[value=auto]')})
     await p.waitForFunction(a=>document.querySelector('select:has(option[value=auto])')?.value===a,alvo)
     assert.equal(await escolher.inputValue(),alvo)
+    await p.locator('#ajustes-plano>summary').click()
+    await p.locator('#rentabilidade').selectOption('manual')
+    await p.locator('#inflacao>summary').click()
+    await p.getByLabel('Origem da inflação').selectOption('manual')
     for(const [k,v] of Object.entries({...valores,i:'0',pi:'0'}))await p.fill('input[name="'+k+'"]',v)
     if(fixture&&rota==='xmf'){
       await clicar('Calcular meu plano')
@@ -216,7 +225,7 @@ async function jornadas(base,fixture){
     if(fixture)await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
     if(rota==='pm'){
       await p.getByLabel('Quando vale a meta?').selectOption('futura')
-      await p.locator('form summary').click()
+      await p.locator('#opcoes>summary').click()
       await p.getByLabel('Referência da taxa informada').selectOption('CDI')
     }
     for(const modo of ['guiado','auto']){
@@ -251,7 +260,7 @@ async function jornadas(base,fixture){
       if(fixture)await p.getByText(/Disponíveis agora · 1/).waitFor()
     }
     if(!fixture){
-      assert.deepEqual(await p.evaluate(async()=>[await indexedDB.databases(),localStorage.length,document.cookie]),[[],0,''])
+      assert.deepEqual(await p.evaluate(registrosPrivados),[[],0,''])
       if(rota==='xmf'){
         for(let j=0;j<6;j++){
           await p.fill('input[name=pm]',String(j+1))

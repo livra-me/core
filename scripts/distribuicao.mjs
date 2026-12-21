@@ -5,6 +5,14 @@ import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 const out='dist/web/'
 
+const catalogo=JSON.parse(readFileSync('config/rentabilidade.json','utf8'))
+const logos=new Set(catalogo.produtos.map(p=>p.logo.slice(1)))
+for(const logo of logos){
+  assert.match(logo,/^produtos\/[a-z0-9-]+\.(png|webp)$/)
+  const img=readFileSync(out+logo)
+  assert(logo.endsWith('.png')?img.subarray(0,8).toString('hex')==='89504e470d0a1a0a':
+    img.toString('ascii',0,4)==='RIFF'&&img.toString('ascii',8,12)==='WEBP')
+}
 const redes=JSON.parse(readFileSync('config/divulgacao.json','utf8'))
 const config=JSON.parse(readFileSync('config/produto.json','utf8'))
 const aberto=config.gratuito&&!config.acesso.loginObrigatorio
@@ -34,7 +42,7 @@ for(const file of files){
   if(!file.isFile())continue
   const nome=file.name
   const path=relative(out,file.parentPath+'/'+nome).replaceAll('\\','/')
-  assert.match(path,/^(?:CNAME|\.nojekyll|licencas\.txt|404\.html|index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|recursos\/marca\.png|compartilhar\/artes\/v1-\d+x\d+\.jpg|assets\/[\w.-]+-[\w-]{8}\.(?:js|css|svg|webp|avif))$/)
+  if(!logos.has(path))assert.match(path,/^(?:CNAME|\.nojekyll|licencas\.txt|404\.html|index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|recursos\/marca\.png|compartilhar\/artes\/v1-\d+x\d+\.jpg|assets\/[\w.-]+-[\w-]{8}\.(?:js|css|svg|webp|avif))$/)
   if(semConta)assert(!nome.startsWith('firebase-'),'SDK desnecessário na distribuição aberta')
   const body=readFileSync(file.parentPath+'/'+nome)
   total+=body.length

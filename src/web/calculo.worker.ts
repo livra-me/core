@@ -2,11 +2,11 @@
 import {mensal} from '../core/ts/premissas'
 import {projetar,type Pedido} from '../core/ts/projecao'
 /** Cada comparação isola uma premissa. A referência não é alterada. */
-self.onmessage=({data}:{data:{entrada:Pedido;anual:boolean;comparar?:string;adversa?:string;recente?:string}})=>{
+self.onmessage=({data}:{data:{entrada:Pedido;anual:{i:boolean;pi:boolean};comparar?:string;adversa?:string;recente?:string}})=>{
   const e=data.entrada
-  if(data.anual)try{
-    if(!e.retornos&&e.dados.i!==undefined)e.dados.i=mensal(String(e.dados.i))
-    if(!e.precos&&e.inflacaoMensal!==undefined)e.inflacaoMensal=mensal(e.inflacaoMensal)
+  try{
+    if(data.anual.i&&!e.retornos&&e.dados.i!==undefined)e.dados.i=mensal(String(e.dados.i))
+    if(data.anual.pi&&!e.precos&&e.inflacaoMensal!==undefined)e.inflacaoMensal=mensal(e.inflacaoMensal)
   }catch{self.postMessage({erro:'Taxa anual fora da faixa de conversão mensal.'});return}
   const resultado=projetar(e)
   const ok=resultado.estado==='unico'
