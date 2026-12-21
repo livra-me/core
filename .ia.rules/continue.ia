@@ -177,7 +177,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. Cliente publicado em https://livra.me/ pela FT-005. Foto CC0 creditada. Homologação das prévias por plataforma pendente.
 
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–06
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–07
 objetivo=Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.

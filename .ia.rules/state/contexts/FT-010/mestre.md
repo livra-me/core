@@ -79,3 +79,7 @@ Fonte .ia.rules/state/requests/FT-010/adendo-06.md · SHA-256 b8d4e1257c8155fb09
 1. FT-010 antes do código. Conciliar a exceção comercial com D3 e P2. Manter I1–9, registrar a composição, a transparência e o catálogo manual sem rastrear o titular. Sem produto real informado.
 2. FT-005 após norma. Reaproveitar SGS, IBGE, IndexedDB e Worker. Testar dados reais, competência, integridade, cache, independência das taxas, falhas e concorrência. Preservar inversões, cenários, arquivos e hipóteses manuais.
 3. FT-005 após integração. Revisar formulário, avisos e página comercial. Validar fluxos e responsividade em navegador, distribuição e governança. Preservar a publicação anterior até novo envio de conteúdo autorizado.
+
+## Adendo 07 · Impacto da rede
+
+Fonte .ia.rules/state/requests/FT-010/adendo-07.md · SHA-256 8ae2362b29f36a0dbc708d295a9cd49598dc3547dd6c2c08b5329cc88a97aea0. Incorporar à tarefa 7.2 da FT-005. Medir separadamente transferência, corpo decodificado, dependências do cálculo padrão, nova visita e demora percebida com cache vazio. Comparar representações oficiais sem trocar de indicador.
