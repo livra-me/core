@@ -56,3 +56,10 @@ A implementação comprovou a via aberta da DEC-20261219-001. Retirar a recusa m
 - `node tests/navegacao.mjs` percorreu as oito jornadas guiadas e por omissão em dois perfis. Sessão, assinatura e falha HTTP simuladas apenas em artefato isolado. `node tests/telas.mjs` percorreu 124 telas do estudo, 104 destinos oferecidos na distribuição e sete larguras sem falhas. A navegação pública omite ações inativas.
 - `npm run check` e RCF passaram. Mapa com 116 entradas. Lint oficial sem scripts selecionados. Segurança degradada em dois documentos históricos privados, fora da distribuição. Verificação separada do pacote sem indicadores de credenciais, fontes privadas ou mapas internos.
 - O Pages do core privado está indisponível no plano atual da organização. A publicação no domínio e a conferência por `node tests/publico.mjs --online` exigem origem autorizada. Não divulgar o histórico da aplicação. A medição em rede real, homologação dos provedores e demais limites de docs/equivalencia.md continuam independentes.
+
+## Adendo 05 · Destino público autorizado em 21/12/2026
+
+Fonte .ia.rules/state/requests/FT-010/adendo-05.md · SHA-256 30de8fc05c2b5564459ee4759623a5360c4c23bdb9e5ed2abf972a413186debd. A autorização explícita responde à proposta de criar livra-me/livra-me.github.io público, com somente o site compilado em livra.me. Preservar o core privado e os demais repositórios. Origem dev 530ebe8.
+
+1. FT-005, etapa 6.2. Estender o hook oficial de conteúdo, testar, verificar a lista de arquivos e conferir versão e destino antes de enviar. Sem cópia do Git de origem.
+2. Publicar no Pages pelo destino autorizado, conferir árvore, HTTPS, recursos e simulação real, documentar resultado e eventual dependência de DNS. Preservar a revisão remota na retomada.
