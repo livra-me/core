@@ -8,6 +8,12 @@
   "limiteAvaliacoes": 1500,
   "perfil": "2.2",
   "gratuito": true,
+  "acesso": {
+    "versao": 1,
+    "loginObrigatorio": false,
+    "verificarAssinatura": false,
+    "verificarCompartilhamento": false
+  },
   "compartilhar": true,
   "provas": [],
   "franquia": {

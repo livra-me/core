@@ -3,6 +3,7 @@ import {fechar} from '../core/ts/fechamento'
 import {useEffect,useRef,useState,useMemo} from 'preact/hooks'
 import {independentes,type Campo,type Relacao} from '../core/ts/contrato'
 import {ler,prazo,taxa,duracao} from '../core/ts/validar'
+import {acessoWeb,viaBasica} from '../integracoes/politica'
 import {acesso,type Perfil,type Cota} from '../integracoes/acesso'
 import {abrirBanco,tabela} from '../integracoes/banco'
 import type {Pedido,Resposta} from '../core/ts/projecao'
@@ -225,9 +226,13 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
   const [vincular,vinculo]=useState(false)
   const [operador,operar]=useState('padrao'),[status,avisar]=useState(''),[cota,informar]=useState('')
   const [ocupado,bloquear]=useState(false),[lote,mostrar]=useState<Lote>()
-  const [pago,usarPlano]=useState(produto.gestor.habilitado)
-  const [assinatura,comunicar]=useState('')
   const [servico,definir]=useState<ReturnType<typeof acesso>>()
+  const inicial=acessoWeb.aberto?'gratuito':acessoWeb.assinatura?'pago':acessoWeb.franquia?'gratuito':'bonus'
+  const [via,usarPlano]=useState<'pago'|'gratuito'|'bonus'>(inicial)
+  const basico=viaBasica(acessoWeb,!!perfil)
+  const permitido=via==='gratuito'?basico==='aberto'||basico==='franquia'&&!!servico:
+    !!perfil&&(via==='pago'?acessoWeb.assinatura:acessoWeb.bonus)
+  const [assinatura,comunicar]=useState('')
   const pedido=useRef<AbortController>(),titular=useRef<Perfil|null>(null)
   function cancelar(){comunicar('');notificar('');apontar('');pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
   function selecionar(n:number){
@@ -262,10 +267,10 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
   }
   useEffect(()=>{
     carregarLocais(undefined);cancelar();definir(undefined);informar('');comunicar('')
-    if(titular.current?.uid!==perfil?.uid)usarPlano(produto.gestor.habilitado)
+    if(titular.current?.uid!==perfil?.uid)usarPlano(inicial)
     if(titular.current&&titular.current.uid!==perfil?.uid){definirBase('hoje');indicar('');memorizar(undefined);explicar('');editar({mi:'0',cm:'0',ca:'0'});guardar([]);datado('');registrar({});pausar([]);rotulo('');reforcar(12);regime('bruto');tributar(false);vinculo(false);selecionar(0);alterar('mensal');medir('meses');reajustar(produto.aporte as Pedido['aporte'])}
     titular.current=perfil
-    if(!perfil||!produto.gratuito)return
+    if(!perfil||!acessoWeb.franquia)return
     let banco:IDBDatabase|undefined,ativo=true
     abrirBanco().then(async db=>{
       if(!ativo){db.close();return}
@@ -330,7 +335,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
   const tempoCampo=(k:string,label:string,dica:string)=><div>{campo(k,label+' ('+periodo+')',dica)}
     {periodo==='anos'&&campo(k+'Meses','Meses adicionais','De 0 a 11. Sem complemento, contam os anos completos.',true)}</div>
   async function importar(file?:File){
-    if(!file||!perfil||ocupado)return
+    if(!file||(!perfil&&!acessoWeb.aberto)||ocupado)return
     cancelar()
     const c=pedido.current=new AbortController()
     bloquear(true)
@@ -370,7 +375,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
     requestAnimationFrame(()=>document.getElementById(n===2?'valor-nm':'valor-pm')?.focus())
   }
   async function enviar(){
-    if(!perfil||(!pago&&!servico)||ocupado||perfil!==atual())return
+    if(!permitido||ocupado||perfil!==atual())return
     cancelar()
     const c=pedido.current=new AbortController()
     bloquear(true)
@@ -433,15 +438,19 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       let pacote:Lote|undefined
       if(c.signal.aborted||perfil!==atual())return
       const resolver=()=>executar(entrada,c.signal,frequencia==='anual',comparar,adversa,recente)
-      if(pago){
-        comunicar('Verificando assinatura…')
+      if(via==='gratuito'&&basico==='aberto'){
+        // Sem identidade e sem transação de franquia. O mesmo worker produz todos os resultados.
+        const publico=await resolver()
+        if(!c.signal.aborted&&perfil===atual())mostrar(publico)
+      }else if(via!=='gratuito'&&perfil){
+        comunicar(via==='pago'?'Verificando assinatura…':'Verificando bônus…')
         const {direitos,explicar}=await import('../integracoes/direitos')
-        const saida=await direitos.calcular(perfil,atual,c.signal,resolver)
+        const saida=await direitos.calcular(perfil,atual,c.signal,resolver,via==='pago'?'assinatura':'bonus')
         if(!c.signal.aborted&&perfil===atual()){
-          mostrar(saida.resultado);comunicar(explicar(saida.assinatura))
+          mostrar(saida.resultado);comunicar(via==='pago'?explicar(saida.confirmado):'Bônus confirmado até '+new Date(saida.confirmado.fim!).toISOString())
         }
-      }else{
-        const saida=await servico!.calcular(async()=>{pacote=await resolver();return pacote.resultado},c.signal)
+      }else if(basico==='franquia'&&servico){
+        const saida=await servico.calcular(async()=>{pacote=await resolver();return pacote.resultado},c.signal)
         if(!c.signal.aborted&&perfil===atual()){mostrar(pacote);situacao(saida.situacao)}
       }
     }catch(e){if(!c.signal.aborted){
@@ -450,16 +459,18 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
     }}
     finally{if(c===pedido.current)bloquear(false)}
   }
-  return <>{atalhoMsg&&<p role="status">{atalhoMsg}</p>}{perfil&&perfil===titular.current&&<aside id="meus-planos">
+  return <>{atalhoMsg&&<p role="status">{atalhoMsg}</p>}{(perfil||acessoWeb.aberto)&&perfil===titular.current&&<aside id="meus-planos">
+    {perfil&&<>
     <button disabled={ocupado} onClick={async()=>{
       if(Locais)return carregarLocais(undefined)
       try{const m=await import('./locais');if(perfil===atual())carregarLocais(()=>m.Locais)}
       catch{avisar('Preferências indisponíveis. Seus planos continuam nesta aba.')}
     }}>{Locais?'Fechar armazenamento':'Premissas neste aparelho'}</button>
     {Locais&&<Locais uid={perfil.uid} ativa={()=>atual()===perfil} entrada={!ocupado&&lote?.resultado.estado==='unico'?lote.resultado.entrada:undefined}
-      abrir={file=>{if(!ocupado)void importar(file)}}/>}
+      abrir={file=>{if(!ocupado)void importar(file)}}/>}</>}
+    {!perfil&&!versoes.length&&destino==='meus-planos'&&<p>Nenhum plano guardado nesta aba. Calcule e escolha “Guardar nesta aba” ou importe premissas em Avançado.</p>}
     {versoes.length>0&&<><h3>Planos desta sessão</h3>
-    <p>Abrir recupera o resultado e substitui o rascunho. Sair apaga a lista.</p>
+    <p>Abrir recupera o resultado e substitui o rascunho. {perfil?'Sair apaga a lista.':'Recarregar ou fechar a aba apaga a lista.'}</p>
     {versoes.map(({retomar,nome,lote},i)=><div class="acoes"><span>{nome} · {lote.resultado.entrada.data}</span>
       <button disabled={ocupado} onClick={retomar}>Abrir plano {i+1}</button>
       <button onClick={()=>guardar(versoes.filter((_,j)=>i!==j))}>Excluir plano {i+1}</button></div>)}</>}</aside>}
@@ -523,9 +534,9 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       }}>Novo plano com preferências</button><button type="button" onClick={()=>memorizar(undefined)}>Esquecer preferências</button></>}</div>
       <label>Data-base do plano<input type="month" value={dataPlano} onInput={e=>{cancelar();datado(e.currentTarget.value)}}/>
       <small>Em branco, usa o mês atual em Brasília. O primeiro movimento ocorre no mês seguinte.</small></label>
-      {perfil&&<label>Importar premissas de um plano<input type="file" accept=".json,application/json" onChange={e=>{
+      {(perfil||acessoWeb.aberto)&&<label>Importar premissas de um plano<input type="file" accept=".json,application/json" onChange={e=>{
         const arquivo=e.currentTarget.files?.[0];e.currentTarget.value='';void importar(arquivo)
-      }}/><small>Substitui o rascunho e abre para revisão. Taxas importadas são hipóteses manuais, sem atualizar fontes ou consumir a franquia.</small></label>}
+      }}/><small>Substitui o rascunho e abre para revisão. Taxas importadas são hipóteses manuais, sem atualizar as fontes.</small></label>}
       <label>Critério<select disabled={taxa(chave)} value={taxa(chave)?'igual':operador} onChange={e=>{cancelar();operar(e.currentTarget.value)}}>
         <option value="padrao">Padrão · {padrao==='ultimo'?'maior financiável':padrao==='primeiro'?'mínimo suficiente':'exato'}</option>
         <option value="igual">Exatamente</option><option value="primeiro">Menor valor que cobre a meta</option><option value="ultimo">Maior valor que cobre a meta</option></select></label>
@@ -557,16 +568,19 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
           {['Poupança','Selic','CDI','Ações'].map(nome=><option value={nome}>{nome} · manual</option>)}
         </select><small>Essa escolha identifica a origem. Informe o rendimento por conta própria ou consulte a Selic. Nenhuma taxa é presumida.</small></label>}</details>
     </fieldset>
-    {!perfil?<a class="botao" href="#conta">Entrar para calcular</a>:<><p role="status">{!produto.gratuito?'Franquia desativada.':(perfil.offline?'Sessão local sem revalidação. Apenas franquia disponível no aparelho. ':'')+cota}</p>
-    {produto.gestor.habilitado&&<><label>Usar neste cálculo<select value={pago?'pago':'gratuito'} disabled={ocupado} onChange={e=>{cancelar();usarPlano(e.currentTarget.value==='pago')}}>
-      <option value="pago">Assinatura · verificar online</option>
-      {produto.gratuito&&<option value="gratuito">Franquia gratuita neste aparelho</option>}</select></label>
+    {!acessoWeb.aberto&&!perfil?(acessoWeb.conta?<a class="botao" href="#conta">Entrar para calcular</a>:<p role="alert">Cálculo indisponível nesta configuração.</p>):<>
+    {acessoWeb.aberto&&<p>Grátis e sem limite de cálculos. Os dados do plano ficam nesta aba.</p>}
+    {acessoWeb.franquia&&perfil&&<p role="status">{(perfil.offline?'Sessão local sem revalidação. Apenas franquia disponível no aparelho. ':'')+cota}</p>}
+    {perfil&&(acessoWeb.assinatura||acessoWeb.bonus)&&<><label>Usar neste cálculo<select value={via} disabled={ocupado} onChange={e=>{cancelar();usarPlano(e.currentTarget.value as typeof via)}}>
+      {acessoWeb.assinatura&&<option value="pago">Assinatura · verificar online</option>}
+      {acessoWeb.bonus&&<option value="bonus">Bônus por compartilhamento · verificar online</option>}
+      {produto.gratuito&&<option value="gratuito">{acessoWeb.aberto?'Acesso livre':'Franquia gratuita neste aparelho'}</option>}</select></label>
       <p role="status">{assinatura}</p></>}
-    <button type="submit" disabled={(!pago&&!servico)||ocupado}>{ocupado?'Calculando…':'Calcular meu plano'}</button></>}
+    <button type="submit" disabled={!permitido||ocupado}>{ocupado?'Calculando…':'Calcular meu plano'}</button></>}
     {perfil&&cota.startsWith('Renovação')&&<p>Você pode aguardar a renovação com o rascunho aberto. Compartilhar o app é opcional e não libera bônus nas redes atuais.</p>}
     {ocupado&&<button type="button" onClick={cancelar}>Cancelar</button>}
     {status&&<p id="erro-formulario" tabindex={-1} role="alert">{status}</p>}</form>
-    {perfil===titular.current&&perfil&&lote&&<div id="resposta" ref={resultado} tabindex={-1} aria-live="polite"><Saida key={String(lote.resultado.valor)+'-'+modo} r={lote.resultado} rever={rever}/>
+    {perfil===titular.current&&(perfil||acessoWeb.aberto)&&lote&&<div id="resposta" ref={resultado} tabindex={-1} aria-live="polite"><Saida key={String(lote.resultado.valor)+'-'+modo} r={lote.resultado} rever={rever}/>
       {lote.resultado.estado==='unico'&&<><label>Nome do plano nesta sessão<input value={ref} maxLength={70} onInput={e=>rotulo(e.currentTarget.value)}/></label>
       <div class="acoes"><button disabled={versoes.length>=10||versoes.some(v=>v.lote===lote)} onClick={salvar}>Guardar nesta aba</button><a href="#editar">Rever premissas</a></div></>}
       {lote.recente&&<><h3>Inflação dos 12 meses mais recentes</h3><Saida r={lote.recente}/></>}

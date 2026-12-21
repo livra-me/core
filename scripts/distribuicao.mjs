@@ -1,11 +1,21 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import {readFileSync,readdirSync} from 'node:fs'
+import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import {relative} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 const out='dist/web/'
-const files=readdirSync(out,{recursive:true,withFileTypes:true})
+
 const redes=JSON.parse(readFileSync('config/divulgacao.json','utf8'))
 const config=JSON.parse(readFileSync('config/produto.json','utf8'))
+const aberto=config.gratuito&&!config.acesso.loginObrigatorio
+const semConta=aberto&&!config.gestor.habilitado
+const licencas=['preact/LICENSE','decimal.js/LICENCE.md','decimal.js-light/LICENCE.md','vanilla-cookieconsent/LICENSE']
+writeFileSync(out+'licencas.txt',['Livra.me · JeanCarloEM.com · Código próprio proprietário.','Foto · Juan Carlos Seoane Vigo, Good Free Photos (CC0).',
+  ...licencas.map(p=>p+'\n'+readFileSync('node_modules/'+p,'utf8'))].join('\n\n'))
+writeFileSync(out+'.nojekyll','')
+writeFileSync(out+'CNAME','livra.me\n')
+writeFileSync(out+'404.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada · Livra.me</title><main><h1>Essa página não existe.</h1><a href="/">Voltar ao Livra.me</a></main></html>')
+const files=readdirSync(out,{recursive:true,withFileTypes:true})
 assert.equal(config.perfil,'2.2')
 assert.deepEqual(config.provas,[])
 assert.deepEqual(config.franquia,{hora:3,dia:7,bonusHoras:240})
@@ -23,11 +33,13 @@ for(const file of files){
   assert(!file.isSymbolicLink())
   if(!file.isFile())continue
   const nome=file.name
-  assert.match(nome,/^(?:index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|marca\.png|v1-\d+x\d+\.jpg|[\w.-]+\.(?:js|css|svg|webp|avif))$/)
+  const path=relative(out,file.parentPath+'/'+nome).replaceAll('\\','/')
+  assert.match(path,/^(?:CNAME|\.nojekyll|licencas\.txt|404\.html|index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|recursos\/marca\.png|compartilhar\/artes\/v1-\d+x\d+\.jpg|assets\/[\w.-]+-[\w-]{8}\.(?:js|css|svg|webp|avif))$/)
+  if(semConta)assert(!nome.startsWith('firebase-'),'SDK desnecessário na distribuição aberta')
   const body=readFileSync(file.parentPath+'/'+nome)
   total+=body.length
-  if(/\.(js|css|html|svg)$/.test(nome)){
-    assert.doesNotMatch(body.toString(),/BEGIN [A-Z ]*PRIVATE KEY|github_pat_|ghp_[\w]{36}|docs\/prototipos|sessao-fixture|\.originais\/|sourceMappingURL=/)
+  if(!/\.(jpg|png|webp|avif)$/.test(nome)){
+    assert.doesNotMatch(body.toString(),/BEGIN [A-Z ]*PRIVATE KEY|github_pat_|gh[pousr]_[\w]{36}|AIza[\w-]{35}|AKIA[0-9A-Z]{16}|docs\/prototipos|sessao-fixture|\.originais\/|sourceMappingURL=/)
     const bytes=gzipSync(body).length
     if(nome.startsWith('calculo.worker-'))assert(bytes<=15000,'A11 · motor excede 15 KB gzip')
     console.log(nome,bytes,'gzip')
@@ -36,4 +48,4 @@ for(const file of files){
 const html=readFileSync(out+'index.html','utf8')
 assert.match(html,/rel="canonical" href="https:\/\/livra.me\/"/)
 assert.doesNotMatch(html,/noindex|rel="modulepreload".*(?:firebase|relatorio)/)
-console.log('Entrega estática privada verificada',total,'bytes')
+console.log('Entrega estática verificada',total,'bytes')

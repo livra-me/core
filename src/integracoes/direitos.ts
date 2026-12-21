@@ -1,4 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {acessoWeb} from './politica'
 import produto from '../../config/produto.json'
 import type {Perfil} from './acesso'
 
@@ -51,7 +52,7 @@ export function explicar(v:Direito){
   return {ausente:'Nenhuma assinatura vinculada.',futuro:'A assinatura ainda não começou.',expirado:'Assinatura expirada.',revogado:'Assinatura revogada.',nao_confirmado:'Direito não confirmado.'}[v.estado]
 }
 /** V2–8. Revisão em memória por sessão, sem armazenar o conteúdo da prova. */
-export function gestor(config:Config=produto.gestor,rede=fetch,agora=()=>performance.now(),online=()=>navigator.onLine){
+export function gestor(config:Config=produto.gestor,rede=fetch,agora=()=>performance.now(),online=()=>navigator.onLine,politica:Pick<typeof acessoWeb,'assinatura'|'bonus'>=acessoWeb){
   const revisoes=new WeakMap<Perfil,number>()
   const {origem,versao,habilitado}=config
   const disponivel=(()=>{
@@ -60,13 +61,13 @@ export function gestor(config:Config=produto.gestor,rede=fetch,agora=()=>perform
       origem!==new URL(produto.planos.portal).origin&&config.segundos>0&&config.segundos<=300&&Number.isInteger(config.segundos)}
     catch{return false}
   })()
-  async function consultar(p:Perfil,atual:()=>Perfil|null,sinal:AbortSignal){
+  async function consultar(p:Perfil,atual:()=>Perfil|null,sinal:AbortSignal,tipo:'assinatura'|'bonus'='assinatura'){
     const inicio=agora(),id=crypto.randomUUID()
     const prazo=AbortSignal.any([sinal,AbortSignal.timeout(10000)])
     const presente=()=>p===atual()&&!p.offline&&online()&&!sinal.aborted
     let invalidada=false
     try{
-      exigir(disponivel&&p.uid&&p.token&&presente())
+      exigir(politica[tipo]===true&&disponivel&&p.uid&&p.token&&presente())
       const limite=new Promise<never>((_,falhar)=>prazo.addEventListener('abort',()=>falhar(Error(falha)),{once:true}))
       const token=await Promise.race([p.token(),limite])
       exigir(token&&presente()&&!prazo.aborted&&agora()-inicio<10000)
@@ -81,22 +82,24 @@ export function gestor(config:Config=produto.gestor,rede=fetch,agora=()=>perform
       exigir(presente()&&!prazo.aborted&&v.versao===1&&v.produto==='livrame'&&v.requisicao===id)
       const rev=v.revisao,t=utc(v.verificadoEm),fim=utc(v.validoAte)
       exigir(typeof rev==='number'&&Number.isSafeInteger(rev)&&rev>=(revisoes.get(p)??0)&&fim>t&&fim-t<=config.segundos*1000)
-      const assinatura=direito(v.assinatura,t)
-      direito(v.bonus,t,true)
-      const duracao=Math.min(fim,assinatura.fim??fim)-t
+      // A consulta conjunta nunca empresta vigência ou autorização entre os direitos.
+      exigir('assinatura' in v&&'bonus' in v)
+      objeto(v.assinatura);objeto(v.bonus)
+      const confirmado=direito(v[tipo],t,tipo==='bonus')
+      const duracao=Math.min(fim,confirmado.fim??fim)-t
       const gasto=agora()-inicio
       exigir(gasto>=0&&gasto<10000&&gasto<duracao)
       revisoes.set(p,rev)
-      return {assinatura,vigente:()=>{
+      return {confirmado,vigente:()=>{
         const decorrido=agora()-inicio
         return presente()&&rev===revisoes.get(p)&&decorrido>=gasto&&decorrido<duracao
       }}
     }catch{throw Error(invalidada?'Sessão inválida. Entre novamente.':falha)}
   }
-  async function calcular<T>(p:Perfil,atual:()=>Perfil|null,sinal:AbortSignal,executar:()=>Promise<T>){
+  async function calcular<T>(p:Perfil,atual:()=>Perfil|null,sinal:AbortSignal,executar:()=>Promise<T>,tipo:'assinatura'|'bonus'='assinatura'){
     async function validar(){
-      const resposta=await consultar(p,atual,sinal)
-      if(resposta.assinatura.estado!=='ativo')throw Error(explicar(resposta.assinatura))
+      const resposta=await consultar(p,atual,sinal,tipo)
+      if(resposta.confirmado.estado!=='ativo')throw Error(tipo==='bonus'?'Bônus não confirmado.':explicar(resposta.confirmado))
       exigir(resposta.vigente())
       return resposta
     }
@@ -104,7 +107,7 @@ export function gestor(config:Config=produto.gestor,rede=fetch,agora=()=>perform
     const resultado=await executar()
     if(!prova.vigente())prova=await validar()
     exigir(prova.vigente())
-    return {resultado,assinatura:prova.assinatura}
+    return {resultado,confirmado:prova.confirmado}
   }
   return {disponivel,consultar,calcular}
 }

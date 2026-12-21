@@ -14,7 +14,23 @@ npm ci --ignore-scripts
 npm run dev:web
 ```
 
-Use o endereço local exibido pelo Vite. O formulário permite editar antes de entrar. A resolução depende da configuração pública de um app Firebase com Google autorizado em [config/produto.json](config/produto.json). Nenhuma credencial privada pertence a esse arquivo. Sem configuração, a resolução permanece indisponível. O build estático sai em `dist/web` com `npm run build`. Mantenha a distribuição em ambiente de teste.
+Use o endereço local exibido pelo Vite. A versão pública permite calcular sem login, assinatura, postagem ou limite. Os planos ficam na aba até fechar ou recarregar. Exporte as premissas para usá-las depois.
+
+### Controles de acesso
+
+Edite [config/produto.json](config/produto.json) na seção `acesso` de versão 1. Os três controles são independentes e estão desligados na publicação inicial.
+
+| Controle | Efeito quando ligado |
+| --- | --- |
+| `loginObrigatorio` | Exige sessão Google para a modalidade básica, com 3 cálculos por hora e 7 em 24 horas. |
+| `verificarAssinatura` | Permite verificar uma assinatura paga para a conta identificada. |
+| `verificarCompartilhamento` | Permite verificar um bônus de 10 dias com recibo válido vinculado à conta. |
+
+`gratuito` controla a existência da modalidade básica. Se desligado, só direitos confirmados permitem calcular. `compartilhar` controla a divulgação voluntária, sem prêmio. Os verificadores dependem do gestor habilitado, identidade e validação online. Nenhuma rede está autorizada a emitir bônus. Nunca inclua segredos na configuração.
+
+A política é incorporada ao cliente. Para mudá-la, teste, reconstrua e publique a nova versão. Abas antigas precisam ser recarregadas. Antes de exigir conta, homologue Firebase e os serviços aplicáveis. Uma falha de configuração não abre o acesso. Consulte [D3.15–17](_RCF/acesso.md).
+
+`npm run build` gera a saída estática em `dist/web`. `npm run publish` prepara e confere o pacote local `dist/livra.me.zip` no perfil público. Use `node tests/publico.mjs --online` depois de servir a mesma distribuição em https://livra.me/. O teste confere o módulo ativo e o resultado de uma simulação sem credenciais.
 
 ## Primeira simulação local no legado
 

@@ -12,16 +12,16 @@ const erros=[]
 /** A fixture existe apenas no artefato isolado, fora da distribuição. */
 async function rodada(fixture){
   const outDir=resolve(fixture?'tmp/campanha/teste':'dist/web')
-  if(fixture)await build({logLevel:'error',build:{outDir},plugins:[{name:'conta-isolada',enforce:'pre',
+  if(fixture)await build({logLevel:'error',define:{'import.meta.env.LIVRA_CONTA':'true'},build:{outDir},plugins:[{name:'conta-isolada',enforce:'pre',
     load(id){
-      if(id.endsWith('/config/produto.json'))return readFileSync(id,'utf8').replace('"habilitado": false','"habilitado": true').replace('"origem": ""','"origem": "https://api.example.test"').replace('"apiKey": ""','"apiKey": "teste"')
+      if(id.endsWith('/config/produto.json'))return readFileSync(id,'utf8').replace('"loginObrigatorio": false','"loginObrigatorio": true').replace('"verificarAssinatura": false','"verificarAssinatura": true').replace('"habilitado": false','"habilitado": true').replace('"origem": ""','"origem": "https://api.example.test"').replace('"apiKey": ""','"apiKey": "teste"')
         .replace('"projectId": ""','"projectId": "teste"').replace('"authDomain": ""','"authDomain": "teste.firebaseapp.com"').replace('"appId": ""','"appId": "teste"')
       if(id.endsWith('/integracoes/firebase.ts'))return "export function conectar(c,publicar){return {entrar:async()=>{publicar({uid:'sessao-fixture',nome:'Teste',offline:false,token:async()=>'demonstracao'});window.addEventListener('offline',()=>publicar({uid:'sessao-fixture',nome:'Teste',offline:true}))},sair:async()=>publicar(null)}}"
     }}]})
   const servidor=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
   try{
     const base=servidor.resolvedUrls.local[0]
-    if(fixture)await jornadas(base)
+    await jornadas(base,fixture)
     for(const width of fixture?[390]:[320,390,610,768,880,1024,1366,1440]){
       const p=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce',colorScheme:'dark'})
       p.setDefaultTimeout(6500)
@@ -42,10 +42,8 @@ async function rodada(fixture){
       if(!fixture){
         await clicar('Usar tema escuro');await p.reload()
         assert.equal(await p.locator('html').getAttribute('data-tema'),'escuro')
-        await clicar('Preparar acesso Google')
-        await p.getByText(/Cálculo indisponível/).waitFor()
-        await clicar('Rever cotação')
-        await clicar('Verificar assinatura')
+        await p.getByText(/O acesso é gratuito, sem login/).waitFor()
+        assert.equal(await p.getByRole('button',{name:/Google|Verificar assinatura/}).count(),0)
         await clicar('Escolher rede social')
         for(const id of ['instagram','tiktok','linkedin','threads','facebook','x']){
           await p.locator('#divulgar select').first().selectOption(id)
@@ -84,7 +82,7 @@ async function rodada(fixture){
         await clicar('Preparar acesso Google')
         await clicar('Entrar com Google')
         await p.getByText(/Disponíveis agora/).waitFor()
-        await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
+        if(fixture)await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
         const preencher=async obj=>{for(const [k,v] of Object.entries(obj))await p.fill('input[name="'+k+'"]',v)}
         await preencher({nm:'12',pm:'100',i:'0',pi:'0'})
         await p.locator('form summary').click()
@@ -167,7 +165,7 @@ async function rodada(fixture){
   }finally{await servidor.close()}
 }
 // Uma conta e armazenamento sintéticos isolados por pergunta. Prova dois modos por pergunta.
-async function jornadas(base){
+async function jornadas(base,fixture){
   const casos=[
     ['xmf','mf',{pm:'100',nm:'12'},/1\.200,00/],
     ['nmo','nm',{pm:'100',mf:'1200'},/^12 meses/],
@@ -197,12 +195,15 @@ async function jornadas(base){
     })
     await p.goto(base+'#'+rota)
     const clicar=nome=>p.getByRole('button',{name:nome,exact:true}).click()
+    if(fixture){
     await clicar('Preparar acesso Google');await clicar('Entrar com Google')
     await p.getByText(/Disponíveis agora/).waitFor()
+    }else assert.equal(await p.getByText('Entrar para calcular').count(),0)
     const escolher=p.locator('select').filter({has:p.locator('option[value=auto]')})
+    await p.waitForFunction(a=>document.querySelector('select:has(option[value=auto])')?.value===a,alvo)
     assert.equal(await escolher.inputValue(),alvo)
     for(const [k,v] of Object.entries({...valores,i:'0',pi:'0'}))await p.fill('input[name="'+k+'"]',v)
-    if(rota==='xmf'){
+    if(fixture&&rota==='xmf'){
       await clicar('Calcular meu plano')
       await p.getByText(/Assinatura anual ativa até/).waitFor()
       assert.match(await p.locator('#calcular strong').first().innerText(),esperado)
@@ -212,7 +213,7 @@ async function jornadas(base){
       await p.getByText(/Disponíveis agora · 3/).waitFor()
       assert.equal(recebido,2)
     }
-    await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
+    if(fixture)await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
     if(rota==='pm'){
       await p.getByLabel('Quando vale a meta?').selectOption('futura')
       await p.locator('form summary').click()
@@ -232,7 +233,7 @@ async function jornadas(base){
         await pdf.saveAs(dir+'/sonho.pdf')
       }
     }
-    await p.getByText(/Disponíveis agora · 1/).waitFor()
+    if(fixture)await p.getByText(/Disponíveis agora · 1/).waitFor()
     if(rota==='pm'){
       const painel=p.locator('#resposta details').filter({hasText:'Minha reserva já paga'})
       await painel.locator('summary').first().click()
@@ -247,10 +248,21 @@ async function jornadas(base){
       assert.equal(await escolher.inputValue(),'nm')
       assert.equal(await p.getByLabel('Quando vale a meta?').inputValue(),'hoje')
       await p.locator('#meus-planos').waitFor()
-      await p.getByText(/Disponíveis agora · 1/).waitFor()
+      if(fixture)await p.getByText(/Disponíveis agora · 1/).waitFor()
+    }
+    if(!fixture){
+      assert.deepEqual(await p.evaluate(async()=>[await indexedDB.databases(),localStorage.length,document.cookie]),[[],0,''])
+      if(rota==='xmf'){
+        for(let j=0;j<6;j++){
+          await p.fill('input[name=pm]',String(j+1))
+          await clicar('Calcular meu plano')
+          await p.locator('#resposta strong').first().waitFor()
+        }
+        assert.match(await p.locator('#resposta strong').first().innerText(),/72,00/)
+      }
     }
     await p.close()
-    console.log(rota,'ok · escolha direta e omissão')
+    console.log(rota,fixture?'protegido':'público','ok · escolha direta e omissão')
   }
 }
 try{if(!process.argv.includes('--sessao'))await rodada(false);await rodada(true);assert.deepEqual(erros,[])}

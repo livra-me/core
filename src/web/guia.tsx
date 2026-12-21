@@ -1,5 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {useEffect,useRef,useState} from 'preact/hooks'
+import {acessoWeb} from '../integracoes/politica'
 import produto from '../../config/produto.json'
 type Item=[titulo:string,descricao:string,ir:string,acao:string]
 const grupos:Record<string,Record<string,Item>>={
@@ -128,6 +129,36 @@ const exemplos:Record<string,Item>={
 }
 grupos['Exemplos']=exemplos
 const itens=new Map(Object.values(grupos).flatMap(g=>Object.entries(g)))
+// Links históricos continuam resolvíveis, mas o mapa só anuncia capacidades ativas.
+const ocultas=new Set<string>()
+function indisponiveis(rotas:string,item:Item){
+ for(const rota of rotas.split(' ')){itens.set(rota,item);ocultas.add(rota)}
+}
+if(acessoWeb.aberto){
+ itens.set('guia',['Uma decisão por vez','Escolha um objetivo e informe o que já sabe. Mude as premissas para comparar a evolução do plano.','mapa','Escolher objetivo'])
+ itens.set('conferencia',['Confira antes de calcular','Revise as taxas e as datas. Simule novamente sempre que quiser.','calcular','Rever a pergunta'])
+ itens.set('acesso',['Acesso livre','Faça quantas simulações quiser, sem login, assinatura ou publicação.','calcular','Escolher uma pergunta'])
+ itens.set('offline',['Sem conexão','Com o aplicativo carregado, use taxas manuais. Consultar séries públicas exige conexão.','calcular','Editar plano'])
+ indisponiveis('franquia limite',itens.get('acesso')!)
+}
+if(!acessoWeb.conta){
+ itens.set('salvos',['Minhas simulações','Reabra um plano desta aba ou importe as premissas de um arquivo.','meus-planos','Ver planos guardados'])
+ itens.set('boot',['Preparação do aplicativo','O conteúdo público abre primeiro. O simulador e o relatório carregam quando solicitados.','inicio','Ir ao início'])
+ itens.set('armazenamento',['Dados nesta aba','Os planos guardados são apagados ao fechar ou recarregar a aba. Para continuar depois, exporte as premissas.','meus-planos','Ver planos'])
+ indisponiveis('login perfil limpar limpo direitos exclusao reautenticar confirmarExclusao excluida desvincular semSessao falhaLogin',
+   ['Conta indisponível nesta versão',acessoWeb.aberto?'A simulação é gratuita e dispensa cadastro.':'Acesso desativado.','planos','Ver acesso'])
+}
+if(!acessoWeb.aberto){
+ itens.set('acesso',['Seu acesso',acessoWeb.conta?'Entre com Google para calcular e confira as modalidades disponíveis.':'Sem modalidade habilitada nesta versão.','planos','Ver acesso'])
+ if(!acessoWeb.franquia)indisponiveis('franquia limite',itens.get('acesso')!)
+}
+if(!acessoWeb.assinatura){
+ indisponiveis('cotacao semcotacao assinatura vigente expirada futura ausente revogada indisponivel recuperar retornoPlano validandoPlano planoPendente prazoIncerto',
+   ['Assinaturas desativadas','Não há contratação ou verificação de assinatura nesta versão.','planos','Ver acesso'])
+ itens.set('precos',['Acesso ao Livra.me',acessoWeb.aberto?'Simulações e relatórios gratuitos, sem anúncios.':'Confira as condições desta versão.','planos','Ver condições'])
+}
+if(!acessoWeb.bonus)indisponiveis('prova desafio verificar checandoPost provaFalhou pendenteSocial bonus retornoSocial',
+ ['Divulgação voluntária','Compartilhar não altera o acesso e não concede bônus.','planos','Ver condições'])
 const dinheiro=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:'halfEven'})
 function Renda({id,base}:{id:string;base:number}){
  const [mes,mudar]=useState(480)
@@ -157,14 +188,14 @@ const atalhos:Record<string,Record<string,string>>={
  resultado:{extrato:'Extrato mensal',avaliacao:'Avaliar',detalhes:'Conferir a solução',comparacao:'Comparar',salvos:'Planos guardados'},
  cenario:{avancado:'Avançado',indices:'Consultar indicadores',inversao:'Trocar pergunta',login:'Entrar com Google'},
  avancado:{imposto:'Impostos',sazonal:'Meses de pausa',padroes:'Padrões',sequencia:'Taxas variáveis'},
- salvos:{conta:'Entrar na conta',opcoes:'Importar arquivo'},
+ salvos:{conta:acessoWeb.conta?'Entrar na conta':'Meus planos',opcoes:'Importar arquivo'},
  assinatura:{recuperar:'Recuperar acesso',conta:'Conferir conta'},
  semSolucao:{nmo:'Rever o prazo',pm:'Rever o depósito'},
- site:{inicio:'Início',mapa:'Objetivos',calcular:'Calcular',conta:'Conta',planos:'Planos',ajustes:'Preferências',ajuda:'Ajuda',termos:'Termos',privacidade:'Privacidade',custos:'Custos',sobre:'Sobre',divulgar:'Compartilhar'}
+ site:{inicio:'Início',mapa:'Objetivos',calcular:'Calcular',conta:acessoWeb.conta?'Conta':'Meus planos',planos:'Planos',ajustes:'Preferências',ajuda:'Ajuda',termos:'Termos',privacidade:'Privacidade',custos:'Custos',sobre:'Sobre',divulgar:'Compartilhar'}
 }
 function Mapa({estados}:{estados:boolean}){
  return <>{Object.entries(grupos).map(([titulo,g])=>(!estados||['Resultados','Conta e privacidade','Planos e compartilhamento'].includes(titulo))&&
- <details><summary>{titulo}</summary><ul>{Object.entries(g).map(([k,v])=><li><a href={'#'+k}>{v[0]}</a></li>)}</ul></details>)}</>
+ <details><summary>{titulo}</summary><ul>{Object.entries(g).filter(([k])=>!ocultas.has(k)).map(([k])=><li><a href={'#'+k}>{itens.get(k)![0]}</a></li>)}</ul></details>)}</>
 }
 export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void}){
  const ref=useRef<HTMLDialogElement>(null)
@@ -181,10 +212,10 @@ export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void
  return <dialog class="guia" ref={ref} aria-labelledby="titulo-guia" data-tela={id} onCancel={e=>{e.preventDefault();fechar()}}>
  <div class="cabecalho"><small>{exemplo?'EXEMPLO ILUSTRATIVO':mapa?'LIVRA.ME':'ORIENTAÇÃO'}</small><button onClick={fechar}>Fechar</button></div>
  <h2 id="titulo-guia" tabindex={-1}>{titulo}</h2><p>{descricao}</p>
- {atalhos[id]&&<div class="links">{Object.entries(atalhos[id]!).map(([rota,texto])=><a href={'#'+rota}>{texto}</a>)}</div>}
+ {!ocultas.has(id)&&atalhos[id]&&<div class="links">{Object.entries(atalhos[id]!).filter(([k])=>!ocultas.has(k)).map(([rota,texto])=><a href={'#'+rota}>{texto}</a>)}</div>}
  {mapa&&<Mapa estados={id==='estados'}/>}
  {exemplo&&/^(roteiroReal|acumularReal|aporteFixo|viradaReal|saquesReais|saldoReal|ultimoReal|poder)$/.test(id)&&<Renda id={id} base={base}/>}
- {id==='desvincular'&&<a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer noopener">Conexões da conta Google (nova aba)</a>}
+ {acessoWeb.conta&&id==='desvincular'&&<a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer noopener">Conexões da conta Google (nova aba)</a>}
  <div class="acoes"><a class="botao" href={'#'+ir}>{acao}</a>{!mapa&&<a href="#site">Mapa do site</a>}</div>
  </dialog>
 }

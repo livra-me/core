@@ -4,6 +4,7 @@ import {useState,useEffect,useRef} from 'preact/hooks'
 import type {Perfil} from '../integracoes/acesso'
 import type {conectar} from '../integracoes/firebase'
 import {portal,precos} from '../integracoes/planos'
+import {acessoWeb} from '../integracoes/politica'
 import produto from '../../config/produto.json'
 import type {Guia} from './guia'
 import type {Simulador} from './simulador'
@@ -31,20 +32,28 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
     catch{dizer('Conversão em reais indisponível. Calendário de publicação em homologação.')}
   }
   const brl=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+  if(!acessoWeb.assinatura)return <section id="planos"><small>SEM ANÚNCIOS</small>
+    <h2>{acessoWeb.aberto?'Simule quantas vezes quiser':'Acesso ao simulador'}</h2>
+    {acessoWeb.aberto?<><p>Compare planos, mude os depósitos e veja até quando a renda dura. O acesso é gratuito, sem login, assinatura ou publicação obrigatória.</p>
+      <p>Gráficos, extratos e relatório em PDF estão incluídos.</p></>:
+      acessoWeb.franquia?<p>Com a conta Google, faça até {produto.franquia.hora} cálculos por hora e {produto.franquia.dia} em 24 horas.</p>:
+      <p>Acesso básico desativado.</p>}
+    {acessoWeb.bonus&&<p>Use a conta vinculada para consultar um bônus já confirmado.</p>}
+    <div class="acoes"><a class="botao" href="#calcular">Simular meu plano</a><a href="#custos">Custos do projeto</a></div></section>
   return <section id="planos"><small>SEM ANÚNCIOS</small><h2>O mesmo cálculo em todos os planos</h2>
     <table class="planos"><thead><tr><th>Incluído</th>{produto.gratuito&&<th>Gratuito</th>}<th>Mensal</th><th>Anual</th></tr></thead>
     <tbody><tr><th>Preço</th>{produto.gratuito&&<td>R$ 0</td>}
       {(['mensal','anual'] as const).map(k=><td>{valor?<><b>{brl(valor[k])}</b><br/>USD {produto.planos[k]}</>:'A confirmar'}</td>)}</tr>
-      <tr><th>Cálculos</th>{produto.gratuito&&<td>{produto.franquia.hora} por hora e {produto.franquia.dia} em 24 h</td>}<td>Ilimitados</td><td>Ilimitados</td></tr>
+      <tr><th>Cálculos</th>{produto.gratuito&&<td>{acessoWeb.aberto?'Ilimitados':produto.franquia.hora+' por hora e '+produto.franquia.dia+' em 24 h'}</td>}<td>Ilimitados</td><td>Ilimitados</td></tr>
       <tr><th>Extrato e gráfico</th>{produto.gratuito&&<td>Sim</td>}<td>Sim</td><td>Sim</td></tr>
-      <tr><th>Conta Google</th>{produto.gratuito&&<td>Obrigatória</td>}<td>Obrigatória</td><td>Obrigatória</td></tr>
-      <tr><th>Vigência</th>{produto.gratuito&&<td>Janelas móveis</td>}<td>Um mês</td><td>Um ano</td></tr>
+      <tr><th>Conta Google</th>{produto.gratuito&&<td>{acessoWeb.aberto?'Dispensada':'Obrigatória'}</td>}<td>Obrigatória</td><td>Obrigatória</td></tr>
+      <tr><th>Vigência</th>{produto.gratuito&&<td>{acessoWeb.aberto?'Acesso livre':'Janelas móveis'}</td>}<td>Um mês</td><td>Um ano</td></tr>
       <tr><th>Exige postar?</th>{produto.gratuito&&<td>Não</td>}<td>Não</td><td>Não</td></tr></tbody></table>
     {valor&&<p>{brl(valor.equivalente)} por mês no anual (USD 1 equivalente). Economia de {valor.economia}% sobre doze mensalidades. PTAX {valor.competencia} · {valor.taxa}.</p>}
     <p role="status">{mensagem}</p><button onClick={atualizar}>Rever cotação</button>
-    {produto.gratuito&&<p>O acesso básico se renova gratuitamente. O bônus de dez dias exige publicação pública comprovada. Nenhuma das seis redes está habilitada para concedê-lo.</p>}
-    <p><a href="#retornoPlano">Voltou da contratação?</a> · <a href="#franquia">Como se renovam os cálculos?</a></p>
-    <p>Ilimitado apenas com assinatura válida e verificação online. Portal em preparação. Voltar do site não ativa o plano.</p>
+    {acessoWeb.franquia&&<p>O acesso básico se renova gratuitamente.</p>}{acessoWeb.bonus&&<p>O bônus de dez dias exige publicação pública comprovada.</p>}
+    <p><a href="#retornoPlano">Voltou da contratação?</a>{acessoWeb.franquia&&<> · <a href="#franquia">Como se renovam os cálculos?</a></>}</p>
+    <p>O acesso pago exige assinatura válida e verificação online. Portal em preparação. Voltar do site não ativa o plano.</p>
     <div class="acoes">{destino&&<a rel="noopener noreferrer" target="_blank" href={destino.href}>Conhecer planos em {destino.host} (nova aba)</a>}
     <button disabled={direito==='Verificando…'} onClick={async()=>{
       if(!perfil)return informar('Entre com Google para verificar.')
@@ -54,7 +63,7 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
       try{
         const {direitos,explicar}=await import('../integracoes/direitos')
         const v=await direitos.consultar(perfil,atual,c.signal)
-        if(!c.signal.aborted&&perfil===atual())informar(v.vigente()?explicar(v.assinatura):'Direito não confirmado.')
+        if(!c.signal.aborted&&perfil===atual())informar(v.vigente()?explicar(v.confirmado):'Direito não confirmado.')
       }catch{if(!c.signal.aborted&&perfil===atual())informar('Direito não confirmado. Tente novamente ou escolha o gratuito disponível.')}
     }}>Verificar assinatura</button></div><p role="status">{direito}</p></section>
 }
@@ -70,7 +79,7 @@ function Tema(){
       avisar(lembrar?'Tema salvo neste navegador.':'Preferência apagada.')
     }catch{avisar('Armazenamento indisponível. A mudança vale nesta aba.')}
   }
-  return <section id="ajustes" ><h2>Preferências</h2><p><a href="#meus-planos">Consultar ou apagar premissas e rever a autorização de armazenamento</a></p>
+  return <section id="ajustes" ><h2>Preferências</h2>{acessoWeb.conta&&<p><a href="#meus-planos">Consultar ou apagar premissas e rever a autorização de armazenamento</a></p>}
     <p>Tema {tema}. Escolher um tema salva a preferência neste navegador. Remover restaura o tema claro.</p>
     <div class="acoes">{['claro','escuro'].map(v=><button aria-pressed={tema===v} onClick={()=>aplicar(v,true)}>Usar tema {v}</button>)}
     <button onClick={()=>{const novo=tema==='claro'?'escuro':'claro';document.documentElement.dataset.tema=novo;definir(novo);avisar('Tema alterado apenas nesta visita.')}}>Alternar só nesta visita</button>
@@ -143,9 +152,10 @@ function App(){
     if(ocupado)return
     esperar(true);mensagem('')
     try{
-      if(!configurado){mensagem('Login Google em homologação. Cálculo indisponível até configurar o Firebase.');return}
+      if(!import.meta.env.LIVRA_CONTA||!configurado){mensagem('Login Google indisponível. Confira as opções de acesso.');return}
       if(!conta){
-        const m=await import('../integracoes/firebase')
+        const m=import.meta.env.LIVRA_CONTA?await import('../integracoes/firebase'):null
+        if(!m)return
         const c=m.conectar(config,(p,msg='')=>{atual.current=p;identificar(p);mensagem(msg)})
         vincular(c)
         return
@@ -161,6 +171,9 @@ function App(){
     <p><a href="#mapa">Ver perguntas por objetivo</a></p>
     {Painel?<Painel destino={destinoModelo} atalho={atalho} perfil={perfil} atual={()=>atual.current}/>:<button class="botao" onClick={iniciar}>Escolher uma pergunta</button>}
     <p role="status">{erro}</p></section>
+    {!acessoWeb.conta?<section id="conta"><h2>Meus planos</h2>
+      <p>Ao calcular, escolha “Guardar nesta aba” para comparar cenários. Para abrir um plano em outra visita, exporte as premissas antes de sair.</p>
+      <div class="acoes"><a href="#meus-planos">Ver planos desta aba</a><a href="#opcoes">Importar premissas</a></div></section>:
     <section id="conta"><h2>Conta</h2>
     {perfil?<><p>{perfil.foto?<img class="avatar" src={perfil.foto} referrerPolicy="no-referrer" width="40" alt=""/>:<span class="iniciais" aria-hidden="true">{perfil.nome.trim().split(/\s+/).slice(0,2).map(n=>n.charAt(0).toUpperCase()).join('')}</span>} {perfil.nome} {perfil.offline&&' · Sem revalidação online'}</p>
       <div class="acoes"><button disabled={ocupado} onClick={()=>contaAcao('sair')}>Sair</button>
@@ -168,15 +181,19 @@ function App(){
       <button disabled={ocupado} onClick={()=>contaAcao('excluir')}>Excluir conta Firebase</button></div>
       <p><a href="#desvincular">Gerenciar conexão Google</a> · <a href="#exclusao">Entender a exclusão</a></p>
       <p>Sair ou excluir esta conta não cancela assinaturas. A desvinculação do acesso Google é feita na sua conta Google.</p></>:
-      <><p>Use o Google para calcular. No primeiro acesso o Firebase cria a conta. A gravação neste aparelho é opcional.</p>
+      <><p>{acessoWeb.aberto?'A entrada é opcional e serve para consultar benefícios.':'Use o Google para calcular.'} No primeiro acesso o Firebase cria a conta. A gravação neste aparelho é opcional.</p>
       <button disabled={ocupado} onClick={()=>contaAcao('entrar')}>{ocupado?'Aguarde…':conta?'Entrar com Google':'Preparar acesso Google'}</button></>}
-      <p role="status">{aviso}</p><a href="#calcular">Voltar ao plano</a></section>
+      <p role="status">{aviso}</p><a href="#calcular">Voltar ao plano</a></section>}
     <Planos key={perfil?.uid} perfil={perfil} atual={()=>atual.current}/>
     {produto.compartilhar&&<section id="divulgar"><h2>Compartilhar o Livra.me</h2>
       {Social?<Social/>:<button onClick={()=>import('./compartilhar').then(m=>divulgar(()=>m.Compartilhar)).catch(()=>falhar('Falha ao carregar a divulgação.'))}>Escolher rede social</button>}<p role="status">{falhaSocial}</p></section>}
     <Tema/>
   </>
 }
+document.getElementById('nav-conta')!.textContent=acessoWeb.conta?'Conta':'Salvos'
+document.getElementById('dados-da-conta')!.textContent=acessoWeb.conta?
+  'O login Google usa Firebase e cria a conta no primeiro acesso. Premissas salvas por escolha ficam até 30 dias no navegador, com expurgo na consulta. A franquia, quando ativa, registra horários e identificadores por até 24 horas de uso.':
+  'Fechar ou recarregar a aba apaga os planos. A preferência de tema só é salva por escolha explícita.'
 render(<App/>,document.getElementById('app')!)
 
 /** Exemplo público independente do rascunho e da autorização para simular. */

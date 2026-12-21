@@ -210,9 +210,16 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/direitos.ts",
+        "src/integracoes/politica.ts",
+        "src/web/guia.tsx",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/direitos.test.ts",
+        "tests/navegacao.mjs",
+        "tests/politica.test.ts",
+        "tests/publico.mjs",
+        "vite.config.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -226,9 +233,16 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/direitos.ts",
+        "src/integracoes/politica.ts",
+        "src/web/guia.tsx",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/direitos.test.ts",
+        "tests/navegacao.mjs",
+        "tests/politica.test.ts",
+        "tests/publico.mjs",
+        "vite.config.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -242,9 +256,16 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/direitos.ts",
+        "src/integracoes/politica.ts",
+        "src/web/guia.tsx",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/direitos.test.ts",
+        "tests/navegacao.mjs",
+        "tests/politica.test.ts",
+        "tests/publico.mjs",
+        "vite.config.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -436,11 +457,14 @@
     },
     {
       "artifacts": [
+        ".ia.rules/hooks/publish.js",
         "config/produto.json",
         "scripts/distribuicao.mjs",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/publico.mjs",
+        "vite.config.ts"
       ],
       "commit": "",
       "ft": "FT-005",

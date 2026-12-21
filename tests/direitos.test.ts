@@ -6,7 +6,7 @@ import produto from '../config/produto.json'
 const origem='https://api.example.test'
 const config={...produto.gestor,origem,habilitado:true}
 const iso=(s:number)=>new Date(1000*s).toISOString()
-function preparar(){
+function preparar(permissoes={assinatura:true,bonus:false}){
   let tempo=0,online=true
   const p:Perfil={uid:'conta',nome:'Pessoal',offline:false,token:vi.fn(async()=>'sessao'),invalidar:vi.fn()}
   let atual:Perfil|null=p
@@ -20,10 +20,10 @@ function preparar(){
     const r=Response.json({...valor,requisicao,...resposta.dados},{status:resposta.status,headers:{'cache-control':resposta.cache}})
     return Object.defineProperty(r,'url',{value:resposta.url})
   })
-  const g=gestor(config,rede,()=>tempo,()=>online)
+  const g=gestor(config,rede,()=>tempo,()=>online,permissoes)
   const c=new AbortController(),ler=()=>atual
   return {p,resposta,rede,valor,c,tempo:(t:number)=>tempo=t,desligar:()=>online=false,trocar:()=>atual={...p},
-    ver:()=>g.consultar(p,ler,c.signal),calcular:(acao:()=>Promise<number>)=>g.calcular(p,ler,c.signal,acao)}
+    ver:()=>g.consultar(p,ler,c.signal),calcular:(acao:()=>Promise<number>,tipo:'assinatura'|'bonus'='assinatura')=>g.calcular(p,ler,c.signal,acao,tipo)}
 }
 test('V7 · distribuição não consulta antes da homologação',async()=>{
  const {p}=preparar()
@@ -71,4 +71,18 @@ test('V3 · sem cache nem origem divergente',async()=>{
  await expect(ver()).rejects.toThrow()
  resposta.cache='no-store';resposta.url=produto.planos.portal
  await expect(ver()).rejects.toThrow()
+})
+
+test('D3.15 · o bônus não reutiliza assinatura e cada chave bloqueia a consulta desligada',async()=>{
+ const t=preparar({assinatura:false,bonus:true})
+ const acao=vi.fn(async()=>7)
+ await expect(t.calcular(acao)).rejects.toThrow()
+ expect(t.rede).not.toHaveBeenCalled()
+ await expect(t.calcular(acao,'bonus')).rejects.toThrow('Bônus')
+ expect(acao).not.toHaveBeenCalled()
+ t.resposta.dados={bonus:{estado:'ativo',recibo:'exemplo',inicio:iso(0),fim:iso(864000)}}
+ await expect(t.calcular(acao,'bonus')).resolves.toMatchObject({resultado:7})
+ expect(acao).toHaveBeenCalledOnce()
+ t.resposta.dados={bonus:{estado:'ativo',inicio:iso(0),fim:iso(864000)}}
+ await expect(t.calcular(acao,'bonus')).rejects.toThrow()
 })

@@ -1,6 +1,8 @@
 // Livra.me | Código próprio proprietário | RCF.md | FT-005
 import { defineConfig } from 'vite'
+import {acessoWeb} from './src/integracoes/politica'
 export default defineConfig({
+  define:{'import.meta.env.LIVRA_CONTA':JSON.stringify(acessoWeb.conta)},
   root: 'src/web',
   base: '/',
   publicDir: 'public',

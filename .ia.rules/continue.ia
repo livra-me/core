@@ -70,9 +70,9 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   2/3 Avaliar Play e eventual App Store separadamente [pendente]
   3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
 6/6 Acesso público após norma FT-010 [em andamento]
-  1/2 Integrar política, telas e validar modos [em andamento]
-  2/2 Publicar somente a distribuição e confirmar site e dev [pendente]
-resultado=FT-005 até a0ef262 em dev. 121 testes, 124 telas e 140 destinos. docs/equivalencia.md registra alcance e pendências. Retomar paridade N3, testes A9, acessibilidade e homologações por capacidade. Sem deploy.
+  1/2 Integrar política, telas e validar modos [concluído]
+  2/2 Publicar somente a distribuição e confirmar site e dev [em andamento]
+resultado=FT-005 adendo 04 da FT-010. D3.15–17 implementados no cliente. 131 testes, 124 telas, 104 destinos públicos. Pacote estático aprovado localmente. Aguardando destino público autorizado e verificação online. Demais limites em docs/equivalencia.md.
 
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendos 01–03

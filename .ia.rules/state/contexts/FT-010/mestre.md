@@ -47,3 +47,12 @@ Fonte .ia.rules/state/requests/FT-010/adendo-04.md · SHA-256 ed765f377f60a47673
 1. FT-010. Normatizar login e verificação de cada direito, ativação explícita, configurações inválidas, modo público e condições de distribuição.
 2. FT-005 após norma. Integrar uma política sem identidade fictícia, conferir rascunho, cálculo, franquia, relatórios e privacidade. Testar combinações e transições com dados isolados.
 3. FT-005 após testes. Validar lista positiva, licenças, referências e HTTPS. Publicar o conteúdo web pelo hook oficial, verificar o cálculo real e o remoto. Origem externa distinta depende de autorização nominal.
+
+## Verificação local da FT-005 · 21/12/2026
+
+A implementação comprovou a via aberta da DEC-20261219-001. Retirar a recusa materializada do índice, mantendo a decisão no histórico. D3.15–17 e P1 distinguem acesso livre, conta obrigatória e cada consulta de benefício. Alterações de configuração dependem de nova distribuição e recarga.
+
+- `npm run publish` no perfil aberto. 131 testes em 15 arquivos, tipo e build. Oito políticas testadas com e sem via básica e gestor. O Chrome limpou o contexto e obteve R$ 1.200,00 com 12 depósitos de R$ 100, juros e inflação zero. Sem consulta de direitos, SDK, banco local ou login. ZIP com 34 arquivos conferidos byte a byte com a saída de 1.186.280 bytes. SHA-256 do pacote local 595358f70567ddc691dfa0beb9d0e3a0f535d68f0adb5e20c99de434101b85f3.
+- `node tests/navegacao.mjs` percorreu as oito jornadas guiadas e por omissão em dois perfis. Sessão, assinatura e falha HTTP simuladas apenas em artefato isolado. `node tests/telas.mjs` percorreu 124 telas do estudo, 104 destinos oferecidos na distribuição e sete larguras sem falhas. A navegação pública omite ações inativas.
+- `npm run check` e RCF passaram. Mapa com 116 entradas. Lint oficial sem scripts selecionados. Segurança degradada em dois documentos históricos privados, fora da distribuição. Verificação separada do pacote sem indicadores de credenciais, fontes privadas ou mapas internos.
+- O Pages do core privado está indisponível no plano atual da organização. A publicação no domínio e a conferência por `node tests/publico.mjs --online` exigem origem autorizada. Não divulgar o histórico da aplicação. A medição em rede real, homologação dos provedores e demais limites de docs/equivalencia.md continuam independentes.
