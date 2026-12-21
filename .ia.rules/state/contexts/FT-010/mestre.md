@@ -97,3 +97,9 @@ A publicação segue o hook oficial. O adendo 09 autoriza a credencial dedicada 
 1. FT-010. Especificar insumos, consistência por série, datas de publicação, consumidores, limites e revisão.
 2. FT-005. Transferir aquisição e estatísticas ao build, preservar insumos privados e publicar um arquivo com validação por série e do conjunto. Migrar inflação, taxas, exemplo de poder de compra, comparação e preço condicional. Não transformar o câmbio semanal em PTAX diária.
 3. FT-005. Validar fonte, falhas parciais, restauração, idempotência e tráfego. Ativar agendamento semanal e executar pelo fluxo real autorizado. Conferir os dois repositórios e o consumo via HTTPS.
+
+## Adendo 12 · FT-010 e FT-005
+
+- adendo-12.md 39677dd78d87c6f4c4bc455579cf17b4aac983cc110b8e03a6c2d81edf08a32a
+
+A organização recusou deploy keys. A decisão do DEV substitui a etapa de credencial do adendo 09. Transferir o agendamento ao próprio Pages com GITHUB_TOKEN local. Publicar pelo hook apenas o site, workflow e gerador compilado dos dados econômicos. Separar a publicação completa da renovação semanal, preservar o consolidado mais recente e verificar execução, URL, integridade e tráfego.
