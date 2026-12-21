@@ -42,7 +42,7 @@ try{
       const el=document.querySelector(alvo)
       if(!el)return
       const links=[...el.querySelectorAll('a[href^="#"]')].map(a=>a.hash.slice(1))
-      const titulo=el.querySelector('h2,h1,summary,h3')?.textContent??el.textContent.trim().slice(0,30)
+      const titulo=el.querySelector('h2,h1,summary,h3')?.innerText?.replace(/\s+/g,' ')??el.textContent.trim().slice(0,30)
       const largura=el.scrollWidth<=el.clientWidth+1
       return {titulo,links,largura,controles:el.querySelectorAll('button,a,input,select,summary').length}
     },alvo)
@@ -50,7 +50,7 @@ try{
     if(!direto&&(!depois?.links.length||id!=='naoEncontrada'&&depois.titulo==='Não encontramos esta tela'))erros.push('Sem ação '+id)
     for(const href of depois?.links??[])destinos.add(href)
     const tipo=direto?'seção':/Real$|^poder$|^aporteFixo$/.test(id)?'exemplo':'orientação com ação'
-    linhas.push([id,antes.titulo,antes.controles,tipo,depois?.titulo,depois?.controles,depois?.links.join(' ')].join(' | '))
+    linhas.push([id,antes.titulo,antes.controles,tipo,depois?.titulo,depois?.controles,depois?.links.join(' ')||'—'].join(' | '))
     if(['inicio','mapa','poder','acumularReal','site','aposentar','semSolucao','retornoPlano'].includes(id)){
       if(id==='inicio'||id==='mapa')await app.locator(alvo).evaluate(el=>el.scrollIntoView())
       await app.screenshot({path:dir+'/'+id+'.png'})

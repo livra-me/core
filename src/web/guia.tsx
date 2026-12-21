@@ -41,7 +41,7 @@ const grupos:Record<string,Record<string,Item>>={
   detalhes:['Como conferir a resposta?','Os valores vizinhos mostram se um centavo ou um mês muda a conclusão. Abra a prova no resultado.','prova-calculo','Conferir o cálculo'],
   series:['Acompanhe a reserva','Depois de calcular, alterne entre saldo, fluxos, rendimentos e inflação. A tabela permite conferir cada período.','extrato','Abrir extrato'],
   comparacao:['O que muda se a taxa mudar?','Preencha uma segunda taxa. Os resultados usam os mesmos valores e prazos e isolam a premissa alterada.','opcoes','Preparar comparação'],
-  salvos:['Minhas simulações','Reabra um plano guardado nesta aba ou importe as premissas de um arquivo privado.','meus-planos','Ver planos guardados'],
+  salvos:['Minhas simulações','Reabra um plano desta aba, consulte o aparelho ou importe as premissas de um arquivo privado.','meus-planos','Ver planos guardados'],
   avaliar:['O resultado foi útil?','A avaliação fica na tela do resultado e não influencia o seu acesso.','avaliacao','Ir ao resultado'],
   excecoes:['Quando falta uma resposta única','Uma meta pode não caber no prazo, ter mais de uma solução ou cair entre dois centavos.','estados','Ver como resolver'],
   invalida:['Confira os campos','Use vírgula para centavos e não use separador de milhar. Para prazos, informe meses inteiros.','calcular','Corrigir valores'],
@@ -57,7 +57,7 @@ const grupos:Record<string,Record<string,Item>>={
   login:['Entre para calcular','O Google fornece a identificação da conta pelo Firebase. No primeiro acesso o serviço cria sua conta.','conta','Ver opções de entrada'],
   perfil:['Seus dados de perfil','O nome e a foto vêm do Google. Altere-os na conta Google. A simulação usa apenas o perfil da sessão ativa.','conta','Abrir conta'],
   preferencias:['Lembrar o tema?','A aparência pode valer apenas para esta visita ou ser salva neste navegador.','ajustes','Escolher tema'],
-  armazenamento:['Dados neste aparelho','Os planos desta aba desaparecem quando você sai. Arquivos que você baixar continuam no aparelho. A franquia é local.','meus-planos','Administrar planos'],
+  armazenamento:['Dados neste aparelho','Sair apaga a lista da aba. As premissas que você salvar no aparelho permanecem por até 30 dias. Arquivos que você baixar continuam no aparelho. A franquia é local.','meus-planos','Administrar planos'],
   limpar:['Antes de apagar','Exporte as premissas que deseja manter. A limpeza não cancela o plano nem exclui a conta Google.','conta','Revisar opções de limpeza'],
   limpo:['Depois da limpeza local','O acesso à conta continua disponível pelo Google. Os arquivos que você exportou podem ser importados no formulário.','conta','Ver conta'],
   direitos:['Seus dados e seus direitos','Acesse o perfil na conta, remova dados locais ou solicite a exclusão da identidade no Firebase. Os serviços externos mantêm seus próprios canais.','privacidade','Ler sobre privacidade'],
@@ -148,6 +148,20 @@ function Renda({id,base}:{id:string;base:number}){
  <p>Se o saque ficasse congelado no primeiro valor, compraria o equivalente a {dinheiro(base/fator((id==='ultimoReal'?780:mes)-241))} na data escolhida.</p></>}
  </>
 }
+const atalhos:Record<string,Record<string,string>>={
+ projeto:{xai:'Qual reserva preciso ter?',na:'Quanto tempo ela dura?',pm:'Quanto guardar por mês?'},
+ sonho:{pm:'Quanto guardar?',nmo:'Quando dá para viajar?',xmf:'Quanto terei no prazo?'},
+ aposentar:{nma:'Quando posso parar?',pa:'Quanto posso retirar?',na:'Até quando a renda dura?',xai:'De quanto preciso?',pm:'Quanto guardar?'},
+ renda:{nma:'Calcular a idade',na:'Descobrir a duração',xai:'Estimar a reserva'},
+ escolha:{sonho:'Realizar um sonho',aposentar:'Viver de renda',projeto:'Fazer uma pausa',full:'Simulação livre'},
+ resultado:{extrato:'Extrato mensal',avaliacao:'Avaliar',detalhes:'Conferir a solução',comparacao:'Comparar',salvos:'Planos guardados'},
+ cenario:{avancado:'Avançado',indices:'Consultar indicadores',inversao:'Trocar pergunta',login:'Entrar com Google'},
+ avancado:{imposto:'Impostos',sazonal:'Meses de pausa',padroes:'Padrões',sequencia:'Taxas variáveis'},
+ salvos:{conta:'Entrar na conta',opcoes:'Importar arquivo'},
+ assinatura:{recuperar:'Recuperar acesso',conta:'Conferir conta'},
+ semSolucao:{nmo:'Rever o prazo',pm:'Rever o depósito'},
+ site:{inicio:'Início',mapa:'Objetivos',calcular:'Calcular',conta:'Conta',planos:'Planos',ajustes:'Preferências',ajuda:'Ajuda',termos:'Termos',privacidade:'Privacidade',custos:'Custos',sobre:'Sobre',divulgar:'Compartilhar'}
+}
 function Mapa({estados}:{estados:boolean}){
  return <>{Object.entries(grupos).map(([titulo,g])=>(!estados||['Resultados','Conta e privacidade','Planos e compartilhamento'].includes(titulo))&&
  <details><summary>{titulo}</summary><ul>{Object.entries(g).map(([k,v])=><li><a href={'#'+k}>{v[0]}</a></li>)}</ul></details>)}</>
@@ -167,6 +181,7 @@ export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void
  return <dialog class="guia" ref={ref} aria-labelledby="titulo-guia" data-tela={id} onCancel={e=>{e.preventDefault();fechar()}}>
  <div class="cabecalho"><small>{exemplo?'EXEMPLO ILUSTRATIVO':mapa?'LIVRA.ME':'ORIENTAÇÃO'}</small><button onClick={fechar}>Fechar</button></div>
  <h2 id="titulo-guia" tabindex={-1}>{titulo}</h2><p>{descricao}</p>
+ {atalhos[id]&&<div class="links">{Object.entries(atalhos[id]!).map(([rota,texto])=><a href={'#'+rota}>{texto}</a>)}</div>}
  {mapa&&<Mapa estados={id==='estados'}/>}
  {exemplo&&/^(roteiroReal|acumularReal|aporteFixo|viradaReal|saquesReais|saldoReal|ultimoReal|poder)$/.test(id)&&<Renda id={id} base={base}/>}
  {id==='desvincular'&&<a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer noopener">Conexões da conta Google (nova aba)</a>}

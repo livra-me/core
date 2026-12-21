@@ -70,7 +70,7 @@ function Tema(){
       avisar(lembrar?'Tema salvo neste navegador.':'Preferência apagada.')
     }catch{avisar('Armazenamento indisponível. A mudança vale nesta aba.')}
   }
-  return <section id="ajustes" ><h2>Preferências</h2>
+  return <section id="ajustes" ><h2>Preferências</h2><p><a href="#meus-planos">Consultar ou apagar premissas e rever a autorização de armazenamento</a></p>
     <p>Tema {tema}. Escolher um tema salva a preferência neste navegador. Remover restaura o tema claro.</p>
     <div class="acoes">{['claro','escuro'].map(v=><button aria-pressed={tema===v} onClick={()=>aplicar(v,true)}>Usar tema {v}</button>)}
     <button onClick={()=>{const novo=tema==='claro'?'escuro':'claro';document.documentElement.dataset.tema=novo;definir(novo);avisar('Tema alterado apenas nesta visita.')}}>Alternar só nesta visita</button>
@@ -130,6 +130,9 @@ function App(){
     try{
       const db=await abrirBanco()
       try{
+        const {chaveDecisao}=await import('../integracoes/planos-locais')
+        localStorage.removeItem(await chaveDecisao(perfil.uid))
+        await tabela(db,'planos')(perfil.uid,()=>[undefined,true])
         await tabela(db,'cotas')(perfil.uid,()=>[undefined,true])
         if(atual.current===perfil){atual.current=null;identificar(null);await conta?.sair()}
         mensagem('Dados locais apagados. Entre novamente para continuar.')
@@ -165,7 +168,7 @@ function App(){
       <button disabled={ocupado} onClick={()=>contaAcao('excluir')}>Excluir conta Firebase</button></div>
       <p><a href="#desvincular">Gerenciar conexão Google</a> · <a href="#exclusao">Entender a exclusão</a></p>
       <p>Sair ou excluir esta conta não cancela assinaturas. A desvinculação do acesso Google é feita na sua conta Google.</p></>:
-      <><p>Use o Google para calcular. No primeiro acesso o Firebase cria a conta. O plano fica nesta aba.</p>
+      <><p>Use o Google para calcular. No primeiro acesso o Firebase cria a conta. A gravação neste aparelho é opcional.</p>
       <button disabled={ocupado} onClick={()=>contaAcao('entrar')}>{ocupado?'Aguarde…':conta?'Entrar com Google':'Preparar acesso Google'}</button></>}
       <p role="status">{aviso}</p><a href="#calcular">Voltar ao plano</a></section>
     <Planos key={perfil?.uid} perfil={perfil} atual={()=>atual.current}/>

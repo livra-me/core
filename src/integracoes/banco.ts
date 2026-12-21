@@ -2,18 +2,18 @@
 // Uma transação de leitura e escrita serializa abas na mesma origem.
 export function abrirBanco(){
   return new Promise<IDBDatabase>((resolve,reject)=>{
-    const pedido=indexedDB.open('livra-v2',1)
+    const pedido=indexedDB.open('livra-v2',2)
     pedido.onupgradeneeded=()=>{
-      for(const nome of ['cotas','indices']) pedido.result.createObjectStore(nome)
+      for(const nome of ['cotas','indices','planos'])if(!pedido.result.objectStoreNames.contains(nome))pedido.result.createObjectStore(nome)
     }
-    pedido.onsuccess=()=>resolve(pedido.result)
+    pedido.onsuccess=()=>{pedido.result.onversionchange=()=>pedido.result.close();resolve(pedido.result)}
     pedido.onblocked=pedido.onerror=()=>reject(Error('Armazenamento indisponível'))
   })
 }
 
 export type Transacao<T>=<R>(chave:string,f:(atual:T|undefined)=>[T|undefined,R])=>Promise<R>
 /** A resolução aguarda o commit, inclusive sob concorrência entre abas. */
-export function tabela<T>(banco:IDBDatabase,nome:'cotas'|'indices'):Transacao<T>{
+export function tabela<T>(banco:IDBDatabase,nome:'cotas'|'indices'|'planos'):Transacao<T>{
   return <R>(chave:string,f:(atual:T|undefined)=>[T|undefined,R])=>new Promise<R>((resolve,reject)=>{
     const tx=banco.transaction(nome,'readwrite')
     const store=tx.objectStore(nome)

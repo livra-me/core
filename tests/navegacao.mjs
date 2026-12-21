@@ -93,6 +93,25 @@ async function rodada(fixture){
         await p.getByRole('heading',{name:'Comparação'}).waitFor()
         assert.match(await p.locator('#calcular strong').first().innerText(),/1\.200,00/)
         assert(!urls.some(s=>s.includes('relatorio')))
+        assert(!urls.some(s=>s.includes('locais-')))
+        const painel=p.locator('#resposta').first()
+        assert.equal(await painel.locator('[aria-label="Extrato mensal"] tbody tr').count(),0)
+        await painel.getByText('Conferir extrato mensal em reais').first().click()
+        await painel.locator('[aria-label="Extrato mensal"] tbody tr').nth(12).waitFor()
+        await painel.getByText('Conferir extrato mensal em reais').first().click()
+        await painel.getByText('Conferir extrato anual').first().click()
+        await painel.locator('[aria-label="Extrato anual"] tbody tr').first().waitFor()
+        await painel.getByText('Fechar extrato anual').first().click()
+        await clicar('Premissas neste aparelho')
+        await clicar('Permitir gravação')
+        await clicar('Salvar premissas neste aparelho')
+        await p.getByRole('button',{name:'Reabrir premissas 1'}).waitFor()
+        await clicar('Fechar armazenamento')
+        await clicar('Premissas neste aparelho')
+        await p.getByRole('button',{name:'Reabrir premissas 1'}).waitFor()
+        await clicar('Recusar e apagar')
+        await p.getByText('Premissas apagadas. Gravação recusada.').waitFor()
+        await clicar('Fechar armazenamento')
         await clicar('Guardar nesta aba')
         await p.getByText('Minha reserva já paga o preço real?').first().click()
         await p.getByLabel('Data da consulta').first().fill('2025-01-01')
@@ -225,5 +244,5 @@ async function jornadas(base){
     console.log(rota,'ok · escolha direta e omissão')
   }
 }
-try{await rodada(false);await rodada(true);assert.deepEqual(erros,[])}
+try{if(!process.argv.includes('--sessao'))await rodada(false);await rodada(true);assert.deepEqual(erros,[])}
 finally{await browser.close()}
