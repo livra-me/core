@@ -1058,10 +1058,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "417eabb152d46b641b51b162",
+      "id": "3e70f453015e99916405f579",
       "line": 30,
       "rcf": "_RCF/dados.md",
-      "sentenceSha256": "cb5c9d78e8cccd59597beb5ee273910718c3e348cc537ee50a35d75841e33761",
+      "sentenceSha256": "871c87cbabf1d466feafa164e3a04cd942ff817f2302ba71820879e83ae317d6",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1080,6 +1080,60 @@
       "line": 32,
       "rcf": "_RCF/dados.md",
       "sentenceSha256": "41b82616376b99b87638d05d9ba60ed026b77547ea5cfcf2fdbe14ced6d5eecf",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "35258a2f1cd433b9af10f9b7",
+      "line": 34,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "9b6337047b4eed28b9c2ec5cbf46f91b3403150bb02945bb0c497303cd64e42f",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "4ca0b79467b10d41d7323f53",
+      "line": 36,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "9de0f72a61f27235e227624d3f67dcb082e5ae66b4be1965df5b8ba07281216d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "02959401c8a2dd00b15cc3aa",
+      "line": 38,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "6b15dfec61881829d33eaefd78816eb391d8332544da3a12160460ad2f0ffeb0",
       "state": "pending",
       "syncCommit": ""
     },
