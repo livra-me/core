@@ -457,9 +457,11 @@
     },
     {
       "artifacts": [
+        ".ia.rules/hooks/pages.js",
         ".ia.rules/hooks/publish.js",
         "config/produto.json",
         "scripts/distribuicao.mjs",
+        "src/web/index.html",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
         "tests/navegacao.mjs",

@@ -22,7 +22,7 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
   2/3 Avaliar Play e eventual App Store separadamente [pendente]
   3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
-6/6 Acesso público após norma FT-010 [em andamento]
+6/6 Acesso público após norma FT-010 [concluído]
   1/2 Integrar política, telas e validar modos [concluído]
-  2/2 Publicar somente a distribuição e confirmar site e dev [em andamento]
-resultado=FT-005 adendo 04 da FT-010. D3.15–17 implementados no cliente. 131 testes, 124 telas, 104 destinos públicos. Pacote estático aprovado localmente. Aguardando destino público autorizado e verificação online. Demais limites em docs/equivalencia.md.
+  2/2 Publicar somente a distribuição e confirmar site e dev [concluído]
+resultado=FT-005 adendo 04 da FT-010. D3.15–17 implementados no cliente. 131 testes, 124 telas, 104 destinos públicos. Adendo 05. Cliente 4deca7c em dev e distribuição 15e81fb em https://livra.me/ com cálculo anônimo conferido. Em www, HEAD já retornou 301, porém GET no Chrome ainda obteve 404 em cache. Revalidar o endereço alternativo. Demais limites em docs/equivalencia.md.

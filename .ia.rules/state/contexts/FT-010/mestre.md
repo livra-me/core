@@ -63,3 +63,11 @@ Fonte .ia.rules/state/requests/FT-010/adendo-05.md · SHA-256 30de8fc05c2b556445
 
 1. FT-005, etapa 6.2. Estender o hook oficial de conteúdo, testar, verificar a lista de arquivos e conferir versão e destino antes de enviar. Sem cópia do Git de origem.
 2. Publicar no Pages pelo destino autorizado, conferir árvore, HTTPS, recursos e simulação real, documentar resultado e eventual dependência de DNS. Preservar a revisão remota na retomada.
+
+## Publicação do cliente · FT-005 etapa 6.2
+
+Em 21/12/2026, `npm run publish -- --enviar` enviou o conteúdo do cliente 4deca7c da dev privada. A [implantação confirmada](https://github.com/livra-me/livra-me.github.io/actions/runs/50882379343) usa main em 15e81fb69a6028cb1dcb38077a24ffc555a34870, com CNAME livra.me. Versão pública anterior 390d06c preservada. Reversão por republicação do conteúdo revisado em dev, sem reescrever o destino. Nenhum histórico do core foi transferido.
+
+131 testes, tipos, build, lista positiva e conferência da árvore com 34 arquivos. Os 32 recursos HTTP, excluídos CNAME e .nojekyll, foram comparados byte a byte via HTTPS. ZIP local SHA-256 0dcf0dc9e42644bbb4e15a02e14ae6099b5090350ce106e268dcb18dd0867c56. `node tests/publico.mjs --online` confirmou em https://livra.me/ o módulo index-CY5wvm7q.js e R$ 1.200,00 no Chrome anônimo. `npm run check` passou e o mapa rastreia 116 requisitos.
+
+HTTP na raiz abriu a tela #xmf em HTTPS no navegador. O cliente preserva consulta e fragmento. O proxy da Cloudflare atende HTTPS. O Pages informa https_enforced falso e domínio com proxy. A regra de redirecionamento no servidor continua pendente. Não foram alterados os ajustes da Cloudflare. Em www, HEAD já retornou 301, porém GET no Chrome ainda obteve 404 em cache. Revalidar o endereço alternativo.

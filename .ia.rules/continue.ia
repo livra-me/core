@@ -69,10 +69,10 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
   2/3 Avaliar Play e eventual App Store separadamente [pendente]
   3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
-6/6 Acesso público após norma FT-010 [em andamento]
+6/6 Acesso público após norma FT-010 [concluído]
   1/2 Integrar política, telas e validar modos [concluído]
-  2/2 Publicar somente a distribuição e confirmar site e dev [em andamento]
-resultado=FT-005 adendo 04 da FT-010. D3.15–17 implementados no cliente. 131 testes, 124 telas, 104 destinos públicos. Pacote estático aprovado localmente. Aguardando destino público autorizado e verificação online. Demais limites em docs/equivalencia.md.
+  2/2 Publicar somente a distribuição e confirmar site e dev [concluído]
+resultado=FT-005 adendo 04 da FT-010. D3.15–17 implementados no cliente. 131 testes, 124 telas, 104 destinos públicos. Adendo 05. Cliente 4deca7c em dev e distribuição 15e81fb em https://livra.me/ com cálculo anônimo conferido. Em www, HEAD já retornou 301, porém GET no Chrome ainda obteve 404 em cache. Revalidar o endereço alternativo. Demais limites em docs/equivalencia.md.
 
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendos 01–03
@@ -171,10 +171,10 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 13/13 Prévias multiplataforma [concluído]
   1/2 Gerar HTML e ativos do hero [concluído]
   2/2 Validar metadados e apresentação [concluído]
-resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. HTTPS incompatível na raiz e em www. Publicação, direitos da foto e homologação pendentes.
+resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. Cliente publicado em https://livra.me/ pela FT-005. Foto CC0 creditada. Homologação das prévias por plataforma pendente.
 
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–04
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–05
 objetivo=Normatizar os controles independentes de acesso e a publicação temporária aberta da FT-005.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
@@ -192,7 +192,7 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
 4/4 Decisão de acesso do adendo 04 [concluído]
   1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]
-resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Código confirmado em a0ef262 no remoto dev. Restam equivalência integral por consumidor, medições e aceite.
+resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Acesso aberto na dev 4deca7c e em https://livra.me/ na distribuição 15e81fb. Restam equivalência integral por consumidor, medições e aceite.
 
 FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-011/request.md e adendos 01–02
