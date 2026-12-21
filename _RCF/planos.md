@@ -5,7 +5,7 @@ P1–P11 especializam [D3](acesso.md), G2, A2, A10, U2–U5 e M3. O [pedido](../
 
 ## Direitos independentes da interface
 
-P1. Todo cálculo solicitado DEVE exigir login Google via Firebase Authentication Spark segundo D3, inclusive no plano pago. O plano gratuito continua sem cobrança. A franquia básica permite três resoluções por hora e sete por 24 horas, simultaneamente, sem publicar. Para ultrapassá-la gratuitamente exigir compartilhamento público voluntário comprovado online conforme D3.5–7. Prova válida concede 240 horas, sem acumular tempo. Na expiração voltam as janelas móveis. Não exigir curtida, avaliação, compra, anúncio ou compartilhamento para aguardar a renovação. [PENDENTE-CODIGO]
+P1. Cada resolução DEVE seguir D3.15–17. O acesso aberto independe de conta e franquia. Os benefícios individuais exigem sessão Google via Firebase Authentication Spark. O plano gratuito continua sem cobrança. No modo protegido, a franquia básica permite três resoluções por hora e sete por 24 horas, simultaneamente, sem publicar. Para ultrapassá-la gratuitamente exigir compartilhamento público voluntário comprovado online conforme D3.5–7. Prova válida concede 240 horas, sem acumular tempo. Na expiração voltam as janelas móveis. Não exigir curtida, avaliação, compra, anúncio ou compartilhamento para aguardar a renovação. [PENDENTE-CODIGO]
 
 P2. A assinatura mensal DEVE ter preço-base de USD 2 por mês conforme o [adendo 02](../.ia.rules/state/requests/FT-006/adendo-02.md) e a anual USD 12 por ano. Ambas concedem os mesmos cálculos ilimitados sem compartilhamento, anúncio ou débito de franquia apenas durante vigência comprovada. São duas ofertas independentes. Não multiplicar o preço mensal por 12 para calcular o anual, deduzir renovação, converter dias em ciclos de 30/365 dias, vender créditos, prometer desconto de liquidação, liquidar ou prever quantia efetivamente cobrada. [PENDENTE-CODIGO]
 
@@ -13,7 +13,7 @@ P3. O cliente DEVE consultar online o direito pago antes de cada resolução que
 
 | Condição | Resultado e efeito |
 |---|---|
-| Sessão ausente ou inválida | Bloquear cálculo. Oferecer autenticação. |
+| Sessão exigida e ausente ou inválida | Bloquear cálculo. Oferecer autenticação. |
 | Direito pago confirmado | Liberar sem limite. Informar modalidade e fim exclusivo. Preservar usos e bônus anteriores sem congelar relógios. |
 | Direito pago não confirmado | Informar o estado específico. Se a ação dependia dele, oferecer nova consulta ou escolha explícita do gratuito antes de prosseguir. |
 | Gratuito com bônus válido | Liberar sem débito até a expiração. Não acumular bônus com outro direito. |

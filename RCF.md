@@ -37,8 +37,8 @@ O [registro de decisões](docs/decisoes.md) reúne fontes e transição. As deci
 |---|---|
 | D1 | Perfil financeiro v2 de C1–C7. Reajuste anual adicional no mês 13, valores reais compostos, conferência decimal e inversão verificável. |
 | D2 | Séries e janelas de I6. Aceite por fonte, licença, periodicidade e alvo. |
-| D3 | Acesso D3.1–14 e [revisão comercial](.ia.rules/state/requests/FT-006/request.md) P1–P11 e V1–V8. Login obrigatório nos dois planos. Uso ilimitado apenas com prova social ou assinatura válida. Ver [matriz histórica](docs/planos.md) nos pontos compatíveis. |
-| D4 | A10 restringe direitos, dados e segredos. Apenas dev saneada no upstream privado, sem tags nem histórico integral. |
+| D3 | Acesso D3.1–14 e [revisão comercial](.ia.rules/state/requests/FT-006/request.md) P1–P11 e V1–V8. O [adendo 04](.ia.rules/state/requests/FT-010/adendo-04.md) autoriza a publicação web aberta e prevalece sobre a obrigatoriedade geral anterior. D3.15–17 determinam acesso público e protegido. Ver [matriz histórica](docs/planos.md) nos pontos compatíveis. |
+| D4 | A10 restringe direitos, dados e segredos. Fontes saneadas na dev privada. A13 autoriza somente a distribuição estática pública, sem histórico privado ou tags. |
 | D5 | Experimentos A11, N9 e M4. A escolha final de motor e hospedeiro exige medições e paridade. |
 | D6 | Perfil 2.2 conforme adendos 11–17. Meta real, histórico e projeção explícitos, equivalência mensal nas duas fases, preço do próprio objetivo e longevidade com margem. π mede inflação. cm e ca são reajustes distintos. Ver C2b–C4b e I8–I9. |
 | D7 | Operadores, grade e prova dos vizinhos em C5b. Apenas resposta única comprovada preenche o alvo. |

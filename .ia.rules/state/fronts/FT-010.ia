@@ -15,6 +15,6 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [concluído]
   5/6 Implementar, testar e publicar o que independe de terceiros [em andamento]
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
-4/4 Decisão de acesso do adendo 04 [em andamento]
-  1/1 Revisar D3, P1 e publicação com rastreabilidade [em andamento]
+4/4 Decisão de acesso do adendo 04 [concluído]
+  1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]
 resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Código confirmado em a0ef262 no remoto dev. Restam equivalência integral por consumidor, medições e aceite.

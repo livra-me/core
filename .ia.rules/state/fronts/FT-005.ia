@@ -22,7 +22,7 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
   2/3 Avaliar Play e eventual App Store separadamente [pendente]
   3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
-6/6 Acesso público após norma FT-010 [pendente]
-  1/2 Integrar política, telas e validar modos [pendente]
+6/6 Acesso público após norma FT-010 [em andamento]
+  1/2 Integrar política, telas e validar modos [em andamento]
   2/2 Publicar somente a distribuição e confirmar site e dev [pendente]
 resultado=FT-005 até a0ef262 em dev. 121 testes, 124 telas e 140 destinos. docs/equivalencia.md registra alcance e pendências. Retomar paridade N3, testes A9, acessibilidade e homologações por capacidade. Sem deploy.
