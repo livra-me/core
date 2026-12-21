@@ -12,7 +12,7 @@ self.onmessage=({data}:{data:{entrada:Pedido;anual:boolean;comparar?:string;adve
   const ok=resultado.estado==='unico'
   const comparacao=ok&&data.comparar!==undefined&&resultado.alvo!=='i'?
     projetar({...e,origem:'Retorno alternativo manual',retornos:undefined,dados:{...e.dados,i:data.comparar}}):undefined
-  const inflacao=(i?:string)=>ok&&i!==undefined&&resultado.alvo!=='pi'?
-    projetar({...e,precos:undefined,inflacaoMensal:i}):undefined
-  self.postMessage({resultado,comparacao,adversa:inflacao(data.adversa),recente:inflacao(data.recente)})
+  const inflacao=(origem:string,i?:string)=>ok&&i!==undefined&&resultado.alvo!=='pi'?
+    projetar({...e,origem,precos:undefined,inflacaoMensal:i}):undefined
+  self.postMessage({resultado,comparacao,adversa:inflacao('Inflação alternativa manual',data.adversa),recente:inflacao('Inflação equivalente dos últimos 12 meses consultados',data.recente)})
 }

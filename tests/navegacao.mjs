@@ -239,6 +239,8 @@ async function jornadas(base){
       for(const [j,v] of ['2026-12-01','6600','6300'].entries())await painel.locator('input').nth(j).fill(v)
       await clicar('Conferir valores')
       await painel.getByText(/Faltam.*300,00/).waitFor()
+      await painel.getByText('Saldo menos preço').waitFor()
+      assert.match(await painel.locator('dd').last().innerText(),/-R.\s?300,00/)
       await clicar('Rever prazo')
       assert.equal(await p.inputValue('input[name=mf]'),'6600')
       assert.equal(await p.inputValue('input[name=mi]'),'6300')

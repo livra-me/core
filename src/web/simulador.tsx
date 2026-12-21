@@ -66,24 +66,32 @@ const explicacoes:Record<string,string>={
   longevidade:'Falta uma estimativa de sobrevida validada. Selecione prazo manual.'
 }
 type Revisao={rever?:(modo:number,data:string,preco:string,saldo:string)=>void}
-function Conferencia({rever}:Revisao){
+function Conferencia({rever,meta,momento}:{meta?:number;momento:string}&Revisao){
+  const [observado,comparar]=useState<{custo:number;disponivel:number}>()
+  const hoje=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())
   const [falta,pendente]=useState(false)
   const [preco,mudar]=useState(''),[saldo,definir]=useState(''),[data,datar]=useState('')
   const [aviso,avisar]=useState('')
   return <details><summary>Minha reserva já paga o preço real?</summary>
-    <p>Use o preço do mesmo bem e o valor disponível na mesma data. A conferência preserva a projeção original.</p>
-    <div class="grade"><label>Data da consulta<input type="date" value={data} max={new Date().toISOString().slice(0,10)} onInput={e=>{datar(e.currentTarget.value);pendente(false);avisar('')}}/></label>
-      <label>Preço observado (R$)<input inputMode="decimal" value={preco} onInput={e=>{mudar(e.currentTarget.value);pendente(false);avisar('')}}/></label>
-      <label>Saldo disponível (R$)<input inputMode="decimal" value={saldo} onInput={e=>{definir(e.currentTarget.value);pendente(false);avisar('')}}/></label></div>
+    <p>Compare o mesmo bem, na mesma quantidade e condições, incluindo taxas. Informe quanto pode gastar na data da cotação. O IPCA geral pode divergir desse preço.</p>
+    <div class="grade"><label>Data da consulta<input type="date" value={data} max={hoje} onInput={e=>{datar(e.currentTarget.value);pendente(false);comparar(undefined);avisar('')}}/></label>
+      <label>Preço observado (R$)<input inputMode="decimal" value={preco} onInput={e=>{mudar(e.currentTarget.value);pendente(false);comparar(undefined);avisar('')}}/></label>
+      <label>Saldo disponível (R$)<input inputMode="decimal" value={saldo} onInput={e=>{definir(e.currentTarget.value);pendente(false);comparar(undefined);avisar('')}}/></label></div>
     <button onClick={()=>{
       try{
-        if(!data||data>new Date().toISOString().slice(0,10))throw Error()
+        if(!data||data>hoje)throw Error()
         const custo=Math.round(Number(normalizar('mf',preco))*100),disponivel=Math.round(Number(normalizar('mi',saldo))*100)
 
-        pendente(disponivel<custo)
+        comparar({custo,disponivel});pendente(disponivel<custo)
         avisar((custo?'Cobertura de '+exibir('i',disponivel/custo)+'. ':'')+(disponivel<custo?'Faltam ':'Sobram ')+brl(Math.abs(disponivel-custo)/100)+'. Compra não confirmada.')
       }catch{avisar('Confira a data, o preço e o saldo em reais e centavos.')}
     }}>Conferir valores</button><p role="status">{aviso}</p>
+    {observado&&<><dl class="metricas">
+      {meta!==undefined&&<div><dt>Previsto em {momento}</dt><dd>{brl(meta)}</dd></div>}
+      <div><dt>Preço em {data.split('-').reverse().join('/')}</dt><dd>{brl(observado.custo/100)}</dd></div>
+      <div><dt>Disponível na mesma data</dt><dd>{brl(observado.disponivel/100)}</dd></div>
+      <div><dt>Saldo menos preço</dt><dd>{brl((observado.disponivel-observado.custo)/100)}</dd></div></dl>
+      {data.slice(0,7)!==momento&&meta!==undefined&&<p>Datas diferentes. A cobertura observada usa somente os dois valores informados na consulta.</p>}</>}
     {falta&&rever&&<><p>Guarde o resultado anterior nesta aba e comece um novo plano com o saldo e o preço observados. Confira as taxas antes de calcular.</p>
       <div class="acoes"><button onClick={()=>rever(2,data,preco,saldo)}>Rever depósito</button>
       <button onClick={()=>rever(1,data,preco,saldo)}>Rever prazo</button></div></>}</details>
@@ -97,6 +105,8 @@ function Saida({r,rever}:{r:Resposta}&Revisao){
   const totais=useMemo(()=>fim?fechar(serie,nm):undefined,[r])
   const saques=serie.slice(nm+1)
   const desvios=saques.filter(l=>l.conferencia)
+  const vencimento=Number(r.entrada.data.slice(0,4))*12+Number(r.entrada.data.slice(5))-1+nm
+  const momento=Math.floor(vencimento/12)+'-'+String(vencimento%12+1).padStart(2,'0')
   const prova=r.pontos.find(p=>p.valor===r.valor)
   const [medida,selecionar]=useState<'saldo'|'fluxo'|'juros'|'precos'>('saldo')
   const dados=serie.map(l=>medida==='precos'?(l.fator-1)*100:medida==='fluxo'?l.mov/100:medida==='juros'?l.juro/100:l.fim/100)
@@ -135,9 +145,10 @@ function Saida({r,rever}:{r:Resposta}&Revisao){
       ['Ganho real',fim.ganhoReal],[fim.perda<0?'Ganho com deflação':'Perda de poder de compra',Math.abs(fim.perda)],['Principal remanescente',fim.principal]
     ].map(([nome,v])=><div><dt>{nome}</dt><dd>{brl(Number(v))}</dd></div>)}</dl>
     {r.entrada.relacao==='patrimonio'&&prova&&prova.meta>0&&k!=='mf'&&<p>Cobertura projetada {(100*prova.saldo/prova.meta).toLocaleString('pt-BR',{maximumFractionDigits:2})}%. Custo previsto {brl(prova.meta)}. Diferença {brl(prova.saldo-prova.meta)}. Confira o preço efetivo antes da compra.</p>}
-    {r.entrada.relacao==='patrimonio'&&<Conferencia rever={rever}/>}
+    {r.entrada.relacao==='patrimonio'&&<Conferencia rever={rever} meta={k==='mf'?undefined:prova?.meta} momento={momento}/>}
     {!!saques.length&&<p>Na aposentadoria, o saldo de {brl(serie[nm]!.saldo)} equivale a {brl(serie[nm]!.real)} hoje. {Number(r.entrada.dados.ca??(k==='ca'?r.valor:0))!==0?'Há um reajuste real adicional a cada ano.':'A renda planejada mantém o poder de compra a cada mês.'}</p>}
     {!!saques.length&&<p>Primeira retirada bruta {brl(-saques[0]!.mov/100)}. Última {brl(-fim.mov/100)}. Em dinheiro de hoje, a primeira e a última representam {brl(saques[0]!.publicadoReal)} e {brl(fim.publicadoReal)}.</p>}
+    {!!saques.length&&<p>O plano cobre {saques.length} retiradas nas condições simuladas. Se viver além do prazo, a reserva pode acabar. <a href="#longevidade">Rever a margem de tempo</a></p>}
     {!!desvios.length&&<p role="alert">O arredondamento das retiradas muda o poder de compra em {desvios.length} meses. Compare a renda planejada com a publicada no extrato.</p>}
     {!!desvios.length&&<details><summary>Diferenças de poder de compra após arredondar</summary>
     <p>Valores na data-base. Compare o saque publicado com um centavo a menos ou a mais no vencimento. Esses vizinhos não alteram o extrato.</p>
@@ -183,7 +194,7 @@ function Saida({r,rever}:{r:Resposta}&Revisao){
     {r.estado==='unico'&&<details data-alvo="avaliacao"><summary>Esse resultado foi útil?</summary><p>Avaliação opcional só nesta tela. Não altera o acesso.</p>
       <button aria-pressed={gostou} onClick={()=>curtir(!gostou)}>{gostou?'Remover curtida':'Curtir'}</button>
       <label>Nota pessoal<select value={nota} onChange={e=>avaliar(+e.currentTarget.value)}>{[0,1,2,3,4,5].map(n=><option value={n}>{n?'★'.repeat(n):'Sem nota'}</option>)}</select></label>
-      {produto.compartilhar&&<a href="#divulgar">Compartilhar o Livra.me</a>}</details>}
+      {produto.compartilhar&&<a href="#divulgar">Compartilhar o Livra.me</a>} <a href="#doacao">Apoiar o projeto</a></details>}
     {r.pontos.length>0&&<details data-alvo="prova-calculo"><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta)}{p.deficit?' · primeiro déficit no mês '+p.deficit.mes+' de '+(p.deficit.falta<.005?'menos de um centavo':brl(p.deficit.falta)):!p.viavel&&' · saldo negativo durante o plano'}</p>)}
     <p>Critério {r.entrada.criterio==='igual'?'igualdade na grade':r.entrada.criterio==='primeiro'?'mínimo suficiente':'máximo financiável'}. {r.residuo!==undefined&&'Diferença antes do arredondamento em reais '+r.residuo.toPrecision(8)+'.'} Grade {r.precisao} {prazo(k)?'mês':taxa(k)?'em fração':'real'}.</p>
     <small>{r.avaliacoes} avaliações · perfil {r.perfil}</small></details>}
