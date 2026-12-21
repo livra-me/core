@@ -1,28 +1,4 @@
 {
   "schema": "agents-refused-decisions-index/v1",
-  "entries": [
-    {
-      "id": "DEC-20261219-001",
-      "semanticKey": "livra.acesso.ilimitado-anonimo",
-      "title": "Cálculo anônimo ou ilimitado sem prova",
-      "status": "ACEITO_APOS_REAVALIACAO",
-      "scope": "D3",
-      "decidedAt": "2026-12-19T13:00:48-03:00",
-      "decision": "Exigir autenticação em todos os cálculos e prova para o bônus.",
-      "refusalDegree": "TOTAL",
-      "summaryReason": "Modelo de reciprocidade aprovado pelo DEV.",
-      "record": "DEC-20261219-001.md",
-      "relatedArtifacts": [
-        "RCF.md",
-        "_RCF/acesso.md",
-        ".ia.rules/state/requests/FT-004/adendo-02.md",
-        ".ia.rules/state/requests/FT-010/adendo-04.md"
-      ],
-      "reconsiderationCondition": "Nova decisão do DEV sobre acesso e reciprocidade.",
-      "lastReviewedAt": "2026-12-21T19:10:12.320Z",
-      "currentSituation": "Adendo 04 da FT-010 autoriza a via aberta sem benefício. Aguardando validação técnica.",
-      "absenceConfirmed": true,
-      "ownership": "repository-local"
-    }
-  ]
+  "entries": []
 }
