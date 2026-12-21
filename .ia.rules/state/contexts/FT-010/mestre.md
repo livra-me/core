@@ -83,3 +83,17 @@ Fonte .ia.rules/state/requests/FT-010/adendo-06.md · SHA-256 b8d4e1257c8155fb09
 ## Adendo 07 · Impacto da rede
 
 Fonte .ia.rules/state/requests/FT-010/adendo-07.md · SHA-256 8ae2362b29f36a0dbc708d295a9cd49598dc3547dd6c2c08b5329cc88a97aea0. Incorporar à tarefa 7.2 da FT-005. Medir separadamente transferência, corpo decodificado, dependências do cálculo padrão, nova visita e demora percebida com cache vazio. Comparar representações oficiais sem trocar de indicador.
+
+## Adendos 08–11 · Consolidação semanal
+
+Fontes de FT-010 em .ia.rules/state/requests/FT-010, com SHA-256.
+- adendo-08.md ebe65f2e6b2869013db7794cf6dc197c17f50f3d76b8c61cd6d27c44a36bc958
+- adendo-09.md 626c1d68094d9d564cac09f38e28593940aa66f4e2ae285e350e14f8e747f26c
+- adendo-10.md f7053dfd5dea90f3de100b2a6a47782e2da15f3208a3a45d6d549d1b6c69e0a8
+- adendo-11.md a91d60da732db160b337bef8a409743858565f987684eab702b4c78946530660
+
+A publicação segue o hook oficial. O adendo 09 autoriza a credencial dedicada ao segundo repositório. Apenas GITHUB_TOKEN para gravar no core. Prevalece a consolidação sobre a leitura direta anterior de I12. Manter acesso livre e modo manual. Linha de base 37d3a18, medição no Chrome de 69.656 bytes com cinco pedidos, cache quente sem tráfego. Registro local em tmp/campanha/trafego.json.
+
+1. FT-010. Especificar insumos, consistência por série, datas de publicação, consumidores, limites e revisão.
+2. FT-005. Transferir aquisição e estatísticas ao build, preservar insumos privados e publicar um arquivo com validação por série e do conjunto. Migrar inflação, taxas, exemplo de poder de compra, comparação e preço condicional. Não transformar o câmbio semanal em PTAX diária.
+3. FT-005. Validar fonte, falhas parciais, restauração, idempotência e tráfego. Ativar agendamento semanal e executar pelo fluxo real autorizado. Conferir os dois repositórios e o consumo via HTTPS.

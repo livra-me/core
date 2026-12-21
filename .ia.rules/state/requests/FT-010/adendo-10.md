@@ -1,0 +1,1 @@
+Isso, esse único arquivo deve consolidar todos os indicadores, já pré calculado, e agressivamente otimizado para consumo do client-side, que deve ser ajustado para tal. Para que o github actions faça commit e publique no próprio repositório, se náo me engano náo há necessidade de chae separada especifica.
