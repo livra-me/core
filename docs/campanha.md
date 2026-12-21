@@ -1,6 +1,8 @@
 <!-- Livra.me · JeanCarloEM.com · github.com/livra-me/core · RCF.md · FT-010/005 -->
 # Campanha de implementação de 20/12/2026
 
+A [revisão de 21/12](equivalencia.md) atualiza os resultados e a situação das pendências após a FT-011.
+
 O [pedido](../.ia.rules/state/requests/FT-010/adendo-01.md) reativa a implementação. O [plano prévio](../.ia.rules/state/contexts/FT-010/mestre.md) separa a reconciliação normativa FT-010 e a entrega integrada FT-005. UI, worker, dados e acesso compartilham contratos e cenários de teste. Nenhuma equivalência global com o legado foi aprovada.
 
 A [retomada](../.ia.rules/state/requests/FT-010/adendo-02.md) atualiza as evidências no [balanço da integração](#balanço-da-integração). Os números da primeira entrega abaixo são a linha de base.

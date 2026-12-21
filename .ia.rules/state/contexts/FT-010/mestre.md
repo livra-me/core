@@ -35,3 +35,7 @@ Fonte .ia.rules/state/requests/FT-010/adendo-03.md · SHA-256 859220db6052fa27c9
 1. Conferir código e referência executável FT-009 por tela, controles, estados e fluxo, sem substituir o cliente por uma simulação. LocalWorker em paralelo somente em tests/fronteiras.test.ts com vetores do contrato financeiro. Supervisão conserva todo o restante e verifica cada vetor antes de incorporar.
 2. Tratar lacunas locais do motor e fluxos, incluindo confirmação de solução, reversão, UI acessível, persistência, comparação e erros. Preservar login e bloqueios reais. Sem credenciais ou chamadas a serviços em homologação, alteração de terceiros, benefícios artificiais ou troca do legado.
 3. Validar regressão, correspondência entre rotas e resultados, Chrome, distribuição, normas e rastreabilidade. Publicar exclusivamente a dev privada, incluindo os commits locais anteriores. Separar evidência local, homologação e limitações.
+
+## Evidência do adendo 03
+
+Envio privado confirmado de a4c618b a a0ef262. A [matriz](../../../../docs/telas-cliente.md) e o [relatório](../../../../docs/equivalencia.md) separam as verificações reprodutíveis do aceite em serviço ou dispositivo real. Após leitura e revisão do resultado terminal do LocalWorker, a supervisão assumiu os testes em três cenários. Os 121 testes passam. Manter o trabalho em andamento até a comprovação de paridade N3, avaliação dos ambientes A9 e homologações da FT-005.

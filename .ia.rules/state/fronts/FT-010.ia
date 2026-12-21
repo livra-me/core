@@ -12,7 +12,7 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   1/6 Ampliar análise numérica e regressão independente [concluído]
   2/6 Confrontar jornadas do cliente e do estudo [concluído]
   3/6 Verificar build e referência remota dev [concluído]
-  4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [em andamento]
-  5/6 Implementar, testar e publicar o que independe de terceiros [pendente]
+  4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [concluído]
+  5/6 Implementar, testar e publicar o que independe de terceiros [em andamento]
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
-resultado=Inventário remoto sem Issues. Código publicado em dev, 5fcfe93 confirmado. Matriz financeira e campanhas de UI em docs/campanha.md. Homologação integral segue aberta.
+resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Código confirmado em a0ef262 no remoto dev. Restam equivalência integral por consumidor, medições e aceite.

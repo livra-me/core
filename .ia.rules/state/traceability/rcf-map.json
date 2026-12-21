@@ -230,9 +230,13 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/banco.ts",
+        "src/integracoes/planos-locais.ts",
         "src/web/arquivo.ts",
         "src/web/index.tsx",
+        "src/web/locais.tsx",
         "src/web/simulador.tsx",
+        "tests/locais.test.ts",
         "tests/navegacao.mjs"
       ],
       "commit": "",
@@ -379,6 +383,7 @@
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
         "tests/matriz.test.ts",
+        "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -458,6 +463,7 @@
         "src/core/ts/validar.ts",
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
+        "tests/fronteiras.test.ts",
         "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -518,7 +524,9 @@
         "src/core/ts/validar.ts",
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
+        "tests/fronteiras.test.ts",
         "tests/matriz.test.ts",
+        "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -539,6 +547,7 @@
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
         "tests/matriz.test.ts",
+        "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -559,6 +568,7 @@
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
         "tests/matriz.test.ts",
+        "tests/navegacao.mjs",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -579,6 +589,7 @@
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
         "tests/matriz.test.ts",
+        "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -599,6 +610,7 @@
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
         "tests/matriz.test.ts",
+        "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -638,7 +650,9 @@
         "src/core/ts/validar.ts",
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
+        "tests/fronteiras.test.ts",
         "tests/matriz.test.ts",
+        "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -659,6 +673,7 @@
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
         "tests/matriz.test.ts",
+        "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -678,6 +693,7 @@
         "src/core/ts/validar.ts",
         "src/web/simulador.tsx",
         "tests/equivalencia.test.ts",
+        "tests/fronteiras.test.ts",
         "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -697,6 +713,7 @@
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
         "src/web/relatorio.ts",
+        "tests/fronteiras.test.ts",
         "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -715,7 +732,8 @@
         "src/core/ts/projecao.ts",
         "src/web/calculo.worker.ts",
         "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts"
+        "tests/equivalencia.test.ts",
+        "tests/fronteiras.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -925,10 +943,12 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -942,10 +962,12 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -976,10 +998,12 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -993,9 +1017,13 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/banco.ts",
+        "src/integracoes/planos-locais.ts",
         "src/web/index.html",
         "src/web/index.tsx",
+        "src/web/locais.tsx",
         "src/web/simulador.tsx",
+        "tests/locais.test.ts",
         "tests/navegacao.mjs"
       ],
       "commit": "",
@@ -1010,9 +1038,13 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/banco.ts",
+        "src/integracoes/planos-locais.ts",
         "src/web/index.html",
         "src/web/index.tsx",
+        "src/web/locais.tsx",
         "src/web/simulador.tsx",
+        "tests/locais.test.ts",
         "tests/navegacao.mjs"
       ],
       "commit": "",
@@ -1027,10 +1059,12 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1043,7 +1077,11 @@
     },
     {
       "artifacts": [
-        "config/produto.json"
+        "config/produto.json",
+        "src/web/guia.tsx",
+        "src/web/simulador.tsx",
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1074,7 +1112,11 @@
     {
       "artifacts": [
         "config/produto.json",
-        "src/web/index.tsx"
+        "src/integracoes/direitos.ts",
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1129,13 +1171,15 @@
     },
     {
       "artifacts": [
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
         "src/web/serie.tsx",
         "src/web/simulador.module.scss",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1148,13 +1192,15 @@
     },
     {
       "artifacts": [
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
         "src/web/serie.tsx",
         "src/web/simulador.module.scss",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1167,13 +1213,15 @@
     },
     {
       "artifacts": [
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
         "src/web/serie.tsx",
         "src/web/simulador.module.scss",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1186,13 +1234,15 @@
     },
     {
       "artifacts": [
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
         "src/web/serie.tsx",
         "src/web/simulador.module.scss",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1205,13 +1255,15 @@
     },
     {
       "artifacts": [
+        "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
         "src/web/pagina.scss",
         "src/web/serie.tsx",
         "src/web/simulador.module.scss",
         "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
+        "tests/navegacao.mjs",
+        "tests/telas.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1327,7 +1379,8 @@
         "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
         "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "src/core/ts/projecao.ts",
+        "tests/precisao22.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1342,8 +1395,10 @@
       "artifacts": [
         "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
+        "src/core/ts/compatibilidade.ts",
         "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "src/core/ts/projecao.ts",
+        "tests/compatibilidade.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1473,7 +1528,9 @@
         "src/core/ts/index.ts",
         "src/core/ts/projecao.ts",
         "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts"
+        "tests/fronteiras.test.ts",
+        "tests/matriz.test.ts",
+        "tests/precisao22.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1517,8 +1574,12 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/direitos.ts",
         "src/integracoes/planos.ts",
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1607,8 +1668,12 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/direitos.ts",
         "src/integracoes/planos.ts",
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1622,8 +1687,12 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/direitos.ts",
         "src/integracoes/planos.ts",
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1651,10 +1720,16 @@
     },
     {
       "artifacts": [
+        "config/produto.json",
         "src/integracoes/acesso.ts",
+        "src/integracoes/direitos.ts",
         "src/integracoes/firebase.ts",
         "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1667,10 +1742,16 @@
     },
     {
       "artifacts": [
+        "config/produto.json",
         "src/integracoes/acesso.ts",
+        "src/integracoes/direitos.ts",
         "src/integracoes/firebase.ts",
         "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1683,10 +1764,16 @@
     },
     {
       "artifacts": [
+        "config/produto.json",
         "src/integracoes/acesso.ts",
+        "src/integracoes/direitos.ts",
         "src/integracoes/firebase.ts",
         "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1699,10 +1786,16 @@
     },
     {
       "artifacts": [
+        "config/produto.json",
         "src/integracoes/acesso.ts",
+        "src/integracoes/direitos.ts",
         "src/integracoes/firebase.ts",
         "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1731,10 +1824,16 @@
     },
     {
       "artifacts": [
+        "config/produto.json",
         "src/integracoes/acesso.ts",
+        "src/integracoes/direitos.ts",
         "src/integracoes/firebase.ts",
         "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1747,10 +1846,16 @@
     },
     {
       "artifacts": [
+        "config/produto.json",
         "src/integracoes/acesso.ts",
+        "src/integracoes/direitos.ts",
         "src/integracoes/firebase.ts",
         "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
@@ -1763,10 +1868,16 @@
     },
     {
       "artifacts": [
+        "config/produto.json",
         "src/integracoes/acesso.ts",
+        "src/integracoes/direitos.ts",
         "src/integracoes/firebase.ts",
         "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
+        "src/web/index.tsx",
+        "src/web/simulador.tsx",
+        "tests/direitos.test.ts",
+        "tests/integracao.test.ts",
+        "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-011",
