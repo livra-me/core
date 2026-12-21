@@ -20,13 +20,16 @@ export function ler(k:Campo,v:unknown,h:number){
 
 export function validar(e:Entrada,perfil22=false){
   if(!e||e.versao!==config.versao||!['patrimonio','retirada','renda'].includes(e.relacao)||
-    !['hoje','futura'].includes(e.base)||!e.dados||typeof e.dados!=='object'||
+    !['hoje','futura'].includes(e.base)||!e.dados||typeof e.dados!=='object'||Array.isArray(e.dados)||
     [e.vincular,e.liquido,e.serie].some(v=>v!==undefined&&typeof v!=='boolean')||
     (e.vincular&&e.relacao!=='renda')) throw Error('contrato')
   const h=e.horizonteMeses===undefined?config.meses:ler('nm',e.horizonteMeses,config.meses)
   const inflacao=e.inflacaoMensal===undefined?0:ler('i',e.inflacaoMensal,h)
   const lista=independentes(e.relacao,e.liquido,e.vincular)
-  if(perfil22&&e.alvo==='pi')lista.push('pi')
+  if(perfil22&&e.alvo==='pi'){
+    if(Object.hasOwn(e.dados,'pi'))throw Error('conflito')
+    lista.push('pi')
+  }
   const d=Object.fromEntries(campos.map(k=>[k,0])) as Dados
   for(const k of Object.keys(e.dados) as Campo[]){
     if(!lista.includes(k)) throw Error(k)

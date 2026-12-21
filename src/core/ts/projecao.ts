@@ -1,7 +1,7 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import Decimal from 'decimal.js-light'
 import {validar, prazo, taxa, faixa, ler} from './validar'
-import type {Campo, Entrada, Resultado, Linha} from './contrato'
+import {campos,type Campo,type Entrada,type Resultado,type Linha} from './contrato'
 import {longevidade,type Tabua,type Politica} from './premissas'
 import config from '../../../config/produto.json'
 
@@ -16,11 +16,13 @@ export type Pedido = Omit<Entrada,'criterio'> & {
   idade?:number;minimoRenda?:number;estimativa?:{tabua:Tabua;politica:Politica;extensao?:number}
 }
 /** Lançamento publicado. Movimentos, saldos e ajuste em centavos. */
-export type Evento=Linha & {inicio:number;fim:number;mov:number;juro:number;ajuste:number;fator:number;parcelaReal:number;publicadoReal:number;desconto:number;reforco:number;correcao:number}
+export type Evento=Linha & {inicio:number;fim:number;mov:number;juro:number;ajuste:number;fator:number;parcelaReal:number;publicadoReal:number;desconto:number;reforco:number;correcao:number
+  conferencia?:{diferenca:number;inferior:number;superior:number}}
 /** Evidência da posição vizinha e da resposta. */
 export type Ponto={valor:number;saldo:number;meta:number;viavel:boolean;deficit?:{mes:number;falta:number}}
 /** Saída comum, sem conversão de um resultado inconclusivo em valor. */
 export type Resposta=Omit<Resultado,'serie'> & {perfil:'2.2';serie?:Evento[];pontos:Ponto[];passos:number;entrada:Pedido;final?:number;limites?:[number,number];precisao?:number;
+  unidade?:'meses'|'fracao'|'BRL';diagnostico?:{campo?:Campo;motivo:string}
   idades?:{atual:number;aposentadoria:number;final:number}
   sobrevida?:ReturnType<typeof longevidade>}
 const D=Decimal.clone({precision:72,rounding:Decimal.ROUND_HALF_EVEN})
@@ -38,10 +40,12 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
   const pontos:Ponto[]=[]
   let limites:[number,number]|undefined,precisao:number|undefined
   const fim=(estado:Resultado['estado'],codigo:string,extra:Partial<Resposta>={}):Resposta=>
-    ({estado,codigo,avaliacoes,passos,alvo,pontos,limites,precisao,versao:2,perfil:'2.2',motor:'ts-decimal',entrada:e,...extra})
+    ({estado,codigo,avaliacoes,passos,alvo,pontos,limites,precisao,versao:2,perfil:'2.2',motor:'ts-decimal',entrada:e,
+      unidade:alvo?prazo(alvo)?'meses':taxa(alvo)?'fracao':'BRL':undefined,
+      diagnostico:{campo:campos.includes(codigo as Campo)?codigo as Campo:alvo,motivo:codigo},...extra})
   try{
     if(sinal?.aborted)return fim('cancelado','abortado')
-    if(e?.perfil!=='2.2'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(e.data)||
+    if(e?.perfil!=='2.2'||typeof e.data!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(e.data)||
       !['anual','fixo','mensal','proprio'].includes(e.aporte)||
       !['igual','primeiro','ultimo'].includes(e.criterio)||(e.alvo==='pi'?e.inflacaoMensal!==undefined||e.precos!==undefined:typeof e.inflacaoMensal!=='string'))throw Error('contrato')
     const {d,h,alvo:k}=validar({...e,criterio:'igual'},true)
@@ -78,7 +82,8 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
       throw Error('duracao')
     const cobertura=prazo(k)||e.vincular?teto:maxMes
     for(const v of [e.precos,e.retornos])if(v!==undefined){
-      if(!Array.isArray(v)||v.length<cobertura||v.length>1440)throw Error('serie')
+      if(!Array.isArray(v)||v.length>1440)throw Error('serie')
+      if(v.length<cobertura)throw Error('serie')
       for(const x of v)ler('i',x,h)
     }
     // F segue sem reinício na aposentadoria. Em busca de prazo só o prefixo conhecido é reutilizado.
@@ -144,8 +149,12 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
           const liquidoDeFluxos=depositos.minus(saques)
           principal=B.lt(0)||liquidoDeFluxos.lt(0)?zero:B.lt(liquidoDeFluxos)?B:liquidoDeFluxos
           cents(real);cents(depositos);cents(saques)
-          const publicadoReal=cents(new D(Math.abs(mov)).div(100).times(r?liquido:1).div(f))/100
-          serie.push({mes:m,desconto:cents(desconto),reforco:cents(reforco),correcao:cents(parcela)-cents(regular),publicadoReal,inicio,fim,mov,juro,ajuste,fator:+f,parcelaReal:+fluxo.abs().div(f).times(r?liquido:1),
+          const emReais=(centavos:number)=>cents(new D(centavos).div(100).times(r?liquido:1).div(f))
+          const publicado=emReais(Math.abs(mov)),publicadoReal=publicado/100
+          const ideal=fluxo.abs().div(f).times(r?liquido:1)
+          const diferenca=r?publicado-cents(ideal):0
+          const conferencia=diferenca?{diferenca,inferior:emReais(Math.max(0,-mov-1)),superior:emReais(-mov+1)}:undefined
+          serie.push({mes:m,desconto:cents(desconto),reforco:cents(reforco),correcao:cents(parcela)-cents(regular),publicadoReal,conferencia,inicio,fim,mov,juro,ajuste,fator:+f,parcelaReal:+ideal,
             saldo:+B,real:+real,principal:+principal,fluxo:+fluxo,juros:+j,acumulados:+acum,ganhoReal:+real.minus(fluxos),
             perda:+B.minus(real),depositos:+depositos,saques:+saques})
         }
@@ -167,7 +176,10 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
     // Saldo futuro é uma leitura direta, sem procurar uma meta monetária fictícia.
     if(k==='mf'&&(e.base==='futura'||e.relacao==='retirada')&&e.criterio==='igual'){
       const r=avaliar(0)
-      if(!r.viavel||r.saldo>max/100)return fim('nenhum','fora-da-faixa')
+      if(!r.viavel||r.saldo>max/100){
+        incluir(r)
+        return fim('nenhum',r.viavel?'fora-da-faixa':'deficit')
+      }
       escolhido=r.publicado
     }else if(taxa(k)){
       // Buscar a raiz antes de arredondar. Em π descontar ao fim de A preserva o sinal:
@@ -186,7 +198,7 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
       const candidatos=[l-1,l].filter(g=>g>=min&&g<=max).map(g=>({g,r:avaliar(g)}))
       candidatos.forEach(({r})=>incluir(r))
       const exata=candidatos.find(({r})=>r.erro.isZero())
-      if(exata)escolhido=exata.g
+      if(exata&&exata.r.viavel)escolhido=exata.g
       else escolhido=candidatos.filter(({r})=>aceita(r)).sort((a,b)=>a.r.erro.abs().cmp(b.r.erro.abs())||Math.abs(a.g%2)-Math.abs(b.g%2))[0]?.g
     }else if(k==='nm'&&e.vincular&&!e.estimativa&&d.ca===0&&e.criterio==='primeiro'){
       // Com H fixo e sem adicional de renda, adiar R troca um saque por um
@@ -260,7 +272,7 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
         }
       }
     }
-    if(escolhido===undefined)return fim('nenhum','grade')
+    if(escolhido===undefined)return fim('nenhum',pontos.some(p=>p.deficit)&&pontos.every(p=>!p.viavel)?'deficit':'grade')
     const viz=escolhido+(e.criterio==='ultimo'?1:-1)
     if(viz>=min&&viz<=max)incluir(avaliar(viz))
     const r=avaliar(escolhido,!!e.serie)
