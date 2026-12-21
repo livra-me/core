@@ -3,7 +3,7 @@ import {render,type ComponentType} from 'preact'
 import {useState,useEffect,useRef} from 'preact/hooks'
 import type {Perfil} from '../integracoes/acesso'
 import type {conectar} from '../integracoes/firebase'
-import {portal,precos,verificar} from '../integracoes/planos'
+import {portal,precos} from '../integracoes/planos'
 import produto from '../../config/produto.json'
 import type {Guia} from './guia'
 import type {Simulador} from './simulador'
@@ -16,7 +16,12 @@ const operacoes=['opcoes','dados-publicos','resposta','prova-calculo','avaliacao
 const paginas=['perguntas','inicio','mapa','porque','mais','calcular','planos','ajustes','conta','ajuda','privacidade','termos','sobre','custos','doacao','glossario','historico','divulgar','base-renda']
 
 /** Preço e prova são consultas distintas. Nenhuma delas interpreta parâmetros de retorno. */
-function Planos({perfil}:{perfil:Perfil|null}){
+function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
+  const consulta=useRef<AbortController>()
+  useEffect(()=>{
+    informar('Direito não confirmado.')
+    return ()=>consulta.current?.abort()
+  },[perfil])
   const [valor,mostrar]=useState<Awaited<ReturnType<typeof precos>>>()
   const [mensagem,dizer]=useState('Conversão em reais indisponível.')
   const [direito,informar]=useState('Direito não confirmado.')
@@ -41,10 +46,16 @@ function Planos({perfil}:{perfil:Perfil|null}){
     <p><a href="#retornoPlano">Voltou da contratação?</a> · <a href="#franquia">Como se renovam os cálculos?</a></p>
     <p>Ilimitado apenas com assinatura válida e verificação online. Portal em preparação. Voltar do site não ativa o plano.</p>
     <div class="acoes">{destino&&<a rel="noopener noreferrer" target="_blank" href={destino.href}>Conhecer planos em {destino.host} (nova aba)</a>}
-    <button onClick={async()=>{
+    <button disabled={direito==='Verificando…'} onClick={async()=>{
+      if(!perfil)return informar('Entre com Google para verificar.')
+      if(!produto.gestor.habilitado)return informar('Direito não confirmado. Integração em homologação.')
+      const c=consulta.current=new AbortController()
       informar('Verificando…')
-      const v=await verificar('')
-      informar(!perfil?'Entre com Google para verificar.':v?'Válida até '+new Date(v.fim).toISOString():'Direito não confirmado. Emissor indisponível.')
+      try{
+        const {direitos,explicar}=await import('../integracoes/direitos')
+        const v=await direitos.consultar(perfil,atual,c.signal)
+        if(!c.signal.aborted&&perfil===atual())informar(v.vigente()?explicar(v.assinatura):'Direito não confirmado.')
+      }catch{if(!c.signal.aborted&&perfil===atual())informar('Direito não confirmado. Tente novamente ou escolha o gratuito disponível.')}
     }}>Verificar assinatura</button></div><p role="status">{direito}</p></section>
 }
 /** Preferência explícita por origem, removível e independente da conta. */
@@ -157,7 +168,7 @@ function App(){
       <><p>Use o Google para calcular. No primeiro acesso o Firebase cria a conta. O plano fica nesta aba.</p>
       <button disabled={ocupado} onClick={()=>contaAcao('entrar')}>{ocupado?'Aguarde…':conta?'Entrar com Google':'Preparar acesso Google'}</button></>}
       <p role="status">{aviso}</p><a href="#calcular">Voltar ao plano</a></section>
-    <Planos key={perfil?.uid} perfil={perfil}/>
+    <Planos key={perfil?.uid} perfil={perfil} atual={()=>atual.current}/>
     {produto.compartilhar&&<section id="divulgar"><h2>Compartilhar o Livra.me</h2>
       {Social?<Social/>:<button onClick={()=>import('./compartilhar').then(m=>divulgar(()=>m.Compartilhar)).catch(()=>falhar('Falha ao carregar a divulgação.'))}>Escolher rede social</button>}<p role="status">{falhaSocial}</p></section>}
     <Tema/>

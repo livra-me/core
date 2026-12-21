@@ -14,9 +14,9 @@ async function rodada(fixture){
   const outDir=resolve(fixture?'tmp/campanha/teste':'dist/web')
   if(fixture)await build({logLevel:'error',build:{outDir},plugins:[{name:'conta-isolada',enforce:'pre',
     load(id){
-      if(id.endsWith('/config/produto.json'))return readFileSync(id,'utf8').replace('"apiKey": ""','"apiKey": "teste"')
+      if(id.endsWith('/config/produto.json'))return readFileSync(id,'utf8').replace('"habilitado": false','"habilitado": true').replace('"origem": ""','"origem": "https://api.example.test"').replace('"apiKey": ""','"apiKey": "teste"')
         .replace('"projectId": ""','"projectId": "teste"').replace('"authDomain": ""','"authDomain": "teste.firebaseapp.com"').replace('"appId": ""','"appId": "teste"')
-      if(id.endsWith('/integracoes/firebase.ts'))return "export function conectar(c,publicar){return {entrar:async()=>{publicar({uid:'sessao-fixture',nome:'Teste',offline:false});window.addEventListener('offline',()=>publicar({uid:'sessao-fixture',nome:'Teste',offline:true}))},sair:async()=>publicar(null)}}"
+      if(id.endsWith('/integracoes/firebase.ts'))return "export function conectar(c,publicar){return {entrar:async()=>{publicar({uid:'sessao-fixture',nome:'Teste',offline:false,token:async()=>'demonstracao'});window.addEventListener('offline',()=>publicar({uid:'sessao-fixture',nome:'Teste',offline:true}))},sair:async()=>publicar(null)}}"
     }}]})
   const servidor=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
   try{
@@ -84,6 +84,7 @@ async function rodada(fixture){
         await clicar('Preparar acesso Google')
         await clicar('Entrar com Google')
         await p.getByText(/Disponíveis agora/).waitFor()
+        await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
         const preencher=async obj=>{for(const [k,v] of Object.entries(obj))await p.fill('input[name="'+k+'"]',v)}
         await preencher({nm:'12',pm:'100',i:'0',pi:'0'})
         await p.locator('form summary').click()
@@ -122,6 +123,7 @@ async function rodada(fixture){
         await p.getByLabel('Retorno e inflação').selectOption('anual')
         await p.evaluate(()=>window.dispatchEvent(new Event('offline')))
         await p.getByText(/Sessão local sem revalidação/).waitFor()
+        assert.equal(await p.getByLabel('Usar neste cálculo').inputValue(),'gratuito')
         await preencher({pm:'500',i:'0',pi:'5',comparar:'',reforco:'1300',adversa:'0,9'})
         await clicar('Jan');await clicar('Fev')
         await clicar('Calcular meu plano')
@@ -162,6 +164,18 @@ async function jornadas(base){
     p.setDefaultTimeout(8000)
     p.on('pageerror',e=>erros.push(e.message))
     await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort())
+    let recebido=0
+    if(rota==='xmf')await p.route('https://api.example.test/**',async route=>{
+      recebido++
+      const req=route.request()
+      assert.equal(req.headers().authorization,'Bearer demonstracao')
+      assert.equal(req.headers().referer,undefined)
+      const headers={'cache-control':'no-store','access-control-allow-origin':'*'}
+      if(recebido===2)return route.fulfill({status:429,headers})
+      await route.fulfill({status:200,headers,json:{requisicao:req.headers()['x-request-id'],versao:1,revisao:2,produto:'livrame',
+        verificadoEm:'2026-12-01T12:00:00Z',validoAte:'2026-12-01T12:04:00Z',bonus:{estado:'ausente'},
+        assinatura:{estado:'ativo',plano:'anual',inicio:'2026-12-01T12:00:00Z',fim:'2027-12-01T12:00:00Z'}}})
+    })
     await p.goto(base+'#'+rota)
     const clicar=nome=>p.getByRole('button',{name:nome,exact:true}).click()
     await clicar('Preparar acesso Google');await clicar('Entrar com Google')
@@ -169,6 +183,17 @@ async function jornadas(base){
     const escolher=p.locator('select').filter({has:p.locator('option[value=auto]')})
     assert.equal(await escolher.inputValue(),alvo)
     for(const [k,v] of Object.entries({...valores,i:'0',pi:'0'}))await p.fill('input[name="'+k+'"]',v)
+    if(rota==='xmf'){
+      await clicar('Calcular meu plano')
+      await p.getByText(/Assinatura anual ativa até/).waitFor()
+      assert.match(await p.locator('#calcular strong').first().innerText(),esperado)
+      await clicar('Calcular meu plano')
+      await p.locator('#erro-formulario').waitFor()
+      assert.equal(await p.locator('#resposta').count(),0)
+      await p.getByText(/Disponíveis agora · 3/).waitFor()
+      assert.equal(recebido,2)
+    }
+    await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
     for(const modo of ['guiado','auto']){
       if(modo==='auto'){
         await escolher.selectOption('auto')

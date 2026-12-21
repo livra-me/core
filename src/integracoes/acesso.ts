@@ -3,7 +3,7 @@ import config from '../../config/produto.json'
 import type {Transacao} from './banco'
 import type {Resultado} from '../core/ts/contrato'
 
-export type Perfil={uid:string;nome:string;foto?:string;offline:boolean}
+export type Perfil={uid:string;nome:string;foto?:string;offline:boolean;token?:()=>Promise<string>;invalidar?:()=>void}
 type Desafio={codigo:string;origem:string;emissao:number}
 export type Cota={versao:2;ids?:string[];objetos?:string[];instante:number;usos:number[];bonus:number;desafio?:Desafio}
 type Post={id:string;url:string;publico:boolean;data:number;texto:string;links:string[];original:boolean;autor:string;midia:string;divulgacao:boolean;consumoUnico:boolean}

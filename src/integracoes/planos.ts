@@ -6,7 +6,7 @@ export function portal(endereco=produto.planos.portal){
   try{
     const u=new URL(endereco)
     if(!/^https:\/\/[^/?#@\\\s]+(?:\/[^?#\\\s]*)?$/.test(endereco)||u.username||u.password||
-      /(^|\.)livra\.me\.?$/i.test(u.hostname)||u.origin===globalThis.location?.origin)return
+      /(^|\.)livra\.me\.?$/i.test(u.hostname)||u.origin===globalThis.location?.origin||u.origin===produto.gestor.origem)return
     return u
   }catch{return}
 }

@@ -23,7 +23,19 @@ export function conectar(config:{apiKey:string;appId:string;projectId:string;aut
       const url=usuario.photoURL
       const foto=url&&/^https:\/\/lh[0-9]+\.googleusercontent\.com\//.test(url)?url:undefined
       recusado=false
-      publicar({uid:usuario.uid,nome:usuario.displayName?.trim()||'Usuário',foto,offline})
+      publicar({uid:usuario.uid,nome:usuario.displayName?.trim()||'Usuário',foto,offline,
+        token:async()=>{
+          if(offline||id!==revisao||auth.currentUser!==usuario)throw Error()
+          const token=await usuario.getIdToken()
+          if(id!==revisao||auth.currentUser!==usuario)throw Error()
+          return token
+        },
+        invalidar:()=>{
+          if(id===revisao&&usuario===auth.currentUser){
+            revisao++;recusado=true;publicar(null,'Sessão inválida. Entre novamente.')
+            void signOut(auth).catch(()=>{})
+          }
+        }})
     }catch{
       if(id===revisao){recusado=true;publicar(null,'Sessão não confirmada. Entre novamente.')}
     }

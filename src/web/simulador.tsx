@@ -196,9 +196,11 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
   const [vincular,vinculo]=useState(false)
   const [operador,operar]=useState('padrao'),[status,avisar]=useState(''),[cota,informar]=useState('')
   const [ocupado,bloquear]=useState(false),[lote,mostrar]=useState<Lote>()
+  const [pago,usarPlano]=useState(produto.gestor.habilitado)
+  const [assinatura,comunicar]=useState('')
   const [servico,definir]=useState<ReturnType<typeof acesso>>()
   const pedido=useRef<AbortController>(),titular=useRef<Perfil|null>(null)
-  function cancelar(){notificar('');apontar('');pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
+  function cancelar(){comunicar('');notificar('');apontar('');pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
   function selecionar(n:number){
     cancelar();derivar(undefined);escolher(n);ramo(perguntas[n]![1]);trocar(perguntas[n]![2]);operar('padrao');detectar(false)
   }
@@ -230,7 +232,8 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       'Renovação gratuita em '+new Date(c.proximo).toLocaleString('pt-BR'))
   }
   useEffect(()=>{
-    cancelar();definir(undefined);informar('')
+    cancelar();definir(undefined);informar('');comunicar('')
+    if(titular.current?.uid!==perfil?.uid)usarPlano(produto.gestor.habilitado)
     if(titular.current&&titular.current.uid!==perfil?.uid){memorizar(undefined);explicar('');editar({mi:'0',cm:'0',ca:'0'});guardar([]);datado('');registrar({});pausar([]);rotulo('');reforcar(12);regime('bruto');tributar(false);vinculo(false);selecionar(0);alterar('mensal');medir('meses');reajustar(produto.aporte as Pedido['aporte'])}
     titular.current=perfil
     if(!perfil||!produto.gratuito)return
@@ -338,7 +341,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
     requestAnimationFrame(()=>document.getElementById(n===2?'valor-nm':'valor-pm')?.focus())
   }
   async function enviar(){
-    if(!perfil||!servico||ocupado||perfil!==atual())return
+    if(!perfil||(!pago&&!servico)||ocupado||perfil!==atual())return
     cancelar()
     const c=pedido.current=new AbortController()
     bloquear(true)
@@ -400,10 +403,20 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       const recente=fontes.pi?.recente&&chave!=='pi'?String(normalizar('pi',fontes.pi.recente)):undefined
       let pacote:Lote|undefined
       if(c.signal.aborted||perfil!==atual())return
-      const saida=await servico.calcular(async()=>{pacote=await executar(entrada,c.signal,frequencia==='anual',comparar,adversa,recente);return pacote.resultado},c.signal)
-      if(!c.signal.aborted&&perfil===atual()){mostrar(pacote);situacao(saida.situacao)}
+      const resolver=()=>executar(entrada,c.signal,frequencia==='anual',comparar,adversa,recente)
+      if(pago){
+        comunicar('Verificando assinatura…')
+        const {direitos,explicar}=await import('../integracoes/direitos')
+        const saida=await direitos.calcular(perfil,atual,c.signal,resolver)
+        if(!c.signal.aborted&&perfil===atual()){
+          mostrar(saida.resultado);comunicar(explicar(saida.assinatura))
+        }
+      }else{
+        const saida=await servico!.calcular(async()=>{pacote=await resolver();return pacote.resultado},c.signal)
+        if(!c.signal.aborted&&perfil===atual()){mostrar(pacote);situacao(saida.situacao)}
+      }
     }catch(e){if(!c.signal.aborted){
-      avisar(e instanceof Error?e.message:'Erro ao calcular.');apontar(onde)
+      comunicar('');avisar(e instanceof Error?e.message:'Erro ao calcular.');apontar(onde)
       requestAnimationFrame(()=>{if(!c.signal.aborted)(document.getElementById('valor-'+onde)??document.getElementById('erro-formulario'))?.focus()})
     }}
     finally{if(c===pedido.current)bloquear(false)}
@@ -496,7 +509,11 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       <p>Poupança, CDI e ações dependem de homologação. Use hipóteses próprias.</p></details>
     </fieldset>
     {!perfil?<a class="botao" href="#conta">Entrar para calcular</a>:<><p role="status">{!produto.gratuito?'Franquia desativada.':(perfil.offline?'Sessão local sem revalidação. Apenas franquia disponível no aparelho. ':'')+cota}</p>
-    <button type="submit" disabled={!servico||ocupado}>{ocupado?'Calculando…':'Calcular meu plano'}</button></>}
+    {produto.gestor.habilitado&&<><label>Usar neste cálculo<select value={pago?'pago':'gratuito'} disabled={ocupado} onChange={e=>{cancelar();usarPlano(e.currentTarget.value==='pago')}}>
+      <option value="pago">Assinatura · verificar online</option>
+      {produto.gratuito&&<option value="gratuito">Franquia gratuita neste aparelho</option>}</select></label>
+      <p role="status">{assinatura}</p></>}
+    <button type="submit" disabled={(!pago&&!servico)||ocupado}>{ocupado?'Calculando…':'Calcular meu plano'}</button></>}
     {perfil&&cota.startsWith('Renovação')&&<p>Você pode aguardar a renovação com o rascunho aberto. Compartilhar o app é opcional e não libera bônus nas redes atuais.</p>}
     {ocupado&&<button type="button" onClick={cancelar}>Cancelar</button>}
     {status&&<p id="erro-formulario" tabindex={-1} role="alert">{status}</p>}</form>

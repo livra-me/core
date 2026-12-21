@@ -22,6 +22,13 @@
   },
   "aporte": "anual",
   "limitePassos": 2200000,
+  "gestor": {
+    "versao": 1,
+    "produto": "livrame",
+    "origem": "",
+    "habilitado": false,
+    "segundos": 300
+  },
   "firebase": {
     "apiKey": "",
     "authDomain": "",
