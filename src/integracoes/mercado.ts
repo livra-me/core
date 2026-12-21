@@ -1,7 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import {abrirBanco,tabela,memoria,type Transacao} from './banco'
-import {gerarChave,equivalente,historicos,type Consulta,type Registro,type Observacao} from './indices'
-import {nacional,lerFonte,politicaRenda,mesCivil} from './referencia'
+import {equivalente,type Consulta,type Registro,type Observacao} from './indices.ts'
+import {nacional,politicaRenda,mesCivil} from './referencia.ts'
 
 export function deslocar(m:string,n:number){
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(m))throw Error('Informe a competência.')
@@ -57,56 +56,21 @@ export function validarSerie(q:Consulta,texto:string,ibge?:string){
       if(Math.abs(anterior*(1+Number(valor)/100)-atual)>.005*(2+Number(valor)/100)+1e-8)
         throw Error('Divergência entre o BCB e o IBGE.')
     }
-    return {mes,taxa:Number(valor)/100}
+    return {mes,taxa:Number(valor+'e-2')}
   })
   equivalente(a,q)
   return a
-}
-const volatil=memoria<Registro>()
-let temporario=false
-const banco:Transacao<Registro>=async (chave,f)=>{
-  if(!temporario)try{
-    const db=await abrirBanco()
-    try{return await tabela<Registro>(db,'indices')(chave,f)}finally{db.close()}
-  }catch{temporario=true}
-  return volatil(chave,f)
-}
-// A chave não exportável persiste na mesma origem, separada das amostras.
-async function chaveLocal(){
-  const nova=await gerarChave()
-  try{
-    const db=await abrirBanco()
-    try{
-      return await tabela<CryptoKey>(db,'indices')('integridade-v1',anterior=>{
-        const usar=anterior instanceof CryptoKey&&!anterior.extractable&&anterior.algorithm.name==='HMAC'&&anterior.usages.includes('sign')?anterior:nova
-        return [usar,usar]
-      })
-    }finally{db.close()}
-  }catch{temporario=true;return nova}
 }
 export function enderecoIBGE(q:Consulta){
   const inicio=deslocar(q.fim,-q.meses).replace('-','')
   return politicaRenda.url.replace('/all/','/'+inicio+'-'+q.fim.replace('-','')+'/')
 }
-const consultar=historicos(banco,async q=>{
-  if(q.serie==='195'&&q.meses>60){
-    const inicio={...q,fim:deslocar(q.fim,-60),meses:q.meses-60},fim={...q,meses:60}
-    const blocos=await Promise.all([inicio,fim].map(async parte=>validarSerie(parte,await lerFonte(endereco(parte),'text/csv'))))
-    return blocos.flat()
-  }
-  const [sgs,ibge]=await Promise.all([lerFonte(endereco(q),q.serie==='195'?'text/csv':undefined),q.serie==='433'?lerFonte(enderecoIBGE(q)):undefined])
-  return validarSerie(q,sgs,ibge)
-},Date.now,chaveLocal)
 export function derivar(q:Consulta,r:Registro){
   const a=r.amostra,mensal=equivalente(a,q)
   const ano=(v:Observacao[])=>Math.expm1(v.reduce((n,x)=>n+Math.log1p(x.taxa),0))
   const recente=a.length>=12?ano(a.slice(-12)):undefined
   const tendencia=a.length>=24?recente!-ano(a.slice(-24,-12)):undefined
   const origem=`SGS ${q.serie} · ${a[0]!.mes} a ${q.fim} · ${q.meses} meses · ${new Date(r.obtido).toISOString()}`
-  return {...r,origem,mensal,anual:Math.expm1(12*Math.log1p(mensal)),recente,tendencia,temporario,
+  return {...r,origem,mensal,anual:Math.expm1(12*Math.log1p(mensal)),recente,tendencia,temporario:false,
     media:a.reduce((n,x)=>n+x.taxa,0)/a.length,perda:-Math.expm1(-12*Math.log1p(mensal))}
-}
-export async function buscar(q:Consulta){
-  endereco(q)
-  return derivar(q,await consultar(q))
 }

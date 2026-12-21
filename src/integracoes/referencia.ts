@@ -1,5 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · FT-005 I10–11 */
-export const politicaRenda=Object.freeze({
+export const politicaRenda=/* @__PURE__ */Object.freeze({
   base:202612, reais:3000, limite:2, passos:[10000,5000,1000,500,100,1],
   url:'https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/all/variaveis/2266?localidades=N1%5Ball%5D',
   zona:'America/Sao_Paulo', versao:'IPCA-1737/2266 · v1', futuro:1.05
@@ -48,9 +48,9 @@ export function apurarRenda(texto:string,mesCivil:number){
 
 /** A data corrente em São Paulo governa a consulta da última competência encerrada. */
 export function mesCivil(){
-  return +new Intl.DateTimeFormat('sv-SE',{timeZone:politicaRenda.zona,year:'numeric',month:'2-digit'}).format(new Date()).replace('-','')
+  return +new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit'}).format(new Date()).replace('-','')
 }
-let voo:Promise<ReturnType<typeof apurarRenda>>|undefined
+
 /** Recebe no máximo 128 KiB. Não persiste valores de conta. */
 export async function lerFonte(url:string,tipo='application/json'){
   const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(10000)})
@@ -64,12 +64,4 @@ export async function lerFonte(url:string,tipo='application/json'){
     buf.set(p.value,n);n+=p.value.length
   }
   return new TextDecoder("utf-8",{fatal:true}).decode(buf.subarray(0,n))
-}
-async function consultar(){
-  const mes=mesCivil()
-  return apurarRenda(await lerFonte(politicaRenda.url),mes)
-}
-/** Um pedido simultâneo por página. A apresentação conserva a última referência válida. */
-export function atualizar(){
-  return voo??=consultar().finally(()=>{voo=undefined})
 }
