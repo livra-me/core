@@ -27,3 +27,11 @@ SHA-256 d4122ed407f27a79502095d49599a2ee2375da6faa5612d19faea6cac660f5f4. Base 8
 ## Conferência da retomada
 
 a8a25f8, 3a25f5f e 482e21f integram cálculo e cliente. 6c8b00e e 5fcfe93 ampliam diagnósticos, ajuda, regressão e rastreio. O remoto privado confirmou 482e21f5cc9f49850208d2aeeceb47148099b74a e depois 5fcfe93999db0073508bde5adfad65f30a6f147d. A outra sessão abriu a FT-011 sobre 482e21f. O DEV autorizou explicitamente incluir o commit registrado 3006cc5 na dev, deixando arquivos em edição de fora. As verificações da campanha dizem respeito ao RCF de 482e21f. A FT-011 cuida de sua própria revisão normativa. Sem substituição do legado, homologação de serviços, publicação móvel ou deploy público. Ver docs/campanha.md.
+
+## Adendo 03 · DEV de 21/12/2026
+
+Fonte .ia.rules/state/requests/FT-010/adendo-03.md · SHA-256 859220db6052fa27c99f877a2e6603cd0fa2e277cf1ca584b2daeb55d208051e. Base dev 75694ad. FT-005 executa o RCF incorporado em 5b9b589, com o mandato posterior deste adendo e DEC-20261219-001 preservada. FT-011 permanece exclusivamente normativa.
+
+1. Conferir código e referência executável FT-009 por tela, controles, estados e fluxo, sem substituir o cliente por uma simulação. LocalWorker em paralelo somente em tests/fronteiras.test.ts com vetores do contrato financeiro. Supervisão conserva todo o restante e verifica cada vetor antes de incorporar.
+2. Tratar lacunas locais do motor e fluxos, incluindo confirmação de solução, reversão, UI acessível, persistência, comparação e erros. Preservar login e bloqueios reais. Sem credenciais ou chamadas a serviços em homologação, alteração de terceiros, benefícios artificiais ou troca do legado.
+3. Validar regressão, correspondência entre rotas e resultados, Chrome, distribuição, normas e rastreabilidade. Publicar exclusivamente a dev privada, incluindo os commits locais anteriores. Separar evidência local, homologação e limitações.

@@ -7,7 +7,7 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-002** — Unificação local. Aguardar conferência pelo DEV da unificação estrutural 709e49a e da recuperação local dos originais.
 - **FT-003** — Envio privado saneado. Aguardar validação do envio privado saneado. Rotação e distribuição continuam separadas.
 - **FT-004** — Decisões D1–D5 e reciprocidade. Validar registro histórico D1–D5, atualizado por FT-006 e FT-008. Serviços sem homologação.
-- **FT-005** — Implementação progressiva Livra.me. Completar o motor e a experiência conforme adendos 01–02 da FT-010 e publicar em dev.
+- **FT-005** — Implementação progressiva Livra.me. Completar o motor e as telas conforme adendos 01–03 da FT-010 e publicar em dev.
 - **FT-006** — Planos, câmbio e registro de assinantes. Aguardar aceite documental da política comercial e homologação do portal. Separar situação TLS, prova de vínculo e operação.
 - **FT-008** — Decisões D6–D11 e auditoria de coerência. Aguardar revisão do DEV sobre reciprocidade e descoberta. FT-005 retomada pela FT-010.
 - **FT-009** — Protótipo documental de experiência Livra.me. Aguardar revisão visual e homologação pública. Sem ativação real.

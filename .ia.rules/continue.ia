@@ -47,7 +47,7 @@ resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados
 
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Completar o motor e a experiência conforme adendos 01–02 da FT-010 e publicar em dev.
+objetivo=Completar o motor e as telas conforme adendos 01–03 da FT-010 e publicar em dev.
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
@@ -171,7 +171,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. HTTPS incompatível na raiz e em www. Publicação, direitos da foto e homologação pendentes.
 
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–02
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–03
 objetivo=Reconciliar inventário, reciprocidade opcional e autorização da implementação FT-005.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
@@ -181,10 +181,12 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
 2/3 Evidência integrada da FT-005 [concluído]
   1/1 Conferir resultados e limites [concluído]
 3/3 Equivalência e envio privado [em andamento]
-  1/4 Ampliar análise numérica e regressão independente [concluído]
-  2/4 Confrontar jornadas do cliente e do estudo [concluído]
-  3/4 Verificar build e referência remota dev [concluído]
-  4/4 Homologar equivalência após evidências externas e aceite do DEV [pendente]
+  1/6 Ampliar análise numérica e regressão independente [concluído]
+  2/6 Confrontar jornadas do cliente e do estudo [concluído]
+  3/6 Verificar build e referência remota dev [concluído]
+  4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [em andamento]
+  5/6 Implementar, testar e publicar o que independe de terceiros [pendente]
+  6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
 resultado=Inventário remoto sem Issues. Código publicado em dev, 5fcfe93 confirmado. Matriz financeira e campanhas de UI em docs/campanha.md. Homologação integral segue aberta.
 
 FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta

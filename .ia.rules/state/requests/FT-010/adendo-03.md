@@ -1,0 +1,1 @@
+Continue a implementação (utilizando localworker) de todas as pendências que não dependam de terceiros. Confira tela por tela a equivalência da UI com o protótipo e do núcleo com o RCF vigente. Faça commit e push na dev.

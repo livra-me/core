@@ -1,5 +1,5 @@
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–02
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–03
 objetivo=Reconciliar inventário, reciprocidade opcional e autorização da implementação FT-005.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
@@ -9,8 +9,10 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
 2/3 Evidência integrada da FT-005 [concluído]
   1/1 Conferir resultados e limites [concluído]
 3/3 Equivalência e envio privado [em andamento]
-  1/4 Ampliar análise numérica e regressão independente [concluído]
-  2/4 Confrontar jornadas do cliente e do estudo [concluído]
-  3/4 Verificar build e referência remota dev [concluído]
-  4/4 Homologar equivalência após evidências externas e aceite do DEV [pendente]
+  1/6 Ampliar análise numérica e regressão independente [concluído]
+  2/6 Confrontar jornadas do cliente e do estudo [concluído]
+  3/6 Verificar build e referência remota dev [concluído]
+  4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [em andamento]
+  5/6 Implementar, testar e publicar o que independe de terceiros [pendente]
+  6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
 resultado=Inventário remoto sem Issues. Código publicado em dev, 5fcfe93 confirmado. Matriz financeira e campanhas de UI em docs/campanha.md. Homologação integral segue aberta.
