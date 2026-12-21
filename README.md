@@ -30,7 +30,7 @@ Edite [config/produto.json](config/produto.json) na seção `acesso` de versão 
 
 A política é incorporada ao cliente. Para mudá-la, teste, reconstrua e publique a nova versão. Abas antigas precisam ser recarregadas. Antes de exigir conta, homologue Firebase e os serviços aplicáveis. Uma falha de configuração não abre o acesso. Consulte [D3.15–17](_RCF/acesso.md).
 
-`npm run build` gera a saída estática em `dist/web`. `npm run publish` prepara e confere o pacote local `dist/livra.me.zip` no perfil público. Use `node tests/publico.mjs --online` depois de servir a mesma distribuição em https://livra.me/. O teste confere o módulo ativo e o resultado de uma simulação sem credenciais.
+`npm run build` gera a saída estática em `dist/web`. `npm run publish` prepara e confere o pacote local `dist/livra.me.zip` no perfil público. Com a dev limpa e autorização de publicação, `npm run publish -- --enviar` repete as verificações e envia somente a árvore estática para [livra-me/livra-me.github.io](https://github.com/livra-me/livra-me.github.io) usando a CLI gh autenticada. O hook preserva a revisão anterior, dispensa novo commit para conteúdo idêntico e aguarda o domínio. Para repetir só a verificação, use `node tests/publico.mjs --online` depois de servir a mesma distribuição em https://livra.me/. O teste confere o módulo ativo e o resultado de uma simulação sem credenciais.
 
 ## Primeira simulação local no legado
 

@@ -5,11 +5,13 @@ const {readFileSync}=require('node:fs')
 const {createHash}=require('node:crypto')
 const assert=require('node:assert/strict')
 
-/** A13. Prepara apenas o pacote público. Esta etapa não toca no histórico do cliente. */
+/** A13. Sem argumento apenas prepara o ZIP. O envio é explícito e restrito à distribuição. */
 module.exports=async function({rootDir,args,operation}){
   const run=(cmd,params,stdio='inherit')=>execFileSync(cmd,params,{cwd:rootDir,encoding:'utf8',windowsHide:true,stdio})
   assert.equal(operation,'publish')
-  assert.deepEqual(args.filter(a=>a!=='--'),[])
+  const opcoes=args.filter(a=>a!=='--')
+  const enviar=opcoes.length>0
+  if(enviar)assert.deepEqual(opcoes,['--enviar'])
   assert.equal(run('git',['branch','--show-current'],'pipe').trim(),'dev')
   const produto=require('../../config/produto.json')
   assert.deepEqual(produto.acesso,{versao:1,loginObrigatorio:false,verificarAssinatura:false,verificarCompartilhamento:false})
@@ -21,5 +23,10 @@ module.exports=async function({rootDir,args,operation}){
   const entrega='dist/livra.me.zip'
   run('tar',['-a','-cf',entrega,'-C','dist/web','.'])
   console.log(entrega,'SHA-256',createHash('sha256').update(readFileSync(entrega)).digest('hex'))
+  if(enviar){
+    assert.equal(run('git',['status','--porcelain'],'pipe').trim(),'','É necessária uma dev limpa')
+    await require('./pages.js')()
+    run(process.execPath,['tests/publico.mjs','--online'])
+  }
   return {ok:true}
 }
