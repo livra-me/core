@@ -1,20 +1,22 @@
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–05
-objetivo=Normatizar os controles independentes de acesso e a publicação temporária aberta da FT-005.
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–06
+objetivo=Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
-1/4 Inventário e normas [concluído]
+1/5 Inventário e normas [concluído]
   1/2 Consultar integralmente GitHub e TODO [concluído]
   2/2 Compatibilizar autorização e módulos opcionais [concluído]
-2/4 Evidência integrada da FT-005 [concluído]
+2/5 Evidência integrada da FT-005 [concluído]
   1/1 Conferir resultados e limites [concluído]
-3/4 Equivalência e envio privado [em andamento]
+3/5 Equivalência e envio privado [em andamento]
   1/6 Ampliar análise numérica e regressão independente [concluído]
   2/6 Confrontar jornadas do cliente e do estudo [concluído]
   3/6 Verificar build e referência remota dev [concluído]
   4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [concluído]
   5/6 Implementar, testar e publicar o que independe de terceiros [em andamento]
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
-4/4 Decisão de acesso do adendo 04 [concluído]
+4/5 Decisão de acesso do adendo 04 [concluído]
   1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]
+5/5 Adendo 06 [em andamento]
+  1/1 Normatizar premissas e participação comercial [em andamento]
 resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Acesso aberto na dev 4deca7c e em https://livra.me/ na distribuição 15e81fb. Restam equivalência integral por consumidor, medições e aceite.

@@ -71,3 +71,11 @@ Em 21/12/2026, `npm run publish -- --enviar` enviou o conteúdo do cliente 4deca
 131 testes, tipos, build, lista positiva e conferência da árvore com 34 arquivos. Os 32 recursos HTTP, excluídos CNAME e .nojekyll, foram comparados byte a byte via HTTPS. ZIP local SHA-256 0dcf0dc9e42644bbb4e15a02e14ae6099b5090350ce106e268dcb18dd0867c56. `node tests/publico.mjs --online` confirmou em https://livra.me/ o módulo index-CY5wvm7q.js e R$ 1.200,00 no Chrome anônimo. `npm run check` passou e o mapa rastreia 116 requisitos.
 
 HTTP na raiz abriu a tela #xmf em HTTPS no navegador. O cliente preserva consulta e fragmento. O proxy da Cloudflare atende HTTPS. O Pages informa https_enforced falso e domínio com proxy. A regra de redirecionamento no servidor continua pendente. Não foram alterados os ajustes da Cloudflare. Em www, HEAD já retornou 301, porém GET no Chrome ainda obteve 404 em cache. Revalidar o endereço alternativo.
+
+## Adendo 06 · Projeção e seleção de produtos
+
+Fonte .ia.rules/state/requests/FT-010/adendo-06.md · SHA-256 b8d4e1257c8155fb09bb25bc03d755092917e8a4b9f908cf01a72518682baca9. Referência visual do DEV identifica o campo de inflação e a consulta manual. Origem dev limpa 73ba974.
+
+1. FT-010 antes do código. Conciliar a exceção comercial com D3 e P2. Manter I1–9, registrar a composição, a transparência e o catálogo manual sem rastrear o titular. Sem produto real informado.
+2. FT-005 após norma. Reaproveitar SGS, IBGE, IndexedDB e Worker. Testar dados reais, competência, integridade, cache, independência das taxas, falhas e concorrência. Preservar inversões, cenários, arquivos e hipóteses manuais.
+3. FT-005 após integração. Revisar formulário, avisos e página comercial. Validar fluxos e responsividade em navegador, distribuição e governança. Preservar a publicação anterior até novo envio de conteúdo autorizado.
