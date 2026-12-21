@@ -1,18 +1,20 @@
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–03
-objetivo=Reconciliar inventário, reciprocidade opcional e autorização da implementação FT-005.
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–04
+objetivo=Normatizar os controles independentes de acesso e a publicação temporária aberta da FT-005.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
-1/3 Inventário e normas [concluído]
+1/4 Inventário e normas [concluído]
   1/2 Consultar integralmente GitHub e TODO [concluído]
   2/2 Compatibilizar autorização e módulos opcionais [concluído]
-2/3 Evidência integrada da FT-005 [concluído]
+2/4 Evidência integrada da FT-005 [concluído]
   1/1 Conferir resultados e limites [concluído]
-3/3 Equivalência e envio privado [em andamento]
+3/4 Equivalência e envio privado [em andamento]
   1/6 Ampliar análise numérica e regressão independente [concluído]
   2/6 Confrontar jornadas do cliente e do estudo [concluído]
   3/6 Verificar build e referência remota dev [concluído]
   4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [concluído]
   5/6 Implementar, testar e publicar o que independe de terceiros [em andamento]
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
+4/4 Decisão de acesso do adendo 04 [em andamento]
+  1/1 Revisar D3, P1 e publicação com rastreabilidade [em andamento]
 resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Código confirmado em a0ef262 no remoto dev. Restam equivalência integral por consumidor, medições e aceite.

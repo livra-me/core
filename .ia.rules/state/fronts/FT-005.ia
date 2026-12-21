@@ -1,25 +1,28 @@
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Completar o motor e as telas conforme adendos 01–03 da FT-010 e publicar em dev.
+objetivo=Aplicar D3 configurável e publicar o cliente estático aberto conforme FT-010 adendo 04. Preservar a verificação das frentes anteriores.
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
-1/5 Contratos e equivalência após autorização [em andamento]
+1/6 Contratos e equivalência após autorização [em andamento]
   1/3 Fechar matriz C, poder de compra, longevidade, sazonalidade, C8–9, retorno líquido variável, busca e oráculo v2.2 [em andamento]
   2/3 Exigir G1 e N11 em toda evolução, fixar compatibilidade v1 e reversão por consumidor [em andamento]
   3/3 Medir recálculos por pergunta em TS otimizado e Rust/WASM após conformidade e exigir ganho significativo [pendente]
-2/5 Identidade e reciprocidade após prova de acesso [em andamento]
+2/6 Identidade e reciprocidade após prova de acesso [em andamento]
   1/2 Verificar conta, exclusão, sessão e franquia local [em andamento]
   2/2 Homologar incentivo, desafio e vigência [pendente]
-3/5 Dados e direitos externos após viabilidade [em andamento]
+3/6 Dados e direitos externos após viabilidade [em andamento]
   1/3 Validar tendência, projeções históricas e sobrevida, verificar séries, licença, PTAX, calendário e cache [em andamento]
   2/3 Exigir emissor, vínculo, recuperação, privacidade e tempo [pendente]
   3/3 Separar autorização paga, preço e benefício gratuito [em andamento]
-4/5 Experiência web conforme FT-009, aceite visual separado [em andamento]
+4/6 Experiência web conforme FT-009, aceite visual separado [em andamento]
   1/2 Verificar rotas, temas, consentimento, acessibilidade, X7–8 e relatórios X9 [em andamento]
   2/2 Verificar custo e entrega estática em 2G [pendente]
-5/5 Distribuição por canal após web [pendente]
+5/6 Distribuição por canal após web [pendente]
   1/3 Comparar hospedeiros e verificar APK e AAB [pendente]
   2/3 Avaliar Play e eventual App Store separadamente [pendente]
   3/3 Exigir homologação por alvo, direitos e revisão antes de entrega [pendente]
+6/6 Acesso público após norma FT-010 [pendente]
+  1/2 Integrar política, telas e validar modos [pendente]
+  2/2 Publicar somente a distribuição e confirmar site e dev [pendente]
 resultado=FT-005 até a0ef262 em dev. 121 testes, 124 telas e 140 destinos. docs/equivalencia.md registra alcance e pendências. Retomar paridade N3, testes A9, acessibilidade e homologações por capacidade. Sem deploy.

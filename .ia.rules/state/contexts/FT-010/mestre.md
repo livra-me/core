@@ -39,3 +39,11 @@ Fonte .ia.rules/state/requests/FT-010/adendo-03.md · SHA-256 859220db6052fa27c9
 ## Evidência do adendo 03
 
 Envio privado confirmado de a4c618b a a0ef262. A [matriz](../../../../docs/telas-cliente.md) e o [relatório](../../../../docs/equivalencia.md) separam as verificações reprodutíveis do aceite em serviço ou dispositivo real. Após leitura e revisão do resultado terminal do LocalWorker, a supervisão assumiu os testes em três cenários. Os 121 testes passam. Manter o trabalho em andamento até a comprovação de paridade N3, avaliação dos ambientes A9 e homologações da FT-005.
+
+## Adendo 04 · DEV de 21/12/2026
+
+Fonte .ia.rules/state/requests/FT-010/adendo-04.md · SHA-256 ed765f377f60a47673080b417f3dfb2638d573b618332a0651474361afc12afa. dev limpa 8afa35f. O pedido autoriza expressamente norma, código e publicação web. Substitui DEC-20261219-001 apenas no acesso público configurado. Não autoriza privilégios simulados, exposição do core, cobrança, lojas ou release.
+
+1. FT-010. Normatizar login e verificação de cada direito, ativação explícita, configurações inválidas, modo público e condições de distribuição.
+2. FT-005 após norma. Integrar uma política sem identidade fictícia, conferir rascunho, cálculo, franquia, relatórios e privacidade. Testar combinações e transições com dados isolados.
+3. FT-005 após testes. Validar lista positiva, licenças, referências e HTTPS. Publicar o conteúdo web pelo hook oficial, verificar o cálculo real e o remoto. Origem externa distinta depende de autorização nominal.
