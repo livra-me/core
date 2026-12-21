@@ -72,8 +72,8 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
 6/7 Acesso público após norma FT-010 [concluído]
   1/2 Integrar política, telas e validar modos [concluído]
   2/2 Publicar somente a distribuição e confirmar site e dev [concluído]
-7/7 Projeções automáticas e produtos após I12 e X10 [pendente]
-  1/2 Integrar fontes, cache e seleção ao simulador [pendente]
+7/7 Projeções automáticas e produtos após I12 e X14 [em andamento]
+  1/2 Integrar fontes, cache e seleção ao simulador [em andamento]
   2/2 Validar cálculos, contingência e experiência comercial [pendente]
 resultado=FT-005 adendo 04 da FT-010. D3.15–17 implementados no cliente. 131 testes, 124 telas, 104 destinos públicos. Adendo 05. Cliente 4deca7c em dev e distribuição 15e81fb em https://livra.me/ com cálculo anônimo conferido. Em www, HEAD já retornou 301, porém GET no Chrome ainda obteve 404 em cache. Revalidar o endereço alternativo. Demais limites em docs/equivalencia.md.
 
@@ -195,8 +195,8 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
 4/5 Decisão de acesso do adendo 04 [concluído]
   1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]
-5/5 Adendo 06 [em andamento]
-  1/1 Normatizar premissas e participação comercial [em andamento]
+5/5 Adendo 06 [concluído]
+  1/1 Normatizar premissas e participação comercial [concluído]
 resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Acesso aberto na dev 4deca7c e em https://livra.me/ na distribuição 15e81fb. Restam equivalência integral por consumidor, medições e aceite.
 
 FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta

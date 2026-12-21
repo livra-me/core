@@ -7,9 +7,9 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-002** — Unificação local. Aguardar conferência pelo DEV da unificação estrutural 709e49a e da recuperação local dos originais.
 - **FT-003** — Envio privado saneado. Aguardar validação do envio privado saneado. Rotação e distribuição continuam separadas.
 - **FT-004** — Decisões D1–D5 e reciprocidade. Validar registro histórico D1–D5, atualizado por FT-006 e FT-008. Serviços sem homologação.
-- **FT-005** — Implementação progressiva Livra.me. Aplicar D3 configurável e publicar o cliente estático aberto conforme FT-010 adendo 04. Preservar a verificação das frentes anteriores.
+- **FT-005** — Implementação progressiva Livra.me. Integrar o adendo 06 da FT-010 no cliente e preservar os cálculos.
 - **FT-006** — Planos, câmbio e registro de assinantes. Aguardar aceite documental da política comercial e homologação do portal. Separar situação TLS, prova de vínculo e operação.
 - **FT-008** — Decisões D6–D11 e auditoria de coerência. Aguardar revisão do DEV sobre reciprocidade e descoberta. FT-005 retomada pela FT-010.
 - **FT-009** — Protótipo documental de experiência Livra.me. Aguardar revisão visual e homologação pública. Sem ativação real.
-- **FT-010** — Campanha consolidada de evolução Livra.me. Normatizar os controles independentes de acesso e a publicação temporária aberta da FT-005.
+- **FT-010** — Campanha consolidada de evolução Livra.me. Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 - **FT-011** — RCFs de integração e gestão multiproduto. Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.

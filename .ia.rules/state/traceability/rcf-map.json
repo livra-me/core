@@ -7,16 +7,20 @@
         "config/produto.json",
         "src/integracoes/acesso.ts",
         "src/integracoes/firebase.ts",
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
         "src/web/index.tsx",
+        "src/web/serie.tsx",
         "src/web/simulador.tsx",
+        "tests/mercado.test.ts",
         "tests/navegacao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "dbebe7c753e3c5b2c4e4fcd5",
+      "id": "dda36d80e3eb0eb1d035a0fc",
       "line": 6,
       "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "fc304eb722b4bfd3b0930c72f75ec8c7af2a54c68d6faa3fa73b887fcc1d4aeb",
+      "sentenceSha256": "434c823674d6118fde2b54598586d60db6d9c53b42fb718e8c4bc820db48349d",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1045,6 +1049,42 @@
     },
     {
       "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "417eabb152d46b641b51b162",
+      "line": 30,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "cb5c9d78e8cccd59597beb5ee273910718c3e348cc537ee50a35d75841e33761",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "f337b650e654c61701b0190e",
+      "line": 32,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "41b82616376b99b87638d05d9ba60ed026b77547ea5cfcf2fdbe14ced6d5eecf",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/guia.tsx",
         "src/web/index.html",
@@ -1269,6 +1309,42 @@
       "line": 30,
       "rcf": "_RCF/experiencia.md",
       "sentenceSha256": "dd33bd1a94df21b405cca4234a70d210b5b94ca527bcb916c5ae58d9c314bf3c",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "98fdc6ecd5da3489cf2425ad",
+      "line": 32,
+      "rcf": "_RCF/experiencia.md",
+      "sentenceSha256": "1d142c426cdd794f45ea8cdce7de924e9a15d33879aee637cd5d01ef79180b8c",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "d095a6c376e2d2af99956061",
+      "line": 34,
+      "rcf": "_RCF/experiencia.md",
+      "sentenceSha256": "35b28adad6ea9d6a1e45b409de78ea5c202f6346f57749e93e8f86cd5bf216c9",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1668,15 +1744,20 @@
     {
       "artifacts": [
         "config/produto.json",
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
         "src/integracoes/planos.ts",
-        "src/web/index.tsx"
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "f338084c6e3de943c7eda9b4",
+      "id": "767e6fbb3419861048c1e204",
       "line": 10,
       "rcf": "_RCF/planos.md",
-      "sentenceSha256": "92062b98ea30c08875f9ad1f9f581d4d473c332460b54d91f756e7f213db746e",
+      "sentenceSha256": "4a03f94fbe482d4dd0ae2b3d3e0d1a4c540a0fc66d61e60b392dae0ef2ef7f41",
       "state": "pending",
       "syncCommit": ""
     },

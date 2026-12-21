@@ -25,7 +25,7 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
 6/7 Acesso público após norma FT-010 [concluído]
   1/2 Integrar política, telas e validar modos [concluído]
   2/2 Publicar somente a distribuição e confirmar site e dev [concluído]
-7/7 Projeções automáticas e produtos após I12 e X10 [pendente]
-  1/2 Integrar fontes, cache e seleção ao simulador [pendente]
+7/7 Projeções automáticas e produtos após I12 e X14 [em andamento]
+  1/2 Integrar fontes, cache e seleção ao simulador [em andamento]
   2/2 Validar cálculos, contingência e experiência comercial [pendente]
 resultado=FT-005 adendo 04 da FT-010. D3.15–17 implementados no cliente. 131 testes, 124 telas, 104 destinos públicos. Adendo 05. Cliente 4deca7c em dev e distribuição 15e81fb em https://livra.me/ com cálculo anônimo conferido. Em www, HEAD já retornou 301, porém GET no Chrome ainda obteve 404 em cache. Revalidar o endereço alternativo. Demais limites em docs/equivalencia.md.
