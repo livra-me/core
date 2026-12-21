@@ -183,6 +183,19 @@ async function jornadas(base){
       }
     }
     await p.getByText(/Disponíveis agora · 1/).waitFor()
+    if(rota==='pm'){
+      const painel=p.locator('#resposta details').filter({hasText:'Minha reserva já paga'})
+      await painel.locator('summary').first().click()
+      for(const [j,v] of ['2026-12-01','6600','6300'].entries())await painel.locator('input').nth(j).fill(v)
+      await clicar('Conferir valores')
+      await painel.getByText(/Faltam.*300,00/).waitFor()
+      await clicar('Rever prazo')
+      assert.equal(await p.inputValue('input[name=mf]'),'6600')
+      assert.equal(await p.inputValue('input[name=mi]'),'6300')
+      assert.equal(await escolher.inputValue(),'nm')
+      await p.locator('#meus-planos').waitFor()
+      await p.getByText(/Disponíveis agora · 1/).waitFor()
+    }
     await p.close()
     console.log(rota,'ok · escolha direta e omissão')
   }

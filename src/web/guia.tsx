@@ -1,0 +1,175 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {useEffect,useRef,useState} from 'preact/hooks'
+import produto from '../../config/produto.json'
+type Item=[titulo:string,descricao:string,ir:string,acao:string]
+const grupos:Record<string,Record<string,Item>>={
+ 'Objetivos':{
+  projeto:['Seis meses para você','Um curso, um projeto próprio ou uma pausa. Comece pelo custo de um mês e inclua as despesas que continuam mesmo sem salário.','reservaReal','Conferir a reserva'],
+  sonho:['E se desse para ficar mais uma semana?','A data da viagem muda quanto você precisa guardar. Compare a meta com o custo do mesmo pacote no embarque.','viagemReal','Acompanhar a viagem'],
+  aposentar:['Quando trabalhar vira uma escolha?','Explore o que acontece com os preços enquanto você poupa e enquanto vive da reserva.','roteiroReal','Seguir o exemplo'],
+  escolha:['O que quer descobrir?','Escolha quanto reservar, por quanto tempo guardar ou quanto retirar.','perguntas','Ver as perguntas'],
+  renda:['Renda e aposentadoria','Comece pelo valor que gostaria de ter todos os meses em dinheiro de hoje. O saldo que fica investido continua rendendo.','pa','Estimar a renda'],
+  livre:['O que falta descobrir?','Selecione a fase e deixe apenas uma grandeza independente em branco. Zero representa um valor conhecido.','full','Abrir simulação livre'],
+  cenario:['Monte o seu plano','Use valores de hoje, taxas efetivas e o prazo em anos ou meses.','calcular','Editar os valores'],
+  inversao:['Escolha o que descobrir','Troque o campo a calcular ou escolha a identificação pelo único campo vazio.','full','Escolher a incógnita'],
+  conferencia:['Confira antes de calcular','Revise as taxas, a duração das fases e o que está em dinheiro de hoje. Uma resolução bem-sucedida usa uma vaga da franquia.','calcular','Rever a pergunta']
+ },
+ 'Premissas':{
+  avancado:['Opções do cenário','Defina os impostos, o calendário e a taxa de comparação. Uma mudança cria outra versão do plano.','opcoes','Abrir opções'],
+  padroes:['Padrões desta aba','Escolha unidades e reajustes antes de iniciar outro plano. A preferência não muda os resultados guardados.','opcoes','Escolher preferências'],
+  indices:['Qual taxa usar?','O IPCA representa a inflação geral. A Selic é uma referência de juros. Nenhum deles garante um preço ou retorno.','dados-publicos','Escolher indicador'],
+  janela:['Compare períodos completos','Escolha de 1 a 120 meses encerrados. Para comparar dois anos seguidos, use ao menos 24.','dados-publicos','Definir período'],
+  fontes:['De onde vêm as taxas?','O Banco Central publica as séries 433 e 4390. Para o IPCA, o cliente confere também o índice nacional do IBGE. As demais fontes exigem hipóteses manuais.','dados-publicos','Ver indicadores'],
+  atualizacao:['Consulta dos indicadores','Somente o indicador e as datas seguem para a fonte pública. Você decide se quer aplicar a taxa ao plano.','dados-publicos','Abrir consulta'],
+  falhaDados:['Quando falta uma observação','Uma série incompleta impede a consulta. Tente outro período ou digite uma taxa manual.','dados-publicos','Rever o período'],
+  indicePronto:['Antes de usar uma referência','Confira o intervalo, a média e a taxa equivalente. Aplicar uma hipótese substitui a taxa desse campo.','dados-publicos','Consultar histórico'],
+  correcao:['Dinheiro de hoje ou de amanhã?','A meta acompanha a inflação mesmo se o depósito for fixo. Nas retiradas, o valor de hoje é convertido a cada mês.','calcular','Rever o reajuste'],
+  imposto:['Quanto sobra após o imposto?','Na hipótese de desconto integral, R$ 100 brutos com 15% deixam R$ 85 líquidos. O desconto apenas nos ganhos é outra hipótese.','opcoes','Ver as bases de cálculo'],
+  liquido:['Quanto do ganho você conserva?','Uma hipótese de imposto sobre ganhos positivos reduz os juros do mês. Evite repetir o desconto se o rendimento informado já for líquido.','opcoes','Selecionar incidência'],
+  calendario:['Quando começa a renda?','A primeira retirada vence um mês depois do último depósito. Em uma fase de retiradas isolada, o primeiro saque vence no próximo mês.','nma','Planejar a transição'],
+  aportes:['Todo mês cabe a mesma parcela?','O reajuste anual é aplicado após 12 meses. Compare com uma contribuição nominal fixa ou uma taxa própria.','pm','Planejar depósitos'],
+  sazonal:['Quando o orçamento aperta','Marque os meses sem aporte e escolha quando fazer um reforço. A pausa afeta apenas o depósito regular.','opcoes','Editar o calendário'],
+  sequencia:['E se a queda vier primeiro?','Com retiradas, duas sequências com o mesmo retorno acumulado podem produzir saldos diferentes. Informe as taxas na ordem de cada mês.','opcoes','Informar uma sequência'],
+  hipoteses:['A renda cabe no seu plano?','Compare uma taxa de retorno menor e uma inflação maior, uma de cada vez. Veja como a renda disponível responde.','opcoes','Comparar hipóteses'],
+  inflacao:['Se os preços acelerarem','Compare a referência histórica com os últimos 12 meses e uma hipótese própria. Preços de bens específicos podem se desviar do IPCA.','dados-publicos','Consultar o IPCA'],
+  longevidade:['E se você viver até os 105?','Refaça a simulação com mais anos de retiradas. Aumentar o horizonte é uma forma de testar a reserva, sem prometer duração vitalícia.','nma','Usar idade final manual'],
+  semEstimativa:['Escolha um horizonte manual','A tábua e a margem de longevidade aguardam validação. Para continuar, escolha uma idade final ou uma duração em meses.','nma','Escolher duração']
+ },
+ 'Resultados':{
+  processando:['Durante o cálculo','Acompanhe a operação no formulário. Cancelar preserva os dados e não consome uma resolução.','calcular','Voltar ao plano'],
+  resultado:['O que o plano permite?','O resultado aparece após o cálculo. Compare o saldo no vencimento com o que ele compra em valores da simulação.','resposta','Ir ao plano'],
+  detalhes:['Como conferir a resposta?','Os valores vizinhos mostram se um centavo ou um mês muda a conclusão. Abra a prova no resultado.','prova-calculo','Conferir o cálculo'],
+  series:['Acompanhe a reserva','Depois de calcular, alterne entre saldo, fluxos, rendimentos e inflação. A tabela permite conferir cada período.','extrato','Abrir extrato'],
+  comparacao:['O que muda se a taxa mudar?','Preencha uma segunda taxa. Os resultados usam os mesmos valores e prazos e isolam a premissa alterada.','opcoes','Preparar comparação'],
+  salvos:['Minhas simulações','Reabra um plano guardado nesta aba ou importe as premissas de um arquivo privado.','meus-planos','Ver planos guardados'],
+  avaliar:['O resultado foi útil?','A avaliação fica na tela do resultado e não influencia o seu acesso.','avaliacao','Ir ao resultado'],
+  excecoes:['Quando falta uma resposta única','Uma meta pode não caber no prazo, ter mais de uma solução ou cair entre dois centavos.','estados','Ver como resolver'],
+  invalida:['Confira os campos','Use vírgula para centavos e não use separador de milhar. Para prazos, informe meses inteiros.','calcular','Corrigir valores'],
+  semSolucao:['Quando a meta não fecha','Confira a insuficiência e o mês do primeiro déficit. Revise o prazo, a renda ou o aporte e calcule novamente.','calcular','Rever a meta'],
+  semIgualdade:['Entre dois centavos','Um valor exato pode não existir na grade monetária. O menor aporte suficiente e a maior retirada financiável são critérios diferentes.','opcoes','Rever critério'],
+  multiplas:['Há mais de uma possibilidade','Confira os candidatos e especifique qual extremo faz sentido para o plano.','opcoes','Ver critérios'],
+  indeterminada:['Quando os dados não bastam','Sem depósitos por mais de um ano, por exemplo, um reajuste anual pode não afetar o resultado.','full','Rever a incógnita'],
+  inconclusiva:['Quando não é possível confirmar','O limite de precisão ou execução foi atingido. Nenhuma aproximação será usada como resposta.','calcular','Verificar hipóteses'],
+  cancelada:['Como retomar um cálculo','Cancelar interrompe a busca. Revise o rascunho antes de enviar novamente.','calcular','Retomar o plano'],
+  obsoleta:['Uma nova versão do plano','Quando você edita os dados, o resultado antigo sai da tela. Guarde uma versão antes de fazer alterações.','calcular','Continuar a edição']
+ },
+ 'Conta e privacidade':{
+  login:['Entre para calcular','O Google fornece a identificação da conta pelo Firebase. No primeiro acesso o serviço cria sua conta.','conta','Ver opções de entrada'],
+  perfil:['Seus dados de perfil','O nome e a foto vêm do Google. Altere-os na conta Google. A simulação usa apenas o perfil da sessão ativa.','conta','Abrir conta'],
+  preferencias:['Lembrar o tema?','A aparência pode valer apenas para esta visita ou ser salva neste navegador.','ajustes','Escolher tema'],
+  armazenamento:['Dados neste aparelho','Os planos desta aba desaparecem quando você sai. Arquivos que você baixar continuam no aparelho. A franquia é local.','meus-planos','Administrar planos'],
+  limpar:['Antes de apagar','Exporte as premissas que deseja manter. A limpeza não cancela o plano nem exclui a conta Google.','conta','Revisar opções de limpeza'],
+  limpo:['Depois da limpeza local','O acesso à conta continua disponível pelo Google. Os arquivos que você exportou podem ser importados no formulário.','conta','Ver conta'],
+  direitos:['Seus dados e seus direitos','Acesse o perfil na conta, remova dados locais ou solicite a exclusão da identidade no Firebase. Os serviços externos mantêm seus próprios canais.','privacidade','Ler sobre privacidade'],
+  exclusao:['Antes de excluir','Salve os planos necessários. Excluir a conta Firebase não cancela uma assinatura externa nem exclui a conta Google.','reautenticar','Entender a confirmação'],
+  reautenticar:['Confirme sua identidade','A exclusão exige nova confirmação do Google. Você pode cancelar sem concluir a exclusão.','confirmarExclusao','Revisar consequência'],
+  confirmarExclusao:['Última confirmação','Só a ação explícita na conta inicia a exclusão. Esta página não altera seu acesso.','conta','Voltar à conta'],
+  excluida:['Depois da exclusão','A exclusão depende de confirmação do Firebase. Um novo login pode criar outra identidade.','conta','Verificar conta'],
+  desvincular:['Desvincular o Google','Gerencie as conexões na conta Google. Revogar o acesso não exclui automaticamente a identidade já cadastrada no Firebase.','conta','Ver minha conta'],
+  semSessao:['Quando a sessão termina','Entre novamente antes de calcular. Uma sessão de outra conta não pode abrir seus resultados.','conta','Rever a entrada'],
+  falhaLogin:['Se a entrada falhar','Confira a conexão e a permissão para abrir a janela do Google. A entrada depende de configuração homologada.','conta','Rever acesso'],
+  offline:['Sem conexão','Com a sessão restaurada e o aplicativo disponível, use taxas manuais e a franquia local. A assinatura exige verificação online.','calcular','Editar o plano'],
+  acesso:['Seu acesso','A conta é obrigatória. A franquia se renova automaticamente e a assinatura depende da validação online.','planos','Comparar planos'],
+  franquia:['Como a franquia se renova',`Até ${produto.franquia.hora} respostas por hora e ${produto.franquia.dia} em 24 horas. Cada uso deixa de contar quando completa o período. Comparações do mesmo pedido não gastam uma vaga extra.`,'calcular','Ver saldo no plano'],
+  limite:['Quando as vagas acabam','Aguarde a renovação indicada no plano. Você pode preparar o próximo cálculo sem perder o rascunho.','franquia','Entender os horários']
+ },
+ 'Planos e compartilhamento':{
+  precos:['Compare os planos','Todos usam o mesmo motor, com gráficos e extrato. Verifique a cotação e a vigência antes de decidir.','planos','Ver a tabela'],
+  cotacao:['Por que o preço em reais muda?','A referência comercial em dólares é convertida pela PTAX de venda do último dia útil anterior, quando verificada.','planos','Ver referência'],
+  semcotacao:['Quando o câmbio não está disponível','A ausência da cotação impede informar o valor em reais. Nenhuma estimativa antiga é promovida a preço atual.','planos','Rever cotação'],
+  assinatura:['Como confirmar o plano','A assinatura exige verificação online vinculada à conta em cada uso. Voltar do portal não comprova a compra.','planos','Consultar vigência'],
+  vigente:['Quando o plano está vigente','A utilização ilimitada depende da confirmação online e termina no instante de vencimento informado.','planos','Verificar acesso atual'],
+  expirada:['Depois do vencimento','Uma assinatura vencida deixa de autorizar cálculos ilimitados. Você pode escolher a franquia gratuita.','planos','Consultar novamente'],
+  futura:['Antes do início do plano','Um plano com início futuro não libera acesso antecipado.','planos','Consultar vigência'],
+  ausente:['Quando não há assinatura confirmada','Uma consulta sem vínculo não significa inadimplência. Confira a conta utilizada e o portal.','planos','Ver opções'],
+  revogada:['Se o direito for revogado','Confira a situação com o gestor do plano. A franquia gratuita permanece independente.','planos','Revalidar acesso'],
+  indisponivel:['Se a consulta falhar','Não é possível confirmar o direito durante uma falha de comunicação. A franquia não é usada automaticamente.','planos','Tentar a verificação'],
+  recuperar:['Recuperar um vínculo','Use a identidade que contratou o plano. A recuperação no gestor exige comprovação nas duas contas.','planos','Ver o portal'],
+  retornoPlano:['Voltou da contratação?','O retorno não ativa o plano. Solicite a consulta de vigência com a conta correta.','planos','Consultar assinatura'],
+  validandoPlano:['Como funciona a consulta','O gestor precisa confirmar a sessão, o produto, a vigência e a validade da resposta.','planos','Verificar assinatura'],
+  planoPendente:['Até receber confirmação','Uma operação em andamento não comprova a vigência. Você pode continuar com o gratuito disponível.','planos','Ver opções'],
+  prazoIncerto:['Se o prazo estiver incerto','A validade depende do horário confirmado pelo gestor. A hora do aparelho sozinha não autoriza acesso pago.','planos','Revalidar'],
+  compartilhar:['Que sonho vale planejar?','Escolha rede, formato, texto e arte. Os valores do seu plano ficam fora da divulgação.','divulgar','Preparar publicação'],
+  retornoSocial:['Voltou da rede social?','Entregar uma imagem a outro aplicativo não confirma uma publicação. Nenhuma das redes está habilitada para bônus.','prova','Entender a comprovação'],
+  prova:['Por que não há bônus agora?','As seis redes permitem preparar material. A comprovação com incentivo ainda depende de homologação por plataforma.','desafio','Como funcionaria'],
+  desafio:['O que seria o código único?','Somente uma campanha aprovada poderia gerar um desafio temporário vinculado à conta. Não há emissão disponível.','verificar','Entender a verificação'],
+  verificar:['Como uma postagem seria verificada?','Seria necessário confirmar autoria, publicação pública, código, conteúdo e uso único. O envio de um link por si só não basta.','bonus','Conhecer as condições'],
+  checandoPost:['Por que não há verificação automática?','O aplicativo não monitora sua conta social. A prova depende de rede aprovada e confirmação final do gestor.','prova','Ver condições'],
+  provaFalhou:['Quando uma prova é recusada','Uma prova incompleta ou repetida não concede créditos. A renovação gratuita continua disponível.','franquia','Ver a franquia'],
+  pendenteSocial:['Enquanto faltar confirmação','Uma postagem pendente não gera bônus. Você pode aguardar a próxima vaga sem publicar.','franquia','Entender a renovação'],
+  bonus:['Como funcionariam os dez dias?',`Uma confirmação válida liberaria ${produto.franquia.bonusHoras} horas sem acumular períodos. A modalidade está desativada.`,'franquia','Ver o acesso disponível']
+ },
+ 'Orientação':{
+  guia:['Uma decisão por vez','Escolha seu objetivo, informe o que já sabe, entre com Google e confira o resultado e a evolução mês a mês.','mapa','Escolher objetivo'],
+  creditos:['Créditos e licenças','O Livra.me usa ativos locais, indicadores públicos e componentes de código aberto.','sobre','Consultar autoria'],
+  licenca:['O que pode ser reutilizado?','Código próprio e marca são proprietários. Componentes externos conservam as licenças de seus autores.','sobre','Ver atribuições'],
+  avisos:['Antes de decidir','Os resultados dependem das premissas e não substituem um orçamento atual do bem.','termos','Ler condições'],
+  boot:['Preparação do aplicativo','O conteúdo público abre primeiro. Conta, cálculo e relatório são carregados quando solicitados.','inicio','Ir ao início'],
+  skeleton:['Enquanto a tela abre','Se faltarem recursos, mantenha a aba aberta e repita a ação quando a conexão retornar.','mapa','Ver objetivos'],
+  naoEncontrada:['Não encontramos esta tela','O endereço pode estar desatualizado. Escolha um destino no mapa.','site','Abrir o mapa do site']
+ }
+}
+const exemplos:Record<string,Item>={
+ roteiroReal:['Quanto custa viver no seu ritmo?','Aos 40, imagine ter os próximos 20 anos para construir 45 anos de renda.','acumularReal','Ver quanto guardar'],
+ acumularReal:['Quanto guardar nos próximos 20 anos?','O primeiro ano tem 12 depósitos iguais. A partir do mês 13, a parcela acompanha a inflação acumulada no ano anterior.','viradaReal','Chegar aos 60'],
+ aporteFixo:['E se o depósito ficar congelado?','Sem reajuste, a parcela perde força ao longo da acumulação.','acumularReal','Comparar com o reajuste anual'],
+ viradaReal:['Chegou aos 60. E agora?','O último depósito encerra a acumulação. No mês seguinte, a reserva começa a pagar as contas.','saquesReais','Ver as retiradas'],
+ saquesReais:['O que cada saque paga?','O saldo continua rendendo. A retirada acompanha os preços de cada mês.','saldoReal','Ver quanto sobra'],
+ saldoReal:['O saldo aumentou. A renda dura mais?','O número de reais pode crescer enquanto a reserva financia cada vez menos meses.','ultimoReal','Conferir a última retirada'],
+ ultimoReal:['A mesma liberdade aos 105 anos','Compare a primeira retirada e a última. O valor muda para pagar a mesma cesta de consumo.','pa','Estimar minha renda'],
+ poder:['Quanto o último saque vai comprar?','Compare manter o saque congelado e reajustar pela inflação.','roteiroReal','Começar aos 40'],
+ referencia:['Como o exemplo acompanha os preços','O ponto de partida é dezembro de 2026. A atualização considera o índice nacional do IBGE e separa o preço comercial da referência econômica.','base-renda','Consultar a referência'],
+ viagemReal:['O preço da viagem também viaja','Hoje, R$ 6.000 compram o pacote. Se os preços subirem 5% em um ano, a referência passa a R$ 6.300.','cotacaoMeta','Conferir o preço no embarque'],
+ cotacaoMeta:['O pacote ficou mais caro','A cotação do mesmo pacote chegou a R$ 6.600. Com R$ 6.300 disponíveis, você cobre 95,45% do preço. Ainda faltam R$ 300.','reverMeta','Fechar a diferença'],
+ semPrecoMeta:['Sem o preço, ainda é uma projeção','Confirme o preço do mesmo pacote, nas mesmas condições, com o saldo disponível na mesma data.','custo','Rever a comparação'],
+ reverMeta:['Como fechar a diferença?','Com preço congelado e sem juros, dois depósitos de R$ 150 cobrem os R$ 300 restantes. Se o preço mudar de novo, atualize o orçamento.','pm','Rever meus depósitos'],
+ custo:['Juntar o valor de hoje é suficiente?','Compare o preço previsto da viagem, o preço confirmado e a quantia que estará disponível.','viagemReal','Comparar preços'],
+ reservaReal:['Por quanto tempo você pode parar?','Se as despesas forem R$ 2.000 por mês, seis meses custam R$ 12.000 em valores de hoje. Os saques futuros precisam acompanhar os preços.','xai','Calcular a reserva']
+}
+grupos['Exemplos']=exemplos
+const itens=new Map(Object.values(grupos).flatMap(g=>Object.entries(g)))
+const dinheiro=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:'halfEven'})
+function Renda({id,base}:{id:string;base:number}){
+ const [mes,mudar]=useState(480)
+ const fator=(n:number)=>1.05**(n/12)
+ const peso=Array.from({length:12},(_,j)=>1/fator(j+1)).reduce((s,v)=>s+v)*20
+ const deposito=Math.ceil(base*54000/peso)/100
+ const real=(n:number)=>deposito*peso-base*(n-240)
+ const fixa=2.25*base*(1-1/fator(240))/(fator(1)-1)
+ return <><p>Renda desejada de <b>{dinheiro(base)}</b> por mês em valores da referência. Hipótese de 5% ao ano para a inflação e o retorno líquido, sem reserva inicial. A idade de 105 anos é ilustrativa.</p>
+ {id==='acumularReal'&&<><dl class="metricas">{[1,13,240].map(m=><div><dt>Mês {m}</dt><dd>{dinheiro(deposito*fator(12*Math.floor((m-1)/12)))}</dd></div>)}</dl><a href="#aporteFixo">E se o depósito ficar congelado?</a></>}
+ {id==='aporteFixo'&&<p>Em outro cenário, com 240 parcelas fixas de {dinheiro(2.25*base)}, a reserva equivale a {dinheiro(fixa)} de hoje. O {Math.floor(fixa/base)+1}º saque já não cabe.</p>}
+ {['viradaReal','saldoReal'].includes(id)&&<table><caption>Saldo em cada fase</caption><thead><tr><th>Idade</th><th>Na época</th><th>Na base</th></tr></thead>
+ <tbody>{[240,480,720,780].map(m=><tr><th>{40+m/12}</th><td>{dinheiro(real(m)*fator(m))}</td><td>{dinheiro(real(m))}</td></tr>)}</tbody></table>}
+ {['poder','saquesReais','ultimoReal'].includes(id)&&<><label>Quando comparar?<select value={id==='ultimoReal'?780:mes} disabled={id==='ultimoReal'} onChange={e=>mudar(+e.currentTarget.value)}>
+ {[241,480,780].map(m=><option value={m}>{m===241?'60 anos e um mês':(40+m/12)+' anos'}</option>)}</select></label>
+ <table><caption>O que a renda compra</caption><thead><tr><th>Saque</th><th>Na época</th><th>Na base</th></tr></thead><tbody>
+ {[241,id==='ultimoReal'?780:mes].filter((v,j,a)=>a.indexOf(v)===j).map(m=><tr><th>{m-240}º</th><td>{dinheiro(base*fator(m))}</td><td>{dinheiro(base)}</td></tr>)}</tbody></table>
+ <p>Se o saque ficasse congelado no primeiro valor, compraria o equivalente a {dinheiro(base/fator((id==='ultimoReal'?780:mes)-241))} na data escolhida.</p></>}
+ </>
+}
+function Mapa({estados}:{estados:boolean}){
+ return <>{Object.entries(grupos).map(([titulo,g])=>(!estados||['Resultados','Conta e privacidade','Planos e compartilhamento'].includes(titulo))&&
+ <details><summary>{titulo}</summary><ul>{Object.entries(g).map(([k,v])=><li><a href={'#'+k}>{v[0]}</a></li>)}</ul></details>)}</>
+}
+export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void}){
+ const ref=useRef<HTMLDialogElement>(null)
+ const mapa=rota==='site'||rota==='estados'
+ const id=itens.has(rota)||mapa?rota:'naoEncontrada'
+ const [titulo,descricao,ir,acao]=itens.get(id)??[id==='site'?'Mapa do site':'Ajuda por situação','Escolha um tema para seguir.','mapa','Ver objetivos']
+ const exemplo=Object.hasOwn(exemplos,id)
+ useEffect(()=>{
+   const dialogo=ref.current!
+   dialogo.showModal()
+   return ()=>dialogo.close()
+ },[])
+ useEffect(()=>{ref.current!.scrollTop=0;ref.current!.querySelector('h2')?.focus()},[rota])
+ return <dialog class="guia" ref={ref} aria-labelledby="titulo-guia" data-tela={id} onCancel={e=>{e.preventDefault();fechar()}}>
+ <div class="cabecalho"><small>{exemplo?'EXEMPLO ILUSTRATIVO':mapa?'LIVRA.ME':'ORIENTAÇÃO'}</small><button onClick={fechar}>Fechar</button></div>
+ <h2 id="titulo-guia" tabindex={-1}>{titulo}</h2><p>{descricao}</p>
+ {mapa&&<Mapa estados={id==='estados'}/>}
+ {exemplo&&/^(roteiroReal|acumularReal|aporteFixo|viradaReal|saquesReais|saldoReal|ultimoReal|poder)$/.test(id)&&<Renda id={id} base={base}/>}
+ {id==='desvincular'&&<a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer noopener">Conexões da conta Google (nova aba)</a>}
+ <div class="acoes"><a class="botao" href={'#'+ir}>{acao}</a>{!mapa&&<a href="#site">Mapa do site</a>}</div>
+ </dialog>
+}

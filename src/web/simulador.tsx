@@ -51,31 +51,52 @@ function executar(entrada:Pedido,sinal:AbortSignal,anual:boolean,comparar?:strin
 const motivos={invalido:'Confira as entradas.',inconclusivo:'O cálculo atingiu o limite de precisão ou execução.',
  nenhum:'Não há solução na grade pedida.',multiplo:'Há mais de uma resposta.',indeterminado:'Os dados não determinam uma resposta única.',
  cancelado:'Cálculo interrompido.',unico:''}
-function Conferencia(){
+const explicacoes:Record<string,string>={
+  duracao:'A soma das fases precisa caber no horizonte e permitir os saques previstos.',
+  deficit:'A reserva se esgota. Veja em qual mês acontece o primeiro déficit.',
+  conflito:'Confira se o campo a descobrir combina com o prazo, a modalidade e a correção escolhidos.',
+  serie:'Revise a quantidade de taxas mensais e a duração do plano.',
+  precisao:'Não foi possível representar o resultado em centavos com segurança.',
+  limite:'A busca chegou ao limite antes de demonstrar uma resposta.',
+  grade:'Confira os vizinhos e tente outro critério ou outro prazo.',
+  identidade:'A variável escolhida não altera a resposta neste cenário.',
+  prazos:'Existem prazos diferentes que satisfazem a mesma condição.',
+  'fora-da-faixa':'A resposta não está no intervalo permitido.',
+  'imposto-duplicado':'Escolha apenas uma forma de descontar o imposto.',
+  longevidade:'Falta uma estimativa de sobrevida validada. Selecione prazo manual.'
+}
+type Revisao={rever?:(modo:number,data:string,preco:string,saldo:string)=>void}
+function Conferencia({rever}:Revisao){
+  const [falta,pendente]=useState(false)
   const [preco,mudar]=useState(''),[saldo,definir]=useState(''),[data,datar]=useState('')
   const [aviso,avisar]=useState('')
   return <details><summary>Minha reserva já paga o preço real?</summary>
     <p>Use o preço do mesmo bem e o valor disponível na mesma data. A conferência preserva a projeção original.</p>
-    <div class="grade"><label>Data da consulta<input type="date" value={data} max={new Date().toISOString().slice(0,10)} onInput={e=>{datar(e.currentTarget.value);avisar('')}}/></label>
-      <label>Preço observado (R$)<input inputMode="decimal" value={preco} onInput={e=>{mudar(e.currentTarget.value);avisar('')}}/></label>
-      <label>Saldo disponível (R$)<input inputMode="decimal" value={saldo} onInput={e=>{definir(e.currentTarget.value);avisar('')}}/></label></div>
+    <div class="grade"><label>Data da consulta<input type="date" value={data} max={new Date().toISOString().slice(0,10)} onInput={e=>{datar(e.currentTarget.value);pendente(false);avisar('')}}/></label>
+      <label>Preço observado (R$)<input inputMode="decimal" value={preco} onInput={e=>{mudar(e.currentTarget.value);pendente(false);avisar('')}}/></label>
+      <label>Saldo disponível (R$)<input inputMode="decimal" value={saldo} onInput={e=>{definir(e.currentTarget.value);pendente(false);avisar('')}}/></label></div>
     <button onClick={()=>{
       try{
         if(!data||data>new Date().toISOString().slice(0,10))throw Error()
         const custo=Math.round(Number(normalizar('mf',preco))*100),disponivel=Math.round(Number(normalizar('mi',saldo))*100)
+        if(!custo)throw Error()
+        pendente(disponivel<custo)
         avisar((custo?'Cobertura de '+exibir('i',disponivel/custo)+'. ':'')+(disponivel<custo?'Faltam ':'Sobram ')+brl(Math.abs(disponivel-custo)/100)+'. Compra não confirmada.')
       }catch{avisar('Confira a data, o preço e o saldo em reais e centavos.')}
-    }}>Conferir valores</button><p role="status">{aviso}</p></details>
+    }}>Conferir valores</button><p role="status">{aviso}</p>
+    {falta&&rever&&<><p>Guarde o resultado anterior nesta aba e comece um novo plano com o saldo e o preço observados. Confira as taxas antes de calcular.</p>
+      <div class="acoes"><button onClick={()=>rever(2,data,preco,saldo)}>Rever depósito</button>
+      <button onClick={()=>rever(1,data,preco,saldo)}>Rever prazo</button></div></>}</details>
 }
 /** Mesmo instantâneo usado na comparação, gráfico, extrato e download. */
-function Saida({r}:{r:Resposta}){
+function Saida({r,rever}:{r:Resposta}&Revisao){
   const [aviso,dizer]=useState(''),[tipo,mudar]=useState<'anual'|'mensal'>('anual')
   const [ocupado,bloquear]=useState(false)
   const k=r.alvo!,serie=r.serie??[],fim=serie.at(-1),pico=Math.max(1,...serie.flatMap(l=>[l.saldo,l.real]))
   const nm=Number(r.entrada.dados.nm??(k==='nm'?r.valor:0))
   const totais=useMemo(()=>fim?fechar(serie,nm):undefined,[r])
   const saques=serie.slice(nm+1)
-  const desvios=saques.filter(l=>Math.abs(l.publicadoReal-l.parcelaReal)>=.005)
+  const desvios=saques.filter(l=>l.conferencia)
   const prova=r.pontos.find(p=>p.valor===r.valor)
   const [medida,selecionar]=useState<'saldo'|'fluxo'|'juros'|'precos'>('saldo')
   const dados=serie.map(l=>medida==='precos'?(l.fator-1)*100:medida==='fluxo'?l.mov/100:medida==='juros'?l.juro/100:l.fim/100)
@@ -97,7 +118,7 @@ function Saida({r}:{r:Resposta}){
     finally{bloquear(false)}
   }
   return <div class={css.saida}>
-    {r.estado!=='unico'?<p role="alert">{motivos[r.estado]} ({r.codigo}) {r.candidatos?.slice(0,5).map(v=>exibir(k,v)).join(' · ')}</p>:
+    {r.estado!=='unico'?<p role="alert">{motivos[r.estado]} {explicacoes[r.codigo]??(r.diagnostico?.campo?'Confira '+nomes[r.diagnostico.campo]+'.':'Escolha outra hipótese e tente de novo.')} {r.candidatos?.slice(0,5).map(v=>exibir(k,v)).join(' · ')}</p>:
     fim&&<>{r.entrada.calcularIdade&&r.idades&&<><h3>Idade {r.entrada.calcularIdade==='aposentadoria'?'de aposentadoria':r.entrada.calcularIdade}</h3><strong>{idadeFmt(r.idades[r.entrada.calcularIdade])}</strong></>}<h3>{k==='mf'?'Patrimônio ao final':nomes[k]}</h3><strong>{exibir(k,r.valor!)}</strong>
     <p>Saldo bruto de {brl(fim.fim/100)} no mês {fim.mes}. Em poder de compra de {r.entrada.data}, equivale a {brl(fim.real)}.</p>
     <p>Retorno {r.entrada.retornos?'variável':exibir('i',Number(r.entrada.dados.i??r.valor))+' ao mês'} · inflação {r.entrada.precos?'variável':exibir('pi',Number(r.entrada.inflacaoMensal??r.valor))+' ao mês'}. {r.entrada.liquido?'Meta ou renda líquida. Extrato bruto.':r.entrada.impostoGanho?'Juros após desconto de '+exibir('ir',Number(r.entrada.impostoGanho))+' sobre ganhos mensais positivos.':r.entrada.retorno==='liquido'?'Retorno informado líquido.':'Retorno bruto.'}</p>
@@ -112,10 +133,14 @@ function Saida({r}:{r:Resposta}){
       ['Ganho real',fim.ganhoReal],[fim.perda<0?'Ganho com deflação':'Perda de poder de compra',Math.abs(fim.perda)],['Principal remanescente',fim.principal]
     ].map(([nome,v])=><div><dt>{nome}</dt><dd>{brl(Number(v))}</dd></div>)}</dl>
     {r.entrada.relacao==='patrimonio'&&prova&&prova.meta>0&&k!=='mf'&&<p>Cobertura projetada {(100*prova.saldo/prova.meta).toLocaleString('pt-BR',{maximumFractionDigits:2})}%. Custo previsto {brl(prova.meta)}. Diferença {brl(prova.saldo-prova.meta)}. Confira o preço efetivo antes da compra.</p>}
-    {r.entrada.relacao==='patrimonio'&&<Conferencia/>}
+    {r.entrada.relacao==='patrimonio'&&<Conferencia rever={rever}/>}
     {!!saques.length&&<p>Na aposentadoria, o saldo de {brl(serie[nm]!.saldo)} equivale a {brl(serie[nm]!.real)} hoje. {Number(r.entrada.dados.ca??(k==='ca'?r.valor:0))!==0?'Há um reajuste real adicional a cada ano.':'A renda planejada mantém o poder de compra a cada mês.'}</p>}
     {!!saques.length&&<p>Primeira retirada bruta {brl(-saques[0]!.mov/100)}. Última {brl(-fim.mov/100)}. Em dinheiro de hoje, a primeira e a última representam {brl(saques[0]!.publicadoReal)} e {brl(fim.publicadoReal)}.</p>}
     {!!desvios.length&&<p role="alert">O arredondamento das retiradas muda o poder de compra em {desvios.length} meses. Compare a renda planejada com a publicada no extrato.</p>}
+    {!!desvios.length&&<details><summary>Diferenças de poder de compra após arredondar</summary>
+    <p>Valores na data-base. Compare o saque publicado com um centavo a menos ou a mais no vencimento. Esses vizinhos não alteram o extrato.</p>
+    <div class="table" tabindex={0} role="region" aria-label="Conferência de centavos"><table><thead><tr><th>Mês</th><th>Diferença</th><th>− R$ 0,01</th><th>+ R$ 0,01</th></tr></thead>
+    <tbody>{desvios.map(l=><tr><th>{l.mes}</th><td>{brl(l.conferencia!.diferenca/100)}</td><td>{brl(l.conferencia!.inferior/100)}</td><td>{brl(l.conferencia!.superior/100)}</td></tr>)}</tbody></table></div></details>}
     {serie.length>1&&<>
     <label>Ver evolução<select value={medida} onChange={e=>selecionar(e.currentTarget.value as typeof medida)}>
       <option value="saldo">Patrimônio</option><option value="fluxo">Depósitos e retiradas</option>
@@ -127,7 +152,7 @@ function Saida({r}:{r:Resposta}){
       {medida==='saldo'&&<polyline fill="none" stroke="currentColor" strokeWidth="3" class={css.real}
         strokeDasharray="7 5" points={serie.map(l=>[8+584*l.mes/fim.mes,y(l.real)].join(',')).join(' ')}/>}</svg>
       <figcaption>{medida==='saldo'?'Linha contínua · saldo nominal. Tracejada · poder de compra. ':''}Meses 0 a {fim.mes}. Escala de {medidaFmt(piso)} a {medidaFmt(teto)}.</figcaption></figure>
-    <details><summary>Conferir extrato mensal em reais</summary><div class="table" tabindex={0}><table><thead><tr>{['Mês','Anterior','Fluxo','Juros','Ajuste','Saldo','Real','Inflação','Retirada planejada¹','Publicada¹','Reforço incluso','Correção inclusa','Imposto sobre ganhos','Principal','Juros da fase','Ganho real'].map(c=><th>{c}</th>)}</tr></thead>
+    <details data-alvo="extrato"><summary>Conferir extrato mensal em reais</summary><div class="table" role="region" aria-label="Extrato mensal" tabindex={0}><table><thead><tr>{['Mês','Anterior','Fluxo','Juros','Ajuste','Saldo','Real','Inflação','Retirada planejada¹','Publicada¹','Reforço incluso','Correção inclusa','Imposto sobre ganhos','Principal','Juros da fase','Ganho real'].map(c=><th>{c}</th>)}</tr></thead>
       <tbody>{serie.map(l=><tr><td>{l.mes}</td>{[l.inicio,l.mov,l.juro,l.ajuste,l.fim].map(v=><td>{brl(v/100)}</td>)}<td>{brl(l.real)}</td><td>{exibir('i',l.fator-1)}</td>
         <td>{l.mes>nm?brl(l.parcelaReal):'—'}</td><td>{l.mes>nm?brl(l.publicadoReal):'—'}</td>{[l.reforco/100,l.correcao/100,l.desconto/100,l.principal,l.acumulados,l.ganhoReal].map(v=><td>{brl(v)}</td>)}</tr>)}</tbody></table></div>
       <p>Ajuste concilia centavos arredondados. A inflação já integra as parcelas corrigidas. ¹ Em dinheiro de hoje.</p></details>
@@ -140,11 +165,11 @@ function Saida({r}:{r:Resposta}){
       catch{dizer('Não foi possível exportar este cenário.')}finally{bloquear(false)}
     }}>Exportar premissas</button>
     <button onClick={baixar} disabled={ocupado}>Baixar PDF A4</button></div><p role="status">{aviso}</p></>}</>}
-    {r.estado==='unico'&&<details><summary>Esse resultado foi útil?</summary><p>Avaliação opcional só nesta tela. Não altera o acesso.</p>
+    {r.estado==='unico'&&<details data-alvo="avaliacao"><summary>Esse resultado foi útil?</summary><p>Avaliação opcional só nesta tela. Não altera o acesso.</p>
       <button aria-pressed={gostou} onClick={()=>curtir(!gostou)}>{gostou?'Remover curtida':'Curtir'}</button>
       <label>Nota pessoal<select value={nota} onChange={e=>avaliar(+e.currentTarget.value)}>{[0,1,2,3,4,5].map(n=><option value={n}>{n?'★'.repeat(n):'Sem nota'}</option>)}</select></label>
       {produto.compartilhar&&<a href="#divulgar">Compartilhar o Livra.me</a>}</details>}
-    {r.pontos.length>0&&<details><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta)}{p.deficit?' · primeiro déficit no mês '+p.deficit.mes+' de '+(p.deficit.falta<.005?'menos de um centavo':brl(p.deficit.falta)):!p.viavel&&' · saldo negativo durante o plano'}</p>)}
+    {r.pontos.length>0&&<details data-alvo="prova-calculo"><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta)}{p.deficit?' · primeiro déficit no mês '+p.deficit.mes+' de '+(p.deficit.falta<.005?'menos de um centavo':brl(p.deficit.falta)):!p.viavel&&' · saldo negativo durante o plano'}</p>)}
     <p>Critério {r.entrada.criterio==='igual'?'igualdade na grade':r.entrada.criterio==='primeiro'?'mínimo suficiente':'máximo financiável'}. {r.residuo!==undefined&&'Diferença antes do arredondamento em reais '+r.residuo.toPrecision(8)+'.'} Grade {r.precisao} {prazo(k)?'mês':taxa(k)?'em fração':'real'}.</p>
     <small>{r.avaliacoes} avaliações · perfil {r.perfil}</small></details>}
   </div>
@@ -152,7 +177,8 @@ function Saida({r}:{r:Resposta}){
 /** Preserva o rascunho no login. Saída privada só fica visível na sessão de origem. */
 const idadeFmt=(m:number)=>Math.floor(m/12)+' anos e '+m%12+' meses'
 const mesNomes=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez']
-export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Perfil|null;atalho?:{modo:number}}){
+export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:Perfil|null;atual:()=>Perfil|null;atalho?:{modo:number}}){
+  const [atalhoMsg,notificar]=useState('')
   const [Historico,abrir]=useState<typeof Serie>()
   const [ajuda,explicar]=useState(''),[invalido,apontar]=useState('')
   const [padroes,memorizar]=useState<{aporte:Pedido['aporte'];periodo:string;frequencia:string}>()
@@ -172,10 +198,31 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
   const [ocupado,bloquear]=useState(false),[lote,mostrar]=useState<Lote>()
   const [servico,definir]=useState<ReturnType<typeof acesso>>()
   const pedido=useRef<AbortController>(),titular=useRef<Perfil|null>(null)
-  function cancelar(){apontar('');pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
+  function cancelar(){notificar('');apontar('');pedido.current?.abort();pedido.current=undefined;mostrar(undefined);avisar('');bloquear(false)}
   function selecionar(n:number){
     cancelar();derivar(undefined);escolher(n);ramo(perguntas[n]![1]);trocar(perguntas[n]![2]);operar('padrao');detectar(false)
   }
+  useEffect(()=>{
+    notificar('')
+    if(!destino)return
+    let ativo=true
+    const ir=async()=>{
+      if(destino==='dados-publicos'&&!Historico){
+        try{const m=await import('./serie');if(ativo)abrir(()=>m.Serie)}
+        catch{if(ativo)notificar('Indicadores indisponíveis. Digite as taxas manualmente.')}
+      }
+      requestAnimationFrame(()=>{
+        if(!ativo)return
+        const el=document.getElementById(destino)??document.querySelector<HTMLElement>('#resposta [data-alvo="'+destino+'"]')
+        if(!el)notificar(destino==='meus-planos'?'Nenhum plano guardado nesta sessão.':'Calcule um plano para abrir esse recurso.')
+        if(el instanceof HTMLDetailsElement)el.open=true
+        const alvo=el??document.getElementById('calcular')!
+        alvo.tabIndex=-1;alvo.focus({preventScroll:true});alvo.scrollIntoView()
+      })
+    }
+    void ir()
+    return ()=>{ativo=false}
+  },[destino,Historico])
   useEffect(()=>{if(atalho)selecionar(atalho.modo)},[atalho])
   useEffect(()=>{if(lote){resultado.current?.focus({preventScroll:true});resultado.current?.scrollIntoView({block:'start'})}},[lote])
   function situacao(c:Awaited<ReturnType<ReturnType<typeof acesso>['consultar']>>){
@@ -278,6 +325,18 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
     }
     guardar([...versoes,{lote,retomar,nome}]);rotulo('')
   }
+  function rever(n:number,data:string,preco:string,saldo:string){
+    if(!lote||lote.resultado.estado!=='unico'||perfil!==atual())return
+    if(!versoes.some(v=>v.lote===lote)){
+      if(versoes.length>=10){avisar('Remova um plano desta aba para preservar a projeção anterior.');return}
+      salvar()
+    }
+    selecionar(n);datado(data.slice(0,7));editar({mi:saldo,mf:preco,cm:'0',ca:'0'})
+    registrar({});pausar([]);reforcar(12);regime('bruto');tributar(false);vinculo(false)
+    reajustar('anual');medir('meses');alterar('mensal');rotulo('');explicar('')
+    notificar('Preço e saldo transferidos. Revise as premissas do novo plano.')
+    requestAnimationFrame(()=>document.getElementById(n===2?'valor-nm':'valor-pm')?.focus())
+  }
   async function enviar(){
     if(!perfil||!servico||ocupado||perfil!==atual())return
     cancelar()
@@ -349,7 +408,7 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
     }}
     finally{if(c===pedido.current)bloquear(false)}
   }
-  return <>{perfil&&perfil===titular.current&&versoes.length>0&&<aside><h3>Planos desta sessão</h3>
+  return <>{atalhoMsg&&<p role="status">{atalhoMsg}</p>}{perfil&&perfil===titular.current&&versoes.length>0&&<aside id="meus-planos"><h3>Planos desta sessão</h3>
     <p>Abrir recupera o resultado e substitui o rascunho. Sair apaga a lista.</p>
     {versoes.map(({retomar,nome,lote},i)=><div class="acoes"><span>{nome} · {lote.resultado.entrada.data}</span>
       <button disabled={ocupado} onClick={retomar}>Abrir plano {i+1}</button>
@@ -399,7 +458,7 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
       campo(k,(k==='pi'||k==='i'?nomes[k].replace('mensal',frequencia):nomes[k])+' ('+unidade(k)+')',k==='i'?'Taxa efetiva. Digite 1 para 1%.':dicas[k]))}</div>
     {(['pi','i'] as const).map(k=>fontes[k]&&(automatico||chave!==k)&&<p>{fontes[k]!.origem} · Edite a taxa para usar uma hipótese manual.</p>)}
     {Historico?<Historico usar={aplicar}/>:<button type="button" onClick={()=>import('./serie').then(m=>abrir(()=>m.Serie)).catch(()=>avisar('Não foi possível abrir o histórico. Use taxas manuais.'))}>Consultar IPCA ou Selic</button>}
-    <details><summary>Avançado e comparação</summary>
+    <details id="opcoes"><summary>Avançado e comparação</summary>
       <p>Guarde o reajuste e as unidades de tempo e taxas como padrões para um novo plano nesta aba.</p>
       <div class="acoes"><button type="button" onClick={()=>memorizar({aporte,periodo,frequencia})}>Usar estas preferências</button>
       {padroes&&<><button type="button" onClick={()=>{
@@ -441,7 +500,7 @@ export function Simulador({perfil,atual,atalho}:{perfil:Perfil|null;atual:()=>Pe
     {perfil&&cota.startsWith('Renovação')&&<p>Você pode aguardar a renovação com o rascunho aberto. Compartilhar o app é opcional e não libera bônus nas redes atuais.</p>}
     {ocupado&&<button type="button" onClick={cancelar}>Cancelar</button>}
     {status&&<p id="erro-formulario" tabindex={-1} role="alert">{status}</p>}</form>
-    {perfil===titular.current&&perfil&&lote&&<div ref={resultado} tabindex={-1} aria-live="polite"><Saida key={String(lote.resultado.valor)+'-'+modo} r={lote.resultado}/>
+    {perfil===titular.current&&perfil&&lote&&<div id="resposta" ref={resultado} tabindex={-1} aria-live="polite"><Saida key={String(lote.resultado.valor)+'-'+modo} r={lote.resultado} rever={rever}/>
       {lote.resultado.estado==='unico'&&<><label>Nome do plano nesta sessão<input value={ref} maxLength={70} onInput={e=>rotulo(e.currentTarget.value)}/></label>
       <div class="acoes"><button disabled={versoes.length>=10||versoes.some(v=>v.lote===lote)} onClick={salvar}>Guardar nesta aba</button><a href="#editar">Rever premissas</a></div></>}
       {lote.recente&&<><h3>Inflação dos 12 meses mais recentes</h3><Saida r={lote.recente}/></>}

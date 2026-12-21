@@ -5,11 +5,16 @@ import type {Perfil} from '../integracoes/acesso'
 import type {conectar} from '../integracoes/firebase'
 import {portal,precos,verificar} from '../integracoes/planos'
 import produto from '../../config/produto.json'
+import type {Guia} from './guia'
 import type {Simulador} from './simulador'
 const config=produto.firebase
 const configurado=Object.values(config).every(v=>typeof v==='string'&&v.trim())&&
   /^[a-z\d-]+\.firebaseapp\.com$/.test(config.authDomain)&&!('Capacitor' in window)
 const destino=portal()
+let baseExemplo=3000
+const operacoes=['opcoes','dados-publicos','resposta','prova-calculo','avaliacao','extrato','meus-planos','editar']
+const paginas=['perguntas','inicio','mapa','porque','mais','calcular','planos','ajustes','conta','ajuda','privacidade','termos','sobre','custos','doacao','glossario','historico','divulgar','base-renda']
+
 /** Preço e prova são consultas distintas. Nenhuma delas interpreta parâmetros de retorno. */
 function Planos({perfil}:{perfil:Perfil|null}){
   const [valor,mostrar]=useState<Awaited<ReturnType<typeof precos>>>()
@@ -33,6 +38,7 @@ function Planos({perfil}:{perfil:Perfil|null}){
     {valor&&<p>{brl(valor.equivalente)} por mês no anual (USD 1 equivalente). Economia de {valor.economia}% sobre doze mensalidades. PTAX {valor.competencia} · {valor.taxa}.</p>}
     <p role="status">{mensagem}</p><button onClick={atualizar}>Rever cotação</button>
     {produto.gratuito&&<p>O acesso básico se renova gratuitamente. O bônus de dez dias exige publicação pública comprovada. Nenhuma das seis redes está habilitada para concedê-lo.</p>}
+    <p><a href="#retornoPlano">Voltou da contratação?</a> · <a href="#franquia">Como se renovam os cálculos?</a></p>
     <p>Ilimitado apenas com assinatura válida e verificação online. Portal em preparação. Voltar do site não ativa o plano.</p>
     <div class="acoes">{destino&&<a rel="noopener noreferrer" target="_blank" href={destino.href}>Conhecer planos em {destino.host} (nova aba)</a>}
     <button onClick={async()=>{
@@ -53,9 +59,10 @@ function Tema(){
       avisar(lembrar?'Tema salvo neste navegador.':'Preferência apagada.')
     }catch{avisar('Armazenamento indisponível. A mudança vale nesta aba.')}
   }
-  return <section id="ajustes"><h2>Preferências</h2>
+  return <section id="ajustes" ><h2>Preferências</h2>
     <p>Tema {tema}. Escolher um tema salva a preferência neste navegador. Remover restaura o tema claro.</p>
     <div class="acoes">{['claro','escuro'].map(v=><button aria-pressed={tema===v} onClick={()=>aplicar(v,true)}>Usar tema {v}</button>)}
+    <button onClick={()=>{const novo=tema==='claro'?'escuro':'claro';document.documentElement.dataset.tema=novo;definir(novo);avisar('Tema alterado apenas nesta visita.')}}>Alternar só nesta visita</button>
     <button onClick={()=>aplicar('claro',false)}>Remover preferência</button></div><p role="status">{msg}</p></section>
 }
 /** Nenhum login implícito na abertura. Sessão privada não sobrevive à troca de titular. */
@@ -63,6 +70,10 @@ function App(){
   const [conta,vincular]=useState<ReturnType<typeof conectar>>()
   const [perfil,identificar]=useState<Perfil|null>(null),atual=useRef<Perfil|null>(null)
   const [aviso,mensagem]=useState(''),[ocupado,esperar]=useState(false)
+  const [Ajuda,carregar]=useState<typeof Guia>()
+  const [guia,mostrarGuia]=useState('')
+  const [destinoModelo,exibir]=useState('')
+  const origem=useRef('inicio')
   const [atalho,perguntar]=useState<{modo:number}>()
   const [Painel,abrir]=useState<typeof Simulador>()
   const [Social,divulgar]=useState<ComponentType>()
@@ -75,15 +86,28 @@ function App(){
   }
   useEffect(()=>{
     const ir=()=>{
-      const id=location.hash.slice(1)
+      const id=location.hash.slice(1)||'inicio'
+      for(const a of document.querySelectorAll('nav a')){
+        if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location')
+        else a.removeAttribute('aria-current')
+      }
       const n=['xmf','nmo','pm','xai','pa','na','nma','full'].indexOf(id)
-      const rotas:Record<string,string>={escolha:'mapa',menu:'mais',site:'mais',inicio:'inicio',login:'conta',perfil:'conta',armazenamento:'conta',
-        precos:'planos',assinatura:'planos',cotacao:'planos',acesso:'planos',avisos:'termos',licenca:'sobre',creditos:'sobre',
-        direitos:'privacidade',guia:'ajuda',cenario:'calcular',salvos:'calcular',indices:'calcular',padroes:'calcular',compartilhar:'divulgar'}
-      const destino=n>=0?'calcular':Object.hasOwn(rotas,id)?rotas[id]!:id
+      const destino=n>=0?'calcular':id==='menu'?'mais':id
       if(n>=0)perguntar({modo:n})
-      if(destino==='calcular')void iniciar()
-      if(destino)document.getElementById(destino)?.scrollIntoView()
+      if(!paginas.includes(destino)&&!operacoes.includes(destino)){
+        mostrarGuia(id)
+        void import('./guia').then(m=>carregar(()=>m.Guia)).catch(()=>informar('Não foi possível abrir a orientação. Escolha outro destino no menu.'))
+        return
+      }
+      mostrarGuia('');origem.current=id
+      exibir(operacoes.includes(destino)?destino:'')
+      if(destino==='calcular'||operacoes.includes(destino))void iniciar()
+      requestAnimationFrame(()=>{
+        if((location.hash.slice(1)||'inicio')!==id)return
+        const elemento=document.getElementById(destino)
+        if(elemento instanceof HTMLDetailsElement)elemento.open=true
+        elemento?.scrollIntoView()
+      })
     }
     ir();addEventListener('hashchange',ir)
     return ()=>removeEventListener('hashchange',ir)
@@ -118,15 +142,17 @@ function App(){
     finally{esperar(false)}
   }
   return <>
+    {Ajuda&&guia&&<Ajuda rota={guia} base={baseExemplo} fechar={()=>{mostrarGuia('');history.replaceState(null,'','#'+origem.current)}}/>}
     <section id="calcular"><small>DO SONHO AO PLANO</small><h2>O que quer descobrir?</h2>
     <p><a href="#mapa">Ver perguntas por objetivo</a></p>
-    {Painel?<Painel atalho={atalho} perfil={perfil} atual={()=>atual.current}/>:<button class="botao" onClick={iniciar}>Escolher uma pergunta</button>}
+    {Painel?<Painel destino={destinoModelo} atalho={atalho} perfil={perfil} atual={()=>atual.current}/>:<button class="botao" onClick={iniciar}>Escolher uma pergunta</button>}
     <p role="status">{erro}</p></section>
     <section id="conta"><h2>Conta</h2>
     {perfil?<><p>{perfil.foto?<img class="avatar" src={perfil.foto} referrerPolicy="no-referrer" width="40" alt=""/>:<span class="iniciais" aria-hidden="true">{perfil.nome.trim().split(/\s+/).slice(0,2).map(n=>n.charAt(0).toUpperCase()).join('')}</span>} {perfil.nome} {perfil.offline&&' · Sem revalidação online'}</p>
       <div class="acoes"><button disabled={ocupado} onClick={()=>contaAcao('sair')}>Sair</button>
       <button disabled={ocupado} onClick={limpar}>Limpar dados locais e sair</button>
       <button disabled={ocupado} onClick={()=>contaAcao('excluir')}>Excluir conta Firebase</button></div>
+      <p><a href="#desvincular">Gerenciar conexão Google</a> · <a href="#exclusao">Entender a exclusão</a></p>
       <p>Sair ou excluir esta conta não cancela assinaturas. A desvinculação do acesso Google é feita na sua conta Google.</p></>:
       <><p>Use o Google para calcular. No primeiro acesso o Firebase cria a conta. O plano fica nesta aba.</p>
       <button disabled={ocupado} onClick={()=>contaAcao('entrar')}>{ocupado?'Aguarde…':conta?'Entrar com Google':'Preparar acesso Google'}</button></>}
@@ -152,7 +178,7 @@ function Referencia(){
     try{
       const m=await import('../integracoes/referencia')
       const valor=await m.atualizar()
-      mostrar(valor);avisar(false)
+      baseExemplo=valor.valor;mostrar(valor);avisar(false)
       const atual=m.mesCivil()
       const virada=Date.UTC(Math.floor(atual/100),atual%100,1,3)
       proxima.current=Math.min(virada,agora+86400000)
@@ -167,15 +193,21 @@ function Referencia(){
   },[])
   const moeda=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
   const base=r?.valor??3000
+  useEffect(()=>{
+    const mes=String(r?.mes??202612)
+    render(<><small>A MESMA VIDA, EM DOIS MOMENTOS</small>
+      <div><span>Base · {mes.slice(4)}/{mes.slice(0,4)}<b>{moeda(base)}</b></span><span>Em 20 anos<b>{moeda(base*1.05**20)}</b></span></div>
+      Exemplo com inflação de 5% ao ano. <a href="#base-renda">Ver referência</a></>,document.getElementById('amostra')!)
+  },[r])
   return <><p>Imagine viver com <b>{moeda(base)}</b> por mês. Quanto terá de sair da reserva daqui a vinte anos para pagar as mesmas contas?</p>
   <p>Exemplo para quem tem 40 anos e começa a usar a reserva após 20 anos. Com inflação hipotética de 5% ao ano, o mesmo orçamento teria estes valores até os 105 anos.</p>
   <table><caption>Renda mensal · base {r?.mes??202612}</caption><thead><tr><th>Idade</th><th>Saque</th><th>Poder de compra na base</th></tr></thead>
   <tbody>{[241,480,780].map(n=><tr><th>{40+Math.floor(n/12)} anos{n%12?' e 1 mês':''}</th><td>{moeda(base*Math.pow(1.05,n/12))}</td><td>{moeda(base)}</td></tr>)}</tbody></table>
   <p>O valor do saque acompanha os preços desde o primeiro depósito. A duração é ilustrativa e depende do saldo e do rendimento.</p>
   <div class="links"><a href="#pa">Ajustar minha renda</a><a href="#nma">Rever a idade de aposentadoria</a></div>
-  <details><summary>De onde vem esse exemplo?</summary><p>Base de R$ 3.000 em dezembro de 2026. IPCA Brasil · IBGE 1737/2266. A primeira atualização depende de janeiro de 2027.</p>
+  <details id="base-renda"><summary>De onde vem esse exemplo?</summary><p>Base de R$ 3.000 em dezembro de 2026. IPCA Brasil · IBGE 1737/2266. A primeira atualização depende de janeiro de 2027.</p>
   {r&&<p>Última competência conferida {r.mes}. Índices {r.inicial} e {r.final}. Equivalente econômico {moeda(r.centavos/100)}. Diferença comercial {moeda(r.valor-r.centavos/100)}. Consulta {r.instante}.</p>}
   {carregando&&<p>Consultando o IBGE…</p>}
   {falha&&<><p>Atualização indisponível. Referência histórica.</p><button disabled={carregando} onClick={()=>conferir(true)}>Tentar novamente</button></>}</details></>
 }
-render(<Referencia/>,document.getElementById('renda')!)
+render(<Referencia/>,document.getElementById('renda-exemplo')!)

@@ -66,11 +66,66 @@ aside{margin:1.2rem 0;padding-block:1rem;border-block:1px solid var(--leve)}
 form label+label,details>label{margin-block:.8rem}
 .grade label+label{margin:0}
 
-.caminhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:24px;margin-block:2rem}
-.caminhos article{padding-block:1rem;border-top:3px solid var(--destaque)}
-.caminhos h3{margin:.55em 0}
-.caminhos a{display:flex;align-items:center;min-height:46px}
 #glossario dt{font-weight:bold}
 #glossario dd{margin:0 0 1em}
 
 .iniciais{display:inline-grid;place-items:center;border-radius:50%;width:42px;height:42px;background:var(--faixa);font-weight:700}
+
+.guia{border:0;width:min(92vw,665px);max-height:86svh;background:var(--papel);color:var(--tinta);padding:clamp(18px,4vw,40px);border-radius:22px;box-shadow:0 20px 70px #20160c38;overscroll-behavior:contain}
+.guia::backdrop{background:rgba(29,23,20,.58)}
+.guia .cabecalho{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.guia h2{font-size:clamp(28px,4vw,40px);outline:none}
+.guia table{font-size:clamp(.78rem,2vw,1rem);table-layout:fixed}
+.guia li{padding:.4em 0}
+.guia ul{padding-left:1.25rem}
+.guia details{border-bottom:1px solid var(--leve)}
+body:has(.guia[open]){overflow:hidden}
+
+header svg,.caminhos svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header nav svg{display:none}
+.atalhos{display:flex;align-items:center}
+.atalhos a{justify-content:center;width:42px;color:var(--tinta)}
+.caminhos{display:grid;gap:12px;margin:1.6rem 0}
+.caminhos a{min-height:84px;border:1px solid var(--leve);border-radius:20px;padding:14px;display:flex;align-items:center;gap:13px;background:var(--papel);font-weight:400;color:var(--suave);text-decoration:none;font-size:.92em}
+.caminhos a:hover{border-color:var(--acao)}
+.caminhos a:after{content:"›";margin-left:auto;font-size:1.3rem}
+.caminhos b{display:block;font-size:1.08em;color:var(--tinta)}
+.caminhos svg{box-sizing:content-box;padding:11px;border-radius:15px;background:var(--faixa);color:var(--acao);border-bottom:3px solid var(--acento);flex-shrink:0}
+.caminhos a:nth-child(2) svg{color:var(--rosa);background:var(--petala);border-color:var(--sinal)}
+.perguntas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.perguntas a{padding:.8rem 0;border-bottom:1px solid var(--leve)}
+.chamada p{margin:12px 0;line-height:1.38}
+.chamada p:not(:first-of-type){color:var(--suave)}
+.chamada .acoes{margin:1rem 0 .75rem;gap:12px}
+.chamada .botao{display:flex;justify-content:center;flex:1;border-radius:16px}
+.chamada .botao:first-child{box-shadow:0 8px 16px #502e181c}
+.chamada .secundario{background:var(--papel);color:var(--acao)}
+.chamada small,#mapa>small{color:var(--acao);font-size:.7rem;letter-spacing:.09em}
+.chamada small:before,#mapa>small:before{content:'';display:inline-block;width:29px;height:4px;border-radius:4px;background:var(--acento);margin-right:.8rem;vertical-align:middle}
+#mapa>small:before{background:var(--sinal)}
+.chamada em{position:relative}
+.chamada em:after{content:'';position:absolute;inset:auto 0 -12px;height:7px;border-top:3px solid var(--sinal);border-radius:55%}
+.amostra{border-top:1px solid var(--filete);margin-top:22px;padding-top:15px;font-size:.81rem;color:var(--suave)}
+.amostra>div{display:grid;grid-template-columns:1fr 1fr;margin:12px 0}
+.amostra span+span{border-left:1px solid var(--filete);padding-left:1rem}
+.amostra b{display:block;font-size:1.16rem;color:var(--tinta)}
+.amostra span+span b{color:var(--acao)}
+@media(min-width:761px) and (max-width:1060px){
+  .chamada{padding-left:5vw}
+  header{padding-inline:2vw}
+  nav{gap:1rem;margin-right:1rem;font-size:.89rem}
+}
+@media(max-width:760px){
+  .foto{inset:0 0 auto;height:clamp(110px,17svh,180px)}
+  .foto img{object-position:50% 69%}
+  .foto:after{background:linear-gradient(0deg,var(--papel),transparent 60%)}
+  .chamada{padding:clamp(92px,14svh,150px) 6vw 28px}
+  .chamada h1{font-size:clamp(35px,11.7vw,62px);line-height:1.02;letter-spacing:-.055em}
+  header nav svg{display:block;padding:3px 10px;width:43px;height:30px;border-radius:18px}
+  nav a{flex-direction:column;gap:2px;font-size:clamp(11px,3.2vw,14px);color:var(--suave);justify-content:center}
+  nav a[aria-current] svg{background:var(--faixa);border-bottom:3px solid var(--acento)}
+  nav{padding:6px 1vw calc(6px + env(safe-area-inset-bottom))}
+  #mapa>.botao{display:flex;justify-content:center}
+  .chamada small{font-size:.65rem}
+  .amostra b{font-size:1rem}
+}

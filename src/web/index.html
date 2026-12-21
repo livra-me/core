@@ -42,15 +42,24 @@
 </head>
 <body>
 <header><a class="marca" href="#inicio"><img src="./imagens/marca.svg" width="128" height="46" alt="Livra.me"></a>
-<nav aria-label="Principal"><a href="#inicio">Início</a><a href="#calcular">Calcular</a><a href="#planos">Planos</a><a href="#conta">Conta</a></nav>
-<a href="#mais">Menu</a></header>
+<nav aria-label="Principal"><a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 10 12 2 21 10V21H3Z M9 21V14H15V21"/></svg>Início</a>
+<a href="#mapa"><svg viewBox="0 0 24 24"><path d="M6 19H17Q23 15 17 12H7Q1 9 7 5H17"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="5" r="3"/></svg>Objetivos</a>
+<a href="#calcular"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7H16M8 12H9M12 12H13M16 12H17M8 17H9M12 17H13M16 17H17"/></svg>Calcular</a>
+<a href="#planos"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10H22M6 15H10"/></svg>Planos</a>
+<a href="#conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21V18Q12 10 19 18V21"/></svg>Conta</a></nav>
+<div class="atalhos"><a href="#ajuda" aria-label="Ajuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 10A3 3 0 1 1 13 12Q12 13 12 14M12 17v.1"/></svg></a>
+<a href="#ajustes" aria-label="Preferências de tema"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 1 1 10 3 8 8 0 0 0 20 14Z"/></svg></a>
+<a href="#mais" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg></a></div></header>
 <main>
 <div id="inicio" class="capa">
 <picture class="foto"><source type="image/avif" srcset="./imagens/praia.avif"><img fetchpriority="high" src="./imagens/praia.webp" alt="Pegadas na praia ao pôr do sol"></picture>
-<div class="chamada"><small>PLANEJAMENTO FINANCEIRO</small>
-<h1>E se toda<br><em>segunda-feira</em><br>fosse sua?</h1>
-<p>Viajar quando der vontade. Trabalhar por escolha. Descubra quanto guardar para que a renda de amanhã compre a vida que você imagina hoje.</p>
-<div class="acoes"><a class="botao" href="#calcular">Calcular</a><a href="#porque">Saiba mais</a></div></div></div>
+<div class="chamada"><small>INDEPENDÊNCIA FINANCEIRA</small>
+<h1>E se toda<br>segunda-feira<br><em>fosse sua?</em></h1>
+<p><b>Tomar café sem pressa. Viajar<br> sem contar os dias de férias.</b></p>
+<p>Descubra quanto guardar para viver de renda e manter seu poder de compra até o último saque.</p>
+<div class="acoes"><a class="botao" href="#calcular">Calcular</a><a class="botao secundario" href="#mapa">Saiba mais</a></div>
+<a href="#porque">Por que usar o Livra.me? →</a>
+<div class="amostra" id="amostra"></div></div></div>
 <section id="porque"><small>POR QUE USAR O LIVRA.ME?</small><h2>O sonho continua o mesmo. E o preço?</h2>
 <p>Imagine reservar R$ 6 mil para uma viagem. Se o pacote subir 5% até a partida, faltam R$ 300. O Livra.me mostra a diferença entre juntar dinheiro e ter o suficiente para ir.</p>
 <p>Com R$ 525 mensais por 12 meses, sem juros nem reajuste, você chega a R$ 6.300. Se o preço confirmado for R$ 6.600, ainda faltam R$ 300. E se só couberem R$ 450 no orçamento? Com o preço congelado em R$ 6.300, são 14 meses. Se os preços continuarem subindo, refaça a projeção.</p>
@@ -59,17 +68,20 @@
 <table><thead><tr><th>Depósito mensal</th><th>Saldo final</th><th>Meta</th></tr></thead>
 <tbody><tr><th>R$ 78,84</th><td>R$ 999,89</td><td>Faltam R$ 0,11</td></tr><tr><th>R$ 78,85</th><td>R$ 1.000,02</td><td>Sobram R$ 0,02</td></tr></tbody></table>
 <p>Você informa a meta. O Livra.me procura o menor depósito suficiente e mostra o que aconteceria com um centavo a menos.</p></details>
-<h3>E depois do último salário?</h3><div id="renda"></div><p>Compare o primeiro saque ao último em dinheiro de hoje. Veja quanto precisa acumular para manter o poder de compra enquanto a reserva continua rendendo e os preços mudam.</p>
+<h3>E depois do último salário?</h3><p><a href="#roteiroReal">Dos 40 aos 105 anos, acompanhe um plano completo</a> · <a href="#poder">Comparar saques</a></p><div id="renda-exemplo"></div><p>Compare o primeiro saque ao último em dinheiro de hoje. Veja quanto precisa acumular para manter o poder de compra enquanto a reserva continua rendendo e os preços mudam.</p>
 <p>Experimente mudar o prazo, o depósito ou a renda. Cada projeção depende das hipóteses que você escolher.</p><a href="#calcular" class="botao">Planejar meu objetivo</a></section>
-<section id="mapa"><small>SEU PRÓXIMO PASSO</small><h2>O que você quer tornar possível?</h2>
-<div class="caminhos"><article><small>01 · PROJETO</small><h3>Começar com o que cabe no mês</h3>
-<a href="#xmf">Quanto vou acumular?</a></article>
-<article><small>02 · SONHO</small><h3>Tirar a viagem do papel</h3><a href="#pm">Quanto guardar por mês?</a><a href="#nmo">Quando chego à meta?</a></article>
-<article><small>03 · APOSENTADORIA</small><h3>Ter tempo para escolher</h3><a href="#xai">Quanto preciso ter?</a><a href="#pa">Quanto posso retirar?</a><a href="#na">Por quanto tempo?</a><a href="#nma">Quando posso me aposentar?</a></article></div>
-<p>Já sabe quais dados quer comparar? <a href="#full">Abrir simulação livre</a></p>
+<section id="mapa"><small>SEUS CAMINHOS</small><h2>O que você<br> quer conquistar?</h2>
+<p>Viajar sem pressa, ter os fins de tarde livres ou passar um tempo sem salário. Qual desses planos é o seu?</p>
+<div class="caminhos">
+<a href="#aposentar"><svg viewBox="0 0 24 24"><path d="M7 21Q12 16 12 8L4 13Q4 6 12 8Q8 1 2 5M12 8Q15 1 22 7L15 9Q22 10 19 16L12 8M3 21H13"/></svg><span><b>Viver de renda</b>Quando posso parar de trabalhar?</span></a>
+<a href="#sonho"><svg viewBox="0 0 24 24"><path d="M3 8 7 6 13 8 18 3Q23 1 21 6L16 11 18 17 16 21 12 14 7 18V21L3 17 6 16 10 11Z"/></svg><span><b>Realizar um sonho</b>A reserva vai pagar a mesma viagem?</span></a>
+<a href="#projeto"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4H16V7M2 12Q12 17 22 12M12 13V16"/></svg><span><b>Construir uma reserva</b>Quantos meses de liberdade ela paga?</span></a></div>
+<a href="#perguntas" class="botao">Já sei o que quero calcular</a>
+<p><a href="#porque">Veja por que o mesmo dinheiro pode comprar menos</a></p>
+<div id="perguntas"><h3>Quanto e quando?</h3><div class="perguntas"><a href="#xmf">Quanto vou acumular?</a><a href="#pm">Quanto guardar por mês?</a><a href="#nmo">Quando chego à meta?</a><a href="#xai">Quanto preciso ter ao me aposentar?</a><a href="#pa">Quanto posso retirar?</a><a href="#na">Por quanto tempo?</a><a href="#nma">Quando posso me aposentar?</a><a href="#full">Abrir simulação livre</a></div></div>
 <p>O cálculo acontece no seu aparelho. A conta, a consulta de indicadores e a verificação de benefícios usam conexão com a internet.</p></section>
 <div id="app"><noscript>Ative o JavaScript para simular, entrar e compartilhar.</noscript></div>
-<section id="mais"><h2>Menu</h2><div class="links"><a href="#mapa">Objetivos</a><a href="#porque">Por que usar?</a><a href="#ajustes">Preferências</a><a href="#ajuda">Ajuda</a><a href="#privacidade">Privacidade</a><a href="#termos">Termos e avisos</a><a href="#sobre">Sobre e licença</a><a href="#custos">Custos e doação</a></div></section>
+<section id="mais"><h2>Menu</h2><div class="links"><a href="#site">Mapa do site</a><a href="#salvos">Minhas simulações</a><a href="#indices">Indicadores</a><a href="#estados">Ajuda por situação</a><a href="#divulgar">Compartilhar</a><a href="#mapa">Objetivos</a><a href="#porque">Por que usar?</a><a href="#ajustes">Preferências</a><a href="#ajuda">Ajuda</a><a href="#privacidade">Privacidade</a><a href="#termos">Termos e avisos</a><a href="#sobre">Sobre e licença</a><a href="#custos">Custos e doação</a></div></section>
 <section id="ajuda"><h2>Como começar</h2><p>Escolha uma pergunta e preencha os dados conhecidos. Para descobrir outro valor, mude o campo a calcular. Use vírgula nos decimais e escreva mil sem ponto. A inflação descreve a variação dos preços. O rendimento descreve a variação da reserva.</p><a href="#mapa">Escolher objetivo</a>
 <details id="glossario"><summary>Como interpretar o resultado?</summary><dl>
 <dt>Saldo nominal</dt><dd>O dinheiro acumulado na data indicada.</dd><dt>Poder de compra</dt><dd>O equivalente desse saldo em preços da data do plano.</dd>

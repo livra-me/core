@@ -24,7 +24,7 @@ export function Serie({usar}:{usar:(k:'pi'|'i',f:Fonte)=>void}){
     finally{if(id.current===atual)aguardar(false)}
   }
   const r=resultado
-  return <aside><h3>O que aconteceu nos últimos anos?</h3>
+  return <aside id="dados-publicos"><h3>O que aconteceu nos últimos anos?</h3>
     <p>Escolha um período completo. A taxa equivalente reproduz o efeito acumulado do passado. O futuro pode ser diferente.</p>
     <div class="grade"><label>Indicador<select value={serie} onChange={e=>{limpar();selecionar(e.currentTarget.value as typeof serie)}}>
       <option value="433">IPCA · inflação</option><option value="4390">Selic · juros</option></select></label>
