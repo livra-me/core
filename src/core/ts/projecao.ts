@@ -184,8 +184,9 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
     }else if(taxa(k)){
       // Buscar a raiz antes de arredondar. Em π descontar ao fim de A preserva o sinal:
       // cada aporte tem expoente <= nm e cada retirada expoente > nm.
-      if(k==='pi'&&e.base!=='hoje')return fim('inconclusivo','base-nominal')
-      const cresce=k==='cm'||k==='i'
+      // Numa meta nominal constante, só os depósitos indexados variam com π.
+      // O saldo cresce com o índice. Sem depósito corrigido o resíduo é constante.
+      const cresce=k==='cm'||k==='i'||k==='pi'&&e.base==='futura'
       const sinal=(r:Amostra)=>r.erro.cmp(0)*(cresce?1:-1)
       const esq=avaliar(min),dir=avaliar(max)
       if(sinal(esq)===0&&sinal(dir)===0)return fim('indeterminado','identidade')

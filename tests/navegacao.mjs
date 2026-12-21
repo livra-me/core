@@ -213,6 +213,11 @@ async function jornadas(base){
       assert.equal(recebido,2)
     }
     await p.getByLabel('Usar neste cálculo').selectOption('gratuito')
+    if(rota==='pm'){
+      await p.getByLabel('Quando vale a meta?').selectOption('futura')
+      await p.locator('form summary').click()
+      await p.getByLabel('Referência da taxa informada').selectOption('CDI')
+    }
     for(const modo of ['guiado','auto']){
       if(modo==='auto'){
         await escolher.selectOption('auto')
@@ -222,6 +227,7 @@ async function jornadas(base){
       const texto=await p.locator('#calcular strong').first().innerText()
       assert.match(texto,esperado,rota+' '+modo)
       if(rota==='pm'&&modo==='guiado'){
+        await p.getByText(/CDI · taxa informada por você/).waitFor()
         const [pdf]=await Promise.all([p.waitForEvent('download'),clicar('Baixar PDF A4')])
         await pdf.saveAs(dir+'/sonho.pdf')
       }
@@ -237,6 +243,7 @@ async function jornadas(base){
       assert.equal(await p.inputValue('input[name=mf]'),'6600')
       assert.equal(await p.inputValue('input[name=mi]'),'6300')
       assert.equal(await escolher.inputValue(),'nm')
+      assert.equal(await p.getByLabel('Quando vale a meta?').inputValue(),'hoje')
       await p.locator('#meus-planos').waitFor()
       await p.getByText(/Disponíveis agora · 1/).waitFor()
     }

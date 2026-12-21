@@ -57,6 +57,35 @@ try{
       await p.screenshot({path:dir+'/'+id+'-estudo.png'})
     }
   }
+  // Mesmo conjunto em cada largura de U4. Não usar o título da orientação como prova de cálculo.
+  for(const width of [320,390,610,768,880,1024,1440]){
+    await app.setViewportSize({width,height:width>820?650:844})
+    const problemas=await app.evaluate(async telas=>{
+      const erros=[]
+      const pintura=()=>new Promise(ok=>requestAnimationFrame(ok))
+      for(const id of telas){
+        location.hash=id
+        await pintura()
+        for(let n=0;n<15;n++){
+          const dialogo=document.querySelector('dialog[open]')
+          const el=document.getElementById(id==='menu'?'mais':id)
+          const tela=el&&!dialogo?el:dialogo?.dataset.tela===id?dialogo:null
+          if(tela&&tela.clientWidth){
+            for(const tema of ['claro','escuro']){
+              document.documentElement.dataset.tema=tema
+              if(tela.scrollWidth>tela.clientWidth+1||document.documentElement.scrollWidth>innerWidth+1)erros.push(id+' '+tema)
+            }
+            break
+          }
+          if(n===14)erros.push(id+' sem tela')
+          await pintura()
+        }
+      }
+      return erros
+    },telas)
+    if(problemas.length)erros.push({width,problemas})
+    console.log(width,'px',problemas.length,'falhas')
+  }
   for(const id of destinos){
     if(telas.includes(id))continue
     await app.evaluate(id=>{location.hash=id},id)

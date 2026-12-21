@@ -22,3 +22,11 @@ test('C3 · não aceita dados em lista nem inflação dada como alvo e premissa'
  expect(projetar({...saque,dados:[] as unknown as Pedido['dados']}).codigo).toBe('contrato')
  expect(projetar({...saque,alvo:'pi',inflacaoMensal:undefined,dados:{...saque.dados,pa:'1',pi:'0'}}).codigo).toBe('conflito')
 })
+
+test('C7 · inverter inflação com preço nominal fixado pelo usuário',()=>{
+ const e:Pedido={...saque,base:'futura',criterio:'igual',relacao:'patrimonio',alvo:'pi',aporte:'mensal',
+   inflacaoMensal:undefined,dados:{i:'0',mi:'0',cm:'0',pm:'100',nm:2,mf:'203.01'}}
+ expect(projetar(e)).toMatchObject({estado:'unico',valor:0.01})
+ expect(projetar({...e,aporte:'fixo'}).estado).toBe('nenhum')
+ expect(projetar({...e,aporte:'anual',dados:{...e.dados,mf:'200'}}).estado).toBe('indeterminado')
+})
