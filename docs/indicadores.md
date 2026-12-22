@@ -1,6 +1,8 @@
 # Indicadores e rentabilidade
 
-FT-005 e FT-010 · I12–22, X14–19, P6 e A13
+**Estudos de trajetórias** · [Análise original e 36 testes do IPCA](estudo-trajetorias-original.md) · [Comparação experimental e suficiência da reserva](estudo-trajetorias.md) · [Evidências reproduzíveis](estudo-trajetorias-evidencias.json)
+
+FT-005 e FT-010 · I12–25, X14–19, P6 e A13
 
 ## Escolha inicial
 
