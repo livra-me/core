@@ -306,7 +306,10 @@ export function Simulador({perfil,atual,atalho,navegacao}:{navegacao?:{id:string
     void ir()
     return ()=>{ativo=false}
   },[navegacao])
-  useEffect(()=>{if(atalho)selecionar(atalho.modo)},[atalho])
+  // Voltar de um detalhe para a mesma pergunta mantém a revisão e o gráfico.
+  useEffect(()=>{
+    if(atalho&&atalho.modo!==modo)selecionar(atalho.modo)
+  },[atalho])
   useEffect(()=>{if(lote&&resultado.current)revelar(resultado.current)},[lote])
   function situacao(c:Awaited<ReturnType<ReturnType<typeof acesso>['consultar']>>){
     informar(c.livre?'Bônus até '+new Date(c.ate).toLocaleString('pt-BR'):c.restam?'Disponíveis agora · '+c.restam:
