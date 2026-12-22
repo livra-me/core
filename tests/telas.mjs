@@ -32,8 +32,9 @@ try{
       return {titulo:quadro.querySelector('h1').innerText.trim().replace(/\s+/g,' '),controles:quadro.querySelectorAll('main button,main a,main input,main select').length}
     },id)
     await app.evaluate(id=>{location.hash=id},id)
-    const direto=await app.evaluate(id=>document.getElementById(id==='menu'?'mais':id)?.tagName,[id].join(''))
-    const alvo=direto?'#'+(id==='menu'?'mais':id):'dialog[open][data-tela="'+id+'"]'
+    const legado=['custos','historico'].includes(id)
+    const direto=legado||await app.evaluate(id=>document.getElementById(id==='menu'?'mais':id)?.tagName,[id].join(''))
+    const alvo=legado?'#sobre':direto?'#'+(id==='menu'?'mais':id):'dialog[open][data-tela="'+id+'"]'
     await app.waitForFunction(alvo=>{
       const el=document.querySelector(alvo)
       return el&&el.getBoundingClientRect().width>0&&(el.tagName==='DIALOG'||!document.querySelector('dialog[open]'))
@@ -49,7 +50,7 @@ try{
     if(!depois?.titulo||!depois.largura)erros.push('Título/largura '+id)
     if(!direto&&(!depois?.links.length||id!=='naoEncontrada'&&depois.titulo==='Não encontramos esta tela'))erros.push('Sem ação '+id)
     for(const href of depois?.links??[])destinos.add(href)
-    const tipo=direto?'seção':/Real$|^poder$|^aporteFixo$/.test(id)?'exemplo':'orientação com ação'
+    const tipo=legado?'removida em X17, redirecionada':direto?'seção':/Real$|^poder$|^aporteFixo$/.test(id)?'exemplo':'orientação com ação'
     linhas.push([id,antes.titulo,antes.controles,tipo,depois?.titulo,depois?.controles,depois?.links.join(' ')||'—'].join(' | '))
     if(['inicio','mapa','poder','acumularReal','site','aposentar','semSolucao','retornoPlano'].includes(id)){
       if(id==='inicio'||id==='mapa')await app.locator(alvo).evaluate(el=>el.scrollIntoView())
@@ -68,8 +69,8 @@ try{
         await pintura()
         for(let n=0;n<15;n++){
           const dialogo=document.querySelector('dialog[open]')
-          const el=document.getElementById(id==='menu'?'mais':id)
-          const tela=el&&!dialogo?el:dialogo?.dataset.tela===id?dialogo:null
+          const el=document.getElementById(['custos','historico'].includes(id)?'sobre':id==='menu'?'mais':id)
+          const tela=el&&(!dialogo||el===dialogo)?el:dialogo?.dataset.tela===id?dialogo:null
           if(tela&&tela.clientWidth){
             for(const tema of ['claro','escuro']){
               document.documentElement.dataset.tema=tema

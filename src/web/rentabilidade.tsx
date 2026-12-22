@@ -10,6 +10,10 @@ const opcoes=[
 ]
 type Opcao=typeof opcoes[number]
 const desenhos:Record<string,string>={
+  ibov:'M3 20h18M5 17v-5m5 5V8m5 9v-6m5 6V4',
+  ifix:'M3 21h18M5 21V4h9v17m0-12h5v12M8 8h3m-3 4h3m-3 4h3',
+  idiv:'M12 3v9h9a9 9 0 1 1-9-9Zm3 0v6h6a9 9 0 0 0-6-6Z',
+  sp500:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3q-8 9 0 18 8-9 0-18Z',
   cdi:'M3 19h18M4 15l6-6 4 4 6-8m-6 0h6v6',
   poupanca:'M3 10h18L12 4 3 10ZM6 13v5m6-5v5m6-5v5M3 21h18',
   selic:'M5 19 19 5M9 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm10 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
@@ -30,7 +34,9 @@ export function Rentabilidade({id,taxa,escolher}:Props){
   const aberto=ativo!==null
   const caixa=useRef<HTMLDivElement>(null),botao=useRef<HTMLButtonElement>(null)
   const busca=useRef({texto:'',t:0})
+  const indisponivel=(item:Opcao)=>item.id!=='manual'&&taxa(item.id)==='indisponível'
   function confirmar(n:number){
+    if(indisponivel(opcoes[n]!))return
     apontar(null)
     botao.current?.focus({preventScroll:true})
     if(n!==atual)escolher(opcoes[n]!.id)
@@ -76,7 +82,7 @@ export function Rentabilidade({id,taxa,escolher}:Props){
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={aberto?'M3 12l6-6 6 6':'M3 6l6 6 6-6'}/></svg>
     </button>
     <div id="lista-taxas" role="listbox" aria-labelledby="titulo-rentabilidade" hidden={!aberto}>
-      {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" class={i===atual?css.selecionada:undefined} id={'taxa-'+item.id} aria-selected={i===atual}
+      {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" aria-disabled={indisponivel(item)} class={i===atual?css.selecionada:undefined} id={'taxa-'+item.id} aria-selected={i===atual}
         data-ativo={i===ativo?'sim':undefined} onMouseDown={e=>e.preventDefault()} onClick={()=>confirmar(i)}>
         {conteudo(item)}{i===atual&&<span aria-hidden="true">✓</span>}
       </div>)}

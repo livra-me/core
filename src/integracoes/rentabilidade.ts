@@ -2,17 +2,17 @@
 import config from '../../config/rentabilidade.json'
 import type {Consulta} from './indices'
 import {ultimo,deslocar,derivar} from './mercado'
-import {escala} from './consolidado'
+import {escala,type Bolsa} from './consolidado'
 import {pacote,temporario} from './boletim'
 
 export type Comercial={padrao?:boolean;id:string;nome:string;logo?:string;modalidade:string;aviso:string;url:string}
-type Referencia={id:string;nome:string;serie:Consulta['serie'];realAnual?:number}
+type Referencia={id:string;nome:string;serie:Codigo;realAnual?:number}
 export const referencias=config.referencias as Referencia[]
 export const series=[...new Set(referencias.map(r=>r.serie))]
 export const produtos:Comercial[]=config.produtos
 export type Historico=Awaited<ReturnType<typeof projetarSerie>>
 export type Janela={meses:number;fim:string}
-export type Codigo=Consulta['serie']
+export type Codigo=Consulta['serie']|Bolsa
 
 /** Validação do cadastro local. Destinos só abrem após clique explícito. */
 export function validarCatalogo(lista:Comercial[],base:string=config.padrao){
@@ -48,7 +48,9 @@ export function taxaProjetada(ref:Referencia,r:Historico){
 /** As janelas publicadas leem apenas os resultados do build. A janela do usuário é um cenário local. */
 export async function projetarSerie(serie:Codigo,janela:Janela){
   const b=await pacote()
-  const x=b.d[serie],expira=x.t+30*86400000
+  const x={...b.d,...b.b}[serie]
+  if(!x)throw Error('Sem histórico compatível.')
+  const expira=x.t+30*86400000
   const {meses}=janela,fim=janela.fim===ultimo()&&x.m===deslocar(ultimo(),-1)?x.m:janela.fim
   if(x.t>Date.now()||Date.now()>=expira||fim>x.m||fim>ultimo()||!Number.isInteger(meses)||meses<1||meses>120)
     throw Error('Janela indisponível.')
@@ -56,7 +58,8 @@ export async function projetarSerie(serie:Codigo,janela:Janela){
   const pos=x.a.length-1-(ord(x.m)-ord(fim))
   if(pos+1<meses)throw Error('Cobertura insuficiente.')
   const inicio=deslocar(fim,1-meses)
-  const origem='SGS '+serie+' · '+inicio+' a '+fim+' · '+meses+' meses · '+new Date(x.t).toISOString()+' · '+b.h.slice(0,10)
+  const fonte=serie in b.d?'SGS '+serie:'CVM '+serie.toUpperCase()
+  const origem=fonte+' · '+inicio+' a '+fim+' · '+meses+' meses · '+new Date(x.t).toISOString()+' · '+b.h.slice(0,10)
   const amostra=()=>Array.from({length:meses},(_,i)=>({mes:deslocar(inicio,i),taxa:x.a[pos+1-meses+i]!/escala(serie)}))
   const pronto=fim===x.m?x.j[meses]:undefined
   if(pronto){

@@ -84,7 +84,7 @@ body:has(.guia[open]){overflow:hidden}
 header svg,.caminhos svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 header nav svg{display:none}
 .atalhos{display:flex;align-items:center}
-.atalhos a{justify-content:center;width:42px;color:var(--tinta)}
+.atalhos :is(a,button){display:inline-flex;align-items:center;justify-content:center;width:42px;color:var(--tinta)}
 .caminhos{display:grid;gap:12px;margin:1.6rem 0}
 .caminhos a{min-height:84px;border:1px solid var(--leve);border-radius:20px;padding:14px;display:flex;align-items:center;gap:13px;background:var(--papel);font-weight:400;color:var(--suave);text-decoration:none;font-size:.92em}
 .caminhos a:hover{border-color:var(--acao)}
@@ -131,19 +131,25 @@ header nav svg{display:none}
 }
 
 /* X14 · A faixa acompanha o cabeçalho nos dois temas. */
-header{row-gap:.3rem}
-.risco{flex:1 0 100%;margin:0;padding-top:.32rem;border-top:1px solid var(--leve);font-size:clamp(.72rem,1.1vw,.85rem);line-height:1.35;color:var(--suave);text-align:center;text-wrap:balance}
-html{scroll-padding-top:138px}
-@media(max-width:760px){
-  header{padding-block:.28rem}
-  .risco{font-size:.72rem}
-  html{scroll-padding-top:130px}
-}
-@media(max-height:460px) and (orientation:landscape){
-  header{position:static}
-  .risco{position:fixed;top:0;left:0;width:100%;padding:.25rem;background:var(--papel);z-index:4}
-  body{padding-top:2.5rem}
-  html{scroll-padding-top:3rem}
-}
 
+.atalhos button,#aviso-topo button,#mais button{padding:0;border:0;background:transparent;min-height:44px;min-width:44px}
+[data-tema=escuro] .lua,[data-tema=claro] .sol{display:none}
+#aviso-topo:not([hidden]){display:flex;align-items:center;justify-content:center;padding:0 4vw;gap:1rem;color:var(--suave);font-size:.84rem;line-height:1.4;background:var(--faixa)}
+#aviso-topo button,#mais button{font-size:1.5rem;font-weight:400}
+#mais{width:min(94vw,30rem);max-height:94dvh;color:var(--tinta);background:var(--papel);padding:0;border:1px solid var(--leve);border-radius:1.25rem;box-shadow:0 18px 70px #150a0240}
+#mais[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#mais::backdrop{background:#130b0666}
+body:has(#mais[open]){overflow:hidden}
+.barra-menu{display:flex;align-items:center;justify-content:space-between;padding:.55rem .9rem .55rem 1.4rem}
+.barra-menu h2{font-size:1.45rem}
+.destinos{display:grid;grid-template-columns:1fr 1fr;overflow-y:auto;overscroll-behavior:contain;padding:.4rem .7rem;gap:.25rem;border-block:1px solid var(--leve)}
+.destinos a{display:flex;align-items:center;gap:.35rem;padding:.55rem .65rem;min-height:46px;font-size:.94rem;text-decoration:none;border-radius:.65rem}
+.destinos a:focus-visible{outline-offset:-3px}
+.destinos a:hover,.atalhos :is(a,button):hover,#mais button:hover,#aviso-topo button:hover{background:var(--fundo)}
+.destinos svg{flex:none;width:1.18rem;fill:none;stroke:currentColor;stroke-width:1.6}
+.risco{margin:0;padding:.9rem 1.4rem;font-size:.83rem;line-height:1.45;color:var(--suave)}
+@media(max-width:760px){header{padding-block:.28rem}#aviso-topo:not([hidden]){padding-block:.3rem;font-size:.78rem}}
+@media(max-width:395px){.destinos a{padding-inline:.4rem;font-size:.88rem}header{gap:.2rem}.marca img{max-width:39vw}}
+@media(max-width:369px){.destinos{grid-template-columns:1fr}}
+@media(max-height:460px){.barra-menu,.risco{padding-block:.2rem}.risco{font-size:.76rem}}
 #meus-planos:empty{display:none}

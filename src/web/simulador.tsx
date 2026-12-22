@@ -25,8 +25,9 @@ const dicas={pi:'Variação mensal dos preços.',mi:'Reserva no início do plano
  i:'Taxa efetiva por mês. Digite 1 para 1%.',cm:'Primeiro aumento no mês 13.',pa:'Poder de compra desejado por mês, em dinheiro de hoje.',
  na:'Escolha o prazo com margem para viver mais.',ca:'Use zero para manter a renda real constante.',mf:'Na retirada isolada, saldo bruto a preservar ao fim.',ir:'Hipótese sobre a meta ou renda integral. Não é regra tributária.'}
 const unidade=(k:Campo)=>prazo(k)?'meses':taxa(k)?'%':'R$'
-const brl=(n:number)=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:'halfEven'})
-const exibir=(k:Campo,v:number)=>prazo(k)?v+' meses':taxa(k)?(v*100).toLocaleString('pt-BR',{maximumFractionDigits:10})+'%':brl(v)
+import {percentual} from './formato'
+const brl=(n:number,custo=false)=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:custo?'ceil':'floor'})
+const exibir=(k:Campo,v:number,necessario=false)=>prazo(k)?v+' meses':taxa(k)?percentual(v,necessario||['pi','cm','ir','ca'].includes(k)):brl(v)
 /** Entrada em percentual digitado, contrato em fração sem arredondar dados inválidos. */
 export function normalizar(k:Campo,texto:string){
   const s=texto.trim().replace(',','.')
@@ -120,7 +121,7 @@ function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
   const teto=medida==='saldo'?pico:Math.max(0,...dados)
   const piso=Math.min(0,...dados)
   const y=(n:number)=>190-180*(n-piso)/(teto-piso||1)
-  const medidaFmt=(v:number)=>medida==='precos'?v.toLocaleString('pt-BR',{maximumFractionDigits:3})+'%':brl(v)
+  const medidaFmt=(v:number)=>medida==='precos'?v.toLocaleString('pt-BR',{maximumFractionDigits:2,roundingMode:'ceil'})+'%':brl(v)
   const [aberto,exibirMeses]=useState(false)
   const [anos,exibirAnos]=useState<ReturnType<typeof import('./relatorio').consolidarAnos>>()
   const [gostou,curtir]=useState(false),[nota,avaliar]=useState(0)
@@ -138,7 +139,7 @@ function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
   }
   return <div class={css.saida}>
     {r.estado!=='unico'?<p role="alert">{motivos[r.estado]} {explicacoes[r.codigo]??(r.diagnostico?.campo?'Confira '+nomes[r.diagnostico.campo]+'.':'Escolha outra hipótese e tente de novo.')} {r.candidatos?.slice(0,5).map(v=>exibir(k,v)).join(' · ')}</p>:
-    fim&&<>{r.entrada.calcularIdade&&r.idades&&<><h3>Idade {r.entrada.calcularIdade==='aposentadoria'?'de aposentadoria':r.entrada.calcularIdade}</h3><strong>{idadeFmt(r.idades[r.entrada.calcularIdade])}</strong></>}<h3>{k==='mf'?'Patrimônio ao final':nomes[k]}</h3><strong>{exibir(k,r.valor!)}</strong>
+    fim&&<>{r.entrada.calcularIdade&&r.idades&&<><h3>Idade {r.entrada.calcularIdade==='aposentadoria'?'de aposentadoria':r.entrada.calcularIdade}</h3><strong>{idadeFmt(r.idades[r.entrada.calcularIdade])}</strong></>}<h3>{k==='mf'?'Patrimônio ao final':nomes[k]}</h3><strong>{exibir(k,r.valor!,k==='i')}</strong>
     <p>Saldo bruto de {brl(fim.fim/100)} no mês {fim.mes}. Em poder de compra de {r.entrada.data}, equivale a {brl(fim.real)}.</p>
     {contexto&&(nm>0?Painel?<Painel r={r} contexto={contexto} rodar={evolucao} fechar={()=>abrir(undefined)}/>:<>
       <button type="button" disabled={estado==='carregando'} onClick={async()=>{
@@ -150,9 +151,9 @@ function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
       }}>Comparar rentabilidades</button>
       <p role="status">{estado==='carregando'?'Abrindo comparação…':estado||'Quanto mudaria sua reserva com outra taxa? Mantemos o prazo e os depósitos deste plano.'}</p>
     </>:<p>Sem meses de acumulação, não há rentabilidades a comparar antes dos saques.</p>)}
-    <p>Retorno {r.entrada.retornos?'variável':exibir('i',Number(r.entrada.dados.i??r.valor))+' ao mês'} · inflação {r.entrada.precos?'variável':exibir('pi',Number(r.entrada.inflacaoMensal??r.valor))+' ao mês'}. {r.entrada.liquido?'Meta ou renda líquida. Extrato bruto.':r.entrada.impostoGanho?'Juros após desconto de '+exibir('ir',Number(r.entrada.impostoGanho))+' sobre ganhos mensais positivos.':r.entrada.retorno==='liquido'?'Retorno informado líquido.':'Retorno bruto.'}</p>
+    <p>Retorno {r.entrada.retornos?'variável':exibir('i',Number(r.entrada.dados.i??r.valor),k==='i')+' ao mês'} · inflação {r.entrada.precos?'variável':exibir('pi',Number(r.entrada.inflacaoMensal??r.valor))+' ao mês'}. {r.entrada.liquido?'Meta ou renda líquida. Extrato bruto.':r.entrada.impostoGanho?'Juros após desconto de '+exibir('ir',Number(r.entrada.impostoGanho))+' sobre ganhos mensais positivos.':r.entrada.retorno==='liquido'?'Retorno informado líquido.':'Retorno bruto.'}</p>
     {r.entrada.origem&&<p>{r.entrada.origem}. Hipótese para a projeção.</p>}
-    {taxa(k)&&['pi','i'].includes(k)&&<p>Taxa efetiva anual equivalente {exibir(k,Math.expm1(12*Math.log1p(r.valor!)))}.</p>}
+    {taxa(k)&&['pi','i'].includes(k)&&<p>Taxa efetiva anual equivalente {exibir(k,Math.expm1(12*Math.log1p(r.valor!)),k==='i')}.</p>}
     {prazo(k)&&<p>{idadeFmt(r.valor!)}.</p>}
     {r.idades&&<p>Início aos {idadeFmt(r.idades.atual)}. Aposentadoria aos {idadeFmt(r.idades.aposentadoria)}. Último mês aos {idadeFmt(r.idades.final)}.</p>}
     {r.entrada.sazonal&&<p>Pausa regular em {r.entrada.sazonal.pausas.map(m=>mesNomes[m-1]).join(', ')||'nenhum mês'} · extra anual de {brl(+r.entrada.sazonal.reforco)} em {mesNomes[r.entrada.sazonal.mes-1]}.</p>}
@@ -160,10 +161,10 @@ function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
       ['Capital inicial',totais!.inicial/100],['Depósitos',totais!.aportes/100],['Total retirado',totais!.saques/100],
       ['Juros nominais',totais!.juros/100],['Ajustes de centavos',totais!.ajustes/100],['Saldo final',totais!.final/100],
       ['Ganho real',fim.ganhoReal],[fim.perda<0?'Ganho com deflação':'Perda de poder de compra',Math.abs(fim.perda)],['Principal remanescente',fim.principal]
-    ].map(([nome,v])=><div><dt>{nome}</dt><dd>{brl(Number(v))}</dd></div>)}</dl>
-    {r.entrada.relacao==='patrimonio'&&prova&&prova.meta>0&&k!=='mf'&&<p>Cobertura projetada {(100*prova.saldo/prova.meta).toLocaleString('pt-BR',{maximumFractionDigits:2})}%. Custo previsto {brl(prova.meta)}. Diferença {brl(prova.saldo-prova.meta)}. Confira o preço efetivo antes da compra.</p>}
+    ].map(([nome,v])=><div><dt>{nome}</dt><dd>{brl(Number(v),nome==='Perda de poder de compra')}</dd></div>)}</dl>
+    {r.entrada.relacao==='patrimonio'&&prova&&prova.meta>0&&k!=='mf'&&<p>Cobertura projetada {(100*prova.saldo/prova.meta).toLocaleString('pt-BR',{maximumFractionDigits:2,roundingMode:'floor'})}%. Custo previsto {brl(prova.meta,true)}. Diferença {brl(prova.saldo-prova.meta)}. Confira o preço efetivo antes da compra.</p>}
     {r.entrada.relacao==='patrimonio'&&<Conferencia rever={rever} meta={k==='mf'?undefined:prova?.meta} momento={momento}/>}
-    {!!saques.length&&<p>Na aposentadoria, o saldo de {brl(serie[nm]!.saldo)} equivale a {brl(serie[nm]!.real)} hoje. {Number(r.entrada.dados.ca??(k==='ca'?r.valor:0))!==0?'Há um reajuste real adicional a cada ano.':'A renda planejada mantém o poder de compra a cada mês.'}</p>}
+    {!!saques.length&&<p>Na aposentadoria, o saldo de {brl(serie[nm]!.fim/100)} equivale a {brl(serie[nm]!.real)} hoje. {Number(r.entrada.dados.ca??(k==='ca'?r.valor:0))!==0?'Há um reajuste real adicional a cada ano.':'A renda planejada mantém o poder de compra a cada mês.'}</p>}
     {!!saques.length&&<p>Primeira retirada bruta {brl(-saques[0]!.mov/100)}. Última {brl(-fim.mov/100)}. Em dinheiro de hoje, a primeira e a última representam {brl(saques[0]!.publicadoReal)} e {brl(fim.publicadoReal)}.</p>}
     {!!saques.length&&<p>O plano cobre {saques.length} retiradas nas condições simuladas. Se viver além do prazo, a reserva pode acabar. <a href="#longevidade">Rever a margem de tempo</a></p>}
     {!!desvios.length&&<p role="alert">O arredondamento das retiradas muda o poder de compra em {desvios.length} meses. Compare a renda planejada com a publicada no extrato.</p>}
@@ -196,7 +197,7 @@ function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
       <tbody>{anos.map(([periodo,...valores])=><tr><th>{periodo}</th>{valores.map(v=><td>{brl(v/100)}</td>)}</tr>)}</tbody>
     </table></div>}
     <details data-alvo="extrato" onToggle={e=>exibirMeses(e.currentTarget.open)}><summary>Conferir extrato mensal em reais</summary>{aberto&&<div class="table" role="region" aria-label="Extrato mensal" tabindex={0}><table><thead><tr>{['Mês','Anterior','Fluxo','Juros','Ajuste','Saldo','Real','Inflação','Retirada planejada¹','Publicada¹','Reforço incluso','Correção inclusa','Imposto sobre ganhos','Principal','Juros da fase','Ganho real'].map(c=><th>{c}</th>)}</tr></thead>
-      <tbody>{serie.map(l=><tr><td>{l.mes}</td>{[l.inicio,l.mov,l.juro,l.ajuste,l.fim].map(v=><td>{brl(v/100)}</td>)}<td>{brl(l.real)}</td><td>{exibir('i',l.fator-1)}</td>
+      <tbody>{serie.map(l=><tr><td>{l.mes}</td>{[l.inicio,l.mov,l.juro,l.ajuste,l.fim].map(v=><td>{brl(v/100)}</td>)}<td>{brl(l.real)}</td><td>{exibir('pi',l.fator-1)}</td>
         <td>{l.mes>nm?brl(l.parcelaReal):'—'}</td><td>{l.mes>nm?brl(l.publicadoReal):'—'}</td>{[l.reforco/100,l.correcao/100,l.desconto/100,l.principal,l.acumulados,l.ganhoReal].map(v=><td>{brl(v)}</td>)}</tr>)}</tbody></table></div>}
       <p>Ajuste concilia centavos arredondados. A inflação já integra as parcelas corrigidas. ¹ Em dinheiro de hoje.</p></details>
     <label>Extrato do relatório<select value={tipo} disabled={ocupado} onChange={e=>mudar(e.currentTarget.value as typeof tipo)}>
@@ -212,7 +213,7 @@ function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
       <button aria-pressed={gostou} onClick={()=>curtir(!gostou)}>{gostou?'Remover curtida':'Curtir'}</button>
       <label>Nota pessoal<select value={nota} onChange={e=>avaliar(+e.currentTarget.value)}>{[0,1,2,3,4,5].map(n=><option value={n}>{n?'★'.repeat(n):'Sem nota'}</option>)}</select></label>
       {produto.compartilhar&&<a href="#divulgar">Compartilhar o Livra.me</a>} <a href="#doacao">Apoiar o projeto</a></details>}
-    {r.pontos.length>0&&<details data-alvo="prova-calculo"><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta)}{p.deficit?' · primeiro déficit no mês '+p.deficit.mes+' de '+(p.deficit.falta<.005?'menos de um centavo':brl(p.deficit.falta)):!p.viavel&&' · saldo negativo durante o plano'}</p>)}
+    {r.pontos.length>0&&<details data-alvo="prova-calculo"><summary>Como conferir a resposta?</summary>{r.pontos.map(p=><p>{exibir(k,p.valor)} · saldo {brl(p.saldo)} · meta {brl(p.meta,true)}{p.deficit?' · primeiro déficit no mês '+p.deficit.mes+' de '+(p.deficit.falta<.005?'menos de um centavo':brl(p.deficit.falta,true)):!p.viavel&&' · saldo negativo durante o plano'}</p>)}
     <p>Critério {r.entrada.criterio==='igual'?'igualdade na grade':r.entrada.criterio==='primeiro'?'mínimo suficiente':'máximo financiável'}. {r.residuo!==undefined&&'Diferença antes do arredondamento em reais '+r.residuo.toPrecision(8)+'.'} Grade {r.precisao} {prazo(k)?'mês':taxa(k)?'em fração':'real'}.</p>
     <small>{r.avaliacoes} avaliações · perfil {r.perfil}</small></details>}
   </div>
@@ -374,7 +375,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
   }
   function salvar(){
     if(!lote||lote.resultado.estado!=='unico')return
-    const nome=ref.trim()||nomes[lote.resultado.alvo!]+' · '+exibir(lote.resultado.alvo!,lote.resultado.valor!)
+    const nome=ref.trim()||nomes[lote.resultado.alvo!]+' · '+exibir(lote.resultado.alvo!,lote.resultado.valor!,lote.resultado.alvo==='i')
     const retomar=()=>{
       cancelar();derivar(alvoIdade);escolher(modo);ramo(relacao);trocar(alvo);operar(operador);detectar(automatico)
       definirBase(baseMeta);indicar(origemManual);datado(lote.resultado.entrada.data);editar(dados);configurar(escolha);pausar(pausas);reforcar(mes);medir(periodo);alterar(frequencia)
@@ -536,7 +537,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
     {relacao==='renda'&&modo!==5&&<label>Até quando planejar a renda?
       <select value={ligado?'idade':'prazo'} onChange={e=>{cancelar();derivar(undefined);vinculo(e.currentTarget.value==='idade');if(e.currentTarget.value==='idade'&&alvo==='na')trocar('nm')}}>
         <option value="prazo">Por um número de meses</option><option value="idade">Até uma idade escolhida</option>
-      </select><small>A estimativa estatística de longevidade ainda não foi homologada.</small></label>}
+      </select><small>Escolha uma idade avançada para incluir uma margem de segurança.</small></label>}
     <div class="grade"><label>Unidade de tempo<select value={periodo} onChange={e=>{
       const unidade=e.currentTarget.value,novo={...dados}
       for(const k of ['idade','horizonte','na','nm'])if(dados[k]){

@@ -1,0 +1,61 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {chromium} from 'playwright-core'
+import {preview} from 'vite'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+mkdirSync('tmp/campanha',{recursive:true})
+const servidor=process.argv.includes('--online')?null:await preview({preview:{port:4195,strictPort:true,host:'127.0.0.1'}})
+const base=servidor?.resolvedUrls.local[0]??'https://livra.me/'
+const navegador=await chromium.launch({channel:'chrome'})
+try{
+  for(const [width,height] of [[320,630],[390,844],[768,1024],[1440,860],[740,360]]){
+    const p=await navegador.newPage({viewport:{width,height},reducedMotion:'reduce'})
+    p.setDefaultTimeout(8000)
+    const erros=[]
+    p.on('pageerror',e=>erros.push(e.message))
+    await p.clock.install()
+    await p.goto(base)
+    const aviso=p.locator('#aviso-topo'),menu=p.locator('#mais'),abrir=p.locator('#abrir-menu')
+    const nota=menu.locator('.risco')
+    await aviso.waitFor()
+    await aviso.getByRole('button').click()
+    assert(!await aviso.isVisible())
+    await p.locator('#tema-rapido').click()
+    await p.reload()
+    await p.locator('#calcular').waitFor()
+    assert(!await aviso.isVisible())
+    assert.equal(await p.locator('html').getAttribute('data-tema'),'escuro')
+    await abrir.click()
+    await nota.waitFor()
+    assert.match(await nota.innerText(),/Rentabilidade passada não garante resultados futuros/)
+    assert.equal(await nota.locator('button,a').count(),0)
+    const y=await nota.evaluate(e=>e.getBoundingClientRect().top)
+    await menu.locator('.destinos').evaluate(e=>e.scrollTop=e.scrollHeight)
+    assert.equal(await nota.evaluate(e=>e.getBoundingClientRect().top),y)
+    assert(await nota.evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight))
+    assert(await menu.evaluate(e=>e.scrollWidth<=e.clientWidth&&e.scrollHeight<=e.clientHeight+1))
+    await p.keyboard.press('Escape')
+    assert(await abrir.evaluate(e=>e===document.activeElement))
+    await p.locator('#tema-rapido').click()
+    await abrir.click()
+    await p.screenshot({path:'tmp/campanha/menu-'+width+'.png'})
+    await menu.getByText('Preferências').click()
+    assert(!await menu.isVisible())
+    assert(p.url().endsWith('#ajustes'))
+    assert.equal(await p.locator('html').getAttribute('data-tema'),'claro')
+    await p.clock.fastForward(43140000)
+    assert(!await aviso.isVisible())
+    await p.clock.fastForward(60001)
+    await aviso.waitFor()
+    await abrir.click()
+    await nota.waitFor()
+    await menu.getByText('Calcular',{exact:true}).click()
+    await p.locator('#rentabilidade').waitFor()
+    assert.equal(await p.locator('header').evaluate(e=>e.getBoundingClientRect().top),0)
+    assert(await aviso.evaluate(e=>e.getBoundingClientRect().bottom<0))
+    assert.equal(await p.locator('#custos').count(),0)
+    assert.deepEqual(erros,[])
+    console.log(width,'menu, aviso persistente, 12 h, navegação, tema e foco OK')
+    await p.close()
+  }
+}finally{await navegador.close();await servidor?.close()}

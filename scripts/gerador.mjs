@@ -14,7 +14,7 @@ const valores={
   'calendario-ptax.json':{competenciasHomologadas:config('calendario-ptax').competenciasHomologadas}
 }
 const outDir='dist/operacao',alvo=outDir+'/indicadores.mjs'
-await build({configFile:false,esbuild:{legalComments:'none'},publicDir:false,logLevel:'error',plugins:[{
+await build({configFile:false,define:{__CVM__:JSON.stringify(readFileSync('scripts/cvm.py','utf8'))},esbuild:{legalComments:'none'},publicDir:false,logLevel:'error',plugins:[{
   name:'config-publica',enforce:'pre',load(id){
     if(id.includes('/config/')&&id.endsWith('.json')){
       const nome=id.split('/').at(-1)

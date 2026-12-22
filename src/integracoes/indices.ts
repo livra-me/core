@@ -10,7 +10,7 @@ function ordinal(m:string){
   return Number(m.slice(0,4))*12+Number(m.slice(5))
 }
 /** Composição em logaritmos só para períodos contíguos e completos. */
-export function equivalente(a:Observacao[],q:Consulta){
+export function equivalente(a:Observacao[],q:Omit<Consulta,'serie'>&{serie:string}){
   if(!Number.isInteger(q.meses)||q.meses<1||q.meses>1440||a.length!==q.meses)
     throw Error('Janela incompleta')
   let soma=0

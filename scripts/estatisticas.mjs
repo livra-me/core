@@ -1,6 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import assert from 'node:assert/strict'
-import {codigos,escala,janelas} from '../src/integracoes/consolidado.ts'
+import {bolsas,codigos,escala,janelas} from '../src/integracoes/consolidado.ts'
 import {derivar,deslocar,ultimo} from '../src/integracoes/mercado.ts'
 import {lerFonte,apurarRenda,mesCivil,politicaRenda} from '../src/integracoes/referencia.ts'
 import {cotacao} from '../src/integracoes/cotacao.ts'
@@ -13,7 +13,7 @@ export const linhas=(k,x)=>x.a.map((v,i)=>({mes:deslocar(x.m,i+1-x.a.length),tax
 /** Mediana e média são descritivas. A hipótese sempre compõe retornos mensais. */
 export function resumir(k,x){
   const serie=linhas(k,x)
-  return Object.fromEntries(janelas.map(meses=>{
+  return Object.fromEntries(janelas.filter(n=>n<=serie.length).map(meses=>{
     const amostra=serie.slice(-meses)
     const r=derivar({serie:k,meses,fim:x.m},{amostra,obtido:x.t})
     const ordem=amostra.map(v=>v.taxa).sort((a,b)=>a-b)
@@ -32,7 +32,7 @@ export function normalizar(k,amostra,t,anterior){
     assert(Math.abs(r.taxa*escala(k)-n)<1e-8,'Precisão inesperada')
     return n
   })
-  assert(m<=ultimo()&&m>=deslocar(ultimo(),-1)&&a.length>=120)
+  assert(m<=ultimo()&&m>=deslocar(ultimo(),-1)&&a.length>=(bolsas.includes(k)?60:120))
   if(anterior){
     assert(m>=anterior.m&&t>=anterior.t,'Regressão temporal')
     const antigos=new Map(linhas(k,anterior).map(r=>[r.mes,r.taxa]))
@@ -79,7 +79,7 @@ export async function combinar(antes,atualizar){
       d[k]=antes.d[k];falhas.push(k)
     }
   }))
-  const dados={v:1,d:Object.fromEntries(codigos.map(k=>[k,d[k]])),r:antes?.r??null,p:antes?.p??null}
+  const dados={v:1,d:Object.fromEntries(codigos.map(k=>[k,d[k]])),r:antes?.r??null,p:antes?.p??null,...(antes?.b?{b:{...antes.b}}:{})}
   return {dados,origens,falhas}
 }
 

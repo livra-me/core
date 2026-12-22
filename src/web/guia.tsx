@@ -21,9 +21,9 @@ const grupos:Record<string,Record<string,Item>>={
   participar:['Divulgue seu produto na seleção de rentabilidade','O Livra.me oferece uma participação comercial identificada. A inclusão depende de análise, contratação e cadastro manual pelo desenvolvedor.','calcular','Voltar à calculadora'],
   indices:['Qual taxa usar?','O IPCA representa a inflação geral. A Selic é uma referência de juros. Nenhum deles garante um preço ou retorno.','dados-publicos','Escolher indicador'],
   janela:['Compare períodos completos','Escolha de 1 a 120 meses encerrados. Para comparar dois anos seguidos, use ao menos 24.','dados-publicos','Definir período'],
-  fontes:['De onde vêm as taxas?','O Livra.me consolida semanalmente IPCA (433), CDI (4391), Selic (4390) e poupança (195) do Banco Central. O IPCA é conferido com o IBGE.','dados-publicos','Ver indicadores'],
+  fontes:['De onde vêm as taxas?','O Livra.me consolida semanalmente IPCA (433), CDI (4391), Selic (4390) e poupança (195) do Banco Central. O IPCA é conferido com o IBGE. Os índices de bolsa usam variações mensais em reais informadas à CVM. Um índice só aparece com taxa quando há dados para todo o período.','dados-publicos','Ver indicadores'],
   atualizacao:['Consulta dos indicadores','A calculadora lê um único arquivo do Livra.me. Suas escolhas e valores ficam no aparelho.','dados-publicos','Abrir consulta'],
-  falhaDados:['Quando falta uma observação','Uma série incompleta impede a consulta. Tente outro período ou digite uma taxa manual.','dados-publicos','Rever o período'],
+  falhaDados:['Quando falta uma observação','Se faltarem dados, apenas a taxa afetada fica indisponível. Tente outro período ou digite uma taxa manual.','dados-publicos','Rever o período'],
   indicePronto:['Antes de usar uma referência','Confira o intervalo, a média e a taxa equivalente. Aplicar uma hipótese substitui a taxa desse campo.','dados-publicos','Ver histórico'],
   correcao:['Dinheiro de hoje ou de amanhã?','A meta acompanha a inflação mesmo se o depósito for fixo. Nas retiradas, o valor de hoje é convertido a cada mês.','calcular','Rever o reajuste'],
   imposto:['Quanto sobra após o imposto?','Na hipótese de desconto integral, R$ 100 brutos com 15% deixam R$ 85 líquidos. O desconto apenas nos ganhos é outra hipótese.','opcoes','Ver as bases de cálculo'],
@@ -69,7 +69,7 @@ const grupos:Record<string,Record<string,Item>>={
   excluida:['Depois da exclusão','A exclusão depende de confirmação do Firebase. Um novo login pode criar outra identidade.','conta','Verificar conta'],
   desvincular:['Desvincular o Google','Gerencie as conexões na conta Google. Revogar o acesso não exclui automaticamente a identidade já cadastrada no Firebase.','conta','Ver minha conta'],
   semSessao:['Quando a sessão termina','Entre novamente antes de calcular. Uma sessão de outra conta não pode abrir seus resultados.','conta','Rever a entrada'],
-  falhaLogin:['Se a entrada falhar','Confira a conexão e a permissão para abrir a janela do Google. A entrada depende de configuração homologada.','conta','Rever acesso'],
+  falhaLogin:['Se a entrada falhar','Confira a conexão e a permissão para abrir a janela do Google.','conta','Rever acesso'],
   offline:['Sem conexão','Com a sessão restaurada e o aplicativo disponível, use taxas manuais e a franquia local. A assinatura exige verificação online.','calcular','Editar o plano'],
   acesso:['Seu acesso','A conta é obrigatória. A franquia se renova automaticamente e a assinatura depende da validação online.','planos','Comparar planos'],
   franquia:['Como a franquia se renova',`Até ${produto.franquia.hora} respostas por hora e ${produto.franquia.dia} em 24 horas. Cada uso deixa de contar quando completa o período. Comparações do mesmo pedido não gastam uma vaga extra.`,'calcular','Ver saldo no plano'],
@@ -93,7 +93,7 @@ const grupos:Record<string,Record<string,Item>>={
   prazoIncerto:['Se o prazo estiver incerto','A validade depende do horário confirmado pelo gestor. A hora do aparelho sozinha não autoriza acesso pago.','planos','Revalidar'],
   compartilhar:['Que sonho vale planejar?','Escolha rede, formato, texto e arte. Os valores do seu plano ficam fora da divulgação.','divulgar','Preparar publicação'],
   retornoSocial:['Voltou da rede social?','Entregar uma imagem a outro aplicativo não confirma uma publicação. Nenhuma das redes está habilitada para bônus.','prova','Entender a comprovação'],
-  prova:['Por que não há bônus agora?','As seis redes permitem preparar material. A comprovação com incentivo ainda depende de homologação por plataforma.','desafio','Como funcionaria'],
+  prova:['Por que não há bônus agora?','As seis redes permitem preparar material. O envio de um link não comprova a publicação.','desafio','Como funcionaria'],
   desafio:['O que seria o código único?','Somente uma campanha aprovada poderia gerar um desafio temporário vinculado à conta. Não há emissão disponível.','verificar','Entender a verificação'],
   verificar:['Como uma postagem seria verificada?','Seria necessário confirmar autoria, publicação pública, código, conteúdo e uso único. O envio de um link por si só não basta.','bonus','Conhecer as condições'],
   checandoPost:['Por que não há verificação automática?','O aplicativo não monitora sua conta social. A prova depende de rede aprovada e confirmação final do gestor.','prova','Ver condições'],
@@ -137,17 +137,17 @@ function indisponiveis(rotas:string,item:Item){
 }
 if(acessoWeb.aberto){
  itens.set('guia',['Uma decisão por vez','Escolha um objetivo e informe o que já sabe. Mude as premissas para comparar a evolução do plano.','mapa','Escolher objetivo'])
- itens.set('conferencia',['Confira antes de calcular','Revise as taxas e as datas. Simule novamente sempre que quiser.','calcular','Rever a pergunta'])
- itens.set('acesso',['Acesso livre','Faça quantas simulações quiser, sem login, assinatura ou publicação.','calcular','Escolher uma pergunta'])
+ itens.set('conferencia',['Confira antes de calcular','Revise as taxas e as datas. Refaça a simulação para testar outra hipótese.','calcular','Rever a pergunta'])
+ itens.set('acesso',['Seu plano','Escolha um objetivo e confira o efeito da inflação.','calcular','Escolher uma pergunta'])
  itens.set('offline',['Sem conexão','Com o aplicativo carregado, use taxas manuais. Consultar séries públicas exige conexão.','calcular','Editar plano'])
  indisponiveis('franquia limite',itens.get('acesso')!)
 }
 if(!acessoWeb.conta){
  itens.set('salvos',['Minhas simulações','Reabra um plano desta aba ou importe as premissas de um arquivo.','meus-planos','Ver planos guardados'])
- itens.set('boot',['Preparação do aplicativo','O conteúdo público abre primeiro. O simulador e o relatório carregam quando solicitados.','inicio','Ir ao início'])
+ itens.set('boot',['Preparação do aplicativo','Escolha o que quer descobrir. Depois de calcular, você pode baixar um relatório.','inicio','Ir ao início'])
  itens.set('armazenamento',['Dados nesta aba','Os planos guardados são apagados ao fechar ou recarregar a aba. Para continuar depois, exporte as premissas.','meus-planos','Ver planos'])
  indisponiveis('login perfil limpar limpo direitos exclusao reautenticar confirmarExclusao excluida desvincular semSessao falhaLogin',
-   ['Conta indisponível nesta versão',acessoWeb.aberto?'A simulação é gratuita e dispensa cadastro.':'Acesso desativado.','planos','Ver acesso'])
+   ['Conta indisponível nesta versão',acessoWeb.aberto?'Você pode simular seu objetivo nesta aba.':'Acesso desativado.','planos','Ver acesso'])
 }
 if(!acessoWeb.aberto){
  itens.set('acesso',['Seu acesso',acessoWeb.conta?'Entre com Google para calcular e confira as modalidades disponíveis.':'Sem modalidade habilitada nesta versão.','planos','Ver acesso'])
@@ -156,11 +156,11 @@ if(!acessoWeb.aberto){
 if(!acessoWeb.assinatura){
  indisponiveis('cotacao semcotacao assinatura vigente expirada futura ausente revogada indisponivel recuperar retornoPlano validandoPlano planoPendente prazoIncerto',
    ['Assinaturas desativadas','Não há contratação ou verificação de assinatura nesta versão.','planos','Ver acesso'])
- itens.set('precos',['Acesso ao Livra.me',acessoWeb.aberto?'Simulações e relatórios gratuitos.':'Confira as condições desta versão.','planos','Ver condições'])
+ itens.set('precos',['Acesso ao Livra.me',acessoWeb.aberto?'Compare resultados e baixe o relatório.':'Confira as condições desta versão.','planos','Ver condições'])
 }
 if(!acessoWeb.bonus)indisponiveis('prova desafio verificar checandoPost provaFalhou pendenteSocial bonus retornoSocial',
  ['Divulgação voluntária','Compartilhar não altera o acesso e não concede bônus.','planos','Ver condições'])
-const dinheiro=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:'halfEven'})
+const dinheiro=(v:number,custo=true)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:custo?'ceil':'floor'})
 function Renda({id,base}:{id:string;base:number}){
  const [mes,mudar]=useState(480)
  const fator=(n:number)=>1.05**(n/12)
@@ -170,14 +170,14 @@ function Renda({id,base}:{id:string;base:number}){
  const fixa=2.25*base*(1-1/fator(240))/(fator(1)-1)
  return <><p>Renda desejada de <b>{dinheiro(base)}</b> por mês em valores da referência. Hipótese de 5% ao ano para a inflação e o retorno líquido, sem reserva inicial. A idade de 105 anos é ilustrativa.</p>
  {id==='acumularReal'&&<><dl class="metricas">{[1,13,240].map(m=><div><dt>Mês {m}</dt><dd>{dinheiro(deposito*fator(12*Math.floor((m-1)/12)))}</dd></div>)}</dl><a href="#aporteFixo">E se o depósito ficar congelado?</a></>}
- {id==='aporteFixo'&&<p>Em outro cenário, com 240 parcelas fixas de {dinheiro(2.25*base)}, a reserva equivale a {dinheiro(fixa)} de hoje. O {Math.floor(fixa/base)+1}º saque já não cabe.</p>}
+ {id==='aporteFixo'&&<p>Em outro cenário, com 240 parcelas fixas de {dinheiro(2.25*base)}, a reserva equivale a {dinheiro(fixa,false)} de hoje. O {Math.floor(fixa/base)+1}º saque já não cabe.</p>}
  {['viradaReal','saldoReal'].includes(id)&&<table><caption>Saldo em cada fase</caption><thead><tr><th>Idade</th><th>Na época</th><th>Na base</th></tr></thead>
- <tbody>{[240,480,720,780].map(m=><tr><th>{40+m/12}</th><td>{dinheiro(real(m)*fator(m))}</td><td>{dinheiro(real(m))}</td></tr>)}</tbody></table>}
+ <tbody>{[240,480,720,780].map(m=><tr><th>{40+m/12}</th><td>{dinheiro(real(m)*fator(m),false)}</td><td>{dinheiro(real(m),false)}</td></tr>)}</tbody></table>}
  {['poder','saquesReais','ultimoReal'].includes(id)&&<><label>Quando comparar?<select value={id==='ultimoReal'?780:mes} disabled={id==='ultimoReal'} onChange={e=>mudar(+e.currentTarget.value)}>
  {[241,480,780].map(m=><option value={m}>{m===241?'60 anos e um mês':(40+m/12)+' anos'}</option>)}</select></label>
  <table><caption>O que a renda compra</caption><thead><tr><th>Saque</th><th>Na época</th><th>Na base</th></tr></thead><tbody>
  {[241,id==='ultimoReal'?780:mes].filter((v,j,a)=>a.indexOf(v)===j).map(m=><tr><th>{m-240}º</th><td>{dinheiro(base*fator(m))}</td><td>{dinheiro(base)}</td></tr>)}</tbody></table>
- <p>Se o saque ficasse congelado no primeiro valor, compraria o equivalente a {dinheiro(base/fator((id==='ultimoReal'?780:mes)-241))} na data escolhida.</p></>}
+ <p>Se o saque ficasse congelado no primeiro valor, compraria o equivalente a {dinheiro(base/fator((id==='ultimoReal'?780:mes)-241),false)} na data escolhida.</p></>}
  </>
 }
 const atalhos:Record<string,Record<string,string>>={
@@ -192,7 +192,7 @@ const atalhos:Record<string,Record<string,string>>={
  salvos:{conta:acessoWeb.conta?'Entrar na conta':'Meus planos',opcoes:'Importar arquivo'},
  assinatura:{recuperar:'Recuperar acesso',conta:'Conferir conta'},
  semSolucao:{nmo:'Rever o prazo',pm:'Rever o depósito'},
- site:{inicio:'Início',mapa:'Objetivos',calcular:'Calcular',conta:acessoWeb.conta?'Conta':'Meus planos',planos:'Planos',ajustes:'Preferências',ajuda:'Ajuda',termos:'Termos',privacidade:'Privacidade',custos:'Custos',sobre:'Sobre',divulgar:'Compartilhar'}
+ site:{inicio:'Início',mapa:'Objetivos',calcular:'Calcular',conta:acessoWeb.conta?'Conta':'Meus planos',planos:acessoWeb.assinatura?'Planos':'Comparar',ajustes:'Preferências',ajuda:'Ajuda',termos:'Termos',privacidade:'Privacidade',sobre:'Sobre',divulgar:'Compartilhar'}
 }
 function Mapa({estados}:{estados:boolean}){
  return <>{Object.entries(grupos).map(([titulo,g])=>(!estados||['Resultados','Conta e privacidade','Planos e compartilhamento'].includes(titulo))&&

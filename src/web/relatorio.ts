@@ -6,7 +6,7 @@ import marca from './imagens/marca.svg?raw'
 /** Data, anterior, depósito, retirada, correção incluída, juros, ajuste e saldo. */
 type Linha=[string,number,number,number,number,number,number,number]
 const dinheiroPDF=(n:number)=>(n/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
-const pct=(n:number)=>(n*100).toLocaleString('pt-BR',{maximumFractionDigits:10})+'%'
+import {percentual as pct} from './formato'
 /** Nunca consulta o formulário. A série verificada é a única origem contábil. */
 export function extrato(r:Resposta){
   if(r.estado!=='unico'||!r.serie||r.serie.length<2)throw Error('Sem série')
@@ -22,12 +22,12 @@ export function extrato(r:Resposta){
   })
   const titulo=na?'Renda de aposentadoria':'Reserva para o objetivo'
   const meta=(na?'Renda inicial em valores de hoje ':e.base==='futura'?'Patrimônio no vencimento ':'Patrimônio desejado em valores de hoje ')+
-    'R$ '+dinheiroPDF(Math.round(Number(na?v.pa:v.mf)*100))+(e.liquido?' · líquido · imposto '+pct(Number(v.ir)):' · bruto')
+    'R$ '+dinheiroPDF(Math.round(Number(na?v.pa:v.mf)*100))+(e.liquido?' · líquido · imposto '+pct(Number(v.ir),true):' · bruto')
   return {titulo,meta,nm,na,...totais,linhas,modo:e.aporte,
-    base:e.data.slice(5)+'/'+e.data.slice(0,4),taxa:e.retornos?'Variável':pct(Number(v.i))+' ao mês',inflacao:e.precos?'Variável':pct(Number(e.inflacaoMensal??r.valor))+' ao mês',
+    base:e.data.slice(5)+'/'+e.data.slice(0,4),taxa:e.retornos?'Variável':pct(Number(v.i),r.alvo==='i')+' ao mês',inflacao:e.precos?'Variável':pct(Number(e.inflacaoMensal??r.valor),true)+' ao mês',
     calendario:e.sazonal?'Pausas '+(e.sazonal.pausas.join(',')||'nenhuma')+' / extra R$ '+dinheiroPDF(Math.round(Number(e.sazonal.reforco)*100))+' no mês '+e.sazonal.mes:'',
-    baseFiscal:e.impostoGanho?'Desconto '+pct(Number(e.impostoGanho))+' nos ganhos positivos.':'Retorno '+(e.retorno==='liquido'?'líquido.':'bruto.'),
-    extra:pct(Number(v.ca??0)),proprio:pct(Number(v.cm??0))}
+    baseFiscal:e.impostoGanho?'Desconto '+pct(Number(e.impostoGanho),true)+' nos ganhos positivos.':'Retorno '+(e.retorno==='liquido'?'líquido.':'bruto.'),
+    extra:pct(Number(v.ca??0),true),proprio:pct(Number(v.cm??0),true)}
 }
 /** Somar somente movimentos exibidos, preservando as duas pontas de cada ano civil. */
 export function consolidarAnos(d:ReturnType<typeof extrato>){

@@ -1,4 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {abrirMenu} from './menu'
 import {mesCivil} from '../integracoes/referencia'
 import {render,type ComponentType} from 'preact'
 import {useState,useEffect,useRef} from 'preact/hooks'
@@ -15,7 +16,7 @@ const configurado=Object.values(config).every(v=>typeof v==='string'&&v.trim())&
 const destino=portal()
 let baseExemplo=3000
 const operacoes=['opcoes','dados-publicos','resposta','prova-calculo','avaliacao','extrato','meus-planos','editar']
-const paginas=['perguntas','inicio','mapa','porque','mais','calcular','planos','ajustes','conta','ajuda','privacidade','termos','sobre','custos','doacao','glossario','historico','divulgar','base-renda']
+const paginas=['perguntas','inicio','mapa','porque','mais','calcular','planos','ajustes','conta','ajuda','privacidade','termos','sobre','doacao','glossario','divulgar','base-renda']
 
 /** Preço e prova são consultas distintas. Nenhuma delas interpreta parâmetros de retorno. */
 function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
@@ -30,7 +31,7 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
   async function atualizar(){
     dizer('Consultando referência…')
     try{mostrar(await precos());dizer('Referência PTAX de venda.')}
-    catch{mostrar(undefined);dizer('Conversão em reais indisponível. Calendário de publicação em homologação.')}
+    catch{mostrar(undefined);dizer('Conversão em reais indisponível. Confira o preço em dólares.')}
   }
   useEffect(()=>{
     if(!acessoWeb.assinatura)return
@@ -45,15 +46,15 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
     window.addEventListener('focus',verificar)
     return ()=>{clearInterval(timer);observer.disconnect();window.removeEventListener('focus',verificar)}
   },[valor?.dia])
-  const brl=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
-  if(!acessoWeb.assinatura)return <section id="planos"><small>ACESSO AO SIMULADOR</small>
-    <h2>{acessoWeb.aberto?'Simule quantas vezes quiser':'Acesso ao simulador'}</h2>
-    {acessoWeb.aberto?<><p>Compare planos, mude os depósitos e veja até quando a renda dura. O acesso é gratuito, sem login, assinatura ou publicação obrigatória.</p>
-      <p>Gráficos, extratos e relatório em PDF estão incluídos.</p></>:
+  const brl=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:'ceil'})
+  if(!acessoWeb.assinatura)return <section id="planos"><small>CENÁRIOS</small>
+    <h2>{acessoWeb.aberto?'E se o rendimento mudar?':'Acesso ao simulador'}</h2>
+    {acessoWeb.aberto?<><p>Depois de calcular, escolha “Comparar rentabilidades”. Veja quanto o mesmo dinheiro poderia comprar com outros rendimentos, mantendo os depósitos e o prazo.</p>
+      <p>Você pode baixar o gráfico e a comparação em PDF.</p></>:
       acessoWeb.franquia?<p>Com a conta Google, faça até {produto.franquia.hora} cálculos por hora e {produto.franquia.dia} em 24 horas.</p>:
       <p>Acesso básico desativado.</p>}
     {acessoWeb.bonus&&<p>Use a conta vinculada para consultar um bônus já confirmado.</p>}
-    <div class="acoes"><a class="botao" href="#calcular">Simular meu plano</a><a href="#custos">Custos do projeto</a></div></section>
+    <div class="acoes"><a class="botao" href="#calcular">Simular meu plano</a></div></section>
   return <section id="planos"><small>ACESSO AO SIMULADOR</small><h2>O mesmo cálculo em todos os planos</h2>
     <table class="planos"><thead><tr><th>Incluído</th>{produto.gratuito&&<th>Gratuito</th>}<th>Mensal</th><th>Anual</th></tr></thead>
     <tbody><tr><th>Preço</th>{produto.gratuito&&<td>R$ 0</td>}
@@ -63,7 +64,7 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
       <tr><th>Conta Google</th>{produto.gratuito&&<td>{acessoWeb.aberto?'Dispensada':'Obrigatória'}</td>}<td>Obrigatória</td><td>Obrigatória</td></tr>
       <tr><th>Vigência</th>{produto.gratuito&&<td>{acessoWeb.aberto?'Acesso livre':'Janelas móveis'}</td>}<td>Um mês</td><td>Um ano</td></tr>
       <tr><th>Exige postar?</th>{produto.gratuito&&<td>Não</td>}<td>Não</td><td>Não</td></tr></tbody></table>
-    {valor&&<p>{brl(valor.equivalente)} por mês no anual (USD 1 equivalente). Economia de {valor.economia}% sobre doze mensalidades. PTAX {valor.competencia} · {valor.taxa}. Consulta {valor.instante}.</p>}
+    {valor&&<p>{brl(valor.equivalente)} por mês no anual (USD 1 equivalente). Economia de {valor.economia}% sobre doze mensalidades. PTAX {valor.competencia} · {valor.taxa.toLocaleString('pt-BR',{maximumFractionDigits:2,roundingMode:'ceil'})}. Consulta {valor.instante}.</p>}
     <p role="status">{mensagem}</p>
     {acessoWeb.franquia&&<p>O acesso básico se renova gratuitamente.</p>}{acessoWeb.bonus&&<p>O bônus de dez dias exige publicação pública comprovada.</p>}
     <p><a href="#retornoPlano">Voltou da contratação?</a>{acessoWeb.franquia&&<> · <a href="#franquia">Como se renovam os cálculos?</a></>}</p>
@@ -71,7 +72,7 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
     <div class="acoes">{destino&&<a rel="noopener noreferrer" target="_blank" href={destino.href}>Conhecer planos em {destino.host} (nova aba)</a>}
     <button disabled={direito==='Verificando…'} onClick={async()=>{
       if(!perfil)return informar('Entre com Google para verificar.')
-      if(!produto.gestor.habilitado)return informar('Direito não confirmado. Integração em homologação.')
+      if(!produto.gestor.habilitado)return informar('Direito não confirmado. Tente novamente mais tarde.')
       const c=consulta.current=new AbortController()
       informar('Verificando…')
       try{
@@ -93,6 +94,13 @@ function Tema(){
       avisar(lembrar?'Tema salvo neste navegador.':'Preferência apagada.')
     }catch{avisar('Armazenamento indisponível. A mudança vale nesta aba.')}
   }
+  useEffect(()=>{
+    const botao=document.getElementById('tema-rapido')!
+    const proximo=tema==='claro'?'escuro':'claro'
+    botao.setAttribute('aria-label','Ativar tema '+proximo)
+    botao.onclick=()=>aplicar(proximo,true)
+    return ()=>{botao.onclick=null}
+  },[tema])
   return <section id="ajustes" ><h2>Preferências</h2>{acessoWeb.conta&&<p><a href="#meus-planos">Consultar ou apagar premissas e rever a autorização de armazenamento</a></p>}
     <p>Tema {tema}. Escolher um tema salva a preferência neste navegador. Remover restaura o tema claro.</p>
     <div class="acoes">{['claro','escuro'].map(v=><button aria-pressed={tema===v} onClick={()=>aplicar(v,true)}>Usar tema {v}</button>)}
@@ -121,12 +129,15 @@ function App(){
   useEffect(()=>{
     const ir=()=>{
       const id=location.hash.slice(1)||'inicio'
+      if(id==='mais'||id==='menu'){mostrarGuia('');abrirMenu();return}
+      document.querySelector<HTMLDialogElement>('#mais[open]')?.close()
+      if(id==='custos'||id==='historico'){location.replace('#sobre');return}
       for(const a of document.querySelectorAll('nav a')){
         if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location')
         else a.removeAttribute('aria-current')
       }
       const n=['xmf','nmo','pm','xai','pa','na','nma','full'].indexOf(id)
-      const destino=n>=0?'calcular':id==='menu'?'mais':id
+      const destino=n>=0?'calcular':id
       if(n>=0)perguntar({modo:n})
       if(!paginas.includes(destino)&&!operacoes.includes(destino)){
         mostrarGuia(id)
@@ -138,6 +149,7 @@ function App(){
       if(destino==='calcular'||operacoes.includes(destino))void iniciar()
       requestAnimationFrame(()=>{
         if((location.hash.slice(1)||'inicio')!==id)return
+        if(destino==='inicio'){window.scrollTo(0,0);return}
         const elemento=document.getElementById(destino)
         if(elemento instanceof HTMLDetailsElement)elemento.open=true
         elemento?.scrollIntoView()
@@ -204,6 +216,8 @@ function App(){
     <Tema/>
   </>
 }
+if(!acessoWeb.assinatura)document.getElementById('nav-planos')!.textContent='Comparar'
+if(!produto.compartilhar)document.querySelector('#mais a[href="#divulgar"]')?.remove()
 document.getElementById('nav-conta')!.textContent=acessoWeb.conta?'Conta':'Salvos'
 document.getElementById('dados-da-conta')!.textContent=acessoWeb.conta?
   'O login Google usa Firebase e cria a conta no primeiro acesso. Premissas salvas por escolha ficam até 30 dias no navegador, com expurgo na consulta. A franquia, quando ativa, registra horários e identificadores por até 24 horas de uso.':
@@ -237,7 +251,7 @@ function Referencia(){
     document.addEventListener('visibilitychange',abrir)
     return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',abrir)}
   },[])
-  const moeda=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
+  const moeda=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',roundingMode:'ceil'})
   const base=r?.valor??3000
   useEffect(()=>{
     const mes=String(r?.mes??202612)
@@ -252,7 +266,7 @@ function Referencia(){
   <p>O valor do saque acompanha os preços desde o primeiro depósito. A duração é ilustrativa e depende do saldo e do rendimento.</p>
   <div class="links"><a href="#pa">Ajustar minha renda</a><a href="#nma">Rever a idade de aposentadoria</a></div>
   <details id="base-renda"><summary>De onde vem esse exemplo?</summary><p>Base de R$ 3.000 em dezembro de 2026. IPCA Brasil · IBGE 1737/2266. A primeira atualização depende de janeiro de 2027.</p>
-  {r&&<p>Última competência conferida {r.mes}. Índices {r.inicial} e {r.final}. Equivalente econômico {moeda(r.centavos/100)}. Diferença comercial {moeda(r.valor-r.centavos/100)}. Consulta {r.instante}.</p>}
+  {r&&<p>Última competência conferida {r.mes}. Índices {Number(r.inicial).toLocaleString('pt-BR',{maximumFractionDigits:2})} e {Number(r.final).toLocaleString('pt-BR',{maximumFractionDigits:2})}. Equivalente econômico {moeda(r.centavos/100)}. Diferença comercial {moeda(r.valor-r.centavos/100)}. Consulta {r.instante}.</p>}
   {carregando&&<p>Conferindo o IPCA no boletim semanal…</p>}
   {falha&&<><p>Atualização indisponível. Referência histórica.</p>Nova tentativa automática.</>}</details></>
 }

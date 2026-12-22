@@ -28,7 +28,7 @@ async function conferir(r:Resposta){
 }
 test('X16 · aporte único e alternativa com resultado menor em valores nominais e reais',async()=>{
   const d=await conferir(projetar(original))
-  expect(d.colunas.map(c=>c.nome)).toEqual(['100% CDI','Poupança','100% SELIC','IPCA + 6% a.a.','IPCA puro'])
+  expect(d.colunas.map(c=>c.nome)).toEqual(['100% CDI','Poupança','100% SELIC','IPCA + 6% a.a.','Ibovespa','IFIX','IDIV','S&P 500 em reais','IPCA puro'])
   expect(d.colunas[1]!.final).toBe(Math.round(100000*1.005**24))
   expect(d.colunas.at(-1)!.real).toBeCloseTo(1000,8)
   expect(d.colunas[0]!.final).toBeGreaterThan(d.colunas[1]!.final)
@@ -58,9 +58,24 @@ test('X16 · falha parcial, inconsistência, cancelamento e tempo zero',async()=
   const r=projetar(original),executar=vi.fn(rodar)
   const d=await comparar(r,ctx,sinal,executar,async k=>{if(k==='433')throw Error();return ler(k)})
   expect(d.ausentes).toEqual(['IPCA + 6% a.a.','IPCA puro'])
-  expect(executar).toHaveBeenCalledTimes(2)
+  expect(executar).toHaveBeenCalledTimes(6)
   await expect(comparar(r,ctx,AbortSignal.abort(),executar,ler)).rejects.toThrow()
-  expect(executar).toHaveBeenCalledTimes(2)
+  expect(executar).toHaveBeenCalledTimes(6)
   await expect(comparar(r,ctx,sinal,async e=>{const v=evoluir(e);v.serie![1]!.mov++;return v},ler)).rejects.toThrow(/incompatíveis/)
   await expect(comparar(projetar({...original,dados:{...original.dados,nm:0}}),ctx,sinal,rodar,ler)).rejects.toThrow()
+})
+
+import {variacao,percentual} from '../src/web/formato'
+test('X18 · arredondar em sentido conservador e preservar a base',async()=>{
+  expect(variacao(1,0)).toBe('Sem base')
+  expect(variacao(2,3)).toBe('-33,34%')
+  expect(variacao(4,3)).toBe('+33,33%')
+  expect(variacao(5001,5000)).toBe('+0,02%')
+  expect(percentual(.009999)).toBe('0,99%')
+  expect(percentual(.009999,true)).toBe('1,00%')
+  expect(percentual(-.009999)).toBe('-1,00%')
+  const d=await conferir(projetar(original))
+  const a=d.colunas[1]!,b=d.colunas[0]!
+  expect(a.variacao).toBe(variacao(a.final,b.final))
+  expect(a.impacto).toBe((Math.floor(100*(a.real-b.real))/100).toFixed(2).replace('.',','))
 })

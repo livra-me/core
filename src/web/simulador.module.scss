@@ -54,3 +54,5 @@
  .projecoes{margin-inline:-6px}
  .escolha{font-size:.94rem}
 }
+
+.escolha [aria-disabled=true]{opacity:.72;cursor:not-allowed}

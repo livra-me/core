@@ -3,6 +3,7 @@ import {existsSync,mkdirSync,readFileSync,writeFileSync,renameSync} from 'node:f
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
+import {amostraCVM,atualizarBolsa} from './bolsa.mjs'
 import {codigos,escala,conferir,hash} from '../src/integracoes/consolidado.ts'
 import {deslocar,ultimo,endereco,enderecoIBGE,validarSerie} from '../src/integracoes/mercado.ts'
 import {lerFonte,apurarRenda,mesCivil} from '../src/integracoes/referencia.ts'
@@ -60,6 +61,12 @@ async function validar(pacote,novos={}){
     assert.equal(a.at(-1).mes,x.m)
     assert.deepEqual(a.map(v=>Math.round(v.taxa*escala(k))),x.a)
   }
+  for(const [k,x] of Object.entries(pacote.b??{})){
+    const a=amostraCVM(k,novos[k]??original(k))
+    assert.deepEqual(a.map(r=>Math.round(r.taxa*escala(k))),x.a)
+    assert.equal(a.at(-1).mes,x.m)
+    assert.deepEqual(x.j,resumir(k,x))
+  }
   for(const k of ['r','p']){
     const x=pacote[k]
     if(!x)continue
@@ -79,6 +86,7 @@ export async function executar(verificar=false){
   if(verificar){assert(antes);return}
   const t=Date.now()
   const {dados,origens,falhas}=await combinar(antes,k=>atualizarItem(k,antes?.d[k],t))
+  atualizarBolsa(dados,origens,falhas,t)
   await complementar(dados,origens,falhas,t)
   const pacote={...dados,h:await hash(dados)}
   await validar(pacote,origens)
@@ -89,6 +97,6 @@ export async function executar(verificar=false){
   gravar(arquivo,corpo)
   console.log('Indicadores',pacote.h,Buffer.byteLength(corpo),'bytes, gzip',gzipSync(corpo).length)
   if(falhas.length)console.warn('::warning::Versões anteriores preservadas em '+falhas.join(', '))
-  if(falhas.length>=4&&codigos.every(k=>falhas.includes(k)))throw Error('Nenhuma fonte mensal atualizada.')
+  if(!dados.b&&falhas.length>=4&&codigos.every(k=>falhas.includes(k)))throw Error('Nenhuma fonte mensal atualizada.')
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await executar(process.argv.includes('--verificar'))

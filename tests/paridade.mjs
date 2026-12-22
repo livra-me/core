@@ -10,8 +10,9 @@ export async function paridade(p,id){
     if(figura instanceof HTMLImageElement)await figura.decode()
     const {width,height}=figura.getBoundingClientRect()
     if(width<20||height<20||getComputedStyle(figura).visibility!=='visible')throw Error('Ícone ausente')
-    const estilo=getComputedStyle(el)
-    return [figura.getAttribute('src')??figura.querySelector('path').getAttribute('d'),width,height,
+    // O DOMRect inclui ruído subpixel devido à posição na página.
+    const estilo=getComputedStyle(el),estiloIcone=getComputedStyle(figura)
+    return [figura.getAttribute('src')??figura.querySelector('path').getAttribute('d'),width.toFixed(2),height.toFixed(2),estiloIcone.width,estiloIcone.height,
       getComputedStyle(icone).backgroundColor,getComputedStyle(figura).color,el.children[1].textContent,
       estilo.backgroundColor,estilo.color,estilo.fontFamily,estilo.fontSize,estilo.fontWeight]
   })

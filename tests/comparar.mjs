@@ -54,7 +54,7 @@ try{
     const painel=p.locator('#comparar-taxas')
     const tabela=painel.locator('table')
     await tabela.waitFor()
-    const n=modo==='xmf'?5:6
+    const n=modo==='xmf'?8:9
     assert.equal(await tabela.locator('thead th').count(),n+1)
     assert.equal(await painel.locator('polyline').count(),n)
     assert.equal(await painel.locator('input[type=range]').inputValue(),'240')
@@ -66,6 +66,11 @@ try{
     const arquivo=await baixar('Baixar comparação em PDF','comparacao-'+modo+'.pdf')
     const texto=arquivo.toString('latin1')
     assert(texto.includes('/MediaBox [0 0 841.89 595.28]'))
+    assert(texto.includes('1 de 2')&&texto.includes('2 de 2'))
+    for(const linha of [4,5]){
+      const col=await tabela.locator('tbody tr:nth-child('+linha+') td').allTextContents()
+      for(const v of col.slice(1))assert(texto.includes('('+v+')'),v)
+    }
     for(const v of valores)assert(texto.includes('('+v.replace(/[^0-9.,-]/g,'')+')'),v)
     await painel.locator('input[type=range]').press('Home')
     assert.equal(await painel.locator('input[type=range]').inputValue(),'0')

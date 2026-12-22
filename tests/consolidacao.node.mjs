@@ -52,3 +52,19 @@ test('republicação conserva a versão mais nova de cada indicador e rejeita re
   await gravar(b,remoto)
   assert.notEqual(executar().status,0)
 })
+
+import {atualizarBolsa} from '../scripts/bolsa.mjs'
+test('I17 · revisão de um índice e IFIX ausente não contaminam os demais',()=>{
+  const blocos=JSON.parse(readFileSync('dados/originais/cvm.json'))
+  blocos[2].indices.ibov.a[3]++
+  const dados=structuredClone(anterior),origens={},falhas=[]
+  atualizarBolsa(dados,origens,falhas,anterior.b.ibov.t+86400000,()=>blocos)
+  assert.deepEqual(falhas,['ibov','ifix'])
+  assert.deepEqual(dados.b.ibov,anterior.b.ibov)
+  assert.equal(dados.b.ifix,undefined)
+  for(const k of ['sp500','idiv']){
+    assert(dados.b[k].t>anterior.b[k].t)
+    assert.deepEqual(dados.b[k].a,anterior.b[k].a)
+    assert.equal(dados.b[k].j[120],undefined)
+  }
+})

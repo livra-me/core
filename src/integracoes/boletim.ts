@@ -5,7 +5,7 @@ import {gerarChave} from './indices'
 
 type Salvo={b:Consolidado;t:number;selo:string}
 const dia=86400000
-const id='indicadores-v1'
+const id='indicadores-v2'
 const ram=memoria<Salvo>()
 export let temporario=false
 const persistir:Transacao<Salvo>=async(k,f)=>{
@@ -63,8 +63,9 @@ export function leitor(banco:Transacao<Salvo>,ler:()=>Promise<Consolidado>,agora
     }
     try{
       const b=await conferir(await ler())
-      if(agora()<t||Object.values(b.d).some(x=>x.t>agora()))throw Error('Relógio inválido.')
-      if(salvo&&Object.keys(b.d).some(k=>b.d[k as keyof typeof b.d].t<salvo!.b.d[k as keyof typeof b.d].t))
+      if(agora()<t||Object.values({...b.d,...b.b}).some(x=>x.t>agora()))throw Error('Relógio inválido.')
+      const atuais:Record<string,{t:number}>={...b.d,...b.b}
+      if(salvo&&Object.entries({...salvo.b.d,...salvo.b.b}).some(([k,x])=>(atuais[k]?.t??0)<x.t))
         throw Error('Revisão anterior.')
       const registro={b,t,selo:await selo(segredo,b,t)}
       await banco(id,()=>[registro,undefined])

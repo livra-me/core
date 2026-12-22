@@ -65,7 +65,7 @@ export function enderecoIBGE(q:Consulta){
   const inicio=deslocar(q.fim,-q.meses).replace('-','')
   return politicaRenda.url.replace('/all/','/'+inicio+'-'+q.fim.replace('-','')+'/')
 }
-export function derivar(q:Consulta,r:Registro){
+export function derivar(q:Omit<Consulta,'serie'>&{serie:string},r:Registro){
   const a=r.amostra,mensal=equivalente(a,q)
   const ano=(v:Observacao[])=>Math.expm1(v.reduce((n,x)=>n+Math.log1p(x.taxa),0))
   const recente=a.length>=12?ano(a.slice(-12)):undefined

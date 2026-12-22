@@ -4,10 +4,10 @@ import type {Resposta} from '../core/ts/projecao'
 import {comparar,type Comparativo,type Contexto,type Rodar} from './comparar'
 import css from './comparacao.module.scss'
 
-const moeda=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',roundingMode:'halfEven'})
+const moeda=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',roundingMode:'floor'})
 const reais=(n:number)=>moeda.format(n/100)
 const sinal=(n:number)=>n===0?'Mesmo saldo':(n>0?'+':'')+reais(n)
-const tracos=['','12 4','4 3','14 3 3 3','2 5','8 3 2 3']
+const tracos=['','12 4','4 3','14 3 3 3','2 5','8 3 2 3','16 5','3 4 8 4','6 6','16 3 2 3 2 3']
 type Props={r:Resposta;contexto:Contexto;rodar:Rodar;fechar:()=>void}
 
 export function Comparacao({r,contexto,rodar,fechar}:Props){
@@ -44,7 +44,7 @@ export function Comparacao({r,contexto,rodar,fechar}:Props){
     {dados&&base&&<>
       <p>Em {dados.nm} {dados.nm===1?'mês':'meses'}, você investiria {reais(dados.inicial+dados.aportes)} entre capital inicial e depósitos.
         {dados.aposentadoria&&' Comparamos até o início da aposentadoria, antes do primeiro saque. Isso não confirma a duração da renda.'}</p>
-      <p>O primeiro cenário é o seu. A diferença mostra quanto você teria a mais ou a menos com cada alternativa.</p>
+      <p>O primeiro cenário é o seu. O percentual compara cada saldo final com o seu. O impacto no poder de compra desconta a inflação e mostra quanto você ganharia ou perderia em dinheiro de {dados.data}.{!base.final&&' Sem saldo original, não há base para a porcentagem.'}</p>
       <small>Deslize a tabela na horizontal para ver todas as opções em telas menores.</small>
       <div class={css.tabela} tabindex={0} role="region" aria-label="Saldos comparados por rentabilidade">
         <table><caption>Fim da acumulação · antes do resgate</caption>
@@ -53,6 +53,8 @@ export function Comparacao({r,contexto,rodar,fechar}:Props){
             <tr><th scope="row">Taxa mensal</th>{colunas.map(c=><td>{c.taxa}</td>)}</tr>
             <tr><th scope="row">Saldo final</th>{colunas.map(c=><td>{reais(c.final)}</td>)}</tr>
             <tr><th scope="row">Diferença</th>{colunas.map((c,i)=><td>{i?sinal(c.final-base.final):'Seu plano'}</td>)}</tr>
+            <tr><th scope="row">Diferença percentual</th>{colunas.map((c,i)=><td>{i?c.variacao:'Seu plano'}</td>)}</tr>
+            <tr><th scope="row">Impacto no poder de compra (R$)</th>{colunas.map((c,i)=><td>{i?c.impacto:'Seu plano'}</td>)}</tr>
             <tr><th scope="row">Em valores de {dados.data}</th>{colunas.map(c=><td>{moeda.format(c.real)}</td>)}</tr>
             <tr><th scope="row">Juros</th>{colunas.map(c=><td>{reais(c.juros)}</td>)}</tr>
             <tr><th scope="row">Ajustes de centavos</th>{colunas.map(c=><td>{reais(c.ajustes)}</td>)}</tr>
@@ -60,7 +62,7 @@ export function Comparacao({r,contexto,rodar,fechar}:Props){
         </table>
       </div>
       <p>Inflação {dados.inflacao} · Depósitos com {dados.regra.replace('sem reajuste','valor fixo')}. {dados.fiscal}
-        {' '}IPCA puro acompanha o índice de preços. IPCA + 6% inclui juros reais hipotéticos.</p>
+        {' '}As taxas médias não mostram as oscilações mensais da bolsa. IPCA puro acompanha o índice de preços. IPCA + 6% inclui juros reais hipotéticos.</p>
       <h4>Quando a diferença aparece?</h4>
       <svg viewBox="0 0 600 200" role="img" aria-label="Saldos nominais desde o mês zero. Confira os valores usando o controle de mês.">
         {colunas.map((c,i)=><polyline points={pontos(c.saldos)} fill="none" class={css.curva}

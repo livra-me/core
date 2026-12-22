@@ -80,7 +80,7 @@ try{
       medidas.push(medida)
       await p.locator('div:has(>#titulo-rentabilidade)').screenshot({path:dir+'/taxas.png'})
       assert(await p.locator('#resposta').count(),await p.locator('#erro-formulario').allTextContents()+'')
-      assert(!opcoes.some(o=>/indisponível|estimando/.test(o)))
+      assert.deepEqual(opcoes.filter(o=>/indisponível|estimando/.test(o)).map(x=>x.trim().split(/\s/)[0]),['IFIX'])
       assert(registros.every(r=>r.serie==='arquivo'))
       assert.equal(registros.length,cache?0:1)
     }

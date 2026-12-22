@@ -20,6 +20,9 @@ const aberto=config.gratuito&&!config.acesso.loginObrigatorio
 const semConta=aberto&&!config.gestor.habilitado
 const licencas=['preact/LICENSE','decimal.js/LICENCE.md','decimal.js-light/LICENCE.md','vanilla-cookieconsent/LICENSE']
 writeFileSync(out+'licencas.txt',['Livra.me · JeanCarloEM.com · Código próprio proprietário.','Foto · Juan Carlos Seoane Vigo, Good Free Photos (CC0).',
+  'Base derivada · indicadores.json · ODbL 1.0 · https://opendatacommons.org/licenses/odbl/1-0/',
+  'Variações de índices em BRL informadas nas lâminas da CVM · https://dados.cvm.gov.br/dataset/fi-doc-lamina',
+  'Séries do Banco Central do Brasil (SGS) e IPCA do IBGE. Consolidação e estimativas do Livra.me.',
   ...licencas.map(p=>p+'\n'+readFileSync('node_modules/'+p,'utf8'))].join('\n\n'))
 writeFileSync(out+'.nojekyll','')
 writeFileSync(out+'CNAME','livra.me\n')

@@ -7,7 +7,8 @@ import {padrao,produtos,referencias,referencia,series,projetarSerie,taxaProjetad
 import produto from '../../config/produto.json'
 import css from './simulador.module.scss'
 
-const pct=(n:number,d=2)=>n.toLocaleString('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:d})
+import {percentual as pct} from './formato'
+import {bolsas,type Bolsa} from '../integracoes/consolidado'
 type Leituras=Partial<Record<Codigo,Historico|null>>
 type Escolha={id:string;manual:boolean;janela:Janela}
 export const inicio=():Escolha=>({id:padrao,manual:false,janela:{fim:ultimo(),meses:produto.janela}})
@@ -110,16 +111,17 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
         <Aviso texto={item.aviso}/><a href={item.url} rel="sponsored noopener noreferrer" target="_blank">Conhecer o produto em nova aba</a></div>
     </div>}
     {ref?.realAnual&&<small>Hipótese de juro real composto com o IPCA histórico. Não é uma cotação do Tesouro.</small>}
+    {ref&&bolsas.includes(ref.serie as Bolsa)&&<small>Renda variável em reais. O saldo pode cair. A simulação usa uma taxa média e não reproduz as oscilações de cada mês.</small>}
     <small>Estimativas mensais. O rendimento passado não garante o futuro.</small>
     <div class={css.andamento} role="status">{n<series.length?<><progress max={series.length} value={n}/> Atualizando referências · {n}/{series.length}</>:
-      <>{Object.values(dados).includes(null)?'Há referências indisponíveis. Use taxas próprias ou outra modalidade.':'Média geométrica · '+janela.meses+' meses'}</>}</div>
+      <>{series.some(k=>k!=='ifix'&&dados[k]===null)?'Há referências indisponíveis. Use taxas próprias ou outra modalidade.':'Média geométrica · '+janela.meses+' meses'}</>}</div>
     {!inversa&&ref&&dados[ref.serie]===null&&<p role="alert">Sem taxa para esta opção. Escolha outra modalidade ou Customizada.</p>}
     {ipca&&ipca.fim!==janela.fim&&<small>IPCA disponível até {ipca.fim}. A última competência ainda não foi confirmada.</small>}
     {alvo==='pi'?<p>O cálculo vai descobrir a inflação.</p>:<details id="inflacao">
-      <summary>Inflação · {manual?'informada por você':ipca?'IPCA '+pct(ipca.mensal)+' a.m.':ipca===null?'indisponível · informar taxa':'estimando…'}</summary>
+      <summary>Inflação · {manual?'informada por você':ipca?'IPCA '+pct(ipca.mensal,true)+' a.m.':ipca===null?'indisponível · informar taxa':'estimando…'}</summary>
       <label>Origem da inflação<select value={manual?'manual':'ipca'} onChange={e=>alterar({...escolha,manual:e.currentTarget.value==='manual'})}>
         <option value="ipca">IPCA histórico</option><option value="manual">Informar minha taxa</option></select></label>
-      {manual?inflacao:ipca&&<label>Inflação mensal (%)<input name="pi-auto" readOnly value={campo(ipca.mensal)}/></label>}
+      {manual?inflacao:ipca&&<label>Inflação mensal (%)<input name="pi-auto" readOnly value={pct(ipca.mensal,true).split('%')[0]!.trim()}/></label>}
       <small>O IPCA estima a variação geral dos preços. Seu objetivo pode variar de outra forma.</small>
     </details>}
     <details id="dados-publicos"><summary>Histórico e período de referência</summary>
@@ -129,14 +131,14 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
       <label>Meses de histórico<input type="number" min="1" max="120" list="janelas" value={meses} onInput={e=>periodo(e.currentTarget.value)}/>
       <datalist id="janelas">{[12,36,60,120].map(x=><option value={x}/>)}</datalist></label></div>
       {!valida&&<p role="alert">Informe um mês encerrado e de 1 a 120 meses. A janela anterior continua ativa.</p>}
-      <p>BCB · SGS {ver} (ODbL){ver==='433'?' e IBGE 1737/2266':ver==='195'?' · poupança nova, aniversário no dia 1º':''}. Reutilização por até 30 dias.</p>
+      {bolsas.includes(ver as Bolsa)?<p>Índice de referência nas lâminas da CVM (ODbL). Variações mensais em reais, sem somar proventos à parte. {ver==='sp500'?'A série SP500 BR já incorpora o câmbio. As lâminas não especificam o tratamento dos dividendos.':'Os índices da B3 são de retorno total.'} {r===null&&'Sem série compatível para todo o período escolhido.'}</p>:<p>BCB · SGS {ver} (ODbL){ver==='433'?' e IBGE 1737/2266':ver==='195'?' · poupança nova, aniversário no dia 1º':''}. Reutilização por até 30 dias.</p>}
       {r&&<><p>{r.origem} {r.temporario&&'· Apenas em memória.'}</p>
-        <p>Equivalente de {pct(r.mensal,6)} ao mês ou {pct(r.anual,6)} ao ano. Média simples mensal {pct(r.media,6)}. {r.mediana!==undefined?'Mediana mensal '+pct(r.mediana,6)+'.':'Janela personalizada calculada neste aparelho.'}
+        <p>Equivalente de {pct(r.mensal,ver==='433')} ao mês ou {pct(r.anual,ver==='433')} ao ano. Média simples mensal {pct(r.media,ver==='433')}. {r.mediana!==undefined?'Mediana mensal '+pct(r.mediana,ver==='433')+'.':'Janela personalizada calculada neste aparelho.'}
           {ver==='433'&&' Variação anual do poder de compra de um valor fixo '+pct(-r.perda)+'.'}</p>
-        <p>{r.recente!==undefined?'Últimos 12 meses '+pct(r.recente)+'. ':''}{r.tendencia===undefined?'Compare dois anos com pelo menos 24 meses.':
-          'Diferença sobre os 12 meses anteriores '+(r.tendencia*100).toLocaleString('pt-BR',{maximumFractionDigits:3})+' pontos percentuais.'}</p>
+        <p>{r.recente!==undefined?'Últimos 12 meses '+pct(r.recente,ver==='433')+'. ':''}{r.tendencia===undefined?'Compare dois anos com pelo menos 24 meses.':
+          'Diferença sobre os 12 meses anteriores '+(r.tendencia*100).toLocaleString('pt-BR',{maximumFractionDigits:2,roundingMode:'floor'})+' pontos percentuais.'}</p>
         <details onToggle={e=>expandir(e.currentTarget.open)}><summary>Ver dados observados</summary><div class="table" tabindex={0}><table><thead><tr><th>Mês</th><th>Variação</th></tr></thead>
-          <tbody>{aberto&&r.observacoes().map(v=><tr><td>{v.mes}</td><td>{pct(v.taxa,6)}</td></tr>)}</tbody></table></div></details></>}
+          <tbody>{aberto&&r.observacoes().map(v=><tr><td>{v.mes}</td><td>{pct(v.taxa,ver==='433')}</td></tr>)}</tbody></table></div></details></>}
     </details>
     <a class={css.convite} href="#participar">Divulgue seu produto nesta seleção</a>
   </div>

@@ -2,7 +2,7 @@
 import {test,expect,vi} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {memoria} from '../src/integracoes/banco'
-import {codigos,conferir,hash,type Consolidado} from '../src/integracoes/consolidado'
+import {conferir,hash,type Consolidado} from '../src/integracoes/consolidado'
 import {leitor} from '../src/integracoes/boletim'
 import {referencias,validarCatalogo} from '../src/integracoes/rentabilidade'
 import {validarSerie} from '../src/integracoes/mercado'
@@ -17,8 +17,8 @@ test('I14 · valida conteúdo, conjunto e assinatura da distribuição',async()=
   await expect(conferir({...vazio,h:await hash(vazio)})).rejects.toThrow()
 })
 test('I15 · medições de 60 meses conferem com composição independente e mediana central',()=>{
-  for(const k of codigos){
-    const x=dados().d[k],valores=x.a.slice(-60).map(n=>n/(k==='195'?1e6:1e4))
+  for(const [k,x] of Object.entries({...dados().d,...dados().b})){
+    const valores=x.a.slice(-60).map(n=>n/(k==='195'?1e6:1e4))
     const [mensal,anual,media,mediana,,,perda,mais]=x.j[60]!
     const fator=valores.reduce((a,b)=>a*(1+b),1)
     expect(mensal).toBeCloseTo(fator**(1/60)-1,11)
@@ -32,7 +32,7 @@ test('I15 · medições de 60 meses conferem com composição independente e med
 })
 test('I13 · vinte chamadas, adulteração com hash recalculado, indisponibilidade e expiração',async()=>{
   const b=dados()
-  let t=Math.max(...Object.values(b.d).map(x=>x.t))+5000
+  let t=Math.max(...Object.values({...b.d,...b.b}).map(x=>x.t))+5000
   const rede=vi.fn(async()=>structuredClone(b))
   const banco=memoria<{b:Consolidado;t:number;selo:string}>()
   const ler=leitor(banco,rede,()=>t)
@@ -41,7 +41,7 @@ test('I13 · vinte chamadas, adulteração com hash recalculado, indisponibilida
   const {h,...v}=dados()
   v.d['4390'].a[0]=500
   const falso={...v,h:await hash(v)}
-  await banco('indicadores-v1',x=>[{...x!,b:falso},undefined])
+  await banco('indicadores-v2',x=>[{...x!,b:falso},undefined])
   expect((await ler()).h).toBe(h)
   expect(rede).toHaveBeenCalledTimes(2)
   t+=86400000

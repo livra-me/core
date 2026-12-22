@@ -43,7 +43,7 @@ async function rodada(fixture){
       if(!fixture){
         await clicar('Usar tema escuro');await p.reload()
         assert.equal(await p.locator('html').getAttribute('data-tema'),'escuro')
-        await p.getByText(/O acesso é gratuito, sem login/).waitFor()
+        await p.getByText(/E se o rendimento mudar/).waitFor()
         assert.equal(await p.getByRole('button',{name:/Google|Verificar assinatura/}).count(),0)
         await clicar('Escolher rede social')
         for(const id of ['instagram','tiktok','linkedin','threads','facebook','x']){

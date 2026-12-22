@@ -5,10 +5,10 @@ import {referencias,produtos,referencia,projetarSerie,taxaProjetada,type Janela}
 
 export type Contexto={id:string;janela:Janela}
 export type Rodar=(pedido:Pedido,sinal:AbortSignal)=>Promise<Resposta>
-type Coluna={nome:string;taxa:string;origem:string;saldos:number[];real:number;juros:number;ajustes:number;final:number}
+type Coluna={variacao:string;impacto:string;nome:string;taxa:string;origem:string;saldos:number[];real:number;juros:number;ajustes:number;final:number}
 export type Comparativo={nm:number;data:string;inicial:number;aportes:number;inflacao:string;fiscal:string;regra:string;
   janela:Janela;colunas:Coluna[];ausentes:string[];aposentadoria:boolean}
-const percentual=(n:number)=>n.toLocaleString('pt-BR',{style:'percent',maximumFractionDigits:6}).replaceAll('\u00a0',' ')
+import {percentual,variacao,reais} from './formato'
 export function prazoResolvido(r:Resposta){return Number(r.alvo==='nm'?r.valor:r.entrada.dados.nm??0)}
 const valor=(r:Resposta,k:'mi'|'pm'|'cm'|'pi'|'i')=>r.alvo===k?r.valor!.toFixed(k==='mi'||k==='pm'?2:12):
   String(k==='pi'?r.entrada.inflacaoMensal:r.entrada.dados[k])
@@ -27,7 +27,8 @@ function coluna(serie:Evento[],nome:string,taxa:string,origem:string,base:Evento
     l.fator!==base[m]!.fator||l.correcao!==base[m]!.correcao||l.reforco!==base[m]!.reforco||!Number.isFinite(l.real)))
     throw Error('Fluxos incompatíveis.')
   const {juros,ajustes,final}=fechar(serie,base.length-1)
-  return {nome,taxa,origem,juros,ajustes,final,saldos:serie.map(l=>l.fim),real:serie.at(-1)!.real}
+  const impacto=reais(serie.at(-1)!.real-base.at(-1)!.real)
+  return {variacao:variacao(final,base.at(-1)!.fim),impacto:impacto!=='0,00'&&!impacto.startsWith('-')?'+'+impacto:impacto,nome,taxa,origem,juros,ajustes,final,saldos:serie.map(l=>l.fim),real:serie.at(-1)!.real}
 }
 
 export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:Rodar,ler=projetarSerie):Promise<Comparativo>{
@@ -37,7 +38,7 @@ export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:R
   const {inicial,aportes}=fechar(base,nm)
   const ref=referencia(ctx.id),produto=produtos.find(p=>p.id===ctx.id)
   const nome=produto?produto.nome+' · '+ref!.nome:ref?.nome??(r.alvo==='i'?'Taxa calculada':e.retornos?'Taxas variáveis':'Customizada')
-  const principal=coluna(base,nome,e.retornos?'Variável':percentual(+valor(r,'i')),e.origem||'Plano original',base)
+  const principal=coluna(base,nome,e.retornos?'Variável':percentual(+valor(r,'i'),r.alvo==='i'),e.origem||'Plano original',base)
   const colunas=[principal],ausentes:string[]=[]
   const opcoes=[...referencias,{id:'precos',nome:'IPCA puro',serie:'433' as const}].filter(x=>x.id!==ref?.id)
   const series=[...new Set(opcoes.map(x=>x.serie))]
@@ -54,9 +55,9 @@ export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:R
     colunas.push(coluna(outro.serie,op.nome,percentual(+i),h.origem,base))
   }
   if(colunas.length<2)throw Error('Sem referências válidas. Confira a conexão e o período histórico.')
-  const fiscal=e.impostoGanho?'Desconto de '+percentual(+e.impostoGanho)+' sobre ganhos positivos.':
+  const fiscal=e.impostoGanho?'Desconto de '+percentual(+e.impostoGanho,true)+' sobre ganhos positivos.':
     e.retorno==='liquido'?'Original já líquido. Referências brutas, sem equivalência tributária.':'Retornos brutos, sem imposto sobre ganhos.'
-  const inflacao=e.precos?'variável':percentual(+valor(r,'pi'))+' a.m.'
-  const regra={anual:'reajuste anual pela inflação',mensal:'reajuste mensal pela inflação',fixo:'sem reajuste',proprio:'aumento anual de '+percentual(+valor(r,'cm'))}[e.aporte]
+  const inflacao=e.precos?'variável':percentual(+valor(r,'pi'),true)+' a.m.'
+  const regra={anual:'reajuste anual pela inflação',mensal:'reajuste mensal pela inflação',fixo:'sem reajuste',proprio:'aumento anual de '+percentual(+valor(r,'cm'),true)}[e.aporte]
   return {nm,data:e.data,inicial,aportes,inflacao,fiscal,regra,janela:ctx.janela,colunas,ausentes,aposentadoria:e.relacao==='renda'}
 }
