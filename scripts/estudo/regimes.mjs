@@ -130,9 +130,10 @@ function planoHistorico(perfis,d,n,desconto){
     ...avaliar(planos,exigido,v,f,desconto)}
 }
 
-function choques(perfis){
+export function choques(perfis,registrar){
   const casos={},perfil=dimensionar(perfis,0,120,0)
   function medir(nome,v,f,alvo=minimo(v,f)){
+    registrar?.(nome,v,f)
     const exigido=alvo.valor
     casos[nome]={exigido,saques:v.length-60,...avaliar(perfil.planos,exigido,v,f,0)}
   }

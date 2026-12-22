@@ -3,7 +3,7 @@
 
 [Contrato](../_RCF/dados.md) · [Hipótese anterior](estudo-trajetorias.md) · [Mandato](../.ia.rules/state/requests/FT-010/adendo-32.md)
 
-[Evidências completas](estudo-regimes-evidencias.json) · [Simulador experimental](../scripts/estudo/regimes.mjs) · [Testes independentes](../tests/regimes.node.mjs) · [Controles](../scripts/estudo/comparar.mjs)
+[Evidências completas](estudo-regimes-evidencias.json) · [Revisão periódica dos aportes](estudo-aportes.md) · [Simulador experimental](../scripts/estudo/regimes.mjs) · [Testes independentes](../tests/regimes.node.mjs) · [Controles](../scripts/estudo/comparar.mjs)
 
 ## Decisão
 
