@@ -109,3 +109,9 @@ A organização recusou deploy keys. A decisão do DEV substitui a etapa de cred
 - adendo-13.md a8f732a3d849eced439f34a65c31b096c7d088dcba2dcff8e9b53a8ce6699e98
 
 Revisar X14 e X15, configurar em rentabilidade.json a referência padrão e a prioridade de produto marcado ou primeiro cadastrado. Verificar ausência de produtos, padrão alternativo, conflitos e edição explícita no navegador antes da entrega.
+
+## Adendo 14 · FT-010 e FT-005
+
+- adendo-14.md 717fa120e7369fa80c9304d713141d936bf32a38d8febacf3b7061e7f88f6366
+
+Completar X15 e o catálogo para aceitar ícone de marca autorizado e opcional. Conferir imagem junto à seleção no carregamento inicial e troca para produto sem ícone, sem perda do nome e da identificação.

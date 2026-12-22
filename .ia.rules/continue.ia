@@ -178,7 +178,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. Cliente publicado em https://livra.me/ pela FT-005. Foto CC0 creditada. Homologação das prévias por plataforma pendente.
 
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–13
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–14
 objetivo=Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
@@ -196,7 +196,7 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
 4/5 Decisão de acesso do adendo 04 [concluído]
   1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]
-5/5 Adendos 06–13 [concluído]
+5/5 Adendos 06–14 [concluído]
   1/2 Normatizar premissas e participação comercial com padrão configurável [em andamento]
   2/2 Normatizar consolidação e distribuição dos adendos 08–12 [concluído]
 resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Acesso aberto na dev 4deca7c e em https://livra.me/ na distribuição 15e81fb. Restam equivalência integral por consumidor, medições e aceite.
