@@ -237,3 +237,19 @@ aceite=Preservar identidade, funções e dados, comparar capturas e validar nave
 2/3 Verificação integrada e revisão visual [concluído]
 3/3 Publicação A13 e validação em produção [concluído]
 resultado=Dev 121b30c, distribuição 5322498, Actions 50966598891. Ver docs/experiencia-cliente.md. 124 telas e 105 destinos em produção. Revisão humana e dispositivos físicos pendentes.
+
+FT-013|nome=Contratos das issues 1–5|tipo=implementacao_normativa|criado_em=2026-12-22T16:42:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–07
+objetivo=Especificar ações, publicação híbrida e transição dos indicadores.
+plano=.ia.rules/state/contexts/FT-013/mestre.md
+aceite=Preservar U1–5, A11–13 e I1–29 e vincular contratos às cinco issues.
+1/1 Consolidar RCF e validar vínculos [em andamento]
+
+FT-014|nome=Interface, conteúdo e transição dos índices|tipo=implementacao_codigo|criado_em=2026-12-22T16:42:01-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–07
+objetivo=Integrar issues 1–5 sem perda funcional ou troca prematura do produtor.
+plano=.ia.rules/state/contexts/FT-013/mestre.md
+dependencias=FT-013, FT-005, FT-012 e oferta pública de jcempro/indices para a troca.
+aceite=Suítes do produto, publicação estática segura, decisão sobre Pages e prova de equivalência antes da migração.
+1/2 Integrar interface, publicações e diagnóstico de hospedagem [pendente]
+2/2 Verificar oferta publicada antes de migrar consumidor [pendente]

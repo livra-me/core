@@ -14,3 +14,5 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-010** — Campanha consolidada de evolução Livra.me. Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 - **FT-011** — RCFs de integração e gestão multiproduto. Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.
 - **FT-012** — Experiência do simulador e navegação responsiva. Aguardar aceite visual do DEV sobre a versão publicada em https://livra.me/.
+- **FT-013** — Contratos das issues 1–5. Especificar ações, publicação híbrida e transição dos indicadores.
+- **FT-014** — Interface, conteúdo e transição dos índices. Integrar issues 1–5 sem perda funcional ou troca prematura do produtor.

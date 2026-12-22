@@ -1,0 +1,1 @@
+`livra-me/core`  é este projeto aqui, este repositório.

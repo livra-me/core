@@ -1,0 +1,1 @@
+Consulte e implemente as issues abertas deste repositório, de forma consolidada. Fica expressamente autorizado a normatização e implementação desde que seja garantindo a inexisência de degradação ou rgeressão ainda que paulatinos. Tanbém ficam previamente autorizados a inicialização de nova conversa especificamente para o cumprimento da issue de migração.
