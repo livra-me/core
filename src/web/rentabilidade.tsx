@@ -51,6 +51,7 @@ export function Rentabilidade({nome,id,taxa,escolher}:Props){
   },[aberto])
   useLayoutEffect(()=>{
     if(ativo!==null)document.getElementById('taxa-'+opcoes[ativo]!.id)?.scrollIntoView({block:'nearest'})
+    else if(botao.current===document.activeElement)botao.current?.scrollIntoView({block:'nearest'})
   },[ativo])
   function conteudo(item:Opcao){
     return <><span class={css.icone} aria-hidden="true"><Icone key={item.id} item={item}/></span>

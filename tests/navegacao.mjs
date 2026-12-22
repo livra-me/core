@@ -277,6 +277,47 @@ async function jornadas(base,fixture){
     console.log(rota,fixture?'protegido':'público','ok · escolha direta e omissão')
   }
 }
+/** FT-012 · O controle focado deve permanecer entre as barras em paisagem. */
+async function conferirHistorico(p){
+  await p.setViewportSize({width:568,height:320})
+  const seletor=p.locator('#rentabilidade')
+  const original=await seletor.getAttribute('data-valor')
+  const focoVisivel=async()=>assert(await seletor.evaluate(el=>{
+    const r=el.getBoundingClientRect()
+    return document.activeElement===el&&r.top>=document.querySelector('header').getBoundingClientRect().bottom&&
+      r.bottom<=document.querySelector('nav').getBoundingClientRect().top
+  }),'Seletor fora da área útil após fechar a lista')
+  await p.fill('#valor-pm','100')
+  await p.fill('#valor-nm','12')
+  await seletor.tap()
+  await p.keyboard.press('End')
+  await p.keyboard.press('Escape')
+  await p.locator('#rentabilidade[aria-expanded=false]').waitFor()
+  await focoVisivel()
+  assert.equal(await seletor.getAttribute('data-valor'),original)
+  await seletor.tap()
+  await p.locator('#taxa-poupanca').tap()
+  await focoVisivel()
+  assert.equal(await seletor.getAttribute('data-valor'),'poupanca')
+  const historico=p.locator('#dados-publicos>summary')
+  await historico.tap()
+  const meses=p.getByLabel('Meses de histórico')
+  await meses.fill('121')
+  await historico.tap()
+  await p.getByRole('button',{name:'Calcular meu plano'}).tap()
+  await p.locator('#dados-publicos[open] input[aria-invalid=true]:focus').waitFor()
+  assert.equal(await meses.getAttribute('aria-describedby'),'erro-meses')
+  await meses.fill('12')
+  await meses.press('Enter')
+  const resposta=p.locator('#resposta')
+  await resposta.waitFor()
+  const origem=/SGS 433 · [^·]+ · 12 meses ·/
+  assert.match(await resposta.innerText(),origem)
+  await p.locator('#editar progress').waitFor({state:'hidden'})
+  assert.match(await resposta.innerText(),origem)
+  await p.setViewportSize({width:390,height:844})
+  await historico.tap()
+}
 /** FT-012 · Retorno, descoberta, recuperação e leitura mensal no cliente público. */
 async function experiencia(base){
   const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'})
@@ -300,6 +341,8 @@ async function experiencia(base){
     await p.getByRole('button',{name:'Fechar',exact:true}).tap()
     await p.locator('#mapa a[href="#xmf"]').tap()
     await p.locator('nav a[href="#calcular"][aria-current]').waitFor()
+    await p.locator('#calcular h2:focus').waitFor()
+    await conferirHistorico(p)
     await p.locator('#rentabilidade').tap()
     await p.locator('#taxa-manual').tap()
     await p.locator('#inflacao>summary').tap()

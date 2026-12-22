@@ -1,5 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import {useRef,useState,useEffect} from 'preact/hooks'
+import {useRef,useState,useEffect,useLayoutEffect} from 'preact/hooks'
 import type {ComponentChildren} from 'preact'
 import {Rentabilidade} from './rentabilidade'
 import {ultimo} from '../integracoes/mercado'
@@ -29,12 +29,15 @@ export function useSeries(janela:Janela){
     if(id===revisao.current)definir(antes=>({...antes,[serie]:r}))
     return r
   }
-  useEffect(()=>{
+  // O envio já usa a nova janela. Só a prévia das demais séries aguarda a digitação.
+  useLayoutEffect(()=>{
     const id=++revisao.current
     ultimaLeitura.current=Date.now()
     definir({})
-    for(const serie of series)void obter(serie,id)
-    return ()=>{revisao.current++}
+    const atualizar=()=>{for(const serie of series)void obter(serie,id)}
+    const timer=id===1?undefined:setTimeout(atualizar,450)
+    if(id===1)atualizar()
+    return ()=>{clearTimeout(timer);revisao.current++}
   },[janela])
   useEffect(()=>{
     const horas=Object.values(dados).flatMap(r=>r?[r.expira]:[])
@@ -123,14 +126,14 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
     return v===undefined?'indisponível':pct(v)+' a.m.'
   }
   const inversa=alvo==='i'
-  const prazo=Number(meses)
-  const valida=Number.isInteger(prazo)&&prazo>0&&prazo<=120&&fim>='1995-01'&&fim<=ultimo()
-  useEffect(()=>{
-    if(!valida||prazo===janela.meses&&fim===janela.fim)return
-    const timer=setTimeout(()=>alterar({...escolha,janela:{meses:prazo,fim}}),450)
-    return ()=>clearTimeout(timer)
-  },[meses,fim,escolha,valida])
-  useEffect(()=>{periodo(String(janela.meses));definir(janela.fim)},[janela])
+  const mesesValidos=(valor:string)=>Number.isInteger(+valor)&&+valor>=1&&+valor<=120
+  const fimValido=(valor:string)=>/^\d{4}-(0[1-9]|1[0-2])$/.test(valor)&&valor>='1995-01'&&valor<=ultimo()
+  function mudarJanela(quantidade:string,ate:string){
+    periodo(quantidade);definir(ate)
+    if(!mesesValidos(quantidade)||!fimValido(ate))return
+    if(+quantidade!==janela.meses||ate!==janela.fim)alterar({...escolha,janela:{meses:+quantidade,fim:ate}})
+  }
+  useLayoutEffect(()=>{periodo(String(janela.meses));definir(janela.fim)},[janela])
   return <div class={css.projecoes}>
     <label id="titulo-rentabilidade" for="rentabilidade">Rentabilidade</label>
     <Rentabilidade nome={k=>nomeReferencia(referencia(k)!,ipca)} id={id} taxa={taxa} escolher={valor=>alterar({...escolha,id:valor})}/>
@@ -168,10 +171,14 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
     <details id="dados-publicos"><summary>Histórico e período de referência</summary>
       <div class="grade"><label>Ver indicador<select value={ver} onChange={e=>selecionar(e.currentTarget.value as Codigo)}>
         {series.map(k=><option value={k}>{nome(k)}</option>)}</select></label>
-      <label>Último mês<input type="month" required min="1995-01" value={fim} max={ultimo()} onInput={e=>definir(e.currentTarget.value)}/></label>
-      <label>Meses de histórico<input type="number" required min="1" max="120" list="janelas" value={meses} onInput={e=>periodo(e.currentTarget.value)}/>
+      <label>Último mês<input type="month" required min="1995-01" value={fim} max={ultimo()} onInput={e=>mudarJanela(meses,e.currentTarget.value)}
+        aria-invalid={!fimValido(fim)} aria-describedby={!fimValido(fim)?'erro-fim':undefined}/>
+        {!fimValido(fim)&&<small role="alert" id="erro-fim">Escolha um mês já encerrado, a partir de janeiro de 1995.</small>}</label>
+      <label>Meses de histórico<input type="number" required min="1" max="120" list="janelas" value={meses} onInput={e=>mudarJanela(e.currentTarget.value,fim)}
+        aria-invalid={!mesesValidos(meses)} aria-describedby={!mesesValidos(meses)?'erro-meses':undefined}/>
+        {!mesesValidos(meses)&&<small role="alert" id="erro-meses">Use um número inteiro de 1 a 120.</small>}
       <datalist id="janelas">{[12,36,60,120].map(x=><option value={x}/>)}</datalist></label></div>
-      {!valida&&<p role="alert">Selecione um mês encerrado a partir de janeiro de 1995 e um período de 1 a 120 meses. Até a correção, os dados exibidos são do período anterior.</p>}
+      {(!mesesValidos(meses)||!fimValido(fim))&&<p>Os dados abaixo ainda correspondem ao último período válido.</p>}
       {bolsas.includes(ver as Bolsa)?<p>Índice de referência nas lâminas da CVM (ODbL). Variações mensais em reais, sem somar proventos à parte. {ver==='sp500'?'A série SP500 BR já incorpora o câmbio. As lâminas não especificam o tratamento dos dividendos.':'Os índices da B3 são de retorno total.'} {r===null&&'Sem série compatível para todo o período escolhido.'}</p>:<p>BCB · SGS {ver} (ODbL){ver==='433'?' e IBGE 1737/2266':ver==='195'?' · poupança nova, aniversário no dia 1º':''}. Reutilização por até 30 dias.</p>}
       {r&&<><p>{r.origem} {r.temporario&&'· Apenas em memória.'}</p>
         <p>Equivalente de {pct(r.mensal,ver==='433')} ao mês ou {pct(r.anual,ver==='433')} ao ano. Média simples mensal {pct(r.media,ver==='433')}. {r.mediana!==undefined?'Mediana mensal '+pct(r.mediana,ver==='433')+'.':'Janela personalizada calculada neste aparelho.'}

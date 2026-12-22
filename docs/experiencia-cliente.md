@@ -35,4 +35,16 @@ O primeiro ensaio detectou diferença de cor no seletor sob o ponteiro. A regra 
 - A revisão complementar no Chrome incluiu 568 × 320, 844 × 390, 1024 × 768 e 640 × 400 CSS com densidade 2. Esse último caso aproxima o espaço de 1280 × 800 a 200%. O teste com movimento ativo verificou a capa, o menu e o retorno do foco em dez dimensões. Nos pares de texto sobre superfícies medidos por `visual-evidence.contrastRatio`, o menor contraste foi 5,50 para 1 no claro e 7,63 para 1 no escuro. Os filetes de campo sobre papel atingiram 4,16 e 5,58 para 1.
 - A solicitação ao localworker foi de revisão estática independente, em leitura. A evidência de execução acima provém das suítes e capturas do cliente.
 
+## Revisão complementar do seletor e do histórico
+
+A segunda auditoria local leu os dois componentes e os estilos. O relatório deixou de identificar o tratamento de teclado no seletor e a edição do histórico. A revisão no Chrome comparou a versão a09a607 com o ajuste da FT-012. As capturas locais estão em `tmp/campanha/`, com os prefixos `antes-` e `revisto-`.
+
+| Percurso | Antes | Depois |
+|---|---|---|
+| Abrir rentabilidade, pressionar End e Escape em 568 × 320 | O seletor focado ficava entre −10 e 46 px, atrás da barra de 55 px. | O controle fica entre 65 e 121 px. Escape preserva a escolha e o toque confirma a nova opção. Em `foco568.png`, a mudança se limita à região entre as barras. |
+| Alterar o histórico de 120 para 12 meses e pressionar Enter imediatamente | O cálculo usava 120 meses e o resultado desaparecia após a atualização. | A origem do resultado indica 12 meses e a resposta permanece visível após a atualização. Só a consulta em segundo plano aguarda 450 ms. |
+| Informar 121 meses, fechar o grupo e enviar | A explicação podia ficar atrás da navegação inferior. | O painel reabre com foco no campo, indicação de erro e mensagem associada. Rótulo, valor e orientação visíveis nas capturas `historico568.png` e `historico320.png`. |
+
+O teste em `tests/navegacao.mjs` verifica o foco em paisagem, a troca por toque, a recuperação do campo e a origem do resultado antes e depois da atualização. A sequência rápida de 36, 60 e 12 meses manteve a última escolha em 320 × 568, 390 × 844, 568 × 320, 844 × 390 e 1440 × 900. A comparação por pixel da lista aberta em 390 e 1440 px não encontrou alteração visual.
+
 Permanecem para homologação o zoom nativo, leitores de tela reais, teclado virtual, dispositivos físicos e outros motores de navegador. A sessão protegida usa dados de teste. Nenhum serviço comercial foi ativado e nenhuma versão foi publicada nesta frente.
