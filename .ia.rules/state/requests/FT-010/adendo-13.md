@@ -1,0 +1,1 @@
+a configuraçao centralizada tem que ter opçao sobre a opçao padrao de rentabilidade; em caso de exitir produto comercial de rentabilidade cadastrada por padrao um dos prdutos comeciais é selecionado, mas na configuracao dos produtos deve existir como escolher o default.

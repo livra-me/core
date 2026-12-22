@@ -103,3 +103,9 @@ A publicação segue o hook oficial. O adendo 09 autoriza a credencial dedicada 
 - adendo-12.md 39677dd78d87c6f4c4bc455579cf17b4aac983cc110b8e03a6c2d81edf08a32a
 
 A organização recusou deploy keys. A decisão do DEV substitui a etapa de credencial do adendo 09. Transferir o agendamento ao próprio Pages com GITHUB_TOKEN local. Publicar pelo hook apenas o site, workflow e gerador compilado dos dados econômicos. Separar a publicação completa da renovação semanal, preservar o consolidado mais recente e verificar execução, URL, integridade e tráfego.
+
+## Adendo 13 · FT-010 e FT-005
+
+- adendo-13.md a8f732a3d849eced439f34a65c31b096c7d088dcba2dcff8e9b53a8ce6699e98
+
+Revisar X14 e X15, configurar em rentabilidade.json a referência padrão e a prioridade de produto marcado ou primeiro cadastrado. Verificar ausência de produtos, padrão alternativo, conflitos e edição explícita no navegador antes da entrega.
