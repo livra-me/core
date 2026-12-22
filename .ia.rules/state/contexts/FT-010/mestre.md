@@ -139,3 +139,9 @@ Aplicar X15 nos estados aberto e fechado com a mesma apresentação. Comparar í
 - adendo-18.md 464a9403b3f34e85413bd2a076e77b93d2ee425d166b96ac0f6b3508cb0a877d
 
 Normatizar X16. Reusar o motor sem alterar o primeiro pedido, a série ou o relatório. Congelar prazo resolvido, inflação e depósitos até antes dos saques, trocar só rentabilidade em cópias sob demanda, conferir fluxos e apresentar referência primeiro, diferenças, gráfico e PDF A4 específico. Testar isoladamente e no navegador com reconciliação e verificação de impressão.
+
+## Adendo 19 · FT-010 e FT-005
+
+- adendo-19.md 4abf82ea21c3cd93670fb6c869ee1c81c17ff5668ab3fee5035edffcad72115b
+
+Uma evolução direta por alternativa, sem busca ou vizinhos. Verificar contadores de avaliações e passos no motor com parâmetros já determinados e conferir com a série primária.
