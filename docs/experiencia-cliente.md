@@ -47,4 +47,12 @@ A segunda auditoria local leu os dois componentes e os estilos. O relatório dei
 
 O teste em `tests/navegacao.mjs` verifica o foco em paisagem, a troca por toque, a recuperação do campo e a origem do resultado antes e depois da atualização. A sequência rápida de 36, 60 e 12 meses manteve a última escolha em 320 × 568, 390 × 844, 568 × 320, 844 × 390 e 1440 × 900. A comparação por pixel da lista aberta em 390 e 1440 px não encontrou alteração visual.
 
-Permanecem para homologação o zoom nativo, leitores de tela reais, teclado virtual, dispositivos físicos e outros motores de navegador. A sessão protegida usa dados de teste. Nenhum serviço comercial foi ativado e nenhuma versão foi publicada nesta frente.
+Permanecem para homologação o zoom nativo, leitores de tela reais, teclado virtual, dispositivos físicos e outros motores de navegador. A sessão protegida usa dados de teste. Nenhum serviço comercial foi ativado.
+
+## Conferência após publicação
+
+Com a distribuição correspondente em `dist/web`, execute primeiro `node tests/publico.mjs --online` para confirmar o módulo servido e o cálculo anônimo. As verificações seguintes usam https://livra.me/ e perfis descartáveis do Chrome.
+
+- `node tests/telas.mjs --online` compara os destinos do catálogo local com o cliente publicado, em sete larguras e dois temas.
+- `node tests/navegacao.mjs --online` exercita os oito objetivos, foco, histórico, gráfico, extrato e retorno. O modo online só admite consultas GET no domínio e recusa a combinação com `--sessao`. As duas suítes guardam as evidências em `tmp/campanha/producao/`.
+- `node tests/menu.mjs --online` verifica o aviso, sua validade de 12 horas com relógio simulado, foco e preferências. `node tests/comparar.mjs --online` confere as opções, os resultados e os relatórios.

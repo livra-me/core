@@ -6,12 +6,16 @@ import {resolve} from 'node:path'
 import {chromium} from 'playwright-core'
 import {build,preview} from 'vite'
 
-const dir=resolve('tmp/campanha')
+const online=process.argv.includes('--online')
+assert(!(online&&process.argv.includes('--sessao')),'A sessão simulada só pode rodar localmente')
+const dir=resolve(online?'tmp/campanha/producao':'tmp/campanha')
 mkdirSync(dir,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',downloadsPath:dir})
 const erros=[]
+const limitarOrigem=base=>r=>r.request().url().startsWith(base)&&(!online||r.request().method()==='GET')?r.continue():r.abort()
 /** A fixture existe apenas no artefato isolado, fora da distribuição. */
 async function rodada(fixture){
+  assert(!online||!fixture)
   const outDir=resolve(fixture?'tmp/campanha/teste':'dist/web')
   if(fixture)await build({logLevel:'error',define:{'import.meta.env.LIVRA_CONTA':'true'},build:{outDir},plugins:[{name:'conta-isolada',enforce:'pre',
     load(id){
@@ -19,9 +23,9 @@ async function rodada(fixture){
         .replace('"projectId": ""','"projectId": "teste"').replace('"authDomain": ""','"authDomain": "teste.firebaseapp.com"').replace('"appId": ""','"appId": "teste"')
       if(id.endsWith('/integracoes/firebase.ts'))return "export function conectar(c,publicar){return {entrar:async()=>{publicar({uid:'sessao-fixture',nome:'Teste',offline:false,token:async()=>'demonstracao'});window.addEventListener('offline',()=>publicar({uid:'sessao-fixture',nome:'Teste',offline:true}))},sair:async()=>publicar(null)}}"
     }}]})
-  const servidor=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
+  const servidor=online?null:await preview({build:{outDir},preview:{host:'127.0.0.1',port:4185,strictPort:true}})
   try{
-    const base=servidor.resolvedUrls.local[0]
+    const base=servidor?.resolvedUrls.local[0]??'https://livra.me/'
     if(!fixture)await experiencia(base)
     await jornadas(base,fixture)
     for(const width of fixture?[390]:[320,390,610,768,880,1024,1366,1440]){
@@ -30,7 +34,7 @@ async function rodada(fixture){
       const urls=[]
       p.on('pageerror',e=>erros.push(e.message))
       p.on('request',r=>urls.push(r.url()))
-      await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort())
+      await p.route('**/*',limitarOrigem(base))
       const clicar=nome=>p.getByRole('button',{name:nome,exact:true}).click()
       const tamanho=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width)
       await p.goto(base)
@@ -165,11 +169,11 @@ async function rodada(fixture){
         assert.equal(await p.getByText('Planos desta sessão').count(),0)
         assert.equal(await p.locator('#calcular strong').count(),0)
       }
-      assert(urls.filter(s=>s.startsWith('https://')).every(s=>['api.bcb.gov.br','servicodados.ibge.gov.br'].includes(new URL(s).hostname)))
+      assert(urls.filter(s=>s.startsWith('https://')&&!s.startsWith(base)).every(s=>['api.bcb.gov.br','servicodados.ibge.gov.br'].includes(new URL(s).hostname)))
       await p.close()
       console.log(width,fixture?'sessão isolada':'distribuição',urls.length,'pedidos observados')
     }
-  }finally{await servidor.close()}
+  }finally{await servidor?.close()}
 }
 // Uma conta e armazenamento sintéticos isolados por pergunta. Prova dois modos por pergunta.
 async function jornadas(base,fixture){
@@ -187,9 +191,9 @@ async function jornadas(base,fixture){
     const p=await browser.newPage({viewport:{width:610,height:900}})
     p.setDefaultTimeout(8000)
     p.on('pageerror',e=>erros.push(e.message))
-    await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort())
+    await p.route('**/*',limitarOrigem(base))
     let recebido=0
-    if(rota==='xmf')await p.route('https://api.example.test/**',async route=>{
+    if(fixture&&rota==='xmf')await p.route('https://api.example.test/**',async route=>{
       recebido++
       const req=route.request()
       assert.equal(req.headers().authorization,'Bearer demonstracao')
@@ -323,7 +327,7 @@ async function experiencia(base){
   const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'})
   p.setDefaultTimeout(8000)
   p.on('pageerror',e=>erros.push(e.message))
-  await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort())
+  await p.route('**/*',limitarOrigem(base))
   try{
     await p.goto(base+'#mapa')
     const caminho=p.locator('#mapa a[href="#sonho"]')
@@ -391,5 +395,9 @@ async function experiencia(base){
     console.log('Ajuda, foco, toque, recuperação, gráfico, extrato e rotação OK')
   }finally{await p.close()}
 }
-try{if(!process.argv.includes('--sessao'))await rodada(false);await rodada(true);assert.deepEqual(erros,[])}
+try{
+  if(!process.argv.includes('--sessao'))await rodada(false)
+  if(!online)await rodada(true)
+  assert.deepEqual(erros,[])
+}
 finally{await browser.close()}

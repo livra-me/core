@@ -6,15 +6,16 @@ import {resolve} from 'node:path'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
-const dir=resolve('tmp/campanha/telas')
+const online=process.argv.includes('--online')
+const dir=resolve(online?'tmp/campanha/producao/telas':'tmp/campanha/telas')
 mkdirSync(dir,{recursive:true})
-const server=await preview({preview:{host:'127.0.0.1',port:4192,strictPort:true}})
-const base=server.resolvedUrls.local[0]
+const server=online?null:await preview({preview:{host:'127.0.0.1',port:4192,strictPort:true}})
+const base=server?.resolvedUrls.local[0]??'https://livra.me/'
 const browser=await chromium.launch({channel:'chrome'})
 const erros=[],linhas=[],destinos=new Set()
 try{
   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'})
-  await context.route('https://**/*',r=>r.abort())
+  await context.route('https://**/*',r=>r.request().url().startsWith(base)&&r.request().method()==='GET'?r.continue():r.abort())
   const p=await context.newPage(),app=await context.newPage()
   for(const aba of [p,app]){
     aba.on('pageerror',e=>erros.push(e.message))
@@ -102,4 +103,4 @@ try{
   writeFileSync(dir+'/comparacao.md','Rota | Estudo | Controles | Tratamento no cliente | Título | Controles | Destinos\n---|---|---:|---|---|---:|---\n'+linhas.join('\n')+'\n')
   console.log(linhas.length,'telas',destinos.size,'destinos',erros)
   assert.equal(linhas.length,124);assert.deepEqual(erros,[])
-}finally{await browser.close();await server.close()}
+}finally{await browser.close();await server?.close()}
