@@ -1,0 +1,1 @@
+Continue aqui os trabalhos/execução/issues/FTs que não dependam do `D:\trampo\jcem.pro-indices` até a efetiva conclusão.

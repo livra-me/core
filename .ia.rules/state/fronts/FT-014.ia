@@ -1,6 +1,6 @@
 FT-014|nome=Interface, conteúdo e transição dos índices|tipo=implementacao_codigo|criado_em=2026-12-22T16:42:01-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–08
-objetivo=Retomar #4 após a publicação compatível em jcempro/indices. Aguardar revisão local de #1–3 e #5.
+origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–09
+objetivo=Retomar #4 após a publicação compatível em jcempro/indices. Concluir #1–3 e #5 com FT-005 e FT-010.
 plano=.ia.rules/state/contexts/FT-013/mestre.md
 dependencias=FT-013, FT-005, FT-012 e oferta pública de jcempro/indices para a troca.
 aceite=Suítes do produto, publicação estática segura, decisão sobre Pages e prova de equivalência antes da migração.

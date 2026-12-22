@@ -37,3 +37,11 @@ Adendo 08 de FT-013, SHA-256 61652c1191aa320036b7709742e5b0ae4469564de272f6cc119
 Associação concluída pelo cliente. A conversa 01a29f52-f310-7662-ada0-418378c98ada foi movida para o projeto 68b23e17-54a0-443f-90c0-9aaae71930f8 recuperado pelo histórico arquivado da própria pasta. Na retomada, o cliente confirmou D:\trampo\jcem.pro-indices e o destino confirmou a aceitação de sua análise Localworker. Sem intervenção manual necessária para a associação. A conversa de destino concilia a governança e as duas issues locais.
 
 2e7dafd corrige dois falsos positivos reproduzidos no comparador da origem, série adicional com coleta futura e pacote vencido. Exige também identidade dos códigos obrigatórios. Antes da migração, uma coleta a 30 dias exatos é inválida. 146 testes Vitest e 10 de consolidação aprovados. Em 22/12, o comparador aceitou o controle público de 12.047 bytes e rejeitou o JSON do destino de 145 bytes, somente TR. Aguardar versão pública equivalente e evidência de I30. A base, os endpoints, os cálculos e o produtor da aplicação permanecem inalterados.
+
+## FT-005, FT-010 e FT-014 · Continuação independente em 22/12/2026
+
+Adendo 09, SHA-256 fa92b3ba590e0d4b019a72878761b4dd722ff33dec0f665a7f0a816af70b3617. Recusas vazias. Consulta autenticada sem novas issues ou comentários, TODO sem itens. Integração 59ef6a2 preserva acaa3ec e a série local. Manter #4 isolada e seu produtor intacto.
+
+1. FT-005, 4.2 e 1.3. Confrontar o ensaio de indicadores com A9, medir a jornada real local e comparar os motores no domínio comum de N4–10 com oráculo. Não promover motor nem extrapolar os resultados para aparelhos ausentes.
+2. FT-014. Validar navegação, leitura independente, ações do seletor, movimento, distribuição e preservação das imagens. Revisar pacote público e destinos conforme A13. Usar o fluxo oficial para a entrega web aberta autorizada em FT-010, adendos 02–04. Sem lojas, serviços de conta ou ativação de cobranças.
+3. FT-010. Confirmar resultados, SHAs, restrições de cada canal e limites das verificações locais. Distinguir o aceite humano e as dependências externas das tarefas executáveis. Não encerrar #4.
