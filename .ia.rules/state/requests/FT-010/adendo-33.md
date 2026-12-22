@@ -1,0 +1,1 @@
+Aprovo a recomendação. Normatize e implemente como estudo de caso o redimensionamento periódico dos aportes, preservando o poder aquisitivo alvo. Repita os testes, compare com os métodos anteriores, documente e faça commit e push na dev.

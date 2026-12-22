@@ -1,5 +1,5 @@
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–32
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–33
 objetivo=Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
@@ -26,4 +26,5 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
 8/9 Normatizar históricos, projeções e aviso dos adendos 24 a 30 [concluído]
 9/9 Delimitar e documentar o estudo do adendo 31 [concluído]
 10/10 Normatizar e documentar regimes no adendo 32 [concluído]
+11/11 Normatizar e rastrear a revisão do adendo 33 [em andamento]
 resultado=Adendo 32 em 584ab40, ver docs/estudo-regimes.md. Sem promoção. Adendo 31 estudado em fb810ad, sem promoção. Ver docs/estudo-trajetorias.md e docs/estudo-trajetorias-original.md. Adendos 24–30 integrados em c8ff586 e publicados em 860558a. Actions 50958064098 e 50958207439, 146 + 8 testes e 133 vínculos. Limites, medições e IFIX em docs/indicadores.md. Histórico. Adendos 20–23 normatizados em a35d745 e 76cf111, integrados e publicados em fa41438. Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
