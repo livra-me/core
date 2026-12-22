@@ -23,5 +23,5 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   3/3 Delimitar comparação independente da capitalização [concluído]
 6/7 Normatizar adendos 20 a 22 [concluído]
 7/8 Normatizar adicional do adendo 23 [concluído]
-8/8 Normatizar históricos, projeções e aviso dos adendos 24 a 30 [em andamento]
-resultado=Adendos 20–23 normatizados em a35d745 e 76cf111, integrados e publicados em fa41438. Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
+8/8 Normatizar históricos, projeções e aviso dos adendos 24 a 30 [concluído]
+resultado=Adendos 24–30 integrados em c8ff586 e publicados em 860558a. Actions 50958064098 e 50958207439, 146 + 8 testes e 133 vínculos. Limites, medições e IFIX em docs/indicadores.md. Histórico. Adendos 20–23 normatizados em a35d745 e 76cf111, integrados e publicados em fa41438. Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.

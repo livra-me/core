@@ -189,3 +189,7 @@ Adendo 28 do DEV em adendo-28.md, SHA-256 d4992039c50435c79c2a2c3c04fbf7b506f7e9
 Adendo 29 do DEV em adendo-29.md, SHA-256 a932e78602f2e77fdcdc1b3a20601a075716a3f912053785959589dc89eee9a9. Usar a biblioteca padrão statistics do Python no produtor, limitar extremos e instabilidade, preservar as observações e medir duração e carga. FT-010 e FT-005.
 
 Adendo 30 do DEV em adendo-30.md, SHA-256 6cc4236e8cd11922706fcdbe3e0f6039fb74c05e787b70f9d54e5dd6c6f808ec. FT-010 e FT-005. Impedir deriva acumulada dos choques, limitar a trajetória e confrontar por composição planos curtos e longos com o centro e sinal autorizados.
+
+### Evidência dos adendos 24 a 30
+
+Implementação c8ff586 na dev. Pages 860558a e ações 50958064098 e 50958207439 concluídas. Dez anos para sete séries, IFIX indisponível, 28 perfis em 147 ms no ajuste do Actions. Nenhum sinal direcional aprovado em 120 meses. O veto a erros unilaterais impediu usar a superestimação do IPCA em 36 de 36 cortes anuais. A composição anual central, os 1.440 meses, a importação, o extrato e os PDFs foram conferidos. 146 testes da aplicação, oito de consolidação, tipos, build, 124 telas, 105 destinos, 133 vínculos. Menu, comparação e tráfego conferidos também no site. Ver docs/indicadores.md para metodologia, fontes, execuções, cobertura e ressalvas. A segurança documental e as demais frentes não são declaradas encerradas.

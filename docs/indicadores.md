@@ -1,10 +1,10 @@
 # Indicadores e rentabilidade
 
-FT-005 e FT-010 · I12–16, X14–15, P6 e A13
+FT-005 e FT-010 · I12–22, X14–19, P6 e A13
 
 ## Escolha inicial
 
-Edite [config/rentabilidade.json](../config/rentabilidade.json) e faça novo build. O campo `padrao` da raiz aceita `cdi`, `poupanca`, `selic`, `ipca` e `manual`. Sem produtos, o catálogo atual abre em 100% CDI. A escolha manual começa sem presumir retorno.
+Edite [config/rentabilidade.json](../config/rentabilidade.json) e faça novo build. O campo `padrao` da raiz aceita os códigos de `referencias` ou `manual`. Sem produtos, o catálogo atual abre em 100% CDI. A escolha manual começa sem presumir retorno.
 
 Com produtos, o item com `"padrao": true` prevalece. Sem essa marca, vence o primeiro na ordem de cadastro. Mais de uma marca, tipo inválido, modalidade desconhecida ou identificador repetido interrompem a compilação. A regra inicial não troca a escolha ao chegarem os índices e não altera planos importados. O cálculo usa a modalidade identificada e nunca um percentual declarado pelo anunciante.
 
@@ -43,7 +43,7 @@ Os intervalos livres e a tabela histórica exigem as observações mensais. Some
 
 ## Operação e recuperação
 
-O hook de publicação confere o site, compila o gerador e concilia a última versão pública com a base do core antes de despachar o Pages. A distribuição completa usa a entrada `atualizar=false` para independência das APIs. O agendamento de terça-feira às 10h17 UTC e o despacho com atualização habilitada usam Node 24, sem instalação de pacotes. Os dois fluxos compartilham a mesma fila. O workflow usa o token do próprio Pages, separa a escrita do job de implantação e não responde a push. Só o JSON entra no commit periódico. O pacote do site exclui `.github`.
+O hook de publicação confere o site, compila o gerador e concilia a última versão pública com a base do core antes de despachar o Pages. A distribuição completa usa a entrada `atualizar=false` para independência das APIs. O agendamento de terça-feira às 10h17 UTC e o despacho com atualização habilitada usam Node 24 e Python 3, sem instalação de pacotes. Os dois fluxos compartilham a mesma fila. O workflow usa o token do próprio Pages, separa a escrita do job de implantação e não responde a push. Só o JSON entra no commit periódico. O pacote do site exclui `.github`.
 
 As respostas iniciais estão em `dados/originais`. Os incrementos consultam duas competências sobrepostas e os meses faltantes. O artefato `fontes` do Actions guarda respostas públicas incrementais por 30 dias. O histórico Git conserva o consolidado normalizado. Uma revisão em conflito, lacuna, falha de rede ou precisão inesperada mantém a versão anterior da série, inclusive sua data. Falha total impede o envio. Um despacho no mesmo dia com dados iguais não cria commit.
 
@@ -137,3 +137,50 @@ O [cliente e13a505](https://github.com/livra-me/core/commit/e13a505) integra a [
 Na [atualização pelo Actions](https://github.com/livra-me/livra-me.github.io/actions/runs/50952930842), a resposta inválida na consulta de 433 preservou a competência de novembro de 2026. As séries 4391, 4390, 195, Ibovespa, IDIV e S&P 500 BRL foram conferidas. IFIX permaneceu indisponível. A [segunda execução](https://github.com/livra-me/livra-me.github.io/actions/runs/50953108823) confirmou também 433 e preservou o mesmo conteúdo, idêntico byte a byte ao servido por HTTPS. O identificador interno do consolidado é `64c5fae8a7bfa373d01b2d5fa1349336ad7a85f82b3a82d8c34478181fea1cf9`. Os disparos foram manuais, sem observar a próxima terça-feira agendada.
 
 `npm run check` e `npm run agent:rcf` passaram com 128 vínculos materiais. O lint oficial não selecionou scripts. A verificação de segurança indicou modo degradado nos documentos privados preexistentes `docs/auditoria.md` e `docs/poder-de-compra.md`. Ambos ficam fora do artefato estático.
+
+## Adendos 24 a 30 · I19–22 e X17, X19
+
+O [cliente c8ff586](https://github.com/livra-me/core/commit/c8ff586) abre com 120 competências completas. Os números e janelas nas seções anteriores documentam as respectivas entregas. Nesta revisão, a janela vai de dezembro de 2016 a novembro de 2026. O seletor mantém o equivalente geométrico mensal como referência. O adicional I18 do IPCA+ nessa janela é 4,00% a.a. A inflação do plano continua independente da trajetória do retorno. A taxa à vista não alimenta a projeção.
+
+### Dados que permitem reproduzir a janela
+
+As séries SGS já cobriam a década. Para Ibovespa, IDIV e S&P 500 em reais, a ampliação combina o [acervo histórico](https://dados.cvm.gov.br/dados/FI/DOC/LAMINA/DADOS/HIST/) e o [diretório mensal](https://dados.cvm.gov.br/dados/FI/DOC/LAMINA/DADOS/) das [lâminas da CVM, ODbL](https://dados.cvm.gov.br/dataset/fi-doc-lamina). As observações são variações reportadas do índice de referência. Não representam a cota de um fundo. O câmbio já está no SP500 BR. Sem dupla conversão ou dividendos acrescidos. O IFIX fica indisponível por falta de série compatível verificada. Não se usou um ETF substituto. O [S&P 500 do FRED](https://fred.stlouisfed.org/series/SP500) em dólares e as [condições do Dados B3](https://dadosb3.com/termos) não atendem diretamente a este uso.
+
+Para reproduzir a extensão, execute `python -B scripts/historico.py` e compare o JSON com [decada.json](../dados/originais/decada.json). O extrator conserva uma sequência completa de 12 taxas efetivamente reportadas por ano e índice. Confere a composição com o acumulado anual dentro dos intervalos de arredondamento, confronta as demais declarações com tolerância de dois pontos-base e rejeita ambiguidades materiais. Confirma a interseção em dezembro de 2021 e conserva os hashes de origem. Não há interpolação. A rotina semanal reutiliza o trecho anterior a dezembro de 2021. Uma revisão de competência comum exige investigação antes da substituição.
+
+### Ajuste e filtros
+
+O produtor executa [aprender.py](../scripts/aprender.py) em um único processo isolado com tempo máximo de 15 segundos. Usa apenas a [biblioteca padrão do Python](https://docs.python.org/3/library/statistics.html), versão 3.10 ou posterior, sem instalação ou inferência remota. A matriz `o[série][meses]` guarda quatro números em ordem.
+
+1. Desvio padrão populacional dos retornos logarítmicos limitados.
+2. Desvio absoluto mediano (MAD) dos retornos logarítmicos observados.
+3. Inclinação da regressão do mês seguinte sobre o anterior, usada como persistência descritiva.
+4. Sinal inicial condicional ou zero.
+
+O [escore Z modificado](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm) limita o ajuste a 3,5 MAD / 0,6745 de cada lado da mediana. É uma regra de influência, sem excluir meses extremos da base ou do retorno equivalente. A regressão fica neutra se a inclinação não estiver entre −1 e 1. O sinal inicial é a diferença entre a média dos últimos três meses limitados e a média limitada da janela, multiplicada pela persistência. Seu módulo não supera o menor entre desvio padrão e MAD. Menos de 12 observações ou dispersão nula resultam na referência constante. Uma janela livre sem perfil recebe somente a descrição robusta, sem regressão.
+
+A [validação temporal](https://otexts.com/fpp3/tscv.html) ajusta cada candidato apenas com o passado de cada corte. São até 36 cortes mensais com 12 meses seguintes conhecidos, no mínimo 12 cortes. Para a janela de 120 meses, o treino pode começar com 60 e crescer até 120. Confronta retornos compostos de um e doze meses com a base geométrica. Exige erro absoluto médio estritamente menor nos dois prazos, sem mais superestimações, maior excesso positivo médio por corte ou piora no módulo do viés médio. Exige erros dos dois sinais. A auditoria do produtor guarda quantidade de cortes e, na mesma ordem para referência e candidato, erro absoluto médio, contagem de superestimações, excesso positivo médio, erro médio assinado, mínimo e máximo. Os períodos se sobrepõem. Não constituem 36 anos independentes nem prova de desempenho futuro.
+
+Nesta edição, somente IPCA em 36 meses e CDI e Selic em 12 meses passam. Na janela padrão, o IPCA reduziu o erro absoluto de 12 meses de 1,15 para 1,05 ponto percentual, mas superestimou em 36 de 36 cortes. O filtro rejeitou o sinal. Em todas as sete séries de 120 meses, a trajetória central conserva a referência geométrica nos anos completos antes de fluxos e impostos, dentro da precisão do motor.
+
+### Efeito no plano
+
+[trajetoria.ts](../src/integracoes/trajetoria.ts) usa choques sintéticos determinísticos comuns às alternativas, sem repetir a série passada. A persistência modula a sequência. A amplitude em log é limitada pelo menor entre MAD e desvio padrão e pela faixa válida do motor. No modo moderado, a soma dos choques fecha em zero em cada bloco de 12 meses. A soma parcial permanece dentro de uma amplitude. O sinal aprovado é aplicado separadamente com decaimento no primeiro ano. Início mais fraco ou forte desloca a trajetória na direção do respectivo limite somente nesse ano. O método ilustra risco de ordem dos fluxos. Não representa caudas, probabilidade de perda ou datas reais de recuperação.
+
+Em um produto, `"oscilacao": "cdi"` escolhe a série que descreve a variação em torno do retorno de `modalidade`. O padrão usa a própria modalidade. A interface identifica a fonte externa e não atribui histórico à marca. Referência ausente ou período incompatível impede misturar séries. É possível escolher taxa constante. Taxas customizadas e sequências manuais continuam independentes.
+
+O mesmo vetor alimenta os meses da capitalização e da retirada, o extrato, o gráfico, os arquivos salvos e o relatório. A comparação preserva a coluna original e o calendário encontrado. A troca de modalidade só recalcula a evolução. Para taxas manuais, a comparação usa referências constantes. A capa mantém a geometria ao dispensar o aviso por 12 horas. O aviso integral permanece fixo no menu.
+
+### Validação local
+
+- `npm run build`, `npm test`, `node --experimental-strip-types --test tests/consolidacao.node.mjs` e `node scripts/gerador.mjs` validaram tipos, compilação, 146 testes da aplicação, oito de consolidação, geração e conciliação. Os 28 perfis foram confrontados com os dados de origem e testados até 1.440 meses, incluindo prefixos, limites de composição e neutralidade anual. A aposentadoria foi testada também com importação e reconciliação do extrato.
+- Os scripts em `tests/` para menu, comparação, seleção, tráfego, telas e navegação passaram no Chrome. A inspeção de telas identificou 124 telas e 105 destinos. Verificação dos PDFs em arquivo, sem impressão física. O teste de menu compara a geometria com o aviso aberto e fechado em seis dimensões.
+- `npm run agent:rcf` validou 133 vínculos. `npm run check` passou. O lint oficial selecionou zero scripts. A verificação de segurança sinalizou os documentos privados preexistentes `docs/auditoria.md` e `docs/poder-de-compra.md`, fora da distribuição.
+
+### Evidência pública
+
+A [distribuição 860558a](https://github.com/livra-me/livra-me.github.io/commit/860558adcc14fc01175cbca4a33d943655597cef) foi publicada na [execução 50958064098](https://github.com/livra-me/livra-me.github.io/actions/runs/50958064098). O publicador verificou 39 arquivos, o recurso `index-CzJ5ry2g.js` e o cálculo anônimo de R$ 1.200,00 em https://livra.me/. SHA-256 do ZIP local `35f21da388c0ea77b52cf752bf0b3cd7d29c77718fff7611f2164e52f3a8b2a5`.
+
+A [renovação 50958207439](https://github.com/livra-me/livra-me.github.io/actions/runs/50958207439/job/157314000847) confirmou as sete séries, manteve IFIX indisponível e reconferiu o mesmo SHA-256 interno `a7fe2d7742ad61fe6effdcf7120c4dc511355044d92be185f0e2fedcf752e4c2`. Ambas as etapas do workflow terminaram com sucesso. Entre o início do comando de atualização e a lista de fontes conferidas passaram cerca de 6,03 s, incluindo consultas externas e verificações. O ajuste com validação temporal dos 28 perfis levou 147 ms nesse runner. A medição inclui a inicialização do processo Python e exclui o download e a conferência redundante do arquivo. O log do job de consolidação cobre cerca de 15,5 s. Essas durações não representam uma garantia de tempo nem a cobrança do provedor.
+
+Reprodução online com `node tests/comparar.mjs --online`, `node tests/menu.mjs --online` e `node tests/trafego.mjs --online`. O Chrome conferiu a comparação, o plano preservado, a taxa de 12 meses do IPCA+ com adicional de 6,25% a.a., o resultado de R$ 6.306,53, os dois PDFs e o menu. A resposta do boletim de 12.047 bytes descomprimidos transferiu 5.198 bytes com cabeçalhos na rede normal e 5.204 na emulação lenta. O teste anterior registrou 4.148 bytes em rede normal. O aumento observado foi de 1.050 bytes, com 0 bytes nas duas releituras válidas. O primeiro resultado no ensaio normal apareceu em 875 ms sem cache e 422 ms com cache. Na emulação lenta foram 2.335 ms e 498 ms. Trata-se de uma execução por condição, sem isolar custos de inicialização do navegador.
