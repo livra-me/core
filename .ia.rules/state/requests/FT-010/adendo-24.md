@@ -1,0 +1,3 @@
+Pesquise outras fontes públicas e gratuitas para obter o históricos até 10 anos para as fontes que já existem. O ideal, não obrigatório, é que 120 meses sejam considerados, justamente por conta da volatilidade do mercado brasileiro.
+
+Ao aviso quebrou o impacto da tela inicial: avalie, pois creio eu, que ele deveria ficar flutuando sobrte a imagem, como um notice que não interfere na quebra de linha da página, apresentando um visual melhor. Veja também se há melhor posicionamento para ele, pois do jeito que ele ficou, não está nada discreto.

@@ -165,3 +165,12 @@ adendo-23.md f93397ac5ad0f9c03e5d74dcfd7e615e8f6df94d435d1b4874a99d0acd05e788
 Após 4e02a33, substituir o juro fixo do IPCA+ por 45% da Selic anual equivalente na mesma janela, com piso em múltiplos de 0,25 ponto percentual. Conferir o consolidado no build e a janela personalizada no cliente, a falta de cada fonte, o rótulo congelado no resultado e a taxa efetiva usada pelo motor, produtos e PDFs. Publicar em conjunto.
 
 Evidência dos adendos 20 a 23 em docs/indicadores.md. Normas a35d745 e 76cf111, cliente 4e02a33 e e13a505. A distribuição fa41438 foi conferida no domínio canônico. A ausência do IFIX é tratada conforme o adendo 21. Aceites de outras frentes permanecem independentes.
+
+## Adendo 24 · FT-010 e FT-005
+
+Pedido do DEV por chat em 21/12/2026, base a38090e. SHA-256 da fonte e da captura em .ia.rules/state/requests/FT-010/
+
+- adendo-24.md 72f1fd1c09741f02646570160351aab1abcc76db6c4c9bcf7acf74603cd6de39
+- adendo-24.png e843bb93022d3f6ecaf2ef7db0b3dd934e8557a7e76b3a80c72a353aa250442c
+
+Rever I6, I12, I17 e X17. Pesquisar fontes gratuitas com uso compatível, ampliar meses consecutivos auditáveis até dez anos, preferir a maior janela comum sem perder modalidades ou misturar bases. Validar migração, sobreposição, continuidade semanal, rótulo IPCA+ e volume. Sobrepor aviso discreto à fotografia preservando navegação, menu, dispensa e geometria. Conferir em larguras e temas distintos, com e sem aviso. Integrar pelo fluxo de publicação já autorizado.
