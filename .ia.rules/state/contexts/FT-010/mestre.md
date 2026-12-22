@@ -149,3 +149,11 @@ Uma evolução direta por alternativa, sem busca ou vizinhos. Verificar contador
 ## Evidência dos adendos 16 a 19
 
 Paridade do seletor em bac73ce, comparação isolada em c102064, Pages f9ec847 e execução 50936694970. Conferência no site publicado para dois objetivos e relatórios originais inalterados byte a byte. Ver docs/indicadores.md. O ajuste mantém os limites das demais frentes.
+
+## Adendos 20 a 22 · FT-010 e FT-005
+
+- adendo-20.md 475e0ec924c8c9b34c78a8ab922b809071a47a10db0166bafae4460d18c22dfe
+- adendo-21.md 19badb3fcbe854465aca45cf94ba3ff365150199385bddbafae187f9a0e65321
+- adendo-22.md 147a6fb36648777420a19864dab3d19543c4a53d8654156b83ce69ce7b69393f
+
+Base a4780ca. FT-010 alinha I17, X2, X14 e X17 com a comparação, fontes, apresentação conservadora e menu. FT-005 implementa por etapas coesas. Conferir séries abertas, falhas independentes e consumidor sem ETF substituto. Preservar a precisão e o extrato, centralizar diferenças com sinal, testar PDF A4, menu, foco, tema, aviso permanente no menu, dispensa por 12 horas no cabeçalho e versão publicada.

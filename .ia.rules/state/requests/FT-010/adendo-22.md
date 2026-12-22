@@ -1,0 +1,1 @@
+Quanto ao `Disponibilizá-lo discretamente dentro do menu e também como aviso compacto no cabeçalho, com botão convencional 'X' para dispensá-lo`: dentro do menu a mensagem deveria se manter fixa, e sem possibilidade de sumir, já que a sua propria aprencia e localização seriam discretas e por padrão, o menu fechado não atrapalha o layout.
