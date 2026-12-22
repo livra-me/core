@@ -1,0 +1,1 @@
+Associe a conversa de migração ao projeto D:\trampo\jcem.pro-indices e prossiga com a issue #4, obrigatoriamente utilizando a integração localworker e sem qualquer regressão.
