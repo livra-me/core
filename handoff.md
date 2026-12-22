@@ -15,4 +15,4 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-011** — RCFs de integração e gestão multiproduto. Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.
 - **FT-012** — Experiência do simulador e navegação responsiva. Aguardar aceite visual do DEV sobre a versão publicada em https://livra.me/.
 - **FT-013** — Contratos das issues 1–5. Especificar ações, publicação híbrida e transição dos indicadores.
-- **FT-014** — Interface, conteúdo e transição dos índices. Integrar issues 1–5 sem perda funcional ou troca prematura do produtor.
+- **FT-014** — Interface, conteúdo e transição dos índices. Retomar #4 após associação do chat de destino e prova de compatibilidade. Aguardar revisão local de #1–3 e #5.

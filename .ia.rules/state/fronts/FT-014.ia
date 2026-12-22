@@ -1,8 +1,9 @@
 FT-014|nome=Interface, conteúdo e transição dos índices|tipo=implementacao_codigo|criado_em=2026-12-22T16:42:01-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–07
-objetivo=Integrar issues 1–5 sem perda funcional ou troca prematura do produtor.
+objetivo=Retomar #4 após associação do chat de destino e prova de compatibilidade. Aguardar revisão local de #1–3 e #5.
 plano=.ia.rules/state/contexts/FT-013/mestre.md
 dependencias=FT-013, FT-005, FT-012 e oferta pública de jcempro/indices para a troca.
 aceite=Suítes do produto, publicação estática segura, decisão sobre Pages e prova de equivalência antes da migração.
-1/2 Integrar interface, publicações e diagnóstico de hospedagem [pendente]
+1/2 Integrar interface, publicações e diagnóstico de hospedagem [concluído]
 2/2 Verificar oferta publicada antes de migrar consumidor [pendente]
+resultado=13f6a94. 146 + 9 testes e ZIP local. Sem envio. Ver docs/publicacoes.md e docs/transferencia-indices.md.
