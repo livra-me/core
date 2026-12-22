@@ -183,3 +183,5 @@ Adendos do DEV de 21/12/2026 na mesma pasta, FT-010 e FT-005.
 - adendo-27.md 2417d9558b75813c1ab0781fdcb33dcb72052e77ae3f1f58767d53325b16914b
 
 A hipótese de reproduzir blocos históricos foi superada antes da execução. Gerar sequências sintéticas com mediana, dispersão e dependência de primeira ordem em módulo independente, parâmetros no build e vantagens e limites auditados. Prever nos produtos referência de oscilação explícita, no mesmo período, sem atribuir histórico ao anunciante. Validar ausência de referência, isolamento de marcas, sequência, calendário, efeito de ordem e compatibilidade de planos.
+
+Adendo 28 do DEV em adendo-28.md, SHA-256 d4992039c50435c79c2a2c3c04fbf7b506f7e910bc940638ae7e8daa4805426f. Avaliar a regressão de primeira ordem no produtor por origem móvel contra a referência geométrica e publicar apenas parâmetros e resumo da avaliação, preservando a referência em caso de insuficiência.

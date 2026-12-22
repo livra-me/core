@@ -1,0 +1,1 @@
+O sistema pode usar alguma técnica de aprendizado de maquina, para "aprender" preditivamente como as oscilações se comportam, isso do lado do github actions, repassando dados já pre analisados e prontos para consumoi.
