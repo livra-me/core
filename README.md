@@ -30,7 +30,11 @@ Edite [config/produto.json](config/produto.json) na seção `acesso` de versão 
 
 A política é incorporada ao cliente. Para mudá-la, teste, reconstrua e publique a nova versão. Abas antigas precisam ser recarregadas. Antes de exigir conta, homologue Firebase e os serviços aplicáveis. Uma falha de configuração não abre o acesso. Consulte [D3.15–17](_RCF/acesso.md).
 
-`npm run build` gera a saída estática em `dist/web`. `npm run publish` prepara e confere o pacote local `dist/livra.me.zip` no perfil público. Com a dev limpa e autorização de publicação, `npm run publish -- --enviar` repete as verificações e envia somente a árvore estática para [livra-me/livra-me.github.io](https://github.com/livra-me/livra-me.github.io) usando a CLI gh autenticada. O hook preserva a revisão anterior, dispensa novo commit para conteúdo idêntico e aguarda o domínio. Para repetir só a verificação, use `node tests/publico.mjs --online` depois de servir a mesma distribuição em https://livra.me/. O teste confere o módulo ativo e o resultado de uma simulação sem credenciais.
+`npm run build` gera a saída estática em `dist/web`. `npm run publish` prepara e confere o pacote local `dist/livra.me.zip` no perfil público. Com a dev limpa e autorização de publicação, `npm run publish -- --enviar` repete as verificações e envia a árvore estática com o gerador compilado e o workflow de indicadores para [livra-me/livra-me.github.io](https://github.com/livra-me/livra-me.github.io) usando a CLI gh autenticada. O hook preserva a revisão anterior, dispensa novo commit para conteúdo idêntico e aguarda o domínio. Para repetir só a verificação, use `node tests/publico.mjs --online` depois de servir a mesma distribuição em https://livra.me/. O teste confere o módulo ativo e o resultado de uma simulação sem credenciais.
+
+## Rentabilidade e indicadores
+
+Em [config/rentabilidade.json](config/rentabilidade.json), `padrao` define a opção inicial sem produtos. Entre os produtos, use `"padrao": true` em um único item. Se nenhum estiver marcado, o primeiro produto será selecionado. O campo `logo` é opcional. Veja [cadastro, ícones, metodologias, medições, atualização semanal e recuperação](docs/indicadores.md).
 
 ## Primeira simulação local no legado
 

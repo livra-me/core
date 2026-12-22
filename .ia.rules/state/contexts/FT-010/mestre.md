@@ -121,3 +121,7 @@ Completar X15 e o catálogo para aceitar ícone de marca autorizado e opcional. 
 - adendo-15.md 50eef398974a58488a5c837f79ba286bdb976c9a04e979f15cc5fe98679c12b8
 
 Ampliar X15 para ícones na lista aberta. Componente de escolha única com teclado, toque, foco acessível e nome textual, sem dependência nova. Verificar carregamento sob demanda, seleção inicial e troca explícita nas jornadas do navegador.
+
+## Evidência dos adendos 06 a 15
+
+Cliente dbcb6f0 na dev. Consolidação e publicação no Pages eea31a0. Execuções manuais 50932299598, 50932452247 e 50932974737 concluídas. Sem diferença neste dia, logo sem novo commit de dados. Aguardar o primeiro cron e mudança efetiva para comprovar push pelo bot. Método, testes, tráfego, limites e recuperação em docs/indicadores.md.

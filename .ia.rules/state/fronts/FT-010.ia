@@ -18,6 +18,6 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
 4/5 Decisão de acesso do adendo 04 [concluído]
   1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]
 5/5 Adendos 06–15 [concluído]
-  1/2 Normatizar premissas e participação comercial com padrão configurável [em andamento]
+  1/2 Normatizar premissas e participação comercial com padrão configurável [concluído]
   2/2 Normatizar consolidação e distribuição dos adendos 08–12 [concluído]
-resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Acesso aberto na dev 4deca7c e em https://livra.me/ na distribuição 15e81fb. Restam equivalência integral por consumidor, medições e aceite.
+resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 15 integrados pela FT-005 em dbcb6f0 e publicados em https://livra.me/ na distribuição eea31a0. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
