@@ -13,7 +13,8 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   2/6 Confrontar jornadas do cliente e do estudo [concluído]
   3/6 Verificar build e referência remota dev [concluído]
   4/6 Auditar as rotas e a matriz do motor no RCF após FT-011 [concluído]
-  5/6 Implementar, testar e publicar o que independe de terceiros [em andamento]
+  5/6 Implementar, testar e publicar o que independe de terceiros [concluído]
+  Entrega web 643323e e Pages f8414b4. Evidências 4768c20 em docs/validacao-web.md. O aceite global permanece em 6/6.
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
 4/5 Decisão de acesso do adendo 04 [concluído]
   1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]

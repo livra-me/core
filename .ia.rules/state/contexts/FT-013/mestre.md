@@ -51,3 +51,16 @@ Adendo 10, SHA-256 070414f442ae4f12f70949480dba5617b6a002f08465e1c245703fa1e4a9e
 FT-005 4.2, teste de preservação A11. A campanha de 120 visitas detectou que o limite do Worker já é aplicado, mas faltava conferir o custo agregado da abertura. Estender a verificação pública local do hook antes do envio, com os limites existentes e a referência fixa anterior às issues. Testar aumento acumulado e teto por tipo. Sem mudança de contrato ou bytes do produto.
 
 FT-005 5.1, M1 e M3. Verificar a autonomia da distribuição comum antes da homologação dos hospedeiros. Reutilizar o ensaio público contra os arquivos empacotáveis em contexto Chrome offline limpo, sem servidor nem API, com Worker e navegação entre abas. Não inferir funcionamento da ponte ou do APK a partir do desktop.
+
+## Encerramento da parcela independente em 22/12/2026
+
+FT-010 3.5. Push privado confirmado em 643323e. Hook publish --enviar aprovado com 147 + 10 testes, 44 arquivos, [Actions 51173701660](https://github.com/livra-me/livra-me.github.io/actions/runs/51173701660), Pages f8414b4. Confirmados o cálculo de R$ 1.200,00, seleção, Hero, leitura, notas e tema em produção. A Home, as três páginas editoriais, o sitemap e os indicadores servidos por HTTPS coincidiram com os blobs publicados. O hook preservou a base econômica pública mais recente.
+
+FT-013 1/1 e FT-014 1/2. Registro e fechamento com autorização do adendo 10. A consulta final confirmou COMPLETED e um comentário por item.
+
+- [#1](https://github.com/livra-me/core/issues/1#issuecomment-7968295363) · U6, convite e retorno sem alterar a seleção.
+- [#2](https://github.com/livra-me/core/issues/2#issuecomment-7968297930) · A14, Eleventy e documentação de autoria, notas, tema e layout.
+- [#3](https://github.com/livra-me/core/issues/3#issuecomment-7968300075) · U6, ciclo CSS contínuo e movimento reduzido.
+- [#5](https://github.com/livra-me/core/issues/5#issuecomment-7968302473) · A13–14, repositório de distribuição necessário ao domínio e ao workflow.
+
+FT-005. a509a14 e 643323e instrumentaram a jornada e os motores experimentais. 4768c20 preserva as amostras e adiciona os testes A11 e M1/M3. O fluxo oficial repetido sem envio passou com 147 + 11 testes e PUBLISH_OK. Os testes do pacote offline e do endereço de produção passaram novamente. Sem alteração de fontes da aplicação desde o envio. [Relatório](../../../../docs/validacao-web.md). Preservar o motor decimal e os indicadores do site. Somente #4 aberta, sem comentário ou transição nesta execução. Aguardar evidência I30 na conversa do destino. Permanecem os aceites humanos, a assinatura causal global e as dependências externas discriminadas no relatório.
