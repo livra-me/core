@@ -1,6 +1,7 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {test,expect} from 'vitest'
-import {projetar,type Pedido} from '../src/core/ts/projecao'
+import {copiarCapitalizacao} from '../src/web/comparar'
+import {evoluir,projetar,type Pedido} from '../src/core/ts/projecao'
 import {independentes,type Campo,type Relacao} from '../src/core/ts/contrato'
 import {fechar} from '../src/core/ts/fechamento'
 
@@ -15,6 +16,16 @@ for(const relacao of ['patrimonio','renda','retirada'] as Relacao[]){
       const r=projetar({...perfil,horizonteMeses:60,relacao,alvo,dados,liquido:true,inflacaoMensal:alvo==='pi'?undefined:'0'})
       expect(r.estado,r.codigo).toBe('unico')
       expect(r.valor).toBe(Number(padrao[alvo]))
+      if(relacao==='retirada')expect(()=>copiarCapitalizacao(r,'0.01')).toThrow()
+      else{
+        const mesmos=evoluir(copiarCapitalizacao(r,'0'))
+        expect(mesmos.avaliacoes).toBe(1)
+        expect(mesmos.passos).toBe(24)
+        expect(mesmos.serie).toEqual(r.serie!.slice(0,25))
+        const outros=evoluir(copiarCapitalizacao(r,'0.01'))
+        expect(outros.serie!.map(x=>x.mov)).toEqual(mesmos.serie!.map(x=>x.mov))
+        expect(outros.final!).toBeGreaterThan(mesmos.final!)
+      }
       expect(fechar(r.serie!,relacao==='retirada'?0:24).final).toBe(relacao==='renda'?0:100*Number(padrao.mf))
     })
   }

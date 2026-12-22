@@ -1,4 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import type {Contexto} from './comparar'
+import type {Comparacao} from './comparacao'
 import {fechar} from '../core/ts/fechamento'
 import {useEffect,useRef,useState,useMemo} from 'preact/hooks'
 import {independentes,type Campo,type Relacao} from '../core/ts/contrato'
@@ -35,9 +37,10 @@ export function normalizar(k:Campo,texto:string){
   return valor
 }
 /** Resultado e comparação pertencem à mesma revisão de formulário. */
-type Lote={resultado:Resposta;comparacao?:Resposta;adversa?:Resposta;recente?:Resposta}
+let revisaoResultado=0
+type Lote={contexto?:Contexto;ordem?:number;resultado:Resposta;comparacao?:Resposta;adversa?:Resposta;recente?:Resposta}
 /** Encerrar o worker cancela inclusive buscas síncronas longas. */
-function executar(entrada:Pedido,sinal:AbortSignal,anual:{i:boolean;pi:boolean},comparar?:string,adversa?:string,recente?:string){
+function executar(entrada:Pedido,sinal:AbortSignal,anual:{i:boolean;pi:boolean},opcoes:{comparar?:string;adversa?:string;recente?:string;direto?:boolean}={}){
   return new Promise<Lote>((resolve,reject)=>{
     if(sinal.aborted)return reject(Error('Cancelado.'))
     const w=new Worker(new URL('./calculo.worker.ts',import.meta.url),{type:'module'})
@@ -46,7 +49,7 @@ function executar(entrada:Pedido,sinal:AbortSignal,anual:{i:boolean;pi:boolean},
     sinal.addEventListener('abort',cancelar,{once:true})
     w.onerror=cancelar
     w.onmessage=({data})=>{sair();if(data.erro)reject(Error(data.erro));else resolve(data)}
-    w.postMessage({entrada,anual,comparar,adversa,recente})
+    w.postMessage({entrada,anual,...opcoes})
   })
 }
 const motivos={invalido:'Confira as entradas.',inconclusivo:'O cálculo atingiu o limite de precisão ou execução.',
@@ -98,7 +101,10 @@ function Conferencia({rever,meta,momento}:{meta?:number;momento:string}&Revisao)
       <button onClick={()=>rever(1,data,preco,saldo)}>Rever prazo</button></div></>}</details>
 }
 /** Mesmo instantâneo usado na comparação, gráfico, extrato e download. */
-function Saida({r,rever}:{r:Resposta}&Revisao){
+const evolucao=async(e:Pedido,sinal:AbortSignal)=>(await executar(e,sinal,{i:false,pi:false},{direto:true})).resultado
+function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
+  const [Painel,abrir]=useState<typeof Comparacao>()
+  const [estado,carregar]=useState('')
   const [aviso,dizer]=useState(''),[tipo,mudar]=useState<'anual'|'mensal'>('anual')
   const [ocupado,bloquear]=useState(false)
   const k=r.alvo!,serie=r.serie??[],fim=serie.at(-1),pico=Math.max(1,...serie.flatMap(l=>[l.saldo,l.real]))
@@ -134,6 +140,16 @@ function Saida({r,rever}:{r:Resposta}&Revisao){
     {r.estado!=='unico'?<p role="alert">{motivos[r.estado]} {explicacoes[r.codigo]??(r.diagnostico?.campo?'Confira '+nomes[r.diagnostico.campo]+'.':'Escolha outra hipótese e tente de novo.')} {r.candidatos?.slice(0,5).map(v=>exibir(k,v)).join(' · ')}</p>:
     fim&&<>{r.entrada.calcularIdade&&r.idades&&<><h3>Idade {r.entrada.calcularIdade==='aposentadoria'?'de aposentadoria':r.entrada.calcularIdade}</h3><strong>{idadeFmt(r.idades[r.entrada.calcularIdade])}</strong></>}<h3>{k==='mf'?'Patrimônio ao final':nomes[k]}</h3><strong>{exibir(k,r.valor!)}</strong>
     <p>Saldo bruto de {brl(fim.fim/100)} no mês {fim.mes}. Em poder de compra de {r.entrada.data}, equivale a {brl(fim.real)}.</p>
+    {contexto&&(nm>0?Painel?<Painel r={r} contexto={contexto} rodar={evolucao} fechar={()=>abrir(undefined)}/>:<>
+      <button type="button" disabled={estado==='carregando'} onClick={async()=>{
+        carregar('carregando')
+        try{
+          const m=await import('./comparacao')
+          if(!controlador.current.signal.aborted){abrir(()=>m.Comparacao);carregar('')}
+        }catch{carregar('Não foi possível abrir a comparação. Tente novamente.')}
+      }}>Comparar rentabilidades</button>
+      <p role="status">{estado==='carregando'?'Abrindo comparação…':estado||'Quanto mudaria sua reserva com outra taxa? Mantemos o prazo e os depósitos deste plano.'}</p>
+    </>:<p>Sem meses de acumulação, não há rentabilidades a comparar antes dos saques.</p>)}
     <p>Retorno {r.entrada.retornos?'variável':exibir('i',Number(r.entrada.dados.i??r.valor))+' ao mês'} · inflação {r.entrada.precos?'variável':exibir('pi',Number(r.entrada.inflacaoMensal??r.valor))+' ao mês'}. {r.entrada.liquido?'Meta ou renda líquida. Extrato bruto.':r.entrada.impostoGanho?'Juros após desconto de '+exibir('ir',Number(r.entrada.impostoGanho))+' sobre ganhos mensais positivos.':r.entrada.retorno==='liquido'?'Retorno informado líquido.':'Retorno bruto.'}</p>
     {r.entrada.origem&&<p>{r.entrada.origem}. Hipótese para a projeção.</p>}
     {taxa(k)&&['pi','i'].includes(k)&&<p>Taxa efetiva anual equivalente {exibir(k,Math.expm1(12*Math.log1p(r.valor!)))}.</p>}
@@ -454,7 +470,10 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       const recente=fontes.pi?.recente&&chave!=='pi'?String(normalizar('pi',fontes.pi.recente)):undefined
       let pacote:Lote|undefined
       if(c.signal.aborted||perfil!==atual())return
-      const resolver=()=>executar(entrada,c.signal,{i:!usarI&&frequencia==='anual',pi:!usarPi&&frequencia==='anual'},comparar,adversa,recente)
+      const resolver=async()=>{
+        const lote=await executar(entrada,c.signal,{i:!usarI&&frequencia==='anual',pi:!usarPi&&frequencia==='anual'},{comparar,adversa,recente})
+        return {...lote,ordem:++revisaoResultado,contexto:{id:usarI?escolha.id:'manual',janela:{...escolha.janela}}}
+      }
       if(via==='gratuito'&&basico==='aberto'){
         // Sem identidade e sem transação de franquia. O mesmo worker produz todos os resultados.
         const publico=await resolver()
@@ -602,7 +621,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
     {perfil&&cota.startsWith('Renovação')&&<p>Você pode aguardar a renovação com o rascunho aberto. Compartilhar o app é opcional e não libera bônus nas redes atuais.</p>}
     {ocupado&&<button type="button" onClick={cancelar}>Cancelar</button>}
     {status&&<p id="erro-formulario" tabindex={-1} role="alert">{status}</p>}</form>
-    {perfil===titular.current&&(perfil||acessoWeb.aberto)&&lote&&<div id="resposta" ref={resultado} tabindex={-1} aria-live="polite"><Saida key={String(lote.resultado.valor)+'-'+modo} r={lote.resultado} rever={rever}/>
+    {perfil===titular.current&&(perfil||acessoWeb.aberto)&&lote&&<div id="resposta" ref={resultado} tabindex={-1} aria-live="polite"><Saida key={lote.ordem} contexto={lote.contexto} r={lote.resultado} rever={rever}/>
       {lote.resultado.estado==='unico'&&<><label>Nome do plano nesta sessão<input value={ref} maxLength={70} onInput={e=>rotulo(e.currentTarget.value)}/></label>
       <div class="acoes"><button disabled={versoes.length>=10||versoes.some(v=>v.lote===lote)} onClick={salvar}>Guardar nesta aba</button><a href="#editar">Rever premissas</a></div></>}
       {lote.recente&&<><h3>Inflação dos 12 meses mais recentes</h3><Saida r={lote.recente}/></>}

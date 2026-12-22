@@ -1,0 +1,24 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+.painel{background:var(--papel);padding:clamp(12px,2vw,24px);margin:1rem 0;border-radius:15px;border:1px solid var(--leve);min-width:0;font-variant-numeric:tabular-nums}
+.painel h3{margin-top:0;color:var(--acao)}
+.tabela{max-width:100%;overflow:auto}
+.tabela table{width:100%;border-collapse:separate;border-spacing:0;text-align:right}
+.tabela caption{text-align:left;margin-bottom:.6rem;font-weight:bold}
+.tabela tr th{white-space:normal;min-width:8rem}
+.tabela tr>*:first-child{position:sticky;left:0;background:var(--papel);text-align:left;min-width:6rem;max-width:8rem}
+.tabela tr>*:nth-child(2){background:var(--faixa);font-weight:bold}
+.tabela td{white-space:nowrap}
+.tabela tbody tr:nth-child(3){color:var(--acao);font-weight:bold}
+.painel .curva{color:var(--acao);stroke:currentColor}
+.painel .curva:nth-child(2),.painel .curva:nth-child(5){color:var(--ganho)}
+.painel .curva:nth-child(3),.painel .curva:nth-child(6){color:var(--destaque)}
+.painel .curva:nth-child(4){color:var(--tinta)}
+.painel input{accent-color:var(--acao);padding-inline:0}
+.painel li{margin:.25rem 0}
+@media(max-width:500px){.tabela{font-size:.88rem}.tabela td,.tabela th{padding:.5rem}}
+
+.painel ol{padding-left:1.5rem}
+.painel li svg{display:inline-block;vertical-align:middle;width:32px;height:8px;margin-right:.5rem}
+.painel li span{display:inline-block}
+.tabela tr>*:first-child{border-right:1px solid var(--leve)}
+@media(max-width:390px){.tabela tr>*:first-child{width:5.5rem;min-width:5.5rem}.tabela tr>*:not(:first-child){min-width:7rem}}

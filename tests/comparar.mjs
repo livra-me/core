@@ -1,0 +1,80 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {chromium} from 'playwright-core'
+import {preview} from 'vite'
+import {readFileSync,mkdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {paridade} from './paridade.mjs'
+
+const dir='tmp/campanha'
+mkdirSync(dir,{recursive:true})
+const online=process.argv.includes('--online')
+const server=online?null:await preview({preview:{port:4198,host:'127.0.0.1',strictPort:true}})
+const base=server?.resolvedUrls.local[0]??'https://livra.me/'
+const browser=await chromium.launch({channel:'chrome'})
+try{
+  for(const [modo,width] of [['xmf',390],['pa',1280]]){
+    const p=await browser.newPage({viewport:{width,height:900},acceptDownloads:true})
+    const pedidos=[],erros=[]
+    p.setDefaultTimeout(16000)
+    p.on('pageerror',e=>erros.push(e.message))
+    p.on('request',r=>pedidos.push(r.url()))
+    await p.goto(base+'#'+modo)
+    const botao=nome=>p.getByRole('button',{name:nome,exact:true}).first()
+    const menu=p.locator('#rentabilidade')
+    await menu.waitFor()
+    await p.waitForFunction(()=>!document.querySelector('#editar progress'))
+    await menu.click()
+    await paridade(p,await menu.getAttribute('data-valor'))
+    const seletor=p.locator('div:has(>#titulo-rentabilidade)')
+    if(modo==='xmf'){
+      await seletor.screenshot({path:dir+'/menu-aberto.png'})
+      await menu.press('Escape')
+      await menu.blur()
+      await seletor.screenshot({path:dir+'/menu-fechado.png'})
+    }else{
+      await p.locator('#taxa-manual').click()
+      await p.fill('input[name=i]','0,8')
+      await p.fill('input[name=na]','240')
+    }
+    await p.fill('input[name=pm]','500')
+    await p.fill('input[name=nm]','240')
+    await botao('Calcular meu plano').click()
+    const resultado=p.locator('#resposta strong').first()
+    const antes=await resultado.innerText()
+    assert(!pedidos.some(u=>u.includes('comparacao-')))
+    const baixar=async(nome,arquivo)=>{
+      const salva=p.waitForEvent('download')
+      await botao(nome).click()
+      const d=await salva
+      await d.saveAs(dir+'/'+arquivo)
+      return readFileSync(dir+'/'+arquivo)
+    }
+    const pdf=await baixar('Baixar PDF A4','original-'+modo+'.pdf')
+    await botao('Comparar rentabilidades').click()
+    const painel=p.locator('#comparar-taxas')
+    const tabela=painel.locator('table')
+    await tabela.waitFor()
+    const n=modo==='xmf'?5:6
+    assert.equal(await tabela.locator('thead th').count(),n+1)
+    assert.equal(await painel.locator('polyline').count(),n)
+    assert.equal(await painel.locator('input[type=range]').inputValue(),'240')
+    assert(!pedidos.some(u=>u.includes('pdf-comparacao-')))
+    assert.equal(await resultado.innerText(),antes)
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await painel.screenshot({path:dir+'/comparacao-'+modo+'.png'})
+    const valores=await tabela.locator('tbody tr:nth-child(2) td').allTextContents()
+    const arquivo=await baixar('Baixar comparação em PDF','comparacao-'+modo+'.pdf')
+    const texto=arquivo.toString('latin1')
+    assert(texto.includes('/MediaBox [0 0 841.89 595.28]'))
+    for(const v of valores)assert(texto.includes('('+v.replace(/[^0-9.,-]/g,'')+')'),v)
+    await painel.locator('input[type=range]').press('Home')
+    assert.equal(await painel.locator('input[type=range]').inputValue(),'0')
+    await botao('Fechar comparação').click()
+    assert.deepEqual(pdf,await baixar('Baixar PDF A4','depois-'+modo+'.pdf'))
+    assert.equal(await resultado.innerText(),antes)
+    assert.equal(pedidos.filter(u=>u.endsWith('/indicadores.json')).length,1)
+    assert.deepEqual(erros,[])
+    console.log(modo,width,antes,valores,'· PDF original idêntico, PDF A4 comparativo reconciliado')
+    await p.close()
+  }
+}finally{await browser.close();await server?.close()}

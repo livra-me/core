@@ -36,6 +36,13 @@ function cents(x:Decimal){
 
 /** C3–C9. Executa em worker, sem relógio ou acesso externo. Somente a confirmação emite série. */
 export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
+  return simular(e,sinal,false)
+}
+/** X16. Todos os dados da capitalização são conhecidos. Não entra no solucionador. */
+export function evoluir(e:Pedido):Resposta{
+  return simular(e,undefined,true)
+}
+function simular(e:Pedido,sinal:AbortSignal|undefined,direto:boolean):Resposta{
   let avaliacoes=0,passos=0,alvo:Campo|undefined
   const pontos:Ponto[]=[]
   let limites:[number,number]|undefined,precisao:number|undefined
@@ -165,6 +172,12 @@ export function projetar(e:Pedido,sinal?:AbortSignal):Resposta{
       if(!taxa(k)&&!Number.isFinite(+B))throw Error('precisao')
       const diff=saldo.toDecimalPlaces(2).cmp(meta.toDecimalPlaces(2))
       return {valor:+valor,deficit,sobrevida,disponivel:saldo,custo:meta,erro:saldo.minus(meta),publicado:k==='mf'?cents(saldo):0,saldo:+saldo,meta:+meta,bruto:+B,viavel,diff,residuo:+saldo.minus(meta)}
+    }
+    if(direto){
+      if(k!=='mf'||e.relacao!=='patrimonio'||e.base!=='futura'||!e.serie||e.liquido||d.nm<1)throw Error('contrato')
+      const r=avaliar(0,true)
+      if(!r.viavel||serie.length!==d.nm+1)throw Error('precisao')
+      return fim('unico','evolucao',{serie,final:r.bruto,valor:r.publicado/100})
     }
     type Amostra=ReturnType<typeof avaliar>
     const incluir=(r:Amostra)=>{

@@ -44,9 +44,12 @@ export function consolidarAnos(d:ReturnType<typeof extrato>){
 }
 /** Arquivo em memória, descartado após o navegador iniciar o download. */
 export function baixar(r:Resposta,tipo:'anual'|'mensal'){
-  const url=URL.createObjectURL(new Blob([gerarPDF(extrato(r),tipo)],{type:'application/pdf'}))
+  salvarPDF(gerarPDF(extrato(r),tipo),'livra-me-'+r.entrada.data+'-'+tipo+'.pdf')
+}
+export function salvarPDF(bytes:ReturnType<typeof empacotarPDF>,nome:string){
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
   const a=document.createElement('a')
-  a.href=url;a.download='livra-me-'+r.entrada.data+'-'+tipo+'.pdf'
+  a.href=url;a.download=nome
   try{a.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
 }
 
@@ -311,7 +314,7 @@ function matrizMarca(){
   return '<< /Type /XObject /Subtype /Image /ImageMask true /Width 608 /Height 216 /BitsPerComponent 1 /Length '+corpo.length+' >>\nstream\n'+corpo+'\nendstream';
 }
 
-function empacotarPDF(paginas:string[],w:number,h:number){
+export function empacotarPDF(paginas:string[],w:number,h:number){
   const fontes=['Helvetica','Helvetica-Bold','Courier'].map(nome=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+nome+' /Encoding /WinAnsiEncoding >>');
   const objetos=['<< /Type /Catalog /Pages 2 0 R /Lang (pt-BR) >>',
     '<< /Type /Pages /Count '+paginas.length+' /Kids ['+paginas.map((_,i)=>(7+2*i)+' 0 R').join(' ')+'] >>',...fontes,matrizMarca()];
