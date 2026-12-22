@@ -3,7 +3,8 @@ import {useRef,useState,useEffect} from 'preact/hooks'
 import type {ComponentChildren} from 'preact'
 import {Rentabilidade} from './rentabilidade'
 import {ultimo} from '../integracoes/mercado'
-import {padrao,produtos,referencias,referencia,series,projetarSerie,taxaProjetada,nomeReferencia,origemReferencia,type Codigo,type Historico,type Janela} from '../integracoes/rentabilidade'
+import {nomesModo,type Modo,type PerfilMensal} from '../integracoes/trajetoria'
+import {referenciaOscilacao,padrao,produtos,referencias,referencia,series,projetarSerie,taxaProjetada,nomeReferencia,origemReferencia,type Codigo,type Historico,type Janela} from '../integracoes/rentabilidade'
 import {ipcaMais as produtoTaxa} from '../../config/rentabilidade.json'
 import produto from '../../config/produto.json'
 import css from './simulador.module.scss'
@@ -11,11 +12,11 @@ import css from './simulador.module.scss'
 import {percentual as pct} from './formato'
 import {bolsas,type Bolsa} from '../integracoes/consolidado'
 type Leituras=Partial<Record<Codigo,Historico|null>>
-type Escolha={id:string;manual:boolean;janela:Janela}
-export const inicio=():Escolha=>({id:padrao,manual:false,janela:{fim:ultimo(),meses:produto.janela}})
+type Escolha={modo?:Modo;id:string;manual:boolean;janela:Janela}
+export const inicio=():Escolha=>({modo:"central",id:padrao,manual:false,janela:{fim:ultimo(),meses:produto.janela}})
 const campo=(n:number)=>(n*100).toFixed(10).replace('.',',')
 const nome=(k:Codigo)=>k==='433'?'IPCA':referencias.find(r=>r.serie===k)!.nome
-export type Fonte={nome?:string;origem:string;expira:number;obtido:number;valor:string;recente?:string}
+export type Fonte={perfil?:PerfilMensal;nome?:string;origem:string;expira:number;obtido:number;valor:string;recente?:string}
 
 /** Uma revisão por janela. A confirmação relê apenas as séries que afetam o resultado. */
 export function useSeries(janela:Janela){
@@ -53,15 +54,20 @@ export function useSeries(janela:Janela){
     window.addEventListener('focus',verificar)
     return ()=>{clearTimeout(timer);window.removeEventListener('focus',verificar)}
   },[dados,janela])
-  async function resolver(id:string,inflacao:boolean){
+  async function resolver(id:string,inflacao:boolean,modo:Modo='central'){
+    const proxy=modo==='constante'?undefined:referenciaOscilacao(id)
+    const leituras:Leituras={}
     const ref=referencia(id)
     const fontes:Partial<Record<'i'|'pi',Fonte>>={}
     const necessarias=new Set<Codigo>()
     if(inflacao)necessarias.add('433')
+    if(proxy)necessarias.add(proxy.serie)
     if(ref)necessarias.add(ref.serie)
     await Promise.all([...necessarias].map(async k=>{
       const r=await obter(k,revisao.current)
+      if(!r&&proxy?.serie===k&&ref?.serie!==k)throw Error('Sem referência de oscilação. Em Trajetória, escolha Taxa constante ou troque a modalidade.')
       if(!r)throw Error(nome(k)+' indisponível. '+(k==='433'?'Abra Inflação e informe uma taxa. Para o retorno, escolha outra referência ou Customizada.':'Escolha outra referência ou use Customizada.'))
+      leituras[k]=r
       const base={obtido:r.obtido,expira:r.expira}
       if(k==='433'&&inflacao)fontes.pi={...base,valor:campo(r.mensal),origem:'IPCA · '+r.origem,
         recente:r.recenteMensal===undefined?undefined:campo(r.recenteMensal)}
@@ -72,6 +78,18 @@ export function useSeries(janela:Janela){
           valor:campo(taxa),origem:nome+' · '+origemReferencia(ref,r)}
       }
     }))
+    if(ref&&fontes.i){
+      const h=proxy&&leituras[proxy.serie]
+      if(h&&proxy){
+        if(h.fim!==leituras[ref.serie]?.fim)throw Error('Os períodos das referências divergem. Escolha uma taxa constante ou outro período.')
+        fontes.i.expira=Math.min(fontes.i.expira,h.expira)
+        if(Math.min(h.perfil[0],h.perfil[1])>0){
+          fontes.i.perfil=h.perfil
+          fontes.i.origem+=' · Oscilação '+nome(proxy.serie)+' · '+nomesModo[modo]
+        }
+      }
+      if(!fontes.i.perfil)fontes.i.origem+=' · Taxa constante'
+    }
     return fontes
   }
   return {dados,resolver}
@@ -87,6 +105,9 @@ type Props={escolha:Escolha;dados:Leituras;alterar:(x:Escolha)=>void;alvo:string
 export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
   const {id,janela,manual}=escolha
   const ref=referencia(id),item=produtos.find(p=>p.id===id)
+  const modo=escolha.modo??'central',proxy=referenciaOscilacao(id)
+  const perfil=proxy&&dados[proxy.serie]?.perfil
+  const plana=perfil&&Math.min(perfil[0],perfil[1])===0
   const ipca=dados['433']
   const n=series.filter(s=>dados[s]!==undefined).length
   const [aberto,expandir]=useState(false)
@@ -119,7 +140,19 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
         <Aviso texto={item.aviso}/><a href={item.url} rel="sponsored noopener noreferrer" target="_blank">Conhecer o produto em nova aba</a></div>
     </div>}
     {ref?.id==='ipca'&&<small>O IPCA acompanha os preços. Somamos ao índice um juro real de {produtoTaxa.percentualSelic}% da Selic anual do período, arredondado para baixo em passos de {(produtoTaxa.passoPontosBase/100).toLocaleString('pt-BR')} ponto percentual. A taxa mensal combina os dois fatores. Esta simulação não é uma cotação do Tesouro.</small>}
-    {ref&&bolsas.includes(ref.serie as Bolsa)&&<small>Renda variável em reais. O saldo pode cair. A simulação usa uma taxa média e não reproduz as oscilações de cada mês.</small>}
+    {ref&&bolsas.includes(ref.serie as Bolsa)&&<small>Renda variável em reais. O saldo pode cair.</small>}
+    {!inversa&&ref&&proxy&&<>
+      {item&&modo!=='constante'&&<small>Usamos {nome(proxy.serie)} como referência de oscilação. Não há histórico próprio do produto.</small>}
+      <details id="oscilacoes"><summary>Trajetória · {plana?nomesModo.constante:nomesModo[modo]}</summary>
+        <label>Como variar o retorno<select value={modo} onChange={e=>alterar({...escolha,modo:e.currentTarget.value as Modo})}>
+          {Object.entries(nomesModo).map(([k,v])=><option value={k}>{v}</option>)}
+        </select></label>
+        <small>{plana?'Sem dados suficientes para variar a taxa. Usaremos o retorno constante.':modo==='constante'?'A mesma taxa será aplicada todos os meses.':
+          <>A taxa acima é a referência. Simulamos altas e baixas limitadas pela variação histórica de {nome(proxy.serie)}. Não prevemos em quais meses ocorrerão nem cobrimos quedas extremas.
+          {perfil&&<> {perfil[3]?'Há um ajuste temporário com base nos testes históricos.':'Sem tendência adicional.'}</>}
+          {' '}No cenário moderado, as oscilações ilustrativas se compensam a cada 12 meses. O início mais fraco ou forte muda apenas o primeiro ano. A ordem dos rendimentos pode afetar seu saldo.</>}</small>
+      </details>
+    </>}
     <small>Estimativas mensais. O rendimento passado não garante o futuro.</small>
     <div class={css.andamento} role="status">{n<series.length?<><progress max={series.length} value={n}/> Atualizando referências · {n}/{series.length}</>:
       <>{series.some(k=>k!=='ifix'&&dados[k]===null)?'Há referências indisponíveis. Use taxas próprias ou outra modalidade.':'Média geométrica · '+janela.meses+' meses'}</>}</div>

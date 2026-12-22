@@ -134,8 +134,14 @@ header nav svg{display:none}
 
 .atalhos button,#aviso-topo button,#mais button{padding:0;border:0;background:transparent;min-height:44px;min-width:44px}
 [data-tema=escuro] .lua,[data-tema=claro] .sol{display:none}
-#aviso-topo:not([hidden]){display:flex;align-items:center;justify-content:center;padding:0 4vw;gap:1rem;color:var(--suave);font-size:.84rem;line-height:1.4;background:var(--faixa)}
-#aviso-topo button,#mais button{font-size:1.5rem;font-weight:400}
+#aviso-topo{position:absolute;top:clamp(14px,2.2vw,36px);right:clamp(14px,3vw,58px);width:min(21rem,42%);margin:0;padding:0 0 0 .95rem;border:0;border-radius:14px;color:#fffaf6;background:rgba(38,27,22,.76);backdrop-filter:blur(9px);font-size:.8rem;line-height:1.35;text-wrap:pretty;box-shadow:0 2px 12px #170a0517}
+#aviso-topo:not([hidden]){display:flex;align-items:center}
+#aviso-topo span{padding-block:.55rem}
+#aviso-topo button{color:inherit;font-size:1.25rem;border-radius:12px}
+#aviso-topo button:hover{background:#ffffff20}
+#aviso-topo button:focus-visible{outline-color:white;outline-offset:-4px}
+@media(max-width:760px){#aviso-topo{top:10px;right:4vw;width:min(20rem,92vw);font-size:.75rem;padding-left:.8rem}}
+#mais button{font-size:1.5rem;font-weight:400}
 #mais{width:min(94vw,30rem);max-height:94dvh;color:var(--tinta);background:var(--papel);padding:0;border:1px solid var(--leve);border-radius:1.25rem;box-shadow:0 18px 70px #150a0240}
 #mais[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #mais::backdrop{background:#130b0666}
@@ -145,10 +151,10 @@ body:has(#mais[open]){overflow:hidden}
 .destinos{display:grid;grid-template-columns:1fr 1fr;overflow-y:auto;overscroll-behavior:contain;padding:.4rem .7rem;gap:.25rem;border-block:1px solid var(--leve)}
 .destinos a{display:flex;align-items:center;gap:.35rem;padding:.55rem .65rem;min-height:46px;font-size:.94rem;text-decoration:none;border-radius:.65rem}
 .destinos a:focus-visible{outline-offset:-3px}
-.destinos a:hover,.atalhos :is(a,button):hover,#mais button:hover,#aviso-topo button:hover{background:var(--fundo)}
+.destinos a:hover,.atalhos :is(a,button):hover,#mais button:hover{background:var(--fundo)}
 .destinos svg{flex:none;width:1.18rem;fill:none;stroke:currentColor;stroke-width:1.6}
 .risco{margin:0;padding:.9rem 1.4rem;font-size:.83rem;line-height:1.45;color:var(--suave)}
-@media(max-width:760px){header{padding-block:.28rem}#aviso-topo:not([hidden]){padding-block:.3rem;font-size:.78rem}}
+@media(max-width:760px){header{padding-block:.28rem}}
 @media(max-width:395px){.destinos a{padding-inline:.4rem;font-size:.88rem}header{gap:.2rem}.marca img{max-width:39vw}}
 @media(max-width:369px){.destinos{grid-template-columns:1fr}}
 @media(max-height:460px){.barra-menu,.risco{padding-block:.2rem}.risco{font-size:.76rem}}

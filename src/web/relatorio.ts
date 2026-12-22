@@ -24,7 +24,8 @@ export function extrato(r:Resposta){
   const meta=(na?'Renda inicial em valores de hoje ':e.base==='futura'?'Patrimônio no vencimento ':'Patrimônio desejado em valores de hoje ')+
     'R$ '+dinheiroPDF(Math.round(Number(na?v.pa:v.mf)*100))+(e.liquido?' · líquido · imposto '+pct(Number(v.ir),true):' · bruto')
   const indice=e.origem?.match(/IPCA \+ \d+,\d{2}% a\.a\./)?.[0]
-  return {titulo,meta,indice,nm,na,...totais,linhas,modo:e.aporte,
+  const cenario=e.origem?.match(/Oscilação [^·/]+ · [^·/]+/)?.[0]?.trim()
+  return {titulo,meta,cenario,indice,nm,na,...totais,linhas,modo:e.aporte,
     base:e.data.slice(5)+'/'+e.data.slice(0,4),taxa:e.retornos?'Variável':pct(Number(v.i),r.alvo==='i')+' ao mês',inflacao:e.precos?'Variável':pct(Number(e.inflacaoMensal??r.valor),true)+' ao mês',
     calendario:e.sazonal?'Pausas '+(e.sazonal.pausas.join(',')||'nenhuma')+' / extra R$ '+dinheiroPDF(Math.round(Number(e.sazonal.reforco)*100))+' no mês '+e.sazonal.mes:'',
     baseFiscal:e.impostoGanho?'Desconto '+pct(Number(e.impostoGanho),true)+' nos ganhos positivos.':'Retorno '+(e.retorno==='liquido'?'líquido.':'bruto.'),
@@ -109,6 +110,7 @@ export function gerarPDF(d:ReturnType<typeof extrato>,tipo='mensal'){
   const regra={fixo:'fixos',anual:'com reajuste anual desde o mês 13',mensal:'corrigidos mensalmente',proprio:'com aumento anual de '+d.proprio}[d.modo];
   const dados:[string,string][]=[['PRAZO',d.nm+' meses  /  '+d.na+' saques'],[d.indice??'RETORNO',taxa],['INFLAÇÃO',d.inflacao],
     ['CAPITAL INICIAL',brl(d.inicial)],['PRIMEIRO DEPÓSITO',d.nm?brl(d.linhas[0]![2]):'Sem depósitos'],['PRIMEIRO SAQUE',d.na?brl(d.linhas[d.nm]![3]):'Sem retiradas']];
+  if(d.cenario)texto(32,136,d.cenario+' · Cenário ilustrativo, sem garantia.',8,1,cinza,530);
   rect(32,143,531,99,leve);
   dados.forEach(([nome,valor],i)=>{
     const x=44+(i%3)*176,y=163+45*Math.floor(i/3);

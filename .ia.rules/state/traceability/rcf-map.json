@@ -1235,16 +1235,13 @@
     {
       "artifacts": [
         "config/produto.json",
+        "dados/originais/decada.json",
         "scripts/bolsa.mjs",
         "scripts/cvm.py",
+        "scripts/historico.py",
+        "scripts/indicadores.mjs",
         "scripts/semana.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/mercado.test.ts"
+        "tests/consolidacao.node.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1257,18 +1254,11 @@
     },
     {
       "artifacts": [
-        "config/rentabilidade.json",
-        "scripts/estatisticas.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
         "src/integracoes/rentabilidade.ts",
+        "src/integracoes/trajetoria.ts",
         "src/web/comparar.ts",
-        "src/web/index.tsx",
-        "src/web/relatorio.ts",
-        "src/web/serie.tsx",
         "src/web/simulador.tsx",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts"
+        "tests/trajetoria.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1281,15 +1271,12 @@
     },
     {
       "artifacts": [
-        "scripts/estatisticas.mjs",
+        "scripts/aprender.py",
+        "scripts/gerador.mjs",
+        "scripts/modelos.mjs",
         "scripts/semana.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/mercado.test.ts"
+        "src/integracoes/consolidado.ts",
+        "tests/consolidacao.node.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1297,6 +1284,22 @@
       "line": 48,
       "rcf": "_RCF/dados.md",
       "sentenceSha256": "3daf88db052cd08607032286382ddc67c18000cfc0994bc3a512c3e04c10d7bb",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "scripts/aprender.py",
+        "src/integracoes/trajetoria.ts",
+        "tests/consolidacao.node.mjs",
+        "tests/trajetoria.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "12a14beb1c712083fab5a09c",
+      "line": 50,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "404a5802fcb8b5a67e855574f57d70271fc9dc5625bfd3c11c21886f418c25a2",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1630,23 +1633,10 @@
     },
     {
       "artifacts": [
-        "scripts/bolsa.mjs",
-        "scripts/cvm.py",
-        "scripts/semana.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/comparar.ts",
-        "src/web/formato.ts",
         "src/web/index.html",
         "src/web/index.tsx",
-        "src/web/menu.ts",
         "src/web/pagina.scss",
-        "src/web/pdf-comparacao.ts",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/menu.mjs",
-        "tests/mercado.test.ts"
+        "tests/menu.mjs"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -1683,18 +1673,13 @@
     },
     {
       "artifacts": [
-        "config/rentabilidade.json",
-        "scripts/estatisticas.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/rentabilidade.ts",
-        "src/web/comparar.ts",
-        "src/web/index.tsx",
+        "src/web/comparacao.tsx",
+        "src/web/pdf-comparacao.ts",
         "src/web/relatorio.ts",
         "src/web/serie.tsx",
         "src/web/simulador.tsx",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts"
+        "tests/comparar.mjs",
+        "tests/selecao.mjs"
       ],
       "commit": "",
       "ft": "FT-005",

@@ -47,7 +47,7 @@ test('I13 · vinte chamadas, adulteração com hash recalculado, indisponibilida
   const {h,...v}=dados()
   v.d['4390'].a[0]=500
   const falso={...v,h:await hash(v)}
-  await banco('indicadores-v2',x=>[{...x!,b:falso},undefined])
+  await banco('indicadores-v3',x=>[{...x!,b:falso},undefined])
   expect((await ler()).h).toBe(h)
   expect(rede).toHaveBeenCalledTimes(2)
   t+=86400000

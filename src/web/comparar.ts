@@ -1,12 +1,13 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import type {Resposta,Pedido,Evento} from '../core/ts/projecao'
 import {fechar} from '../core/ts/fechamento'
+import {trajetoria,nomesModo,type Modo} from '../integracoes/trajetoria'
 import {referencias,produtos,referencia,projetarSerie,taxaProjetada,nomeReferencia,origemReferencia,type Janela} from '../integracoes/rentabilidade'
 
-export type Contexto={nome?:string;id:string;janela:Janela}
+export type Contexto={modo?:Modo;nome?:string;id:string;janela:Janela}
 export type Rodar=(pedido:Pedido,sinal:AbortSignal)=>Promise<Resposta>
 type Coluna={variacao:string;impacto:string;nome:string;taxa:string;origem:string;saldos:number[];real:number;juros:number;ajustes:number;final:number}
-export type Comparativo={nm:number;data:string;inicial:number;aportes:number;inflacao:string;fiscal:string;regra:string;
+export type Comparativo={cenario?:string;nm:number;data:string;inicial:number;aportes:number;inflacao:string;fiscal:string;regra:string;
   janela:Janela;colunas:Coluna[];ausentes:string[];aposentadoria:boolean}
 import {percentual,variacao,reais} from './formato'
 export function prazoResolvido(r:Resposta){return Number(r.alvo==='nm'?r.valor:r.entrada.dados.nm??0)}
@@ -39,7 +40,7 @@ export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:R
   const ref=referencia(ctx.id),produto=produtos.find(p=>p.id===ctx.id)
   const rotulo=ctx.nome??ref?.nome
   const nome=produto?produto.nome+' · '+rotulo:rotulo??(r.alvo==='i'?'Taxa calculada':e.retornos?'Taxas variáveis':'Customizada')
-  const principal=coluna(base,nome,e.retornos?'Variável':percentual(+valor(r,'i'),r.alvo==='i'),e.origem||'Plano original',base)
+  const principal=coluna(base,nome,e.retornos&&!ctx.nome?'Variável':percentual(+valor(r,'i'),r.alvo==='i'),e.origem||'Plano original',base)
   const colunas=[principal],ausentes:string[]=[]
   const opcoes=[...referencias,{id:'precos',nome:'IPCA puro',serie:'433' as const}].filter(x=>x.id!==ref?.id)
   const series=[...new Set(opcoes.map(x=>x.serie))]
@@ -52,7 +53,9 @@ export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:R
     const taxa=taxaProjetada(op,h),nomeOpcao=nomeReferencia(op,h)
     if(taxa===undefined){ausentes.push(nomeOpcao);continue}
     const i=taxa.toFixed(12)
-    const outro=await rodar(copiarCapitalizacao(r,i),sinal)
+    const pedido=copiarCapitalizacao(r,i)
+    if(ctx.modo&&h.perfil)pedido.retornos=trajetoria(+i,h.perfil,nm,ctx.modo)
+    const outro=await rodar(pedido,sinal)
     sinal.throwIfAborted()
     if(outro.estado!=='unico'||!outro.serie){ausentes.push(op.nome);continue}
     colunas.push(coluna(outro.serie,nomeOpcao,percentual(+i),origemReferencia(op,h),base))
@@ -62,5 +65,5 @@ export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:R
     e.retorno==='liquido'?'Original já líquido. Referências brutas, sem equivalência tributária.':'Retornos brutos, sem imposto sobre ganhos.'
   const inflacao=e.precos?'variável':percentual(+valor(r,'pi'),true)+' a.m.'
   const regra={anual:'reajuste anual pela inflação',mensal:'reajuste mensal pela inflação',fixo:'sem reajuste',proprio:'aumento anual de '+percentual(+valor(r,'cm'),true)}[e.aporte]
-  return {nm,data:e.data,inicial,aportes,inflacao,fiscal,regra,janela:ctx.janela,colunas,ausentes,aposentadoria:e.relacao==='renda'}
+  return {cenario:nomesModo[ctx.modo??'constante'],nm,data:e.data,inicial,aportes,inflacao,fiscal,regra,janela:ctx.janela,colunas,ausentes,aposentadoria:e.relacao==='renda'}
 }

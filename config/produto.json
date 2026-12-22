@@ -1,7 +1,7 @@
 {
   "versao": 2,
   "horizonte": 100,
-  "janela": 60,
+  "janela": 120,
   "meses": 1440,
   "moeda": "BRL",
   "idioma": "pt-BR",

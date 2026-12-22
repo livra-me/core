@@ -13,7 +13,7 @@ await build({logLevel:'error',build:{outDir},plugins:[{name:'cadastro-isolado',e
   if(!id.endsWith('/config/rentabilidade.json'))return
   const c=JSON.parse(readFileSync(id))
   const {logo,...semIcone}=comercial
-  c.produtos=[comercial,{...comercial,logo:'/produtos/marca.png',id:'segundo',padrao:true,nome:'Segundo produto',modalidade:'poupanca',aviso:'Outro aviso.'},{...semIcone,id:'terceiro',nome:'Sem ícone',aviso:'Terceiro aviso.'}]
+  c.produtos=[comercial,{...comercial,logo:'/produtos/marca.png',oscilacao:'cdi',id:'segundo',padrao:true,nome:'Segundo produto',modalidade:'poupanca',aviso:'Outro aviso.'},{...semIcone,id:'terceiro',nome:'Sem ícone',aviso:'Terceiro aviso.'}]
   return JSON.stringify(c)
 }}]})
 const server=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4179,strictPort:true}})
@@ -51,6 +51,7 @@ try{
   assert.equal(await p.locator('#resposta').count(),0)
   liberar()
   await p.locator('#resposta').waitFor()
+  assert.match(await p.locator('#resposta').innerText(),/Oscilação 100% CDI · Oscilações moderadas/)
   assert.equal(pedidos,1)
   const imagem=p.locator('#editar img[src^="/produtos/"]')
   await imagem.evaluate(img=>img.decode())

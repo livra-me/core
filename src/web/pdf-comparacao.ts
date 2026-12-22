@@ -42,7 +42,7 @@ function pagina(d:Comparativo,numero:number,total:number){
   const fins=[226,318,414,510,592,693,799]
   rect(32,139,777,23,mar)
   txt(43,154,'RENTABILIDADE',9,2,'1 1 1')
-  ;['AO MÊS','JUROS','SALDO FINAL','DIFERENÇA','VARIAÇÃO','R$ DA BASE','IMPACTO REAL'].forEach((nome,i)=>txt(fins[i]!-nome.length*5.4,154,nome,9,3,'1 1 1'))
+  ;['REF./MÊS','JUROS','SALDO FINAL','DIFERENÇA','VARIAÇÃO','R$ DA BASE','IMPACTO REAL'].forEach((nome,i)=>txt(fins[i]!-nome.length*5.4,154,nome,9,3,'1 1 1'))
   const pico=Math.max(1,...d.colunas.map(c=>Math.max(...c.saldos)))
   const x=(i:number)=>140+654*i/d.nm,y=(v:number)=>481-v/pico*136
   txt(32,326,'Evolução do saldo nominal a cada mês',14,2)
@@ -69,7 +69,8 @@ function pagina(d:Comparativo,numero:number,total:number){
   txt(32,517,'Impacto real = diferença de poder de compra em '+d.data+', antes de arredondar os saldos reais. Sem base = saldo original zero.',9)
   const fontes=[...new Set(d.colunas.flatMap(c=>[...c.origem.matchAll(/(?:SGS|CVM) ([A-Z0-9]+) · \d{4}-\d\d a (\d{4}-\d\d)/g)].map(m=>m[1]+' até '+m[2])))]
   txt(32,531,'BCB / SGS e CVM (ODbL) · BRL · '+d.janela.meses+' meses · '+fontes.join(' · '),9)
-  txt(32,545,d.ausentes.length?'Sem resultado para '+d.ausentes.join(', ')+'.':'IPCA puro representa os preços. IPCA+ inclui uma parcela da Selic. Linhas iguais podem se sobrepor.',9)
+  const referencia=base.origem.match(/Oscilação [^·/]+/)?.[0].trim()
+  txt(32,545,(referencia?referencia+' na base. ':'')+(d.cenario??'Taxa constante')+' · Cenário ilustrativo. '+(d.ausentes.length?'Sem resultado para '+d.ausentes.join(', ')+'.':''),9)
   rect(32,555,777,.7,areia)
   txt(32,571,'Simulação pessoal. Resultados passados e estimativas estatísticas não garantem retornos futuros.',9,2)
   return s

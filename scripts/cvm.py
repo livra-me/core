@@ -13,7 +13,7 @@ from decimal import Decimal
 INDICES = {"IBOVESPA": "ibov", "IFIX": "ifix", "IDIV": "idiv", "SP500 BR": "sp500"}
 
 
-def extrair(raw, data):
+def ler(raw, data):
     arquivo = zipfile.ZipFile(io.BytesIO(raw))
     def registros(prefixo):
         nome = 'lamina_fi_' + prefixo + data + '.csv'
@@ -48,6 +48,11 @@ def extrair(raw, data):
         except (ValueError, ArithmeticError, TypeError):
             linhas[k][0] = None
 
+    return registros, chave, alvos, linhas
+
+
+def extrair(raw, data):
+    _, _, alvos, linhas = ler(raw, data)
     saida = {}
     for nome in INDICES.values():
         completas = [v for k, v in linhas.items() if alvos[k] == nome and len(v) == int(data[4:])
@@ -69,15 +74,16 @@ def extrair(raw, data):
     return dict(data=data, sha256=hashlib.sha256(raw).hexdigest(), indices=saida)
 
 
-def obter(data):
-    url = 'https://dados.cvm.gov.br/dados/FI/DOC/LAMINA/DADOS/lamina_fi_' + data + '.zip'
+def baixar(data):
+    pasta = 'HIST/' if data < '201901' else ''
+    url = 'https://dados.cvm.gov.br/dados/FI/DOC/LAMINA/DADOS/' + pasta + 'lamina_fi_' + data + '.zip'
     with urllib.request.urlopen(url, timeout=22) as resposta:
         if resposta.geturl() != url or resposta.status != 200:
             raise ValueError('Origem inesperada')
         raw = resposta.read(32_000_001)
         if len(raw) > 32_000_000:
             raise ValueError('Arquivo excessivo')
-    return extrair(raw, data)
+    return raw
 
 
 if __name__ == '__main__':
@@ -86,7 +92,7 @@ if __name__ == '__main__':
         if not (data.isdigit() and len(data) == 6 and 1 <= int(data[4:]) <= 12):
             raise ValueError('Competência inválida')
         try:
-            saida.append(obter(data))
+            saida.append(extrair(baixar(data), data))
         except Exception as erro:
             print('CVM', data, type(erro).__name__, file=sys.stderr)
     print(json.dumps(saida, separators=(',', ':')))

@@ -8,7 +8,7 @@ const servidor=process.argv.includes('--online')?null:await preview({preview:{po
 const base=servidor?.resolvedUrls.local[0]??'https://livra.me/'
 const navegador=await chromium.launch({channel:'chrome'})
 try{
-  for(const [width,height] of [[320,630],[390,844],[768,1024],[1440,860],[740,360]]){
+  for(const [width,height] of [[320,630],[390,844],[768,1024],[992,760],[1440,860],[740,360]]){
     const p=await navegador.newPage({viewport:{width,height},reducedMotion:'reduce'})
     p.setDefaultTimeout(8000)
     const erros=[]
@@ -18,8 +18,13 @@ try{
     const aviso=p.locator('#aviso-topo'),menu=p.locator('#mais'),abrir=p.locator('#abrir-menu')
     const nota=menu.locator('.risco')
     await aviso.waitFor()
+    await p.evaluate(()=>document.fonts.ready)
+    const geometria=()=>p.locator('#inicio,#inicio h1').evaluateAll(es=>es.map(e=>[e.offsetTop,e.offsetHeight]))
+    const antes=await geometria()
+    await p.screenshot({path:'tmp/campanha/capa-'+width+'.png'})
     await aviso.getByRole('button').click()
     assert(!await aviso.isVisible())
+    assert.deepEqual(await geometria(),antes)
     await p.locator('#tema-rapido').click()
     await p.reload()
     await p.locator('#calcular').waitFor()

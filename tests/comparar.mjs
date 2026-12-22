@@ -28,7 +28,7 @@ try{
     await paridade(p,await menu.getAttribute('data-valor'))
     const boletim=await consolidado
     const rotulo=n=>'IPCA + '+(boletim.s[n][0]/100).toFixed(2).replace('.',',')+'% a.a.'
-    assert((await p.locator('#taxa-ipca').innerText()).includes(rotulo(60)))
+    assert((await p.locator('#taxa-ipca').innerText()).includes(rotulo(120)))
     const seletor=p.locator('div:has(>#titulo-rentabilidade)')
     if(modo==='xmf'){
       await seletor.screenshot({path:dir+'/menu-aberto.png'})
@@ -54,6 +54,7 @@ try{
       return readFileSync(dir+'/'+arquivo)
     }
     const pdf=await baixar('Baixar PDF A4','original-'+modo+'.pdf')
+    if(modo==='xmf')assert(pdf.toString('latin1').includes('Oscilações moderadas'))
     await botao('Comparar rentabilidades').click()
     const painel=p.locator('#comparar-taxas')
     const tabela=painel.locator('table')
@@ -70,7 +71,7 @@ try{
     const arquivo=await baixar('Baixar comparação em PDF','comparacao-'+modo+'.pdf')
     const texto=arquivo.toString('latin1')
     assert(texto.includes('/MediaBox [0 0 841.89 595.28]'))
-    assert(texto.includes(rotulo(60)))
+    assert(texto.includes(rotulo(120)))
     assert(texto.includes('1 de 2')&&texto.includes('2 de 2'))
     for(const linha of [4,5]){
       const col=await tabela.locator('tbody tr:nth-child('+linha+') td').allTextContents()
@@ -85,6 +86,8 @@ try{
     if(modo==='xmf'){
       await menu.click()
       await p.locator('#taxa-ipca').click()
+      await p.locator('#oscilacoes summary').click()
+      await p.locator('#oscilacoes select').selectOption('constante')
       await p.locator('#dados-publicos>summary').click()
       await p.getByLabel('Meses de histórico').fill('12')
       await p.waitForFunction(rotulo=>document.querySelector('#rentabilidade').textContent.includes(rotulo)&&

@@ -5,7 +5,7 @@ import {gerarChave} from './indices'
 
 type Salvo={b:Consolidado;t:number;selo:string}
 const dia=86400000
-const id='indicadores-v2'
+const id='indicadores-v3'
 const ram=memoria<Salvo>()
 export let temporario=false
 const persistir:Transacao<Salvo>=async(k,f)=>{

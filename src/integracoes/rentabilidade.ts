@@ -1,4 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {descritivo} from './trajetoria'
 import config from '../../config/rentabilidade.json'
 import type {Consulta} from './indices'
 import {ultimo,deslocar,derivar} from './mercado'
@@ -6,7 +7,7 @@ import {escala,type Bolsa} from './consolidado'
 import {compor,nomeIPCA} from './ipca-mais'
 import {pacote,temporario} from './boletim'
 
-export type Comercial={padrao?:boolean;id:string;nome:string;logo?:string;modalidade:string;aviso:string;url:string}
+export type Comercial={oscilacao?:string;padrao?:boolean;id:string;nome:string;logo?:string;modalidade:string;aviso:string;url:string}
 type Referencia={id:string;nome:string;serie:Codigo}
 export const referencias=config.referencias as Referencia[]
 export const series=[...new Set(referencias.map(r=>r.serie))]
@@ -29,6 +30,7 @@ export function validarCatalogo(lista:Comercial[],base:string=config.padrao){
     }
     if(![nome,modalidade,id,aviso,url].every(x=>typeof x==='string'&&x.trim()===x&&x.length>0)||
       !/^[a-z][a-z0-9-]*$/.test(id)||ids.has(id)||!referencias.some(x=>x.id===modalidade)||
+      (item.oscilacao!==undefined&&!referencias.some(x=>x.id===item.oscilacao))||
       (logo!==undefined&&(typeof logo!=='string'||!/^\/produtos\/[a-z0-9-]+\.(png|webp)$/.test(logo)))||!/^https:\/\//.test(url)||
       new URL(url).username||new URL(url).password||/[<>]/.test(aviso)||/\]\s*\(/.test(aviso))
       throw Error('Confira o cadastro comercial em config/rentabilidade.json.')
@@ -40,6 +42,10 @@ export const padrao=validarCatalogo(produtos)
 export function referencia(id:string){
   const item=produtos.find(x=>x.id===id)
   return referencias.find(x=>x.id===(item?.modalidade??id))
+}
+
+export function referenciaOscilacao(id:string){
+  return referencia(produtos.find(p=>p.id===id)?.oscilacao??id)
 }
 
 /** IPCA+ é um cenário de juro real composto. O deflator manual não altera o índice observado. */
@@ -77,11 +83,11 @@ export async function projetarSerie(serie:Codigo,janela:Janela){
   }
   if(pronto){
     const [mensal,anual,media,mediana,recente,tendencia,perda,,recenteMensal]=pronto
-    return {origem,fim,expira,obtido:x.t,temporario,mensal,anual,media,mediana,recente,recenteMensal,
+    return {perfil:b.o?.[serie]?.[meses]??descritivo(amostra().map(v=>v.taxa)),origem,fim,expira,obtido:x.t,temporario,mensal,anual,media,mediana,recente,recenteMensal,
       tendencia:tendencia??undefined,perda,...combinado(mensal),observacoes:amostra,publicado:true}
   }
   const r=derivar({serie,fim,meses},{versao:2,amostra:amostra(),obtido:x.t,expira})
-  return {...r,origem,fim,temporario,mediana:undefined,publicado:false,observacoes:()=>r.amostra,
+  return {...r,perfil:descritivo(r.amostra.map(v=>v.taxa)),origem,fim,temporario,mediana:undefined,publicado:false,observacoes:()=>r.amostra,
     recenteMensal:r.recente===undefined?undefined:Math.expm1(Math.log1p(r.recente)/12),
     ...combinado(r.mensal)}
 }

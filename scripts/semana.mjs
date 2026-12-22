@@ -1,5 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {readFileSync,writeFileSync,renameSync} from 'node:fs'
+import {ajustar} from './modelos.mjs'
 import assert from 'node:assert/strict'
 import {atualizarBolsa} from './bolsa.mjs'
 import {bolsas,codigos,conferir,hash} from '../src/integracoes/consolidado.ts'
@@ -9,10 +10,13 @@ import {compostas,linhas,resumir,normalizar,combinar,complementar} from './estat
 
 async function verificar(b){
   await conferir(b)
+  if(b.o)assert.deepEqual(b.o,ajustar(b))
   if(b.s)assert.deepEqual(b.s,compostas(b.d))
   for(const [k,x] of Object.entries({...b.d,...b.b})){
     assert(x.t<=Date.now()+300000&&x.m<=ultimo(),'Data futura')
-    assert.equal(linhas(k,x)[0].mes,bolsas.includes(k)?'2021-12':k==='195'?'2012-06':'1995-01')
+    const inicio=linhas(k,x)[0].mes
+    if(bolsas.includes(k))assert(['2016-12','2021-12'].includes(inicio))
+    else assert.equal(inicio,k==='195'?'2012-06':'1995-01')
     assert.deepEqual(x.j,resumir(k,x,!b.s))
   }
   const corpo=JSON.stringify(b)+'\n'
@@ -36,8 +40,17 @@ async function reconciliar(base,publicado){
   }
   for(const [k,b] of Object.entries(publicado.b??{})){
     const a=base.b?.[k]
-    if(a)assert.deepEqual(b.a.slice(0,Math.min(a.a.length,b.a.length)),a.a.slice(0,b.a.length))
-    if(!a||b.m>a.m||b.m===a.m&&b.t>a.t)(dados.b??={})[k]=b
+    if(!a){(dados.b??={})[k]=b;continue}
+    const meses=new Map()
+    for(const x of [a,b])for(const [i,p] of x.a.entries()){
+      const mes=deslocar(x.m,i+1-x.a.length)
+      if(meses.has(mes))assert.equal(meses.get(mes),p,'Revisão pendente em '+k+' '+mes)
+      meses.set(mes,p)
+    }
+    const ordem=[...meses.keys()].sort(),m=ordem.at(-1)
+    assert.equal(deslocar(m,1-ordem.length),ordem[0])
+    const x={m,t:Math.max(a.t,b.t),a:ordem.map(m=>meses.get(m))}
+    dados.b[k]={...x,j:resumir(k,x)}
   }
   for(const k of ['p','r']){
     const a=base[k],b=publicado[k]
@@ -46,6 +59,7 @@ async function reconciliar(base,publicado){
   }
   dados.d['433'].j=resumir('433',dados.d['433'])
   dados.s=compostas(dados.d)
+  dados.o=ajustar(dados)
   return verificar({...dados,h:await hash(dados)})
 }
 
@@ -55,7 +69,7 @@ async function renovar(k,antes,t,fim=ultimo()){
   while(meses<=120&&deslocar(fim,1-meses)>inicio)meses++
   const q={serie:k,fim,meses}
   const url=endereco(q),urlIBGE=k==='433'?enderecoIBGE(q):undefined
-  const [sgs,ibge]=await Promise.all([lerFonte(url,bolsas.includes(k)?'2021-12':k==='195'?'text/csv':undefined),urlIBGE?lerFonte(urlIBGE):undefined])
+  const [sgs,ibge]=await Promise.all([lerFonte(url,k==='195'?'text/csv':undefined),urlIBGE?lerFonte(urlIBGE):undefined])
   let novos
   try{novos=validarSerie(q,sgs,ibge)}
   catch(e){
@@ -70,6 +84,7 @@ async function renovar(k,antes,t,fim=ultimo()){
 
 const [modo,arquivo='indicadores.json',outro]=process.argv.slice(2)
 const antes=await carregar(arquivo)
+assert(antes.o&&antes.s,'Distribuição sem projeções pré-validadas')
 if(modo==='--conciliar'){
   process.stdout.write(await reconciliar(antes,await carregar(outro)))
 }else if(modo==='--verificar'){
@@ -84,6 +99,7 @@ if(modo==='--conciliar'){
     return registro
   })
   atualizarBolsa(dados,origens,falhas,t)
+  dados.o=ajustar(dados,origens)
   await complementar(dados,origens,falhas,t)
   const corpo=await verificar({...dados,h:await hash(dados)})
   if(falhas.length)console.warn('::warning::Preservados sem renovação: '+falhas.join(', '))

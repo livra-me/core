@@ -65,7 +65,7 @@ test('I17 · revisão de um índice e IFIX ausente não contaminam os demais',()
   for(const k of ['sp500','idiv']){
     assert(dados.b[k].t>anterior.b[k].t)
     assert.deepEqual(dados.b[k].a,anterior.b[k].a)
-    assert.equal(dados.b[k].j[120],undefined)
+    assert.deepEqual(dados.b[k].j[120],anterior.b[k].j[120])
   }
 })
 
@@ -74,6 +74,7 @@ test('I18 · rejeitar composto adulterado e conciliar a edição anterior sem im
   const gravar=async(p,{h,...d})=>writeFileSync(p,JSON.stringify({...d,h:await hash(d)})+'\n')
   await gravar(a,anterior)
   const antigo=structuredClone(anterior)
+  delete antigo.o
   delete antigo.s
   delete antigo.b
   antigo.d['433'].j=resumir('433',antigo.d['433'],true)
@@ -86,4 +87,47 @@ test('I18 · rejeitar composto adulterado e conciliar a edição anterior sem im
   falso.s[60][0]+=25
   await gravar(b,falso)
   assert.notEqual(rodar().status,0)
+})
+
+test('I19–21 · ampliar 60 meses sem alterar sobreposição, rejeitar perfis alterados mesmo com novo hash',async()=>{
+  const pasta='tmp/campanha/conciliacao',a=pasta+'/novo.json',b=pasta+'/curto.json'
+  const gravar=async(p,{h,...d})=>writeFileSync(p,JSON.stringify({...d,h:await hash(d)})+'\n')
+  const rodar=()=>spawnSync(process.execPath,['--experimental-strip-types','scripts/semana.mjs','--conciliar',a,b],{encoding:'utf8'})
+  mkdirSync(pasta,{recursive:true})
+  await gravar(a,anterior)
+  const curto=structuredClone(anterior)
+  delete curto.o
+  for(const [k,x] of Object.entries(curto.b)){
+    x.a=x.a.slice(-60)
+    x.j=resumir(k,x)
+  }
+  await gravar(b,curto)
+  assert.deepEqual(JSON.parse(rodar().stdout),anterior)
+  curto.b.idiv.a[1]++
+  curto.b.idiv.j=resumir('idiv',curto.b.idiv)
+  await gravar(b,curto)
+  assert.match(rodar().stderr,/Revisão pendente em idiv/)
+  const falso=structuredClone(anterior)
+  falso.o.ibov[120][0]*=2
+  await gravar(b,falso)
+  assert.notEqual(rodar().status,0)
+})
+
+test('I21 · regressão instável, observação extrema, treino insuficiente e ausência de evidência',()=>{
+  const teste=spawnSync(process.platform==='win32'?'python':'python3',['-B','-c',`
+from aprender import ajustar, avaliar, treinar, aceitar
+base = [.04, 36, .04, .04, .01, .06]
+assert not aceitar(base, [.02, 36, .02, .02, .01, .03])
+assert not aceitar([.04, 21, .023, .006, -.03, .06], [.03, 20, .02, .01, -.02, .04])
+assert aceitar(base, [.02, 20, .015, .01, -.01, .03])
+assert ajustar([.01]*25+[.5])[1:]==(0,0,0,0)
+assert ajustar([.01*(2**x) for x in range(6)])[3:]==(0,0)
+assert not avaliar([.001,.03]*10,12)[1]['sinal']
+assert not avaliar([.005]*120,60)[1]['sinal']
+for x in [float('nan'),float('inf'),-1,2]:
+    try: treinar({'serie':dict(taxas=[x]*12,janelas=[12])})
+    except ValueError: pass
+    else: raise AssertionError()
+`],{cwd:'scripts',encoding:'utf8'})
+  assert.equal(teste.status,0,teste.stderr)
 })

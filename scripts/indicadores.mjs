@@ -2,6 +2,7 @@
 import {existsSync,mkdirSync,readFileSync,writeFileSync,renameSync} from 'node:fs'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {pathToFileURL} from 'node:url'
+import {ajustar} from './modelos.mjs'
 import assert from 'node:assert/strict'
 import {amostraCVM,atualizarBolsa} from './bolsa.mjs'
 import {codigos,escala,conferir,hash} from '../src/integracoes/consolidado.ts'
@@ -52,8 +53,29 @@ async function atualizarItem(k,anterior,t){
 }
 
 function original(k){return JSON.parse(gunzipSync(readFileSync(caminho(k))))}
+export function ampliar(k,a){
+  const anteriores=[]
+  for(const {data,sha256,indices} of json(pasta+'/decada.json')){
+    const r=indices[k]
+    if(!r)return a
+    assert(/^[a-f0-9]{64}$/.test(sha256)&&data.endsWith('12')&&r.n>0&&r.a.length===12)
+    const limite=s=>10000*(r.a.reduce((v,p)=>v*(1+(p+s/2)/10000),1)-1)
+    assert(limite(-1)<=r.anual+.5&&limite(1)>=r.anual-.5)
+    for(const [i,p] of r.a.entries()){
+      const mes=deslocar(data.slice(0,4)+'-12',i-11)
+      assert(Number.isInteger(p)&&Math.abs(p)<10000)
+      if(mes==='2021-12')assert.equal(p/10000,a[0].taxa)
+      if(mes>='2016-12'&&mes<'2021-12')anteriores.push({mes,taxa:p/10000})
+    }
+  }
+  assert.equal(anteriores.length,60)
+  const serie=[...anteriores,...a]
+  serie.forEach((r,i)=>assert.equal(r.mes,deslocar('2016-12',i)))
+  return serie
+}
 async function validar(pacote,novos={}){
   await conferir(pacote)
+  assert.deepEqual(pacote.o,ajustar(pacote))
   assert.deepEqual(pacote.s,compostas(pacote.d))
   for(const k of codigos){
     const x=pacote.d[k]
@@ -63,7 +85,7 @@ async function validar(pacote,novos={}){
     assert.deepEqual(a.map(v=>Math.round(v.taxa*escala(k))),x.a)
   }
   for(const [k,x] of Object.entries(pacote.b??{})){
-    const a=amostraCVM(k,novos[k]??original(k))
+    const a=ampliar(k,amostraCVM(k,novos[k]??original(k)))
     assert.deepEqual(a.map(r=>Math.round(r.taxa*escala(k))),x.a)
     assert.equal(a.at(-1).mes,x.m)
     assert.deepEqual(x.j,resumir(k,x))
@@ -88,6 +110,10 @@ export async function executar(verificar=false){
   const t=Date.now()
   const {dados,origens,falhas}=await combinar(antes,k=>atualizarItem(k,antes?.d[k],t))
   atualizarBolsa(dados,origens,falhas,t)
+  if(!antes)for(const k of Object.keys(dados.b??{})){
+    dados.b[k]=normalizar(k,ampliar(k,amostraCVM(k,origens[k])),t)
+  }
+  dados.o=ajustar(dados,origens)
   await complementar(dados,origens,falhas,t)
   const pacote={...dados,h:await hash(dados)}
   await validar(pacote,origens)

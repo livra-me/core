@@ -4,6 +4,7 @@ import type {Comparacao} from './comparacao'
 import {fechar} from '../core/ts/fechamento'
 import {useEffect,useRef,useState,useMemo} from 'preact/hooks'
 import {independentes,type Campo,type Relacao} from '../core/ts/contrato'
+import {trajetoria,type Modo} from '../integracoes/trajetoria'
 import {ler,prazo,taxa,duracao} from '../core/ts/validar'
 import {acessoWeb,viaBasica} from '../integracoes/politica'
 import {acesso,type Perfil,type Cota} from '../integracoes/acesso'
@@ -196,9 +197,9 @@ function Saida({r,rever,contexto}:{r:Resposta;contexto?:Contexto}&Revisao){
       <thead><tr>{['Ano','Anterior','Depósitos','Saques','Correção inclusa','Juros','Ajuste','Saldo'].map(v=><th>{v}</th>)}</tr></thead>
       <tbody>{anos.map(([periodo,...valores])=><tr><th>{periodo}</th>{valores.map(v=><td>{brl(v/100)}</td>)}</tr>)}</tbody>
     </table></div>}
-    <details data-alvo="extrato" onToggle={e=>exibirMeses(e.currentTarget.open)}><summary>Conferir extrato mensal em reais</summary>{aberto&&<div class="table" role="region" aria-label="Extrato mensal" tabindex={0}><table><thead><tr>{['Mês','Anterior','Fluxo','Juros','Ajuste','Saldo','Real','Inflação','Retirada planejada¹','Publicada¹','Reforço incluso','Correção inclusa','Imposto sobre ganhos','Principal','Juros da fase','Ganho real'].map(c=><th>{c}</th>)}</tr></thead>
+    <details data-alvo="extrato" onToggle={e=>exibirMeses(e.currentTarget.open)}><summary>Conferir extrato mensal em reais</summary>{aberto&&<div class="table" role="region" aria-label="Extrato mensal" tabindex={0}><table><thead><tr>{['Mês','Anterior','Fluxo','Juros','Ajuste','Saldo','Real','Inflação','Retirada planejada¹','Publicada¹','Reforço incluso','Correção inclusa','Imposto sobre ganhos','Principal','Juros da fase','Ganho real','Retorno do mês'].map(c=><th>{c}</th>)}</tr></thead>
       <tbody>{serie.map(l=><tr><td>{l.mes}</td>{[l.inicio,l.mov,l.juro,l.ajuste,l.fim].map(v=><td>{brl(v/100)}</td>)}<td>{brl(l.real)}</td><td>{exibir('pi',l.fator-1)}</td>
-        <td>{l.mes>nm?brl(l.parcelaReal):'—'}</td><td>{l.mes>nm?brl(l.publicadoReal):'—'}</td>{[l.reforco/100,l.correcao/100,l.desconto/100,l.principal,l.acumulados,l.ganhoReal].map(v=><td>{brl(v)}</td>)}</tr>)}</tbody></table></div>}
+        <td>{l.mes>nm?brl(l.parcelaReal):'—'}</td><td>{l.mes>nm?brl(l.publicadoReal):'—'}</td>{[l.reforco/100,l.correcao/100,l.desconto/100,l.principal,l.acumulados,l.ganhoReal].map(v=><td>{brl(v)}</td>)}<td>{l.mes?exibir('i',Number(r.entrada.retornos?.[l.mes-1]??r.entrada.dados.i??r.valor)):'—'}</td></tr>)}</tbody></table></div>}
       <p>Ajuste concilia centavos arredondados. A inflação já integra as parcelas corrigidas. ¹ Em dinheiro de hoje.</p></details>
     <label>Extrato do relatório<select value={tipo} disabled={ocupado} onChange={e=>mudar(e.currentTarget.value as typeof tipo)}>
       <option value="anual">Anual sintético</option><option value="mensal">Mensal detalhado</option></select></label>
@@ -327,7 +328,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
   function mudarReferencia(nova:typeof escolha){
     cancelar()
     if(nova.id!==escolha.id){
-      if(nova.id!=='manual'&&vetor('i')){avisar('Remova os rendimentos mensais em Avançado para usar uma taxa constante.');return}
+      if(nova.id!=='manual'&&vetor('i')){avisar('Remova os rendimentos mensais em Avançado para escolher uma referência.');return}
       indicar('')
       if(nova.id!=='manual'&&fiscal==='liquido')regime('bruto')
     }
@@ -422,7 +423,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
         v[k]=prazo(k)?tempo(k):normalizar(k,dados[k]??'')
       }
       onde=''
-      const fontes=await historico.resolver(usarI?escolha.id:'manual',usarPi)
+      const fontes=await historico.resolver(usarI?escolha.id:'manual',usarPi,escolha.modo)
       if(c.signal.aborted||perfil!==atual())return
       esperar(false)
       const taxaBase=(k:'pi'|'i')=>{
@@ -456,10 +457,11 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       onde='reforco'
       if(relacao!=='retirada'&&(pausas.length||dados.reforco))entrada.sazonal={pausas,mes,reforco:String(normalizar('pm',dados.reforco||'0'))}
       onde=''
+      const total=prazo(chave)?horizonte??(1440-(idade??0)):horizonte??Number(v.nm??0)+Number(v.na??0)
+      if(fontes.i?.perfil)entrada.retornos=trajetoria(Number(v.i),fontes.i.perfil,total,escolha.modo??'central')
       for(const k of ['precos','retornos'] as const)if(dados[k]?.trim()){
         if(chave===(k==='precos'?'pi':'i')||fontes[k==='precos'?'pi':'i'])throw Error('Escolha uma única origem. Remova a série histórica ou a sequência manual e confira o alvo.')
         const lista=dados[k]!.split(';').map(n=>String(normalizar('i',n)))
-        const total=prazo(chave)?horizonte??(1440-(idade??0)):horizonte??Number(v.nm??0)+Number(v.na??0)
         if(lista.length!==total)throw Error('A sequência de '+(k==='precos'?'inflação':'retornos')+' precisa cobrir '+total+' meses.')
         entrada[k]=lista
       }
@@ -471,9 +473,10 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       const recente=fontes.pi?.recente&&chave!=='pi'?String(normalizar('pi',fontes.pi.recente)):undefined
       let pacote:Lote|undefined
       if(c.signal.aborted||perfil!==atual())return
+      const modo:Modo=entrada.retornos&&fontes.i?.perfil?escolha.modo??'central':'constante'
       const resolver=async()=>{
         const lote=await executar(entrada,c.signal,{i:!usarI&&frequencia==='anual',pi:!usarPi&&frequencia==='anual'},{comparar,adversa,recente})
-        return {...lote,ordem:++revisaoResultado,contexto:{nome:fontes.i?.nome,id:usarI?escolha.id:'manual',janela:{...escolha.janela}}}
+        return {...lote,ordem:++revisaoResultado,contexto:{modo,nome:fontes.i?.nome,id:usarI?escolha.id:'manual',janela:{...escolha.janela}}}
       }
       if(via==='gratuito'&&basico==='aberto'){
         // Sem identidade e sem transação de franquia. O mesmo worker produz todos os resultados.
@@ -599,7 +602,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
         <label>Mês do depósito extra<select value={mes} onChange={e=>{cancelar();reforcar(Number(e.currentTarget.value))}}>
           {mesNomes.map((m,i)=><option value={i+1}>{m}</option>)}</select></label></div></fieldset>}
       <h3>Taxas que variam mês a mês</h3>
-      <p>Opcional. Use percentuais separados por ponto e vírgula para todos os meses das duas fases. A sequência substitui a taxa constante. Na busca de prazo, cubra o horizonte inteiro.</p>
+      <p>Opcional. Use percentuais separados por ponto e vírgula para todos os meses das duas fases. A sequência substitui a projeção automática. Na busca de prazo, cubra o horizonte inteiro.</p>
       {(['retornos','precos'] as const).map(k=><label>{k==='precos'?'Inflação':'Rendimento'} por mês (%)
         <textarea name={k} rows={2} value={dados[k]??''} placeholder="0,4; 0,1; -0,2" onInput={e=>manual(k,e.currentTarget.value)}/></label>)}
       {escolha.id==='manual'&&chave!=='i'&&<label>Referência da taxa informada

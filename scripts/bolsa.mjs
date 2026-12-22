@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {bolsas} from '../src/integracoes/consolidado.ts'
 import {ultimo} from '../src/integracoes/mercado.ts'
-import {normalizar} from './estatisticas.mjs'
+import {linhas,normalizar} from './estatisticas.mjs'
 
 // Fechamento mensal em reais já expresso em pontos-base na extração.
 export function amostraCVM(k,blocos){
@@ -39,7 +39,8 @@ export function atualizarBolsa(dados,origens,falhas,t,ler=extrairCVM){
   for(const k of bolsas){
     try{
       const antes=dados.b?.[k]
-      const x=normalizar(k,amostraCVM(k,blocos),t,antes)
+      const prefixo=antes?linhas(k,antes).filter(r=>r.mes<'2021-12'):[]
+      const x=normalizar(k,[...prefixo,...amostraCVM(k,blocos)],t,antes)
       if(antes&&antes.m===x.m&&Math.floor(t/86400000)===Math.floor(antes.t/86400000))continue
       ;(dados.b??={})[k]=x
       origens[k]=blocos.map(({data,sha256,indices})=>({data,sha256,indices:{[k]:indices[k]}}))

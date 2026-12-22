@@ -50,7 +50,7 @@ export function Comparacao({r,contexto,rodar,fechar}:Props){
         <table><caption>Fim da acumulação · antes do resgate</caption>
           <thead><tr><th scope="col">Cenário</th>{colunas.map((c,i)=><th scope="col">{i+1}. {c.nome}</th>)}</tr></thead>
           <tbody>
-            <tr><th scope="row">Taxa mensal</th>{colunas.map(c=><td>{c.taxa}</td>)}</tr>
+            <tr><th scope="row">Referência mensal</th>{colunas.map(c=><td>{c.taxa}</td>)}</tr>
             <tr><th scope="row">Saldo final</th>{colunas.map(c=><td>{reais(c.final)}</td>)}</tr>
             <tr><th scope="row">Diferença</th>{colunas.map((c,i)=><td>{i?sinal(c.final-base.final):'Seu plano'}</td>)}</tr>
             <tr><th scope="row">Diferença percentual</th>{colunas.map((c,i)=><td>{i?c.variacao:'Seu plano'}</td>)}</tr>
@@ -62,7 +62,7 @@ export function Comparacao({r,contexto,rodar,fechar}:Props){
         </table>
       </div>
       <p>Inflação {dados.inflacao} · Depósitos com {dados.regra.replace('sem reajuste','valor fixo')}. {dados.fiscal}
-        {' '}As taxas médias não mostram as oscilações mensais da bolsa. IPCA puro acompanha o índice de preços. O IPCA+ combina a inflação com uma parcela da Selic.</p>
+        {' '}Alternativas · {dados.cenario}. As taxas são referências mensais. A trajetória é ilustrativa. IPCA puro acompanha o índice de preços. O IPCA+ combina a inflação com uma parcela da Selic.</p>
       <h4>Quando a diferença aparece?</h4>
       <svg viewBox="0 0 600 200" role="img" aria-label="Saldos nominais desde o mês zero. Confira os valores usando o controle de mês.">
         {colunas.map((c,i)=><polyline points={pontos(c.saldos)} fill="none" class={css.curva}
