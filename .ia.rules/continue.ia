@@ -47,7 +47,7 @@ resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados
 
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Integrar os adendos 06 a 29 da FT-010 no cliente e preservar os cálculos.
+objetivo=Integrar os adendos 06 a 30 da FT-010 no cliente e preservar os cálculos.
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
@@ -182,7 +182,7 @@ aceite=Revisão visual, vínculos de navegação, tokens e protótipo com downlo
 resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML estático, seis formatos para 18 escolhas. 7 páginas e cabeçalho público validados localmente. Cliente publicado em https://livra.me/ pela FT-005. Foto CC0 creditada. Homologação das prévias por plataforma pendente.
 
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–29
+origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–30
 objetivo=Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
@@ -206,7 +206,7 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   3/3 Delimitar comparação independente da capitalização [concluído]
 6/7 Normatizar adendos 20 a 22 [concluído]
 7/8 Normatizar adicional do adendo 23 [concluído]
-8/8 Normatizar históricos, projeções e aviso dos adendos 24 a 29 [em andamento]
+8/8 Normatizar históricos, projeções e aviso dos adendos 24 a 30 [em andamento]
 resultado=Adendos 20–23 normatizados em a35d745 e 76cf111, integrados e publicados em fa41438. Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
 
 FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta

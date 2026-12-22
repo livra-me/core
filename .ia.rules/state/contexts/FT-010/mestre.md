@@ -187,3 +187,5 @@ A hipótese de reproduzir blocos históricos foi superada antes da execução. G
 Adendo 28 do DEV em adendo-28.md, SHA-256 d4992039c50435c79c2a2c3c04fbf7b506f7e910bc940638ae7e8daa4805426f. Avaliar a regressão de primeira ordem no produtor por origem móvel contra a referência geométrica e publicar apenas parâmetros e resumo da avaliação, preservando a referência em caso de insuficiência.
 
 Adendo 29 do DEV em adendo-29.md, SHA-256 a932e78602f2e77fdcdc1b3a20601a075716a3f912053785959589dc89eee9a9. Usar a biblioteca padrão statistics do Python no produtor, limitar extremos e instabilidade, preservar as observações e medir duração e carga. FT-010 e FT-005.
+
+Adendo 30 do DEV em adendo-30.md, SHA-256 6cc4236e8cd11922706fcdbe3e0f6039fb74c05e787b70f9d54e5dd6c6f808ec. FT-010 e FT-005. Impedir deriva acumulada dos choques, limitar a trajetória e confrontar por composição planos curtos e longos com o centro e sinal autorizados.

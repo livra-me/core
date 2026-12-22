@@ -1,6 +1,6 @@
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Integrar os adendos 06 a 29 da FT-010 no cliente e preservar os cálculos.
+objetivo=Integrar os adendos 06 a 30 da FT-010 no cliente e preservar os cálculos.
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
