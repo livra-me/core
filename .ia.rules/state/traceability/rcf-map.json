@@ -494,6 +494,21 @@
     },
     {
       "artifacts": [
+        "scripts/distribuicao.mjs",
+        "scripts/publicacoes.mjs",
+        "src/web/index.html"
+      ],
+      "commit": "",
+      "ft": "FT-014",
+      "id": "e4f3a95e80da42672d7542fd",
+      "line": 36,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "51c37a3e752e9d1246539f58080414c5396e3f8cfe7fad5585a03630a893b54d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "src/core/rust/src/lib.rs",
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
@@ -1419,6 +1434,19 @@
     },
     {
       "artifacts": [
+        "docs/transferencia-indices.md"
+      ],
+      "commit": "",
+      "ft": "FT-014",
+      "id": "e6c1cef74b6d9aed9f0b5a10",
+      "line": 66,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "e46356f42069678f8db96fe913633d7d3f4955da6830ed91f30df7ba43917e5e",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/guia.tsx",
         "src/web/index.html",
@@ -1906,6 +1934,21 @@
       "line": 14,
       "rcf": "_RCF/interface.md",
       "sentenceSha256": "87fce91ff8514b08057757801e57505920dfddefd0164320f59cebbd0db7e5ac",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/web/pagina.scss",
+        "src/web/rentabilidade.tsx",
+        "src/web/simulador.module.scss"
+      ],
+      "commit": "",
+      "ft": "FT-014",
+      "id": "b3aecf1d336783f8441f67ff",
+      "line": 16,
+      "rcf": "_RCF/interface.md",
+      "sentenceSha256": "11d3dcd22feff0dd15954c38d5c959e3cb88223d2fb417facf238a1273f99c37",
       "state": "pending",
       "syncCommit": ""
     },
