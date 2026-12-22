@@ -1451,6 +1451,29 @@
     },
     {
       "artifacts": [
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/comparacao.tsx",
+        "src/web/comparar.ts",
+        "src/web/index.tsx",
+        "src/web/relatorio.ts",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/comparacao.test.ts",
+        "tests/comparar.mjs",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "ad796a614711dde3c4804ffb",
+      "line": 36,
+      "rcf": "_RCF/experiencia.md",
+      "sentenceSha256": "57394a520eeaf37356681735280e9a21dc1edebb0d0ff0a169f077434c8e98a5",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "src/web/guia.tsx",
         "src/web/index.html",
         "src/web/index.tsx",
