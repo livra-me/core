@@ -97,11 +97,14 @@ module.exports=async function publicar(){
   assert.equal(repo('/pages').build_type,'workflow')
   const runs=workflow+'/runs?event=workflow_dispatch&per_page=5'
   const anteriorId=repo(runs).workflow_runs[0]?.id??0
-  repo(workflow+'/dispatches','POST',{ref:branch,inputs:{atualizar:'false'}})
+  const despacho=repo(workflow+'/dispatches','POST',{ref:branch,inputs:{atualizar:'false'}})
   let rodada
   for(let i=0;i<45;i++){
     await pausa(4000)
-    rodada=repo(runs).workflow_runs.find(x=>x.id>anteriorId&&x.head_sha===revisao)
+    // Um segundo despacho sobre o mesmo SHA não pode substituir o já acompanhado.
+    const id=despacho?.workflow_run_id??rodada?.id
+    rodada=id?repo('/actions/runs/'+id):repo(runs).workflow_runs.reverse().find(x=>x.id>anteriorId&&x.head_sha===revisao)
+    if(rodada)assert.equal(rodada.head_sha,revisao)
     if(rodada?.status==='completed')break
   }
   assert.equal(rodada?.conclusion,'success',rodada?.html_url??'Despacho pendente')
