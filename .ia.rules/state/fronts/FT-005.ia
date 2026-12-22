@@ -1,6 +1,6 @@
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Integrar os adendos 06 a 24 da FT-010 no cliente e preservar os cálculos.
+objetivo=Integrar os adendos 06 a 25 da FT-010 no cliente e preservar os cálculos.
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
@@ -32,5 +32,5 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   4/4 Comparar opcionalmente a capitalização e emitir PDF próprio [concluído]
 8/9 Índices de mercado, comparação, navegação e apresentação [concluído]
 9/10 Adicional dinâmico sobre IPCA e publicação integrada [concluído]
-10/10 Ampliar históricos e integrar o aviso à capa [em andamento]
+10/10 Ampliar históricos, projetar oscilações e integrar o aviso à capa [em andamento]
 resultado=Adendos 20–23 da FT-010 implementados em 4e02a33 e e13a505, distribuição fa41438 de https://livra.me/ verificada pelo Actions 50952740592. 142 + 6 testes e 128 vínculos. Evidências e limites de IFIX em docs/indicadores.md. Histórico dos adendos 04–19 da FT-010. Acesso aberto, projeções, seletor comercial e comparação independente em c102064, Pages f9ec847 em https://livra.me/, Actions 50936694970. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 140 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.

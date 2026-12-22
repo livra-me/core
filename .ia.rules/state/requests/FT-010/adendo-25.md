@@ -1,0 +1,1 @@
+A rentabilidade não deve considerar o valor do indicador/indice atual, mas uma projeção baseado em sua oscilação histórica, tentanto antecipar as oscilações para cima e para baixo que o mesmo indicador potencialmente sofrerá nos proximos anos.
