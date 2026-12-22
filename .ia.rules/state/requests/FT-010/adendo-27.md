@@ -1,0 +1,1 @@
+fazedr um mecanismo de `projeção com trajetórias mensais`  agnostico e desacoplado, permitira aplicar ele, até meso para simular oscilações em produtos comeerrcial de rentabilidade dos quais se desconhece histórico.

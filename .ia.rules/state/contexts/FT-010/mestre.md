@@ -176,3 +176,10 @@ Pedido do DEV por chat em 21/12/2026, base a38090e. SHA-256 da fonte e da captur
 Rever I6, I12, I17 e X17. Pesquisar fontes gratuitas com uso compatível, ampliar meses consecutivos auditáveis até dez anos, preferir a maior janela comum sem perder modalidades ou misturar bases. Validar migração, sobreposição, continuidade semanal, rótulo IPCA+ e volume. Sobrepor aviso discreto à fotografia preservando navegação, menu, dispensa e geometria. Conferir em larguras e temas distintos, com e sem aviso. Integrar pelo fluxo de publicação já autorizado.
 
 Adendo 25 do DEV de 21/12/2026 em .ia.rules/state/requests/FT-010/adendo-25.md, SHA-256 2dbc5d8e701b4ffa2d2112892af2ec54e5d21373d6dbbb1914c9a5605270c89c. FT-010 explicita a hipótese variável. FT-005 aproveita as sequências mensais existentes para cenários por blocos históricos, sem taxa à vista, sem adivinhar datas de reversão e sem substituir o deflator ou entradas manuais. Validar o acumulado, regimes de alta e baixa, saques, comparação, apresentação, PDF e limites de previsão por cortes temporais.
+
+Adendos do DEV de 21/12/2026 na mesma pasta, FT-010 e FT-005.
+
+- adendo-26.md 755be9ed15594c8aa305ce50e9a8b3c36fb131a37a25c99034a72a8c536fba41
+- adendo-27.md 2417d9558b75813c1ab0781fdcb33dcb72052e77ae3f1f58767d53325b16914b
+
+A hipótese de reproduzir blocos históricos foi superada antes da execução. Gerar sequências sintéticas com mediana, dispersão e dependência de primeira ordem em módulo independente, parâmetros no build e vantagens e limites auditados. Prever nos produtos referência de oscilação explícita, no mesmo período, sem atribuir histórico ao anunciante. Validar ausência de referência, isolamento de marcas, sequência, calendário, efeito de ordem e compatibilidade de planos.
