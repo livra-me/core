@@ -152,3 +152,30 @@ test('I30 · cobertura por corte exige mais que um hash válido',async()=>{
     b=>{delete b.b.ibov;delete b.o.ibov}
   ])await assert.rejects(compararPacotes(anterior,await candidato(alterar),agora))
 })
+
+test('I30 · a vigência inclui novas séries e termina exatamente aos 30 dias',async()=>{
+  const {h,...dados}=structuredClone(anterior)
+  const agora=Math.max(...Object.values({...dados.d,...dados.b}).map(x=>x.t))+1000
+  // A série extra é sintética e nunca sai da memória do teste.
+  delete dados.b.ifix
+  delete dados.o.ifix
+  const controle={...structuredClone(dados),h:await hash(dados)}
+  dados.b.ifix={...dados.b.ibov,t:agora}
+  dados.o.ifix=dados.o.ibov
+  const pacote=async()=>({...dados,h:await hash(dados)})
+  await compararPacotes(controle,await pacote(),agora)
+  dados.b.ifix.t=agora+1
+  await assert.rejects(compararPacotes(controle,await pacote(),agora),/Coleta futura ifix/)
+  dados.b.ifix.t=agora-30*86400000+1
+  await compararPacotes(controle,await pacote(),agora)
+  dados.b.ifix.t--
+  await assert.rejects(compararPacotes(controle,await pacote(),agora),/Coleta expirada ifix/)
+  await assert.rejects(compararPacotes(anterior,anterior,agora+30*86400000),/Coleta expirada/)
+  // Mesmo número de campos e hash correto não substituem um código obrigatório.
+  dados.d['999']=dados.d['433']
+  dados.o['999']=dados.o['433']
+  delete dados.d['433']
+  delete dados.o['433']
+  const trocado=await pacote()
+  await assert.rejects(compararPacotes(trocado,trocado,agora),/Série obrigatória ausente 433/)
+})

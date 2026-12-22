@@ -2,19 +2,25 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
-import {conferir} from '../src/integracoes/consolidado.ts'
+import {codigos,conferir} from '../src/integracoes/consolidado.ts'
 
 /** Compara respostas v1 do mesmo corte sem atualizar cache, produtor ou arquivo publicado. */
 export async function compararPacotes(base,candidato,agora=Date.now()){
   await conferir(base)
   await conferir(candidato)
   assert(base.o&&base.s,'Controle sem perfis ou composições')
+  // I2 e I30. O leitor verifica o pacote inteiro, inclusive séries novas.
+  for(const id of codigos)assert(Object.hasOwn(base.d,id)&&Object.hasOwn(candidato.d,id),'Série obrigatória ausente '+id)
+  for(const [id,serie] of Object.entries({...candidato.d,...candidato.b})){
+    assert(serie.t<=agora,'Coleta futura '+id)
+    assert(agora-serie.t<30*86400000,'Coleta expirada '+id)
+  }
   // A coleta pode ser posterior. Os meses, retornos e estatísticas não podem mudar.
   for(const grupo of ['d','b']){
     for(const [id,serie] of Object.entries(base[grupo]??{})){
       const outra=candidato[grupo]?.[id]
       assert(outra,'Série ausente '+id)
-      assert(outra.t>=serie.t&&outra.t<=agora,'Coleta incompatível '+id)
+      assert(outra.t>=serie.t,'Coleta anterior '+id)
       assert.equal(outra.m,serie.m,'Corte diferente '+id)
       assert.deepEqual(outra.a,serie.a,'Histórico diferente '+id)
       assert.deepEqual(outra.j,serie.j,'Resumo diferente '+id)
