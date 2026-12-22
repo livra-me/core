@@ -157,3 +157,9 @@ Paridade do seletor em bac73ce, comparação isolada em c102064, Pages f9ec847 e
 - adendo-22.md 147a6fb36648777420a19864dab3d19543c4a53d8654156b83ce69ce7b69393f
 
 Base a4780ca. FT-010 alinha I17, X2, X14 e X17 com a comparação, fontes, apresentação conservadora e menu. FT-005 implementa por etapas coesas. Conferir séries abertas, falhas independentes e consumidor sem ETF substituto. Preservar a precisão e o extrato, centralizar diferenças com sinal, testar PDF A4, menu, foco, tema, aviso permanente no menu, dispensa por 12 horas no cabeçalho e versão publicada.
+
+## Adendo 23 · FT-010 e FT-005
+
+adendo-23.md f93397ac5ad0f9c03e5d74dcfd7e615e8f6df94d435d1b4874a99d0acd05e788
+
+Após 4e02a33, substituir o juro fixo do IPCA+ por 45% da Selic anual equivalente na mesma janela, com piso em múltiplos de 0,25 ponto percentual. Conferir o consolidado no build e a janela personalizada no cliente, a falta de cada fonte, o rótulo congelado no resultado e a taxa efetiva usada pelo motor, produtos e PDFs. Publicar em conjunto.

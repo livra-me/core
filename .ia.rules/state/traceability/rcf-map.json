@@ -1195,6 +1195,29 @@
     },
     {
       "artifacts": [
+        "config/rentabilidade.json",
+        "scripts/estatisticas.mjs",
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/integracoes/rentabilidade.ts",
+        "src/web/comparar.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/indicadores.test.ts",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "e616423bce4ecb55d4c5bad3",
+      "line": 42,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "14ad8bff27959d56872c337a24c3276645252f3f02e8b1963a341cc7028407c8",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/guia.tsx",
         "src/web/index.html",
@@ -1434,13 +1457,16 @@
     },
     {
       "artifacts": [
+        "config/rentabilidade.json",
         "scripts/cvm.py",
+        "scripts/estatisticas.mjs",
         "scripts/indicadores.mjs",
         "scripts/semana.mjs",
         "src/integracoes/boletim.ts",
         "src/integracoes/consolidado.ts",
         "src/integracoes/indices.ts",
         "src/integracoes/mercado.ts",
+        "src/integracoes/rentabilidade.ts",
         "src/web/comparar.ts",
         "src/web/formato.ts",
         "src/web/index.tsx",
@@ -1456,10 +1482,10 @@
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "2e8e2fe5cd4f49f622b6cba6",
+      "id": "24d43a1a00d6c7e4143fdff6",
       "line": 32,
       "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "a3f7ca825bb83b3b050c4133fe7a784f00826c9b90b493d1810594ba3ddbefb7",
+      "sentenceSha256": "b23dd952d21b5efc732ccc102b1f590efa5a305054a8138b38009e70d501df27",
       "state": "pending",
       "syncCommit": ""
     },
@@ -1491,9 +1517,12 @@
     },
     {
       "artifacts": [
+        "config/rentabilidade.json",
+        "scripts/estatisticas.mjs",
         "src/core/ts/projecao.ts",
         "src/integracoes/indices.ts",
         "src/integracoes/mercado.ts",
+        "src/integracoes/rentabilidade.ts",
         "src/web/calculo.worker.ts",
         "src/web/comparacao.tsx",
         "src/web/comparar.ts",
@@ -1503,14 +1532,15 @@
         "src/web/simulador.tsx",
         "tests/comparacao.test.ts",
         "tests/comparar.mjs",
+        "tests/indicadores.test.ts",
         "tests/mercado.test.ts"
       ],
       "commit": "",
       "ft": "FT-005",
-      "id": "73504a60972f8b2e4a34c382",
+      "id": "b45c8a1d15ec8c37f280c431",
       "line": 36,
       "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "ceba56d6b90465d21b3308bbbdbb0ed79d2e8479ddb215ff4b6b2d82774c2f6b",
+      "sentenceSha256": "0604405772a59516655dba61dae7012d28e6a0642f3844cedb4599f99d627407",
       "state": "pending",
       "syncCommit": ""
     },
