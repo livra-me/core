@@ -132,3 +132,10 @@ Cliente dbcb6f0 na dev. Consolidação e publicação no Pages eea31a0. Execuç�
 - Captura codex-clipboard-6d498c1f-4bb8-44c2-95d2-cdbba38d2dd8.png recebida no chat, SHA-256 060dc2795d49ab5f587db25129bc845754ad295ed82fea3bad3353135b3841e4.
 
 Aplicar X15 nos estados aberto e fechado com a mesma apresentação. Comparar ícone e estilo calculado de opção ativa e botão, testar seleção e imagem na distribuição e fornecer referência atualizada ao DEV. O HTML da origem responde com max-age=600 e o módulo index-hRy3QeRv.js em quatro variantes na linha de base.
+
+## Adendos 17 e 18 · FT-010 e FT-005
+
+- adendo-17.md 1254250d430339cced48e9e3b17d3d5a1d003b9b539c1750d1bc66e349e904b2
+- adendo-18.md 464a9403b3f34e85413bd2a076e77b93d2ee425d166b96ac0f6b3508cb0a877d
+
+Normatizar X16. Reusar o motor sem alterar o primeiro pedido, a série ou o relatório. Congelar prazo resolvido, inflação e depósitos até antes dos saques, trocar só rentabilidade em cópias sob demanda, conferir fluxos e apresentar referência primeiro, diferenças, gráfico e PDF A4 específico. Testar isoladamente e no navegador com reconciliação e verificação de impressão.
