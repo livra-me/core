@@ -14,3 +14,7 @@ A conferência independente do menu e da ajuda cobriu Escape e retorno de foco. 
 ## Segunda auditoria · Seletor e histórico
 
 O DEV pediu revisão crítica e correção dos problemas comprovados, preservando as melhorias da FT-012. O job de leitura ff102a91-4cc2-4cf1-88b9-a8df5c6d5c88 confirmou três leituras e nenhum comando. O relatório não identificou o tratamento de teclado em rentabilidade.tsx nem o histórico em serie.tsx. Q8S 2/10, revisão 1. As diferenças entre o Git do recibo e a retomada em a09a607 correspondem ao estudo isolado, sem mudança no cliente. Conferir seletor em paisagem e histórico enviado por Enter, corrigir o retorno do foco e a aplicação da janela antes do envio, validar novamente a FT-012.
+
+## Publicação · 22/12/2026
+
+Pedido direto do DEV em ../../requests/FT-012/adendo-01.md, SHA-256 fbf6e0d9f72b5249c31a8693af67ce6f74f24ff745f11e65238b09c126dbe42f. Enviar a dev privada, executar o fluxo de publicação A13 e conferir o módulo ativo, o cálculo, os menus, o histórico e o foco no domínio canônico. Comparar a experiência de U1–U5 e X1–X19 com a validação local, corrigir regressões demonstradas e repetir as verificações.

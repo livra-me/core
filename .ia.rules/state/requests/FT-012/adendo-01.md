@@ -1,0 +1,1 @@
+Faça o push das alterações para a dev, publique a versão atualizada em [https://livra.me/](https://livra.me/) e valide novamente a UI/UX em produção, corrigindo eventuais regressões.
