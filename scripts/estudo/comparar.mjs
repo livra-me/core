@@ -33,11 +33,11 @@ const base={versao:2,perfil:'2.2',data:'2026-12',serie:true,aporte:'anual',retor
 const pi=series[preco].j[120][0]
 
 /** Lote fechado. A data t é a primeira observação NÃO usada. */
-export function preparar(){
+export function preparar(adicionais=[]){
   const entrada={}
   for(const [k,x] of Object.entries(series)){
     assert.equal(x.m,'2026-11')
-    const offsets=[0,...origens,...([preco,cdi].includes(k)?decadas:[])]
+    const offsets=[0,...origens,...adicionais.filter(d=>x.a.length-d>=60),...([preco,cdi].includes(k)?decadas:[])]
     entrada[k]={natureza:k===preco?'inflacao':'retorno',valores:valores(k),datas:offsets.map(d=>x.a.length-d)}
     if(k===preco)entrada.ipcaMais={...entrada[k],natureza:'retorno'}
   }
@@ -68,8 +68,8 @@ export function saldo(retornos,precos,mi=10000,pm=500){
     dados:{mi:String(mi),pm:String(pm),cm:'0',nm:retornos.length,i:'0'},retornos,precos}))
   return r.serie.at(-1)
 }
-function minimo(retornos,precos,nm=60){
-  return conferir(motor.projetar({...base,base:'hoje',relacao:'renda',alvo:'pm',criterio:'primeiro',
+function minimo(retornos,precos,nm=60,impostoGanho){
+  return conferir(motor.projetar({...base,impostoGanho,base:'hoje',relacao:'renda',alvo:'pm',criterio:'primeiro',
     dados:{mi:'0',nm,na:retornos.length-nm,ca:'0',pa:'3000',cm:'0',i:'0'},retornos,precos}))
 }
 
@@ -109,7 +109,7 @@ function precos(perfis,d,n){
  * completos dentre os 120 anteriores. Sem consultar o período de teste.
  */
 function regime(d,precos){
-  const janela=k=>valores(k).slice(-d-120,-d)
+  const janela=k=>valores(k).slice(-d-120,d?-d:undefined)
   const a=janela(cdi),b=janela(preco)
   assert.equal(a.length,120)
   const y=a.map((v,i)=>Math.log1p(v)-Math.log1p(b[i]))
@@ -164,12 +164,13 @@ function ano2025(perfis){
 }
 
 /** Ensaios de ordem com mesma composição, separados dos cortes de avaliação. */
-function estresses(perfis){
+function estresses(perfis,registrar){
   const ipca=perfis[preco][series[preco].a.length],i=series[cdi].j[120][0]
   const tx=fixa(i,120),p=fixa(pi,120),base=minimo(tx,p).valor
   const casos={}
   function medir(nome,r,precos){
     const alvo=minimo(r,precos)
+    registrar?.(nome,r,precos,alvo)
     casos[nome]={exigido:alvo.valor,...executarRenda(alvo,r,base),r:acumular(r),pi:acumular(precos)}
   }
   medir('constante',tx,p)
@@ -192,6 +193,10 @@ function estresses(perfis){
   }
   return casos
 }
+
+// Componentes comuns das réplicas. O controle permanece executável isoladamente.
+export {b,series,nomes,valores,intervalo,mes,origens,decadas,fixa,moeda,media,preco,cdi,pi,
+        prever,minimo,metodos,reais,precos,regime,estresses}
 
 export function estudar(){
   const perfis=preparar(),historico={},planos={}

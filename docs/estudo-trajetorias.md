@@ -9,7 +9,7 @@ Referência da implementação em [c8ff586](https://github.com/livra-me/core/com
 
 **Manter o método experimental fora da calculadora pública.** A mediana de cinco trajetórias melhorou o erro absoluto anual de IPCA, Ibovespa e IDIV em relação ao método vigente. Piorou nos outros quatro indicadores. O intervalo dos cinco caminhos não incluiu o CDI observado em nenhum dos 36 cortes. Os 12 planos de aposentadoria ficaram aquém dos 60 resgates integrais, inclusive com a margem adicional testada. O método vigente também falhou nesses 12 casos. Os ensaios não demonstram que a referência atual seja segura para dimensionar sozinha uma aposentadoria.
 
-[Análise anterior na íntegra, com errata de sete taxas](estudo-trajetorias-original.md) · [Resultados completos em JSON](estudo-trajetorias-evidencias.json) · [Código](../scripts/estudo/comparar.mjs) · [Testes](../tests/estudo.node.mjs)
+[Análise anterior na íntegra, com errata de sete taxas](estudo-trajetorias-original.md) · [Resultados completos em JSON](estudo-trajetorias-evidencias.json) · [Regimes persistentes e juro real](estudo-regimes.md) · [Código](../scripts/estudo/comparar.mjs) · [Testes](../tests/estudo.node.mjs)
 
 ## 1. O que mudou no experimento
 

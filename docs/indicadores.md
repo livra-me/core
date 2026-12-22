@@ -1,6 +1,6 @@
 # Indicadores e rentabilidade
 
-**Estudos de trajetórias** · [Análise original e 36 testes do IPCA](estudo-trajetorias-original.md) · [Comparação experimental e suficiência da reserva](estudo-trajetorias.md) · [Evidências reproduzíveis](estudo-trajetorias-evidencias.json)
+**Estudos de trajetórias** · [Análise original e 36 testes do IPCA](estudo-trajetorias-original.md) · [Comparação experimental e suficiência da reserva](estudo-trajetorias.md) · [Evidências reproduzíveis](estudo-trajetorias-evidencias.json) · [Regimes persistentes e juro real](estudo-regimes.md)
 
 FT-005 e FT-010 · I12–25, X14–19, P6 e A13
 

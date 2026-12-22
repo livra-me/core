@@ -1,7 +1,7 @@
 <!-- Livra.me | Origem local FT-001 e FT-002 | RCF.md | Sem licença global declarada na raiz -->
 # Qual núcleo vale construir?
 
-**Estudos de trajetórias** · [Análise original e 36 testes do IPCA](estudo-trajetorias-original.md) · [Comparação experimental e suficiência da reserva](estudo-trajetorias.md) · [Evidências reproduzíveis](estudo-trajetorias-evidencias.json)
+**Estudos de trajetórias** · [Análise original e 36 testes do IPCA](estudo-trajetorias-original.md) · [Comparação experimental e suficiência da reserva](estudo-trajetorias.md) · [Evidências reproduzíveis](estudo-trajetorias-evidencias.json) · [Regimes persistentes e juro real](estudo-regimes.md)
 
 [Mandato adicional](../.ia.rules/state/requests/FT-001/adendo-04.md) · [Cálculos](../_RCF/calculos.md) · [Aceite N4–N8](../_RCF/nucleo.md)
 
