@@ -7,10 +7,10 @@ import assert from 'node:assert/strict'
 // Lista positiva de configuração pública, sem o cadastro ou as integrações privadas.
 const config=nome=>JSON.parse(readFileSync('config/'+nome+'.json'))
 const {mensal,anual}=config('produto').planos
-const {realAnual}=config('rentabilidade').referencias.find(x=>x.id==='ipca')
+const {ipcaMais}=config('rentabilidade')
 const valores={
   'produto.json':{planos:{mensal,anual}},
-  'rentabilidade.json':{referencias:[{id:'ipca',realAnual}]},
+  'rentabilidade.json':{ipcaMais},
   'calendario-ptax.json':{competenciasHomologadas:config('calendario-ptax').competenciasHomologadas}
 }
 const outDir='dist/operacao',alvo=outDir+'/indicadores.mjs'

@@ -1,6 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {useEffect,useLayoutEffect,useRef,useState} from 'preact/hooks'
-import {produtos,referencias,referencia} from '../integracoes/rentabilidade'
+import {produtos,referencias} from '../integracoes/rentabilidade'
 import css from './simulador.module.scss'
 
 const opcoes=[
@@ -27,8 +27,8 @@ function Icone({item}:{item:Opcao}){
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={desenhos[item.marca?.modalidade??item.id]}/></svg>
 }
-type Props={id:string;taxa:(id:string)=>string;escolher:(id:string)=>void}
-export function Rentabilidade({id,taxa,escolher}:Props){
+type Props={nome:(id:string)=>string;id:string;taxa:(id:string)=>string;escolher:(id:string)=>void}
+export function Rentabilidade({nome,id,taxa,escolher}:Props){
   const atual=opcoes.findIndex(o=>o.id===id)
   const [ativo,apontar]=useState<number|null>(null)
   const aberto=ativo!==null
@@ -53,8 +53,8 @@ export function Rentabilidade({id,taxa,escolher}:Props){
   },[ativo])
   function conteudo(item:Opcao){
     return <><span class={css.icone} aria-hidden="true"><Icone key={item.id} item={item}/></span>
-      <span class={css.legenda}><span>{item.nome}</span>{' '}{item.id!=='manual'&&<span class={css.valor}>{taxa(item.id)}</span>}
-      {item.marca&&<small>Comercial · {referencia(item.id)!.nome}</small>}</span></>
+      <span class={css.legenda}><span>{item.id==='ipca'?nome(item.id):item.nome}</span>{' '}{item.id!=='manual'&&<span class={css.valor}>{taxa(item.id)}</span>}
+      {item.marca&&<small>Comercial · {nome(item.id)}</small>}</span></>
   }
   return <div ref={caixa} class={css.escolha}>
     <button class={css.selecionada} type="button" role="combobox" id="rentabilidade" data-valor={id} ref={botao}

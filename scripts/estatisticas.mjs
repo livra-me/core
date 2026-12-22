@@ -4,22 +4,30 @@ import {bolsas,codigos,escala,janelas} from '../src/integracoes/consolidado.ts'
 import {derivar,deslocar,ultimo} from '../src/integracoes/mercado.ts'
 import {lerFonte,apurarRenda,mesCivil,politicaRenda} from '../src/integracoes/referencia.ts'
 import {cotacao} from '../src/integracoes/cotacao.ts'
-import catalogo from '../config/rentabilidade.json' with {type:'json'}
+import {compor} from '../src/integracoes/ipca-mais.ts'
 import calendario from '../config/calendario-ptax.json' with {type:'json'}
-const real=catalogo.referencias.find(x=>x.id==='ipca').realAnual
+export function compostas(d){
+  const ipca=d['433'],selic=d['4390'],s={}
+  for(const n of janelas){
+    const valor=compor(ipca.j[n][0],selic,ipca.m,n)
+    if(valor)s[n]=valor
+  }
+  return s
+}
 const taxa=n=>Number(n.toFixed(12))
 export const linhas=(k,x)=>x.a.map((v,i)=>({mes:deslocar(x.m,i+1-x.a.length),taxa:v/escala(k)}))
 
 /** Mediana e média são descritivas. A hipótese sempre compõe retornos mensais. */
-export function resumir(k,x){
+export function resumir(k,x,legado=false){
   const serie=linhas(k,x)
   return Object.fromEntries(janelas.filter(n=>n<=serie.length).map(meses=>{
     const amostra=serie.slice(-meses)
     const r=derivar({serie:k,meses,fim:x.m},{amostra,obtido:x.t})
     const ordem=amostra.map(v=>v.taxa).sort((a,b)=>a-b)
     const mediana=(ordem[meses/2-1]+ordem[meses/2])/2
-    const ipcaMais=k==='433'?Math.expm1(Math.log1p(r.mensal)+Math.log1p(real)/12):r.mensal
-    return [meses,[r.mensal,r.anual,r.media,mediana,r.recente,r.tendencia,r.perda,ipcaMais,
+    // O slot antigo existe só para conferir a migração de uma distribuição anterior.
+    const reserva=legado&&k==='433'?Math.expm1(Math.log1p(r.mensal)+Math.log1p(.06)/12):r.mensal
+    return [meses,[r.mensal,r.anual,r.media,mediana,r.recente,r.tendencia,r.perda,reserva,
       Math.expm1(Math.log1p(r.recente)/12)].map(v=>v===undefined?null:taxa(v))]
   }))
 }
@@ -80,6 +88,7 @@ export async function combinar(antes,atualizar){
     }
   }))
   const dados={v:1,d:Object.fromEntries(codigos.map(k=>[k,d[k]])),r:antes?.r??null,p:antes?.p??null,...(antes?.b?{b:{...antes.b}}:{})}
+  dados.s=compostas(dados.d)
   return {dados,origens,falhas}
 }
 

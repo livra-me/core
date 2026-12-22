@@ -473,7 +473,7 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       if(c.signal.aborted||perfil!==atual())return
       const resolver=async()=>{
         const lote=await executar(entrada,c.signal,{i:!usarI&&frequencia==='anual',pi:!usarPi&&frequencia==='anual'},{comparar,adversa,recente})
-        return {...lote,ordem:++revisaoResultado,contexto:{id:usarI?escolha.id:'manual',janela:{...escolha.janela}}}
+        return {...lote,ordem:++revisaoResultado,contexto:{nome:fontes.i?.nome,id:usarI?escolha.id:'manual',janela:{...escolha.janela}}}
       }
       if(via==='gratuito'&&basico==='aberto'){
         // Sem identidade e sem transação de franquia. O mesmo worker produz todos os resultados.

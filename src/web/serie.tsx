@@ -3,7 +3,8 @@ import {useRef,useState,useEffect} from 'preact/hooks'
 import type {ComponentChildren} from 'preact'
 import {Rentabilidade} from './rentabilidade'
 import {ultimo} from '../integracoes/mercado'
-import {padrao,produtos,referencias,referencia,series,projetarSerie,taxaProjetada,type Codigo,type Historico,type Janela} from '../integracoes/rentabilidade'
+import {padrao,produtos,referencias,referencia,series,projetarSerie,taxaProjetada,nomeReferencia,origemReferencia,type Codigo,type Historico,type Janela} from '../integracoes/rentabilidade'
+import {ipcaMais as produtoTaxa} from '../../config/rentabilidade.json'
 import produto from '../../config/produto.json'
 import css from './simulador.module.scss'
 
@@ -14,7 +15,7 @@ type Escolha={id:string;manual:boolean;janela:Janela}
 export const inicio=():Escolha=>({id:padrao,manual:false,janela:{fim:ultimo(),meses:produto.janela}})
 const campo=(n:number)=>(n*100).toFixed(10).replace('.',',')
 const nome=(k:Codigo)=>k==='433'?'IPCA':referencias.find(r=>r.serie===k)!.nome
-export type Fonte={origem:string;expira:number;obtido:number;valor:string;recente?:string}
+export type Fonte={nome?:string;origem:string;expira:number;obtido:number;valor:string;recente?:string}
 
 /** Uma revisão por janela. A confirmação relê apenas as séries que afetam o resultado. */
 export function useSeries(janela:Janela){
@@ -64,7 +65,12 @@ export function useSeries(janela:Janela){
       const base={obtido:r.obtido,expira:r.expira}
       if(k==='433'&&inflacao)fontes.pi={...base,valor:campo(r.mensal),origem:'IPCA · '+r.origem,
         recente:r.recenteMensal===undefined?undefined:campo(r.recenteMensal)}
-      if(ref?.serie===k)fontes.i={...base,valor:campo(taxaProjetada(ref,r)),origem:ref.nome+' · '+r.origem}
+      if(ref?.serie===k){
+        const taxa=taxaProjetada(ref,r),nome=nomeReferencia(ref,r)
+        if(taxa===undefined)throw Error('IPCA+ precisa de IPCA e Selic no mesmo período. Reveja o histórico ou escolha outra modalidade.')
+        fontes.i={...base,nome,expira:ref.id==='ipca'?r.expiraComposto:r.expira,
+          valor:campo(taxa),origem:nome+' · '+origemReferencia(ref,r)}
+      }
     }))
     return fontes
   }
@@ -91,7 +97,9 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
   const taxa=(k:string)=>{
     const ref=referencia(k)!
     const h=dados[ref.serie]
-    return h?pct(taxaProjetada(ref,h))+' a.m.':h===null?'indisponível':'estimando…'
+    if(!h)return h===null?'indisponível':'estimando…'
+    const v=taxaProjetada(ref,h)
+    return v===undefined?'indisponível':pct(v)+' a.m.'
   }
   const inversa=alvo==='i'
   const prazo=Number(meses)
@@ -104,18 +112,18 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
   useEffect(()=>{periodo(String(janela.meses));definir(janela.fim)},[janela])
   return <div class={css.projecoes}>
     <label id="titulo-rentabilidade" for="rentabilidade">Rentabilidade</label>
-    <Rentabilidade id={id} taxa={taxa} escolher={valor=>alterar({...escolha,id:valor})}/>
+    <Rentabilidade nome={k=>nomeReferencia(referencia(k)!,ipca)} id={id} taxa={taxa} escolher={valor=>alterar({...escolha,id:valor})}/>
     {inversa?<p>Você está calculando a rentabilidade necessária. A seleção serve apenas para consulta.</p>:entrada}
     {item&&<div class={css.produto}>
-      <div><b>{item.nome}</b> · Participação comercial{item.id===padrao&&' · Opção inicial'}<br/>{ref!.nome} · {taxa(id)}
+      <div><b>{item.nome}</b> · Participação comercial{item.id===padrao&&' · Opção inicial'}<br/>{nomeReferencia(ref!,ipca)} · {taxa(id)}
         <Aviso texto={item.aviso}/><a href={item.url} rel="sponsored noopener noreferrer" target="_blank">Conhecer o produto em nova aba</a></div>
     </div>}
-    {ref?.realAnual&&<small>Hipótese de juro real composto com o IPCA histórico. Não é uma cotação do Tesouro.</small>}
+    {ref?.id==='ipca'&&<small>O IPCA acompanha os preços. Somamos ao índice um juro real de {produtoTaxa.percentualSelic}% da Selic anual do período, arredondado para baixo em passos de {(produtoTaxa.passoPontosBase/100).toLocaleString('pt-BR')} ponto percentual. A taxa mensal combina os dois fatores. Esta simulação não é uma cotação do Tesouro.</small>}
     {ref&&bolsas.includes(ref.serie as Bolsa)&&<small>Renda variável em reais. O saldo pode cair. A simulação usa uma taxa média e não reproduz as oscilações de cada mês.</small>}
     <small>Estimativas mensais. O rendimento passado não garante o futuro.</small>
     <div class={css.andamento} role="status">{n<series.length?<><progress max={series.length} value={n}/> Atualizando referências · {n}/{series.length}</>:
       <>{series.some(k=>k!=='ifix'&&dados[k]===null)?'Há referências indisponíveis. Use taxas próprias ou outra modalidade.':'Média geométrica · '+janela.meses+' meses'}</>}</div>
-    {!inversa&&ref&&dados[ref.serie]===null&&<p role="alert">Sem taxa para esta opção. Escolha outra modalidade ou Customizada.</p>}
+    {!inversa&&ref&&taxa(id)==='indisponível'&&<p role="alert">Sem taxa para esta opção. Escolha outra modalidade ou Customizada.</p>}
     {ipca&&ipca.fim!==janela.fim&&<small>IPCA disponível até {ipca.fim}. A última competência ainda não foi confirmada.</small>}
     {alvo==='pi'?<p>O cálculo vai descobrir a inflação.</p>:<details id="inflacao">
       <summary>Inflação · {manual?'informada por você':ipca?'IPCA '+pct(ipca.mensal,true)+' a.m.':ipca===null?'indisponível · informar taxa':'estimando…'}</summary>

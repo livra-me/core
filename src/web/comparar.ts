@@ -1,9 +1,9 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import type {Resposta,Pedido,Evento} from '../core/ts/projecao'
 import {fechar} from '../core/ts/fechamento'
-import {referencias,produtos,referencia,projetarSerie,taxaProjetada,type Janela} from '../integracoes/rentabilidade'
+import {referencias,produtos,referencia,projetarSerie,taxaProjetada,nomeReferencia,origemReferencia,type Janela} from '../integracoes/rentabilidade'
 
-export type Contexto={id:string;janela:Janela}
+export type Contexto={nome?:string;id:string;janela:Janela}
 export type Rodar=(pedido:Pedido,sinal:AbortSignal)=>Promise<Resposta>
 type Coluna={variacao:string;impacto:string;nome:string;taxa:string;origem:string;saldos:number[];real:number;juros:number;ajustes:number;final:number}
 export type Comparativo={nm:number;data:string;inicial:number;aportes:number;inflacao:string;fiscal:string;regra:string;
@@ -37,7 +37,8 @@ export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:R
   const base=r.serie.slice(0,nm+1)
   const {inicial,aportes}=fechar(base,nm)
   const ref=referencia(ctx.id),produto=produtos.find(p=>p.id===ctx.id)
-  const nome=produto?produto.nome+' · '+ref!.nome:ref?.nome??(r.alvo==='i'?'Taxa calculada':e.retornos?'Taxas variáveis':'Customizada')
+  const rotulo=ctx.nome??ref?.nome
+  const nome=produto?produto.nome+' · '+rotulo:rotulo??(r.alvo==='i'?'Taxa calculada':e.retornos?'Taxas variáveis':'Customizada')
   const principal=coluna(base,nome,e.retornos?'Variável':percentual(+valor(r,'i'),r.alvo==='i'),e.origem||'Plano original',base)
   const colunas=[principal],ausentes:string[]=[]
   const opcoes=[...referencias,{id:'precos',nome:'IPCA puro',serie:'433' as const}].filter(x=>x.id!==ref?.id)
@@ -48,11 +49,13 @@ export async function comparar(r:Resposta,ctx:Contexto,sinal:AbortSignal,rodar:R
     sinal.throwIfAborted()
     const h=leituras[series.indexOf(op.serie)]
     if(!h){ausentes.push(op.nome);continue}
-    const i=taxaProjetada(op,h).toFixed(12)
+    const taxa=taxaProjetada(op,h),nomeOpcao=nomeReferencia(op,h)
+    if(taxa===undefined){ausentes.push(nomeOpcao);continue}
+    const i=taxa.toFixed(12)
     const outro=await rodar(copiarCapitalizacao(r,i),sinal)
     sinal.throwIfAborted()
     if(outro.estado!=='unico'||!outro.serie){ausentes.push(op.nome);continue}
-    colunas.push(coluna(outro.serie,op.nome,percentual(+i),h.origem,base))
+    colunas.push(coluna(outro.serie,nomeOpcao,percentual(+i),origemReferencia(op,h),base))
   }
   if(colunas.length<2)throw Error('Sem referências válidas. Confira a conexão e o período histórico.')
   const fiscal=e.impostoGanho?'Desconto de '+percentual(+e.impostoGanho,true)+' sobre ganhos positivos.':

@@ -3,10 +3,11 @@ import config from '../../config/rentabilidade.json'
 import type {Consulta} from './indices'
 import {ultimo,deslocar,derivar} from './mercado'
 import {escala,type Bolsa} from './consolidado'
+import {compor,nomeIPCA} from './ipca-mais'
 import {pacote,temporario} from './boletim'
 
 export type Comercial={padrao?:boolean;id:string;nome:string;logo?:string;modalidade:string;aviso:string;url:string}
-type Referencia={id:string;nome:string;serie:Codigo;realAnual?:number}
+type Referencia={id:string;nome:string;serie:Codigo}
 export const referencias=config.referencias as Referencia[]
 export const series=[...new Set(referencias.map(r=>r.serie))]
 export const produtos:Comercial[]=config.produtos
@@ -43,7 +44,13 @@ export function referencia(id:string){
 
 /** IPCA+ é um cenário de juro real composto. O deflator manual não altera o índice observado. */
 export function taxaProjetada(ref:Referencia,r:Historico){
-  return ref.realAnual===undefined?r.mensal:r.ipcaMais
+  return ref.id==='ipca'?r.ipcaMais:r.mensal
+}
+export function nomeReferencia(ref:Referencia,r?:Historico|null){
+  return ref.id==='ipca'?nomeIPCA(r?.adicional):ref.nome
+}
+export function origemReferencia(ref:Referencia,r:Historico){
+  return r.origem+(ref.id==='ipca'?' · Selic SGS 4390 no mesmo período':'')
 }
 /** As janelas publicadas leem apenas os resultados do build. A janela do usuário é um cenário local. */
 export async function projetarSerie(serie:Codigo,janela:Janela){
@@ -62,14 +69,19 @@ export async function projetarSerie(serie:Codigo,janela:Janela){
   const origem=fonte+' · '+inicio+' a '+fim+' · '+meses+' meses · '+new Date(x.t).toISOString()+' · '+b.h.slice(0,10)
   const amostra=()=>Array.from({length:meses},(_,i)=>({mes:deslocar(inicio,i),taxa:x.a[pos+1-meses+i]!/escala(serie)}))
   const pronto=fim===x.m?x.j[meses]:undefined
+  function combinado(mensal:number){
+    const selic=b.d['4390'],fimValidade=selic.t+30*86400000
+    const par=serie!=='433'||Date.now()<selic.t||Date.now()>=fimValidade?undefined:
+      pronto&&b.s?b.s[meses]:compor(mensal,selic,fim,meses)
+    return {adicional:par?.[0],ipcaMais:par?.[1],expiraComposto:Math.min(expira,fimValidade)}
+  }
   if(pronto){
-    const [mensal,anual,media,mediana,recente,tendencia,perda,ipcaMais,recenteMensal]=pronto
+    const [mensal,anual,media,mediana,recente,tendencia,perda,,recenteMensal]=pronto
     return {origem,fim,expira,obtido:x.t,temporario,mensal,anual,media,mediana,recente,recenteMensal,
-      tendencia:tendencia??undefined,perda,ipcaMais,observacoes:amostra,publicado:true}
+      tendencia:tendencia??undefined,perda,...combinado(mensal),observacoes:amostra,publicado:true}
   }
   const r=derivar({serie,fim,meses},{versao:2,amostra:amostra(),obtido:x.t,expira})
-  const real=referencias.find(v=>v.serie===serie)?.realAnual??0
   return {...r,origem,fim,temporario,mediana:undefined,publicado:false,observacoes:()=>r.amostra,
     recenteMensal:r.recente===undefined?undefined:Math.expm1(Math.log1p(r.recente)/12),
-    ipcaMais:Math.expm1(Math.log1p(r.mensal)+Math.log1p(real)/12)}
+    ...combinado(r.mensal)}
 }

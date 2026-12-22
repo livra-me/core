@@ -9,7 +9,7 @@ import {deslocar,ultimo,endereco,enderecoIBGE,validarSerie} from '../src/integra
 import {lerFonte,apurarRenda,mesCivil} from '../src/integracoes/referencia.ts'
 import {cotacao} from '../src/integracoes/cotacao.ts'
 
-import {resumir,normalizar,combinar,complementar} from './estatisticas.mjs'
+import {resumir,normalizar,combinar,complementar,compostas} from './estatisticas.mjs'
 export {resumir,normalizar,combinar}
 const arquivo='src/web/public/indicadores.json'
 const pasta='dados/originais'
@@ -54,6 +54,7 @@ async function atualizarItem(k,anterior,t){
 function original(k){return JSON.parse(gunzipSync(readFileSync(caminho(k))))}
 async function validar(pacote,novos={}){
   await conferir(pacote)
+  assert.deepEqual(pacote.s,compostas(pacote.d))
   for(const k of codigos){
     const x=pacote.d[k]
     assert.deepEqual(x.j,resumir(k,x))

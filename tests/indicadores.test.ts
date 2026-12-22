@@ -1,4 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {adicionalSelic,compor,nomeIPCA} from '../src/integracoes/ipca-mais'
 import {test,expect,vi} from 'vitest'
 import {readFileSync} from 'node:fs'
 import {memoria} from '../src/integracoes/banco'
@@ -27,7 +28,12 @@ test('I15 · medições de 60 meses conferem com composição independente e med
     expect(media).toBeCloseTo(valores.reduce((a,b)=>a+b,0)/60,11)
     valores.sort((a,b)=>a-b)
     expect(mediana).toBeCloseTo((valores[29]!+valores[30]!)/2,11)
-    if(k==='433')expect(mais).toBeCloseTo((fator**.2*1.06)**(1/12)-1,11)
+    if(k==='433'){
+      const b=dados(),[pontos,mensal]=b.s![60]!
+      expect(mais).toBe(x.j[60]![0])
+      expect(pontos).toBe(Math.floor(b.d['4390'].j[60]![1]*180)*25)
+      expect(mensal).toBeCloseTo((fator**.2*(1+pontos/10000))**(1/12)-1,11)
+    }
   }
 })
 test('I13 · vinte chamadas, adulteração com hash recalculado, indisponibilidade e expiração',async()=>{
@@ -70,4 +76,18 @@ test('X15 · cadastro múltiplo, sem destino ativo ou imagem remota maliciosa',(
   expect(()=>validarCatalogo([{...p,padrao:'true' as unknown as boolean}])).toThrow(/true ou false/)
   for(const dado of [{id:referencias[0]!.id},{url:'javascript:alert(1)'},{logo:'https://example.org/1.png'},{logo:''},{logo:null as unknown as string},{aviso:'<script>'},{modalidade:'outra'}])
     expect(()=>validarCatalogo([{...p,...dado}])).toThrow()
+})
+
+test('I18 · adicional sempre para baixo em degraus de 25 pontos-base e composição exata',()=>{
+  for(const [anual,esperado] of [[0,0],[.149999999999,650],[.15,675],[.1501,675],[.14,625],[.135,600]] as const)
+    expect(adicionalSelic(anual)).toBe(esperado)
+  expect(nomeIPCA(600)).toBe('IPCA + 6,00% a.a.')
+  expect(nomeIPCA(675)).toBe('IPCA + 6,75% a.a.')
+  const b=dados(),x=b.d['4390']
+  const [pontos,taxa]=compor(.003,x,x.m,17)!
+  const fator=x.a.slice(-17).reduce((v,n)=>v*(1+n/10000),1)
+  expect(pontos).toBe(Math.floor((fator**(12/17)-1)*180)*25)
+  expect(taxa).toBeCloseTo(1.003*(1+pontos/10000)**(1/12)-1,11)
+  expect(compor(.003,x,'2099-01',17)).toBeUndefined()
+  expect(compor(.003,x,'1995-01',17)).toBeUndefined()
 })

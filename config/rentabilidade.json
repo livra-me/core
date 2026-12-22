@@ -1,10 +1,11 @@
 {
   "padrao": "cdi",
+  "ipcaMais": { "percentualSelic": 45, "passoPontosBase": 25 },
   "referencias": [
     { "id": "cdi", "nome": "100% CDI", "serie": "4391" },
     { "id": "poupanca", "nome": "Poupança", "serie": "195" },
     { "id": "selic", "nome": "100% SELIC", "serie": "4390" },
-    { "id": "ipca", "nome": "IPCA + 6% a.a.", "serie": "433", "realAnual": 0.06 },
+    { "id": "ipca", "nome": "IPCA+", "serie": "433" },
     { "id": "ibov", "nome": "Ibovespa", "serie": "ibov" },
     { "id": "ifix", "nome": "IFIX", "serie": "ifix" },
     { "id": "idiv", "nome": "IDIV", "serie": "idiv" },

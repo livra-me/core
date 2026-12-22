@@ -7,7 +7,7 @@ import type {Historico} from '../src/integracoes/rentabilidade'
 const original:Pedido={versao:2,perfil:'2.2',data:'2026-12',relacao:'patrimonio',alvo:'mf',serie:true,base:'futura',criterio:'igual',
   dados:{mi:'1000',pm:'0',nm:24,i:'0.01',cm:'0'},aporte:'anual',inflacaoMensal:'0.003'}
 const ctx={id:'cdi',janela:{fim:'2026-11',meses:60}}
-const ler=async(k:string)=>({mensal:k==='433'?.003:.005,ipcaMais:.008,origem:'SGS '+k} as Historico)
+const ler=async(k:string)=>({mensal:k==='433'?.003:.005,adicional:675,ipcaMais:.008,origem:'SGS '+k} as Historico)
 const sinal=new AbortController().signal
 async function rodar(e:Pedido){
   const r=evoluir(e)
@@ -28,7 +28,7 @@ async function conferir(r:Resposta){
 }
 test('X16 · aporte único e alternativa com resultado menor em valores nominais e reais',async()=>{
   const d=await conferir(projetar(original))
-  expect(d.colunas.map(c=>c.nome)).toEqual(['100% CDI','Poupança','100% SELIC','IPCA + 6% a.a.','Ibovespa','IFIX','IDIV','S&P 500 em reais','IPCA puro'])
+  expect(d.colunas.map(c=>c.nome)).toEqual(['100% CDI','Poupança','100% SELIC','IPCA + 6,75% a.a.','Ibovespa','IFIX','IDIV','S&P 500 em reais','IPCA puro'])
   expect(d.colunas[1]!.final).toBe(Math.round(100000*1.005**24))
   expect(d.colunas.at(-1)!.real).toBeCloseTo(1000,8)
   expect(d.colunas[0]!.final).toBeGreaterThan(d.colunas[1]!.final)
@@ -57,7 +57,7 @@ test('X16 · prazo descoberto, taxa variável, saque excluído e mês único',as
 test('X16 · falha parcial, inconsistência, cancelamento e tempo zero',async()=>{
   const r=projetar(original),executar=vi.fn(rodar)
   const d=await comparar(r,ctx,sinal,executar,async k=>{if(k==='433')throw Error();return ler(k)})
-  expect(d.ausentes).toEqual(['IPCA + 6% a.a.','IPCA puro'])
+  expect(d.ausentes).toEqual(['IPCA+','IPCA puro'])
   expect(executar).toHaveBeenCalledTimes(6)
   await expect(comparar(r,ctx,AbortSignal.abort(),executar,ler)).rejects.toThrow()
   expect(executar).toHaveBeenCalledTimes(6)

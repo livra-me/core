@@ -62,7 +62,7 @@ export function Comparacao({r,contexto,rodar,fechar}:Props){
         </table>
       </div>
       <p>Inflação {dados.inflacao} · Depósitos com {dados.regra.replace('sem reajuste','valor fixo')}. {dados.fiscal}
-        {' '}As taxas médias não mostram as oscilações mensais da bolsa. IPCA puro acompanha o índice de preços. IPCA + 6% inclui juros reais hipotéticos.</p>
+        {' '}As taxas médias não mostram as oscilações mensais da bolsa. IPCA puro acompanha o índice de preços. O IPCA+ combina a inflação com uma parcela da Selic.</p>
       <h4>Quando a diferença aparece?</h4>
       <svg viewBox="0 0 600 200" role="img" aria-label="Saldos nominais desde o mês zero. Confira os valores usando o controle de mês.">
         {colunas.map((c,i)=><polyline points={pontos(c.saldos)} fill="none" class={css.curva}

@@ -1,6 +1,7 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import type {apurarRenda} from './referencia.ts'
 import type {cotacao} from './cotacao.ts'
+import type {Composicao} from './ipca-mais.ts'
 import type {Consulta} from './indices.ts'
 
 export const bolsas=['ibov','ifix','idiv','sp500'] as const
@@ -10,7 +11,7 @@ export const janelas=[12,36,60,120] as const
 export const escala=(serie:string)=>serie==='195'?1e6:1e4
 export type Resumo=[number,number,number,number,number,number|null,number,number,number]
 export type Indicador={m:string;t:number;a:number[];j:Record<number,Resumo>}
-export type Dados={v:1;b?:Partial<Record<Bolsa,Indicador>>;d:Record<Consulta['serie'],Indicador>;r:ReturnType<typeof apurarRenda>|null;p:(ReturnType<typeof cotacao>&{dia:string;instante:string})|null}
+export type Dados={v:1;s?:Record<number,Composicao>;b?:Partial<Record<Bolsa,Indicador>>;d:Record<Consulta['serie'],Indicador>;r:ReturnType<typeof apurarRenda>|null;p:(ReturnType<typeof cotacao>&{dia:string;instante:string})|null}
 export type Consolidado=Dados&{h:string}
 
 export function exigir(ok:unknown):asserts ok{if(!ok)throw Error('Consolidado incompatível ou corrompido.')}
@@ -33,6 +34,13 @@ export async function conferir(b:Consolidado){
       const v=x.j[n]
       exigir(v?.length===9&&v.every((z,i)=>i===5&&n===12?z===null:typeof z==='number'&&Number.isFinite(z)))
       exigir(v[0]>-1&&v[0]<=1&&v[1]>-1&&v[7]>-1&&v[8]>-1)
+    }
+  }
+  if(b.s!==undefined){
+    exigir(b.s&&typeof b.s==='object'&&!Array.isArray(b.s))
+    for(const [n,c] of Object.entries(b.s)){
+      exigir(janelas.some(m=>String(m)===n)&&Array.isArray(c)&&c.length===2)
+      exigir(Number.isSafeInteger(c[0])&&c[0]>=0&&Number.isFinite(c[1])&&c[1]>-1&&c[1]<=1)
     }
   }
   if(b.r!==null)exigir(b.r.valor>0&&Number.isSafeInteger(b.r.centavos)&&b.r.mes>=202612&&Number.isFinite(Date.parse(b.r.instante)))

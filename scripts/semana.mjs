@@ -5,14 +5,15 @@ import {atualizarBolsa} from './bolsa.mjs'
 import {bolsas,codigos,conferir,hash} from '../src/integracoes/consolidado.ts'
 import {deslocar,ultimo,endereco,enderecoIBGE,validarSerie} from '../src/integracoes/mercado.ts'
 import {lerFonte} from '../src/integracoes/referencia.ts'
-import {linhas,resumir,normalizar,combinar,complementar} from './estatisticas.mjs'
+import {compostas,linhas,resumir,normalizar,combinar,complementar} from './estatisticas.mjs'
 
 async function verificar(b){
   await conferir(b)
+  if(b.s)assert.deepEqual(b.s,compostas(b.d))
   for(const [k,x] of Object.entries({...b.d,...b.b})){
     assert(x.t<=Date.now()+300000&&x.m<=ultimo(),'Data futura')
     assert.equal(linhas(k,x)[0].mes,bolsas.includes(k)?'2021-12':k==='195'?'2012-06':'1995-01')
-    assert.deepEqual(x.j,resumir(k,x))
+    assert.deepEqual(x.j,resumir(k,x,!b.s))
   }
   const corpo=JSON.stringify(b)+'\n'
   assert(Buffer.byteLength(corpo)<32768)
@@ -43,6 +44,8 @@ async function reconciliar(base,publicado){
     if(b&&(!a||b.instante>=a.instante))dados[k]=b
     if(a&&b)assert(k==='r'?dados.r.mes>=Math.max(a.mes,b.mes):dados.p.dia>=a.dia&&dados.p.dia>=b.dia)
   }
+  dados.d['433'].j=resumir('433',dados.d['433'])
+  dados.s=compostas(dados.d)
   return verificar({...dados,h:await hash(dados)})
 }
 

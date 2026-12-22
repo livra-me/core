@@ -69,7 +69,7 @@ function pagina(d:Comparativo,numero:number,total:number){
   txt(32,517,'Impacto real = diferença de poder de compra em '+d.data+', antes de arredondar os saldos reais. Sem base = saldo original zero.',9)
   const fontes=[...new Set(d.colunas.flatMap(c=>[...c.origem.matchAll(/(?:SGS|CVM) ([A-Z0-9]+) · \d{4}-\d\d a (\d{4}-\d\d)/g)].map(m=>m[1]+' até '+m[2])))]
   txt(32,531,'BCB / SGS e CVM (ODbL) · BRL · '+d.janela.meses+' meses · '+fontes.join(' · '),9)
-  txt(32,545,d.ausentes.length?'Sem resultado para '+d.ausentes.join(', ')+'.':'IPCA puro representa os preços. IPCA + 6% é uma hipótese com juro real composto. Linhas iguais podem se sobrepor.',9)
+  txt(32,545,d.ausentes.length?'Sem resultado para '+d.ausentes.join(', ')+'.':'IPCA puro representa os preços. IPCA+ inclui uma parcela da Selic. Linhas iguais podem se sobrepor.',9)
   rect(32,555,777,.7,areia)
   txt(32,571,'Simulação pessoal. Resultados passados e estimativas estatísticas não garantem retornos futuros.',9,2)
   return s

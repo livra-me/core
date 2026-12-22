@@ -68,3 +68,22 @@ test('I17 · revisão de um índice e IFIX ausente não contaminam os demais',()
     assert.equal(dados.b[k].j[120],undefined)
   }
 })
+
+test('I18 · rejeitar composto adulterado e conciliar a edição anterior sem importar seu adicional',async()=>{
+  const pasta='tmp/campanha/conciliacao',a=pasta+'/novo.json',b=pasta+'/anterior.json'
+  const gravar=async(p,{h,...d})=>writeFileSync(p,JSON.stringify({...d,h:await hash(d)})+'\n')
+  await gravar(a,anterior)
+  const antigo=structuredClone(anterior)
+  delete antigo.s
+  delete antigo.b
+  antigo.d['433'].j=resumir('433',antigo.d['433'],true)
+  await gravar(b,antigo)
+  const rodar=()=>spawnSync(process.execPath,['--experimental-strip-types','scripts/semana.mjs','--conciliar',a,b],{encoding:'utf8'})
+  const ok=rodar()
+  assert.equal(ok.status,0,ok.stderr)
+  assert.deepEqual(JSON.parse(ok.stdout),anterior)
+  const falso=structuredClone(anterior)
+  falso.s[60][0]+=25
+  await gravar(b,falso)
+  assert.notEqual(rodar().status,0)
+})
