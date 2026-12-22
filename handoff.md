@@ -13,4 +13,4 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-009** — Protótipo documental de experiência Livra.me. Aguardar revisão visual e homologação pública. Sem ativação real.
 - **FT-010** — Campanha consolidada de evolução Livra.me. Normatizar o seletor, as séries em segundo plano e o catálogo manual.
 - **FT-011** — RCFs de integração e gestão multiproduto. Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.
-- **FT-012** — Experiência do simulador e navegação responsiva. Enviar a dev e publicar o cliente em livra.me conforme adendo-01, verificando a experiência em produção.
+- **FT-012** — Experiência do simulador e navegação responsiva. Aguardar aceite visual do DEV sobre a versão publicada em https://livra.me/.

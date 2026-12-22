@@ -56,3 +56,13 @@ Com a distribuição correspondente em `dist/web`, execute primeiro `node tests/
 - `node tests/telas.mjs --online` compara os destinos do catálogo local com o cliente publicado, em sete larguras e dois temas.
 - `node tests/navegacao.mjs --online` exercita os oito objetivos, foco, histórico, gráfico, extrato e retorno. O modo online só admite consultas GET no domínio e recusa a combinação com `--sessao`. As duas suítes guardam as evidências em `tmp/campanha/producao/`.
 - `node tests/menu.mjs --online` verifica o aviso, sua validade de 12 horas com relógio simulado, foco e preferências. `node tests/comparar.mjs --online` confere as opções, os resultados e os relatórios.
+
+### Produção em 22/12/2026
+
+A [execução do Pages](https://github.com/livra-me/livra-me.github.io/actions/runs/50966598891) publicou [5322498](https://github.com/livra-me/livra-me.github.io/commit/5322498e8f16a1dda5e6287aa0adcbc19608e026). O módulo `index-BALHUGsL.js` substituiu `index-CzJ5ry2g.js`. O fluxo conferiu 39 arquivos no repositório de distribuição. Os 35 recursos de aplicação consultados por HTTPS coincidiram byte a byte com a entrega após conciliação dos indicadores. O cálculo anônimo com 12 depósitos de R$ 100 e taxas nulas apresentou R$ 1.200,00.
+
+O Chrome percorreu 124 telas e 105 destinos, sete larguras e dois temas sem falhas de largura. Passaram os oito objetivos, a navegação em oito larguras, o menu em seis dimensões e os relatórios de comparação em 390 e 1280 px. Confirmados o seletor visível após Escape em paisagem, a aplicação imediata do histórico e a preservação do gráfico ao voltar do extrato. Em `node tests/trafego.mjs --online`, cada visita sem cache fez uma consulta aos indicadores e as repetições com cache não fizeram nenhuma, inclusive com a conexão limitada.
+
+Foram comparadas 24 capturas locais com as de produção em 320 × 568, 390 × 844, 568 × 320, 768 × 1024, 844 × 390 e 1440 × 900. Em 23 pares houve igualdade de pixels na primeira comparação. Na capa de 1440 px variaram 3.871 pixels na transição da foto. Três repetições mantiveram a geometria dos nove elementos medidos e em duas os pixels também coincidiram. Os arquivos locais ficaram em `tmp/campanha/ft012/`.
+
+O domínio canônico respondeu por HTTPS. O acesso por www ainda passa por HTTP antes de o cliente retornar ao HTTPS, conforme registrado em [Indicadores](indicadores.md). O Chrome preservou a consulta e o destino `#xmf` em ambos os acessos.

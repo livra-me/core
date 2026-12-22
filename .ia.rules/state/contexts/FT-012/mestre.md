@@ -18,3 +18,5 @@ O DEV pediu revisão crítica e correção dos problemas comprovados, preservand
 ## Publicação · 22/12/2026
 
 Pedido direto do DEV em ../../requests/FT-012/adendo-01.md, SHA-256 fbf6e0d9f72b5249c31a8693af67ce6f74f24ff745f11e65238b09c126dbe42f. Enviar a dev privada, executar o fluxo de publicação A13 e conferir o módulo ativo, o cálculo, os menus, o histórico e o foco no domínio canônico. Comparar a experiência de U1–U5 e X1–X19 com a validação local, corrigir regressões demonstradas e repetir as verificações.
+
+Envios privados b5adfb9 e 121b30c. Árvore limpa em f219cd5 na implantação, com diferenças frente a 121b30c restritas ao estudo, testes, documentação e estado. A13 executado por npm run publish -- --enviar. Distribuição 5322498 sobre 860558a, execução 50966598891. PUBLISH_OK e verificação adicional em docs/experiencia-cliente.md. Nenhuma regressão reproduzida no cliente implantado. Não houve mudança em DNS, Cloudflare ou serviços comerciais.
