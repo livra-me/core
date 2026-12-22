@@ -1359,6 +1359,36 @@
     },
     {
       "artifacts": [
+        "docs/estudo-regimes.md",
+        "scripts/estudo/regimes.mjs",
+        "tests/regimes.node.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "2c7b4bc4cf0008248f295ea8",
+      "line": 58,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "6a78b2f1bd3b243422d5c55daee03385005c9cab9cfe92e1d2e7c6ff8d9f98a8",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/estudo-regimes.md",
+        "scripts/estudo/regimes.mjs",
+        "tests/regimes.node.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "b032f7afc026b1cd7868c20a",
+      "line": 60,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "eaf9afdc7441f27fa7ad460a93217c649cc5ec2cf5a592d4335babeb697c3098",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/guia.tsx",
         "src/web/index.html",
