@@ -1389,6 +1389,36 @@
     },
     {
       "artifacts": [
+        "docs/estudo-aportes.md",
+        "scripts/estudo/aportes.mjs",
+        "tests/aportes.node.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "6483856618b8e88d18cde643",
+      "line": 62,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "dbb16f1954525793fc85b1dc31ab899508d89cb28eaf46bccf81ca6216a80ab8",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/estudo-aportes.md",
+        "scripts/estudo/aportes.mjs",
+        "tests/aportes.node.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "cab494b8ba9b2b986c5458ed",
+      "line": 64,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "10169d99715d641d5f96dd60decf18a3ffa1cade541a92514877fe1984a9a96e",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/guia.tsx",
         "src/web/index.html",
