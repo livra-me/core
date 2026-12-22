@@ -1,5 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · FT-005 U1 */
 :root {
+  --sombra:0 .4rem 1.4rem #24150712;
   --m-azul: #2b92db;
   --m-rosa: #d36484;
   --m-acao: #2348b3;
@@ -79,6 +80,8 @@
   --acento: var(--m-azul);
 }
 [data-tema="escuro"] {
+  color-scheme:dark;
+  --sombra:0 .4rem 1.4rem #0003;
   --fundo: var(--m-antracito);
   --papel: var(--m-castanha);
   --tinta: var(--m-perola);

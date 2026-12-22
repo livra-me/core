@@ -1,9 +1,35 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-.painel{padding:clamp(12px,3vw,28px);background:var(--faixa);border-radius:18px}
+.painel{padding:clamp(.9rem,3vw,1.75rem);background:var(--faixa);border-radius:1.35rem;min-width:0}
+.painel h3{font-size:1.25rem;margin:1.25rem 0 .35rem}
+.painel>button[type=submit]{min-width:min(100%,16rem);min-height:3.35rem}
+.painel>button+button{margin:.5rem}
+.objetivo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;padding-bottom:1.4rem;border-bottom:1px solid var(--filete)}
+.painel .objetivo label{margin:0}
+.instrucao,.resumo,.painel>p:not([role=alert]){color:var(--suave);font-size:.94rem;margin:.4rem 0 1rem}
+form.painel fieldset>details{border-color:var(--filete)}
+form.painel fieldset>details>summary{display:grid;grid-template-columns:1fr auto;gap:.25rem .6rem}
+form.painel fieldset>details>summary:after{grid-column:2;grid-row:1/3}
+.resumo{grid-column:1;font-weight:400;margin:0}
+.erro{display:block;color:var(--rosa);font-weight:600;font-size:.92rem}
+.destaque{background:var(--verde);border-radius:1rem;padding:clamp(1rem,3vw,1.75rem);margin-bottom:1.3rem;font-variant-numeric:tabular-nums}
+.destaque h3{margin-top:0}
+.destaque p{margin-bottom:0}
+@media(max-width:32rem){
+ .painel{margin-inline:-.4rem}
+ .painel>button[type=submit]{width:100%}
+ .objetivo{gap:.65rem}
+ .painel h3{margin-top:1rem}
+}
 .painel fieldset{border:0;margin:0;padding:0;min-width:0}
-.saida{margin-top:24px}
-.saida strong{font-size:clamp(28px,5vw,48px);line-height:1.2;color:var(--ganho)}
-.saida svg{display:block;width:100%;background:var(--papel);border-radius:16px}
+.saida{margin-top:1.5rem}
+.evolucao{margin:1.5rem 0;padding:clamp(.9rem,2vw,1.5rem);border-radius:1rem;background:var(--papel);border:1px solid var(--leve)}
+.evolucao output{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;color:var(--suave);font-variant-numeric:tabular-nums}
+.evolucao output b{color:var(--destaque)}
+.evolucao output span b{color:var(--ganho)}
+.evolucao figure{margin-bottom:.8rem}
+.evolucao figcaption{margin-top:.5rem}
+.saida strong{font-size:clamp(1.65rem,5vw,3rem);line-height:1.2;color:var(--ganho)}
+.saida figure svg{display:block;width:100%;background:var(--papel);border-radius:16px}
 .saida .real{color:var(--ganho)}
 .saida .saldo{color:var(--destaque)}
 .saida td,.saida th{white-space:nowrap}
@@ -14,8 +40,12 @@
 .rotulo button{font-size:.9rem;border-radius:100%;min-height:34px;min-width:34px;padding:0}
 .entrada{position:relative}
 .entrada span{position:absolute;left:.8em;color:var(--suave);pointer-events:none;font-variant-numeric:tabular-nums}
-.entrada input{padding-left:3em}
+.entrada input{padding-left:3em;font-variant-numeric:tabular-nums}
+.campo:focus-within label{color:var(--acao)}
+.campo:focus-within .entrada span{color:var(--acao);font-weight:700}
+.campo .rotulo button[aria-expanded=true]{background:var(--acao);color:var(--inverso)}
 .entrada input[aria-invalid=true]{border:2px solid var(--rosa)}
+.campo small:not([hidden]){display:block;margin:.35rem 0}
 .campo small{color:var(--suave);font-weight:400;letter-spacing:0;font-size:.92rem}
 @media(prefers-reduced-motion:no-preference){
   .saida,.painel{animation:entrada .18s ease-out}
@@ -55,4 +85,8 @@
  .escolha{font-size:.94rem}
 }
 
-.escolha [aria-disabled=true]{opacity:.72;cursor:not-allowed}
+.escolha [aria-disabled=true]{color:var(--suave);cursor:not-allowed}
+@media(prefers-reduced-motion:no-preference){
+ .escolha [role=listbox]:not([hidden]){animation:entrada .18s ease-out}
+ .escolha [role=option]{transition:background-color .15s ease}
+}

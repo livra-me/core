@@ -8,9 +8,9 @@ const moeda=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',round
 const reais=(n:number)=>moeda.format(n/100)
 const sinal=(n:number)=>n===0?'Mesmo saldo':(n>0?'+':'')+reais(n)
 const tracos=['','12 4','4 3','14 3 3 3','2 5','8 3 2 3','16 5','3 4 8 4','6 6','16 3 2 3 2 3']
-type Props={r:Resposta;contexto:Contexto;rodar:Rodar;fechar:()=>void}
+type Props={titulo:import('preact').RefObject<HTMLHeadingElement>;r:Resposta;contexto:Contexto;rodar:Rodar;fechar:()=>void}
 
-export function Comparacao({r,contexto,rodar,fechar}:Props){
+export function Comparacao({r,contexto,rodar,fechar,titulo}:Props){
   const [dados,mostrar]=useState<Comparativo>(),[erro,falhar]=useState('')
   const [ciclo,repetir]=useState(0),[pdf,preparar]=useState(false),[aviso,dizer]=useState('')
   const [mes,ver]=useState(0)
@@ -38,7 +38,7 @@ export function Comparacao({r,contexto,rodar,fechar}:Props){
   const pico=Math.max(1,...colunas.map(c=>Math.max(...c.saldos)))
   const pontos=(s:number[])=>s.map((v,i)=>[10+580*i/(s.length-1),185-170*v/pico].join(',')).join(' ')
   return <section class={css.painel} id="comparar-taxas" aria-labelledby="titulo-comparar">
-    <h3 id="titulo-comparar">O que muda se só a rentabilidade mudar?</h3>
+    <h3 tabindex={-1} ref={titulo} id="titulo-comparar">O que muda se só a rentabilidade mudar?</h3>
     {!dados&&!erro&&<p role="status"><progress/> Calculando a evolução com os mesmos depósitos…</p>}
     {erro&&<p role="alert">{erro} Seu resultado original foi mantido.</p>}
     {dados&&base&&<>

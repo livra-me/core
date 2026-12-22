@@ -153,7 +153,7 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
           {' '}No cenário moderado, as oscilações ilustrativas se compensam a cada 12 meses. O início mais fraco ou forte muda apenas o primeiro ano. A ordem dos rendimentos pode afetar seu saldo.</>}</small>
       </details>
     </>}
-    <small>Estimativas mensais. O rendimento passado não garante o futuro.</small>
+    <small>As taxas são estimativas mensais. O rendimento passado não garante o futuro.</small>
     <div class={css.andamento} role="status">{n<series.length?<><progress max={series.length} value={n}/> Atualizando referências · {n}/{series.length}</>:
       <>{series.some(k=>k!=='ifix'&&dados[k]===null)?'Há referências indisponíveis. Use taxas próprias ou outra modalidade.':'Média geométrica · '+janela.meses+' meses'}</>}</div>
     {!inversa&&ref&&taxa(id)==='indisponível'&&<p role="alert">Sem taxa para esta opção. Escolha outra modalidade ou Customizada.</p>}
@@ -168,17 +168,17 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
     <details id="dados-publicos"><summary>Histórico e período de referência</summary>
       <div class="grade"><label>Ver indicador<select value={ver} onChange={e=>selecionar(e.currentTarget.value as Codigo)}>
         {series.map(k=><option value={k}>{nome(k)}</option>)}</select></label>
-      <label>Último mês<input type="month" value={fim} max={ultimo()} onInput={e=>definir(e.currentTarget.value)}/></label>
-      <label>Meses de histórico<input type="number" min="1" max="120" list="janelas" value={meses} onInput={e=>periodo(e.currentTarget.value)}/>
+      <label>Último mês<input type="month" required min="1995-01" value={fim} max={ultimo()} onInput={e=>definir(e.currentTarget.value)}/></label>
+      <label>Meses de histórico<input type="number" required min="1" max="120" list="janelas" value={meses} onInput={e=>periodo(e.currentTarget.value)}/>
       <datalist id="janelas">{[12,36,60,120].map(x=><option value={x}/>)}</datalist></label></div>
-      {!valida&&<p role="alert">Informe um mês encerrado e de 1 a 120 meses. A janela anterior continua ativa.</p>}
+      {!valida&&<p role="alert">Selecione um mês encerrado a partir de janeiro de 1995 e um período de 1 a 120 meses. Até a correção, os dados exibidos são do período anterior.</p>}
       {bolsas.includes(ver as Bolsa)?<p>Índice de referência nas lâminas da CVM (ODbL). Variações mensais em reais, sem somar proventos à parte. {ver==='sp500'?'A série SP500 BR já incorpora o câmbio. As lâminas não especificam o tratamento dos dividendos.':'Os índices da B3 são de retorno total.'} {r===null&&'Sem série compatível para todo o período escolhido.'}</p>:<p>BCB · SGS {ver} (ODbL){ver==='433'?' e IBGE 1737/2266':ver==='195'?' · poupança nova, aniversário no dia 1º':''}. Reutilização por até 30 dias.</p>}
       {r&&<><p>{r.origem} {r.temporario&&'· Apenas em memória.'}</p>
         <p>Equivalente de {pct(r.mensal,ver==='433')} ao mês ou {pct(r.anual,ver==='433')} ao ano. Média simples mensal {pct(r.media,ver==='433')}. {r.mediana!==undefined?'Mediana mensal '+pct(r.mediana,ver==='433')+'.':'Janela personalizada calculada neste aparelho.'}
           {ver==='433'&&' Variação anual do poder de compra de um valor fixo '+pct(-r.perda)+'.'}</p>
         <p>{r.recente!==undefined?'Últimos 12 meses '+pct(r.recente,ver==='433')+'. ':''}{r.tendencia===undefined?'Compare dois anos com pelo menos 24 meses.':
           'Diferença sobre os 12 meses anteriores '+(r.tendencia*100).toLocaleString('pt-BR',{maximumFractionDigits:2,roundingMode:'floor'})+' pontos percentuais.'}</p>
-        <details onToggle={e=>expandir(e.currentTarget.open)}><summary>Ver dados observados</summary><div class="table" tabindex={0}><table><thead><tr><th>Mês</th><th>Variação</th></tr></thead>
+        <details onToggle={e=>expandir(e.currentTarget.open)}><summary>Ver dados observados</summary><div class="table" role="region" aria-label="Histórico do indicador" tabindex={0}><table><thead><tr><th>Mês</th><th>Variação</th></tr></thead>
           <tbody>{aberto&&r.observacoes().map(v=><tr><td>{v.mes}</td><td>{pct(v.taxa,ver==='433')}</td></tr>)}</tbody></table></div></details></>}
     </details>
     <a class={css.convite} href="#participar">Divulgue seu produto nesta seleção</a>

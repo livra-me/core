@@ -1,4 +1,11 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/** Deslocamento curto para alvos criados após a navegação. Saltos longos são imediatos. */
+export function revelar(alvo:HTMLElement){
+  alvo.focus({preventScroll:true})
+  const perto=Math.abs(alvo.getBoundingClientRect().top)<innerHeight
+  alvo.scrollIntoView({block:'start',behavior:perto&&matchMedia('(prefers-reduced-motion:no-preference)').matches?'smooth':'instant'})
+}
+
 const menu=document.querySelector<HTMLDialogElement>('#mais')!
 const abrir=document.getElementById('abrir-menu')!
 export function abrirMenu(){
@@ -41,3 +48,17 @@ window.addEventListener('storage',e=>{if(!e.key||e.key===chave){local=0;exibir()
 window.addEventListener('pageshow',exibir)
 document.addEventListener('visibilitychange',exibir)
 exibir()
+
+// O nome acessível continua disponível mesmo quando a dica visual foi dispensada.
+for(const el of document.querySelectorAll<HTMLElement>('.atalhos [aria-label],#aviso-topo button')){
+  const ocultar=()=>el.removeAttribute('data-dica')
+  const mostrar=()=>el.setAttribute('data-dica','')
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')mostrar()})
+  el.addEventListener('pointerleave',ocultar)
+  el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))mostrar()})
+  el.addEventListener('blur',ocultar)
+  el.addEventListener('click',ocultar)
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.querySelectorAll('[data-dica]').forEach(el=>el.removeAttribute('data-dica'))
+})

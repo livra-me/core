@@ -1,5 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import {abrirMenu} from './menu'
+import {abrirMenu,revelar} from './menu'
 import {mesCivil} from '../integracoes/referencia'
 import {render,type ComponentType} from 'preact'
 import {useState,useEffect,useRef} from 'preact/hooks'
@@ -15,7 +15,14 @@ const configurado=Object.values(config).every(v=>typeof v==='string'&&v.trim())&
   /^[a-z\d-]+\.firebaseapp\.com$/.test(config.authDomain)&&!('Capacitor' in window)
 const destino=portal()
 let baseExemplo=3000
-const operacoes=['opcoes','dados-publicos','resposta','prova-calculo','avaliacao','extrato','meus-planos','editar']
+function destacar(id:string){
+  const secao=id==='perguntas'?'mapa':id==='meus-planos'?'conta':operacoes.includes(id)?'calcular':id
+  for(const a of document.querySelectorAll('nav a')){
+    if(a.getAttribute('href')==='#'+secao)a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  }
+}
+const operacoes=['opcoes','dados-publicos','resposta','prova-calculo','avaliacao','extrato','guardar','meus-planos','editar']
 const paginas=['perguntas','inicio','mapa','porque','mais','calcular','planos','ajustes','conta','ajuda','privacidade','termos','sobre','doacao','glossario','divulgar','base-renda']
 
 /** Preço e prova são consultas distintas. Nenhuma delas interpreta parâmetros de retorno. */
@@ -114,17 +121,33 @@ function App(){
   const [aviso,mensagem]=useState(''),[ocupado,esperar]=useState(false)
   const [Ajuda,carregar]=useState<typeof Guia>()
   const [guia,mostrarGuia]=useState('')
-  const [destinoModelo,exibir]=useState('')
+  const [destinoModelo,exibir]=useState<{id:string}>()
   const origem=useRef('inicio')
   const [atalho,perguntar]=useState<{modo:number}>()
   const [Painel,abrir]=useState<typeof Simulador>()
   const [Social,divulgar]=useState<ComponentType>()
   const [erro,informar]=useState('')
   const [falhaSocial,falhar]=useState('')
+  const [abrindoSocial,aguardarSocial]=useState(false)
+  const [carregando,preparar]=useState(false)
+  const simulador=useRef<Promise<typeof import('./simulador')>>()
+  const [guiaFalhou,falhaGuia]=useState(false)
+  const retorno=useRef<HTMLElement|null>(null)
+  function fecharGuia(){
+    mostrarGuia('');falhaGuia(false)
+    history.replaceState(null,'','#'+origem.current)
+    requestAnimationFrame(()=>retorno.current?.focus({preventScroll:true}))
+  }
   async function iniciar(){
-    if(Painel)return
-    try{const m=await import('./simulador');abrir(()=>m.Simulador)}
-    catch{informar('Falha ao abrir os campos. Tente novamente.')}
+    if(simulador.current)return
+    preparar(true);informar('')
+    try{
+      simulador.current=import('./simulador')
+      const m=await simulador.current
+      abrir(()=>m.Simulador)
+    }
+    catch{simulador.current=undefined;informar('Não foi possível abrir os campos. Verifique a conexão e tente de novo.')}
+    finally{preparar(false)}
   }
   useEffect(()=>{
     const ir=()=>{
@@ -132,31 +155,47 @@ function App(){
       if(id==='mais'||id==='menu'){mostrarGuia('');abrirMenu();return}
       document.querySelector<HTMLDialogElement>('#mais[open]')?.close()
       if(id==='custos'||id==='historico'){location.replace('#sobre');return}
-      for(const a of document.querySelectorAll('nav a')){
-        if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','location')
-        else a.removeAttribute('aria-current')
-      }
+      falhaGuia(false)
       const n=['xmf','nmo','pm','xai','pa','na','nma','full'].indexOf(id)
       const destino=n>=0?'calcular':id
       if(n>=0)perguntar({modo:n})
       if(!paginas.includes(destino)&&!operacoes.includes(destino)){
+        if(!document.querySelector('.guia[open]')&&document.activeElement instanceof HTMLElement)
+          retorno.current=document.activeElement
         mostrarGuia(id)
-        void import('./guia').then(m=>carregar(()=>m.Guia)).catch(()=>informar('Não foi possível abrir a orientação. Escolha outro destino no menu.'))
+        void import('./guia').then(m=>carregar(()=>m.Guia)).catch(()=>{
+          if(location.hash==='#'+id)falhaGuia(true)
+        })
         return
       }
+      destacar(destino)
       mostrarGuia('');origem.current=id
-      exibir(operacoes.includes(destino)?destino:'')
+      exibir(operacoes.includes(destino)?{id:destino}:undefined)
       if(destino==='calcular'||operacoes.includes(destino))void iniciar()
       requestAnimationFrame(()=>{
         if((location.hash.slice(1)||'inicio')!==id)return
-        if(destino==='inicio'){window.scrollTo(0,0);return}
+        if(operacoes.includes(destino)){
+          if(!document.getElementById('editar'))revelar(document.querySelector<HTMLElement>('#calcular h2')!)
+          return
+        }
         const elemento=document.getElementById(destino)
+        if(!elemento||!location.hash&&id==='inicio')return
         if(elemento instanceof HTMLDetailsElement)elemento.open=true
-        elemento?.scrollIntoView()
+        const titulo=elemento.querySelector<HTMLElement>('h1,h2,h3,summary')??elemento
+        if(titulo.tagName!=='SUMMARY')titulo.tabIndex=-1
+        titulo.focus({preventScroll:true})
+        elemento.scrollIntoView()
       })
     }
+    function repetir(e:MouseEvent){
+      const link=e.target instanceof Element?e.target.closest('a'):null
+      if(!link||!link.hash||link.href!==location.href||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+      e.preventDefault()
+      ir()
+    }
     ir();addEventListener('hashchange',ir)
-    return ()=>removeEventListener('hashchange',ir)
+    document.addEventListener('click',repetir)
+    return ()=>{removeEventListener('hashchange',ir);document.removeEventListener('click',repetir)}
   },[])
   /** Remove apenas registros do titular corrente, sem agir no portal externo. */
   async function limpar(){
@@ -192,13 +231,15 @@ function App(){
     finally{esperar(false)}
   }
   return <>
-    {Ajuda&&guia&&<Ajuda rota={guia} base={baseExemplo} fechar={()=>{mostrarGuia('');history.replaceState(null,'','#'+origem.current)}}/>}
-    <section id="calcular"><small>DO SONHO AO PLANO</small><h2>O que quer descobrir?</h2>
+    {Ajuda&&guia&&<Ajuda rota={guia} base={baseExemplo} fechar={fecharGuia}/>}
+    {!Ajuda&&guia&&<div class="aviso-guia" role="status">{guiaFalhou?<><span>Não foi possível carregar a ajuda. Confira a conexão.</span>
+      <a href={'#'+guia}>Tentar novamente</a> <button onClick={fecharGuia}>Fechar</button></>:'Abrindo orientação…'}</div>}
+    <section id="calcular"><small>DO SONHO AO PLANO</small><h2 tabindex={-1}>O que quer descobrir?</h2>
     <p><a href="#mapa">Ver perguntas por objetivo</a></p>
-    {Painel?<Painel destino={destinoModelo} atalho={atalho} perfil={perfil} atual={()=>atual.current}/>:<button class="botao" onClick={iniciar}>Escolher uma pergunta</button>}
+    {Painel?<Painel navegacao={destinoModelo} atalho={atalho} perfil={perfil} atual={()=>atual.current}/>:<button class="botao" disabled={carregando} onClick={iniciar}>{carregando?'Abrindo simulador…':erro?'Tentar novamente':'Escolher uma pergunta'}</button>}
     <p role="status">{erro}</p></section>
     {!acessoWeb.conta?<section id="conta"><h2>Meus planos</h2>
-      <p>Ao calcular, escolha “Guardar nesta aba” para comparar cenários. Para abrir um plano em outra visita, exporte as premissas antes de sair.</p>
+      <p>Após o cálculo, dê um nome ao plano e escolha “Guardar nesta aba”. Você pode guardar até dez planos. Recarregar ou fechar a aba apaga a lista. Para continuar em outra visita, exporte as premissas e importe o arquivo quando voltar.</p>
       <div class="acoes"><a href="#meus-planos">Ver planos desta aba</a><a href="#opcoes">Importar premissas</a></div></section>:
     <section id="conta"><h2>Conta</h2>
     {perfil?<><p>{perfil.foto?<img class="avatar" src={perfil.foto} referrerPolicy="no-referrer" width="40" alt=""/>:<span class="iniciais" aria-hidden="true">{perfil.nome.trim().split(/\s+/).slice(0,2).map(n=>n.charAt(0).toUpperCase()).join('')}</span>} {perfil.nome} {perfil.offline&&' · Sem revalidação online'}</p>
@@ -212,7 +253,12 @@ function App(){
       <p role="status">{aviso}</p><a href="#calcular">Voltar ao plano</a></section>}
     <Planos key={perfil?.uid} perfil={perfil} atual={()=>atual.current}/>
     {produto.compartilhar&&<section id="divulgar"><h2>Compartilhar o Livra.me</h2>
-      {Social?<Social/>:<button onClick={()=>import('./compartilhar').then(m=>divulgar(()=>m.Compartilhar)).catch(()=>falhar('Falha ao carregar a divulgação.'))}>Escolher rede social</button>}<p role="status">{falhaSocial}</p></section>}
+      {Social?<Social/>:<button disabled={abrindoSocial} onClick={async()=>{
+        aguardarSocial(true);falhar('Carregando opções…')
+        try{const m=await import('./compartilhar');divulgar(()=>m.Compartilhar);falhar('')}
+        catch{falhar('Não foi possível abrir as redes. Confira a conexão e tente novamente.')}
+        finally{aguardarSocial(false)}
+      }}>Escolher rede social</button>}<p role="status">{falhaSocial}</p></section>}
     <Tema/>
   </>
 }

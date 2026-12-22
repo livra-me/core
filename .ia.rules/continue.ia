@@ -225,9 +225,10 @@ resultado=RCF_OK, 112 entradas, 17 revistas. docs/gestor/RCF.md autônomo com pl
 
 FT-012|nome=Experiência do simulador e navegação responsiva|tipo=implementacao_codigo|criado_em=2026-12-21T23:56:58-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-012/request.md
-objetivo=Revisar e evoluir as jornadas do cliente nos dois temas e em diferentes dimensões.
+objetivo=Aguardar revisão visual do DEV sobre navegação, cálculo e consulta de resultados.
 plano=.ia.rules/state/contexts/FT-012/mestre.md
-dependencias=FT-005, FT-009 e FT-010. RCF U1–U5, X1–X14.
+dependencias=FT-005, FT-009 e FT-010. RCF U1–U5, X1–X19.
 aceite=Preservar identidade, funções e dados, comparar capturas e validar navegação, simulação e acessibilidade.
-1/2 Inspeção e implementação [em andamento]
-2/2 Verificação integrada e revisão visual [pendente]
+1/2 Inspeção e implementação [concluído]
+2/2 Verificação integrada e revisão visual [concluído]
+resultado=Ver docs/experiencia-cliente.md. Build, 146 testes, 124 telas e 105 destinos locais. Revisão humana e dispositivos físicos pendentes. Sem publicação.

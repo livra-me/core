@@ -194,9 +194,24 @@ const atalhos:Record<string,Record<string,string>>={
  semSolucao:{nmo:'Rever o prazo',pm:'Rever o depósito'},
  site:{inicio:'Início',mapa:'Objetivos',calcular:'Calcular',conta:acessoWeb.conta?'Conta':'Meus planos',planos:acessoWeb.assinatura?'Planos':'Comparar',ajustes:'Preferências',ajuda:'Ajuda',termos:'Termos',privacidade:'Privacidade',sobre:'Sobre',divulgar:'Compartilhar'}
 }
+const simplificar=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim()
 function Mapa({estados}:{estados:boolean}){
- return <>{Object.entries(grupos).map(([titulo,g])=>(!estados||['Resultados','Conta e privacidade','Planos e compartilhamento'].includes(titulo))&&
- <details><summary>{titulo}</summary><ul>{Object.entries(g).filter(([k])=>!ocultas.has(k)).map(([k])=><li><a href={'#'+k}>{itens.get(k)![0]}</a></li>)}</ul></details>)}</>
+ const [busca,buscar]=useState('')
+ const termo=simplificar(busca)
+ const secoes=Object.entries(grupos)
+   .filter(([titulo])=>!estados||['Resultados','Conta e privacidade','Planos e compartilhamento'].includes(titulo))
+   .map(([titulo,g])=>({titulo,links:Object.entries(g).filter(([k,[nome,descricao]])=>
+     !ocultas.has(k)&&simplificar(titulo+' '+nome+' '+descricao).includes(termo))}))
+ const total=secoes.reduce((s,g)=>s+g.links.length,0)
+ return <>
+   <label>Buscar na ajuda<input type="search" placeholder="Ex. inflação ou saque" value={busca}
+     onInput={e=>buscar(e.currentTarget.value)}/></label>
+   <p role="status">{total?total===1?'1 tópico encontrado':total+' tópicos':'Nenhum tópico encontrado. Tente outra palavra ou limpe a busca.'}</p>
+   {secoes.map(({titulo,links})=>links.length>0&&
+     <details key={titulo+!!termo} open={!!termo}><summary>{titulo} ({links.length})</summary>
+       <ul>{links.map(([k,[nome]])=><li key={k}><a href={'#'+k}>{nome}</a></li>)}</ul>
+     </details>)}
+ </>
 }
 export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void}){
  const ref=useRef<HTMLDialogElement>(null)
@@ -209,7 +224,7 @@ export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void
    dialogo.showModal()
    return ()=>dialogo.close()
  },[])
- useEffect(()=>{ref.current!.scrollTop=0;ref.current!.querySelector('h2')?.focus()},[rota])
+ useEffect(()=>{ref.current!.scrollTop=0;ref.current!.querySelector('h2')?.focus({preventScroll:true})},[rota])
  return <dialog class="guia" ref={ref} aria-labelledby="titulo-guia" data-tela={id} onCancel={e=>{e.preventDefault();fechar()}}>
  <div class="cabecalho"><small>{exemplo?'EXEMPLO ILUSTRATIVO':mapa?'LIVRA.ME':'ORIENTAÇÃO'}</small><button onClick={fechar}>Fechar</button></div>
  <h2 id="titulo-guia" tabindex={-1}>{titulo}</h2><p>{descricao}</p>
@@ -222,7 +237,7 @@ export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void
    <p>O desenvolvedor escolhe a referência compatível e redige o aviso de forma independente. O anunciante não fornece o texto. A posição inicial é definida pelo desenvolvedor. O anunciante não tem acesso às simulações.</p>
    <a href="https://www.jeancarloem.com" target="_blank" rel="noreferrer noopener">Visitar o site do desenvolvedor (nova aba)</a>
  </>}
- {mapa&&<Mapa estados={id==='estados'}/>}
+ {mapa&&<Mapa key={id} estados={id==='estados'}/>}
  {exemplo&&/^(roteiroReal|acumularReal|aporteFixo|viradaReal|saquesReais|saldoReal|ultimoReal|poder)$/.test(id)&&<Renda id={id} base={base}/>}
  {acessoWeb.conta&&id==='desvincular'&&<a href="https://myaccount.google.com/connections" target="_blank" rel="noreferrer noopener">Conexões da conta Google (nova aba)</a>}
  <div class="acoes"><a class="botao" href={'#'+ir}>{acao}</a>{!mapa&&<a href="#site">Mapa do site</a>}</div>

@@ -37,12 +37,13 @@ export function Rentabilidade({nome,id,taxa,escolher}:Props){
   const indisponivel=(item:Opcao)=>item.id!=='manual'&&taxa(item.id)==='indisponível'
   function confirmar(n:number){
     if(indisponivel(opcoes[n]!))return
+    busca.current={texto:'',t:0}
     apontar(null)
     botao.current?.focus({preventScroll:true})
     if(n!==atual)escolher(opcoes[n]!.id)
   }
   useEffect(()=>{
-    if(!aberto)return
+    if(!aberto){busca.current={texto:'',t:0};return}
     const fechar=(e:Event)=>{if(!caixa.current?.contains(e.target as Node))apontar(null)}
     document.addEventListener('pointerdown',fechar)
     document.addEventListener('focusin',fechar)
@@ -58,7 +59,7 @@ export function Rentabilidade({nome,id,taxa,escolher}:Props){
   }
   return <div ref={caixa} class={css.escolha}>
     <button class={css.selecionada} type="button" role="combobox" id="rentabilidade" data-valor={id} ref={botao}
-      aria-labelledby="titulo-rentabilidade" aria-expanded={aberto} aria-controls="lista-taxas" aria-haspopup="listbox"
+      aria-labelledby="titulo-rentabilidade" aria-describedby={aberto?'ajuda-taxas':undefined} aria-expanded={aberto} aria-controls="lista-taxas" aria-haspopup="listbox"
       aria-activedescendant={ativo===null?undefined:'taxa-'+opcoes[ativo]!.id}
       onClick={()=>apontar(aberto?null:atual)}
       onKeyDown={e=>{
@@ -73,14 +74,15 @@ export function Rentabilidade({nome,id,taxa,escolher}:Props){
           const agora=Date.now(),letra=k.toLocaleLowerCase('pt-BR')
           const texto=(agora-busca.current.t<800?busca.current.texto:'')+letra
           busca.current={texto,t:agora}
-          const pos=opcoes.findIndex(o=>o.nome.toLocaleLowerCase('pt-BR').startsWith(texto))
-          if(pos>=0)apontar(pos)
+          const inicio=opcoes.findIndex(o=>o.nome.toLocaleLowerCase('pt-BR').startsWith(texto))
+          if(inicio>=0)apontar(inicio)
         }else return
         e.preventDefault()
       }}>
       {conteudo(opcoes[atual]!)}
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={aberto?'M3 12l6-6 6 6':'M3 6l6 6 6-6'}/></svg>
     </button>
+    {aberto&&<small id="ajuda-taxas">Toque em uma opção ou use as setas e Enter. Escape fecha sem trocar. As taxas são mensais.</small>}
     <div id="lista-taxas" role="listbox" aria-labelledby="titulo-rentabilidade" hidden={!aberto}>
       {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" aria-disabled={indisponivel(item)} class={i===atual?css.selecionada:undefined} id={'taxa-'+item.id} aria-selected={i===atual}
         data-ativo={i===ativo?'sim':undefined} onMouseDown={e=>e.preventDefault()} onClick={()=>confirmar(i)}>
