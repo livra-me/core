@@ -1,7 +1,9 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {hash} from '../src/integracoes/consolidado.ts'
+import {spawnSync} from 'node:child_process'
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {combinar,executar,resumir} from '../scripts/indicadores.mjs'
 const anterior=JSON.parse(readFileSync('src/web/public/indicadores.json'))
 test('reprodução integral com fontes preservadas',async()=>executar(true))
@@ -25,4 +27,28 @@ test('sem mudanças e sem fontes válidas, nada pode avançar',async()=>{
   assert.equal(r.falhas.length,4)
   assert.deepEqual(r.dados.d,anterior.d)
   assert.deepEqual(r.origens,{})
+})
+
+test('republicação conserva a versão mais nova de cada indicador e rejeita revisões silenciosas',async()=>{
+  const pasta='tmp/campanha/conciliacao'
+  mkdirSync(pasta,{recursive:true})
+  const a=pasta+'/local.json',b=pasta+'/remoto.json'
+  const gravar=async(p,{h,...dados})=>writeFileSync(p,JSON.stringify({...dados,h:await hash(dados)})+'\n')
+  const executar=()=>spawnSync(process.execPath,['--experimental-strip-types','scripts/semana.mjs','--conciliar',a,b],{encoding:'utf8'})
+  const atual=structuredClone(anterior),remoto=structuredClone(anterior)
+  atual.d['195'].t-=1000
+  remoto.d['4391'].t-=1000
+  await gravar(a,atual)
+  await gravar(b,remoto)
+  const ok=executar()
+  assert.equal(ok.status,0,ok.stderr)
+  assert.deepEqual(JSON.parse(ok.stdout),anterior)
+  remoto.d['433'].a[0]++
+  await gravar(b,remoto)
+  const conflito=executar()
+  assert.notEqual(conflito.status,0)
+  assert.match(conflito.stderr,/Revisão pendente em 433/)
+  remoto.d['433'].j[60][1]+=.01
+  await gravar(b,remoto)
+  assert.notEqual(executar().status,0)
 })

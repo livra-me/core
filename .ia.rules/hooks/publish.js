@@ -17,8 +17,10 @@ module.exports=async function({rootDir,args,operation}){
   assert.deepEqual(produto.acesso,{versao:1,loginObrigatorio:false,verificarAssinatura:false,verificarCompartilhamento:false})
   assert(produto.gratuito===true&&produto.gestor.habilitado===false&&Object.values(produto.firebase).every(v=>v===''))
   const npm=(...a)=>run(process.execPath,[process.env.npm_execpath,...a])
+  run(process.execPath,['--experimental-strip-types','--test','tests/consolidacao.node.mjs'])
   npm('test')
   npm('run','build')
+  run(process.execPath,['scripts/gerador.mjs'])
   run(process.execPath,['tests/publico.mjs'])
   const entrega='dist/livra.me.zip'
   run('tar',['-a','-cf',entrega,'-C','dist/web','.'])

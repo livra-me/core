@@ -1,8 +1,8 @@
 /*! Livra.me · JeanCarloEM.com · Proprietário · RCF.md A13 · FT-005 */
 'use strict'
 const assert=require('node:assert/strict')
-const {spawnSync}=require('node:child_process')
-const {readFileSync,readdirSync}=require('node:fs')
+const {spawnSync,execFileSync}=require('node:child_process')
+const {readFileSync,readdirSync,writeFileSync}=require('node:fs')
 const {createHash}=require('node:crypto')
 const {setTimeout:pausa}=require('node:timers/promises')
 const dominio='livra.me',nome='livra-me.github.io',destino='livra-me/'+nome
@@ -23,6 +23,13 @@ const repo=(path,...rest)=>api('repos/'+destino+path,...rest)
 /** A árvore enviada começa vazia e só recebe o conteúdo validado. Sem histórico privado. */
 module.exports=async function publicar(){
   const arquivos=new Map()
+  const incluir=(path,body)=>{
+    const sha=createHash('sha1').update('blob '+body.length+'\0').update(body).digest('hex')
+    arquivos.set(path,{sha,body})
+  }
+  const gerador='dist/operacao/indicadores.mjs'
+  incluir('.github/indicadores.mjs',readFileSync(gerador))
+  incluir('.github/workflows/indicadores.yml',readFileSync('.ia.rules/hooks/indicadores.yml'))
   for(const nome of readdirSync('dist/web',{recursive:true})){
     const path=nome.replaceAll('\\','/')
     const file='dist/web/'+path
@@ -30,9 +37,7 @@ module.exports=async function publicar(){
     assert(!stat.isSymbolicLink())
     if(stat.isDirectory())continue
     assert(stat.isFile()&&stat.nlink===1)
-    const body=readFileSync(file)
-    const sha=createHash('sha1').update('blob '+body.length+'\0').update(body).digest('hex')
-    arquivos.set(path,{sha,body})
+    incluir(path,readFileSync(file))
   }
   assert.equal(arquivos.get('CNAME').body.toString(),dominio+'\n')
   const modulo=arquivos.get('index.html').body.toString().match(/src="(\/assets\/index-[\w-]+\.js)"/)[1]
@@ -41,7 +46,7 @@ module.exports=async function publicar(){
     private:false,has_issues:false,has_wiki:false,auto_init:false})
   assert(alvo.full_name===destino&&alvo.description===descricao&&alvo.private===false&&!alvo.fork)
   const branch=alvo.default_branch
-  assert(/^(main|master)$/.test(branch))
+  assert.equal(branch,'main')
   if(!repo('/branches').length)repo('/contents/.nojekyll','PUT',{message:'Preparar hospedagem estática',content:''})
   const ref='/git/ref/heads/'+branch
   const anterior=repo(ref).object.sha
@@ -53,6 +58,14 @@ module.exports=async function publicar(){
   }
   const existentes=lista(atual.tree.sha)
   assert(existentes.has('.nojekyll')&&(existentes.size===1||existentes.has('CNAME')&&existentes.has('index.html')))
+  for(const path of existentes.keys())if(path.startsWith('.github/'))assert(arquivos.has(path),'Configuração de terceiros no destino')
+  const dados='indicadores.json'
+  const obterBlob=sha=>Buffer.from(repo('/git/blobs/'+sha).content,'base64')
+  if(existentes.has(dados)){
+    const salvo='dist/operacao/publicado.json'
+    writeFileSync(salvo,obterBlob(existentes.get(dados)))
+    incluir(dados,execFileSync(process.execPath,[gerador,'--conciliar','dist/web/'+dados,salvo]))
+  }
   const tree=[]
   for(const [path,{body,sha}] of arquivos){
     const item={path,type:'blob',mode:'100644'}
@@ -72,11 +85,32 @@ module.exports=async function publicar(){
   console.log(destino,branch,revisao,arquivos.size,'arquivos verificados')
   let pages=repo('/pages','GET',undefined,true)
   if(!pages)pages=repo('/pages','POST',{source:{branch,path:'/'}})
-  assert(pages.source.branch===branch&&pages.source.path==='/'&&(!pages.cname||pages.cname===dominio))
-  if(!pages.cname)repo('/pages','PUT',{cname:dominio})
-  for(let i=0;i<18;i++){
+  assert(!pages.cname||pages.cname===dominio)
+  const workflow='/actions/workflows/indicadores.yml'
+  for(let i=0;i<12&&!repo(workflow,'GET',undefined,true);i++)await pausa(2500)
+  assert.equal(repo(workflow).state,'active')
+  if(pages.build_type!=='workflow'){
+    assert(pages.source.branch===branch&&pages.source.path==='/')
+    repo('/pages','PUT',{build_type:'workflow'})
+  }
+  if(!repo('/pages').cname)repo('/pages','PUT',{cname:dominio})
+  assert.equal(repo('/pages').build_type,'workflow')
+  const runs=workflow+'/runs?event=workflow_dispatch&per_page=5'
+  const anteriorId=repo(runs).workflow_runs[0]?.id??0
+  repo(workflow+'/dispatches','POST',{ref:branch,inputs:{atualizar:'false'}})
+  let rodada
+  for(let i=0;i<45;i++){
+    await pausa(4000)
+    rodada=repo(runs).workflow_runs.find(x=>x.id>anteriorId&&x.head_sha===revisao)
+    if(rodada?.status==='completed')break
+  }
+  assert.equal(rodada?.conclusion,'success',rodada?.html_url??'Despacho pendente')
+  console.log(rodada.html_url)
+  for(let i=0;i<24;i++){
     const r=await fetch('https://'+dominio+'/',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(9000)}).catch(()=>null)
     if(r?.ok&&Buffer.from(await r.arrayBuffer()).equals(arquivos.get('index.html').body)){
+      const j=await fetch('https://'+dominio+'/'+dados,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(9000)}).catch(()=>null)
+      if(!j?.ok||!Buffer.from(await j.arrayBuffer()).equals(arquivos.get(dados).body)){await pausa(5000);continue}
       const estado=repo('/pages')
       assert.equal(estado.cname,dominio)
       if(!estado.https_enforced&&estado.https_certificate?.state==='approved')repo('/pages','PUT',{https_enforced:true})
