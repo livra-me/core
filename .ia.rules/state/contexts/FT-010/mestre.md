@@ -125,3 +125,10 @@ Ampliar X15 para ícones na lista aberta. Componente de escolha única com tecla
 ## Evidência dos adendos 06 a 15
 
 Cliente dbcb6f0 na dev. Consolidação e publicação no Pages eea31a0. Execuções manuais 50932299598, 50932452247 e 50932974737 concluídas. Sem diferença neste dia, logo sem novo commit de dados. Aguardar o primeiro cron e mudança efetiva para comprovar push pelo bot. Método, testes, tráfego, limites e recuperação em docs/indicadores.md.
+
+## Adendo 16 · FT-010 e FT-005
+
+- adendo-16.md 507ec0504147a74ece6b03ae6b991099f18922bc95934ac8da95324e0b316790
+- Captura codex-clipboard-6d498c1f-4bb8-44c2-95d2-cdbba38d2dd8.png recebida no chat, SHA-256 060dc2795d49ab5f587db25129bc845754ad295ed82fea3bad3353135b3841e4.
+
+Aplicar X15 nos estados aberto e fechado com a mesma apresentação. Comparar ícone e estilo calculado de opção ativa e botão, testar seleção e imagem na distribuição e fornecer referência atualizada ao DEV. O HTML da origem responde com max-age=600 e o módulo index-hRy3QeRv.js em quatro variantes na linha de base.
