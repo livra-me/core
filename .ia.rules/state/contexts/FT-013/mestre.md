@@ -47,3 +47,7 @@ Adendo 09, SHA-256 fa92b3ba590e0d4b019a72878761b4dd722ff33dec0f665a7f0a816af70b3
 3. FT-010. Confirmar resultados, SHAs, restrições de cada canal e limites das verificações locais. Distinguir o aceite humano e as dependências externas das tarefas executáveis. Não encerrar #4.
 
 Adendo 10, SHA-256 070414f442ae4f12f70949480dba5617b6a002f08465e1c245703fa1e4a9ef4c. DEV autorizou comentar e encerrar individualmente #1, #2, #3 e #5 após validação. Vincular a etapa 1/1 da FT-013 e a etapa 1/2 da FT-014. A etapa 2/2 é exclusiva de #4. Revisão Localworker 5453c551-b806-48c3-85fe-83eff21835d6. Corrigir no ensaio A9 a aplicação tardia do perfil e converter as taxas de bits para bytes por segundo.
+
+FT-005 4.2, teste de preservação A11. A campanha de 120 visitas detectou que o limite do Worker já é aplicado, mas faltava conferir o custo agregado da abertura. Estender a verificação pública local do hook antes do envio, com os limites existentes e a referência fixa anterior às issues. Testar aumento acumulado e teto por tipo. Sem mudança de contrato ou bytes do produto.
+
+FT-005 5.1, M1 e M3. Verificar a autonomia da distribuição comum antes da homologação dos hospedeiros. Reutilizar o ensaio público contra os arquivos empacotáveis em contexto Chrome offline limpo, sem servidor nem API, com Worker e navegação entre abas. Não inferir funcionamento da ponte ou do APK a partir do desktop.

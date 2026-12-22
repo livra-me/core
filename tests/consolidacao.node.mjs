@@ -2,11 +2,20 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {compararPacotes} from './compatibilidade.mjs'
+import {conferirAbertura} from './abertura.mjs'
 import {hash} from '../src/integracoes/consolidado.ts'
 import {spawnSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {combinar,executar,resumir} from '../scripts/indicadores.mjs'
 const anterior=JSON.parse(readFileSync('src/web/public/indicadores.json'))
+test('A11 · recusa acúmulo mesmo abaixo do teto global e protege cada tipo',()=>{
+  const normal={html:5597,css:6233,js:14632,imagens:29089,pedidos:6}
+  assert.equal(conferirAbertura(normal).total,55551)
+  assert.throws(()=>conferirAbertura({...normal,js:17200}),/acumulado/)
+  for(const excesso of [{html:10001},{css:15001},{js:30001},{imagens:34000},{pedidos:7}]){
+    assert.throws(()=>conferirAbertura({...normal,...excesso}),/A11/)
+  }
+})
 test('reprodução integral com fontes preservadas',async()=>executar(true))
 test('falha parcial de fonte e divergência numérica preservam as versões individuais',async()=>{
   const atualizar=async k=>{
