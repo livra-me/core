@@ -31,5 +31,5 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   3/4 Consolidar indicadores, migrar consumidores e validar Actions e Pages [concluído]
   4/4 Comparar opcionalmente a capitalização e emitir PDF próprio [concluído]
 8/9 Índices de mercado, comparação, navegação e apresentação [concluído]
-9/9 Adicional dinâmico sobre IPCA e publicação integrada [em andamento]
-resultado=Adendos 04–19 da FT-010. Acesso aberto, projeções, seletor comercial e comparação independente em c102064, Pages f9ec847 em https://livra.me/, Actions 50936694970. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 140 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.
+9/9 Adicional dinâmico sobre IPCA e publicação integrada [concluído]
+resultado=Adendos 20–23 da FT-010 implementados em 4e02a33 e e13a505, distribuição fa41438 de https://livra.me/ verificada pelo Actions 50952740592. 142 + 6 testes e 128 vínculos. Evidências e limites de IFIX em docs/indicadores.md. Histórico dos adendos 04–19 da FT-010. Acesso aberto, projeções, seletor comercial e comparação independente em c102064, Pages f9ec847 em https://livra.me/, Actions 50936694970. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 140 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.

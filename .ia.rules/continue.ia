@@ -78,8 +78,8 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
   3/4 Consolidar indicadores, migrar consumidores e validar Actions e Pages [concluído]
   4/4 Comparar opcionalmente a capitalização e emitir PDF próprio [concluído]
 8/9 Índices de mercado, comparação, navegação e apresentação [concluído]
-9/9 Adicional dinâmico sobre IPCA e publicação integrada [em andamento]
-resultado=Adendos 04–19 da FT-010. Acesso aberto, projeções, seletor comercial e comparação independente em c102064, Pages f9ec847 em https://livra.me/, Actions 50936694970. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 140 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.
+9/9 Adicional dinâmico sobre IPCA e publicação integrada [concluído]
+resultado=Adendos 20–23 da FT-010 implementados em 4e02a33 e e13a505, distribuição fa41438 de https://livra.me/ verificada pelo Actions 50952740592. 142 + 6 testes e 128 vínculos. Evidências e limites de IFIX em docs/indicadores.md. Histórico dos adendos 04–19 da FT-010. Acesso aberto, projeções, seletor comercial e comparação independente em c102064, Pages f9ec847 em https://livra.me/, Actions 50936694970. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 140 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.
 
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendos 01–03
@@ -204,8 +204,8 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   2/3 Normatizar consolidação e distribuição dos adendos 08–12 [concluído]
   3/3 Delimitar comparação independente da capitalização [concluído]
 6/7 Normatizar adendos 20 a 22 [concluído]
-7/7 Normatizar adicional do adendo 23 [em andamento]
-resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
+7/7 Normatizar adicional do adendo 23 [concluído]
+resultado=Adendos 20–23 normatizados em a35d745 e 76cf111, integrados e publicados em fa41438. Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
 
 FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-011/request.md e adendos 01–02
