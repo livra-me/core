@@ -72,12 +72,12 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
 6/7 Acesso público após norma FT-010 [concluído]
   1/2 Integrar política, telas e validar modos [concluído]
   2/2 Publicar somente a distribuição e confirmar site e dev [concluído]
-7/7 Projeções automáticas e produtos após I12 e X14 [em andamento]
+7/7 Projeções automáticas e produtos após I12 e X14 [concluído]
   1/4 Integrar fontes, cache e seleção ao simulador [concluído]
-  2/4 Validar cálculos, contingência e experiência comercial [em andamento]
+  2/4 Validar cálculos, contingência e experiência comercial [concluído]
   3/4 Consolidar indicadores, migrar consumidores e validar Actions e Pages [concluído]
-  4/4 Comparar opcionalmente a capitalização e emitir PDF próprio [em andamento]
-resultado=Adendos 04–15 da FT-010. Acesso aberto, projeções e seletor comercial em dbcb6f0, Pages eea31a0 em https://livra.me/. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 136 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.
+  4/4 Comparar opcionalmente a capitalização e emitir PDF próprio [concluído]
+resultado=Adendos 04–19 da FT-010. Acesso aberto, projeções, seletor comercial e comparação independente em c102064, Pages f9ec847 em https://livra.me/, Actions 50936694970. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 140 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.
 
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendos 01–03
@@ -197,11 +197,11 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
   6/6 Homologar equivalência após evidências externas e aceite do DEV [pendente]
 4/5 Decisão de acesso do adendo 04 [concluído]
   1/1 Revisar D3, P1 e publicação com rastreabilidade [concluído]
-5/5 Adendos 06–19 [em andamento]
+5/5 Adendos 06–19 [concluído]
   1/3 Normatizar premissas e participação comercial com padrão configurável [concluído]
   2/3 Normatizar consolidação e distribuição dos adendos 08–12 [concluído]
-  3/3 Delimitar comparação independente da capitalização [em andamento]
-resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 15 integrados pela FT-005 em dbcb6f0 e publicados em https://livra.me/ na distribuição eea31a0. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
+  3/3 Delimitar comparação independente da capitalização [concluído]
+resultado=Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
 
 FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-011/request.md e adendos 01–02

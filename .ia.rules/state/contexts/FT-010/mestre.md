@@ -145,3 +145,7 @@ Normatizar X16. Reusar o motor sem alterar o primeiro pedido, a série ou o rela
 - adendo-19.md 4abf82ea21c3cd93670fb6c869ee1c81c17ff5668ab3fee5035edffcad72115b
 
 Uma evolução direta por alternativa, sem busca ou vizinhos. Verificar contadores de avaliações e passos no motor com parâmetros já determinados e conferir com a série primária.
+
+## Evidência dos adendos 16 a 19
+
+Paridade do seletor em bac73ce, comparação isolada em c102064, Pages f9ec847 e execução 50936694970. Conferência no site publicado para dois objetivos e relatórios originais inalterados byte a byte. Ver docs/indicadores.md. O ajuste mantém os limites das demais frentes.
