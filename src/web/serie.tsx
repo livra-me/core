@@ -1,6 +1,7 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {useRef,useState,useEffect} from 'preact/hooks'
 import type {ComponentChildren} from 'preact'
+import {Rentabilidade} from './rentabilidade'
 import {ultimo} from '../integracoes/mercado'
 import {padrao,produtos,referencias,referencia,series,projetarSerie,taxaProjetada,type Codigo,type Historico,type Janela} from '../integracoes/rentabilidade'
 import produto from '../../config/produto.json'
@@ -101,16 +102,10 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
   },[meses,fim,escolha,valida])
   useEffect(()=>{periodo(String(janela.meses));definir(janela.fim)},[janela])
   return <div class={css.projecoes}>
-    <label for="rentabilidade">Rentabilidade</label>
-    <select id="rentabilidade" value={id} onChange={e=>alterar({...escolha,id:e.currentTarget.value})}>
-      {referencias.map(x=><option value={x.id}>{x.nome} — {taxa(x.id)}</option>)}
-      <option value="manual">Customizada</option>
-      {produtos.length>0&&<optgroup label="Produtos · participação comercial">
-        {produtos.map(x=><option value={x.id}>{x.nome} — {taxa(x.id)}</option>)}</optgroup>}
-    </select>
+    <label id="titulo-rentabilidade" for="rentabilidade">Rentabilidade</label>
+    <Rentabilidade id={id} taxa={taxa} escolher={valor=>alterar({...escolha,id:valor})}/>
     {inversa?<p>Você está calculando a rentabilidade necessária. A seleção serve apenas para consulta.</p>:entrada}
     {item&&<div class={css.produto}>
-      <img width="46" height="46" src={item.logo} alt="" loading="lazy"/>
       <div><b>{item.nome}</b> · Participação comercial{item.id===padrao&&' · Opção inicial'}<br/>{ref!.nome} · {taxa(id)}
         <Aviso texto={item.aviso}/><a href={item.url} rel="sponsored noopener noreferrer" target="_blank">Conhecer o produto em nova aba</a></div>
     </div>}

@@ -69,13 +69,16 @@ try{
       const resultado=tempo()
       await p.waitForFunction(()=>!document.querySelector('#editar progress'))
       const completo=abertura+await p.evaluate(()=>window.referencias)
-      const opcoes=await p.locator('#rentabilidade option').allTextContents()
+      const seletor=p.locator('#rentabilidade')
+      await seletor.click()
+      const opcoes=await p.locator('#lista-taxas [role=option]').allTextContents()
+      await seletor.press('Escape')
       const registros=[...requisicoes.values()]
       const medida={lenta,cache,abertura,aposEnvio:await p.evaluate(()=>window.tempoResposta),resultado,completo,opcoes,registros,
         bytes:registros.reduce((s,r)=>s+(r.bytes??0),0),corpo:registros.reduce((s,r)=>s+r.corpo,0)}
       console.log(JSON.stringify(medida))
       medidas.push(medida)
-      await p.locator('div:has(>#rentabilidade)').screenshot({path:dir+'/taxas.png'})
+      await p.locator('div:has(>#titulo-rentabilidade)').screenshot({path:dir+'/taxas.png'})
       assert(await p.locator('#resposta').count(),await p.locator('#erro-formulario').allTextContents()+'')
       assert(!opcoes.some(o=>/indisponível|estimando/.test(o)))
       assert(registros.every(r=>r.serie==='arquivo'))

@@ -7,7 +7,7 @@ const out='dist/web/'
 assert.deepEqual(readFileSync(out+'indicadores.json'),readFileSync('src/web/public/indicadores.json'))
 
 const catalogo=JSON.parse(readFileSync('config/rentabilidade.json','utf8'))
-const logos=new Set(catalogo.produtos.map(p=>p.logo.slice(1)))
+const logos=new Set(catalogo.produtos.flatMap(p=>p.logo?[p.logo.slice(1)]:[]))
 for(const logo of logos){
   assert.match(logo,/^produtos\/[a-z0-9-]+\.(png|webp)$/)
   const img=readFileSync(out+logo)

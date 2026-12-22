@@ -11,7 +11,8 @@ const comercial={id:'produto',nome:'Produto de teste',logo:'/produtos/teste.png'
 await build({logLevel:'error',build:{outDir},plugins:[{name:'cadastro-isolado',enforce:'pre',load(id){
   if(!id.endsWith('/config/rentabilidade.json'))return
   const c=JSON.parse(readFileSync(id))
-  c.produtos=[comercial,{...comercial,id:'segundo',padrao:true,nome:'Segundo produto',modalidade:'poupanca',aviso:'Outro aviso.'}]
+  const {logo,...semIcone}=comercial
+  c.produtos=[comercial,{...comercial,logo:'/produtos/marca.png',id:'segundo',padrao:true,nome:'Segundo produto',modalidade:'poupanca',aviso:'Outro aviso.'},{...semIcone,id:'terceiro',nome:'Sem ícone',aviso:'Terceiro aviso.'}]
   return JSON.stringify(c)
 }}]})
 const server=await preview({build:{outDir},preview:{host:'127.0.0.1',port:4179,strictPort:true}})
@@ -24,20 +25,20 @@ try{
   p.on('pageerror',e=>erros.push(e.message))
   let liberar
   const espera=new Promise(r=>{liberar=r})
-  let pedidos=0,logos=0
+  let pedidos=0;const logos=new Set()
   await p.route('**/*',async r=>{
     const url=r.request().url()
     if(!url.startsWith(base)){externos.push(url);return r.abort()}
     if(url.endsWith('/indicadores.json')){pedidos++;await espera}
-    if(url.endsWith('/produtos/teste.png')){logos++;return r.fulfill({path:'src/web/public/recursos/marca.png'})}
+    if(url.startsWith(base+'produtos/')){logos.add(url);return r.fulfill({path:'src/web/public/recursos/marca.png'})}
     return r.continue()
   })
   await p.goto(base)
   assert.equal(pedidos,0)
   await p.evaluate(()=>location.hash='xmf')
   const escolha=p.locator('#rentabilidade')
-  assert.equal(logos,0)
-  assert.equal(await escolha.inputValue(),'segundo')
+  assert.equal(logos.size,0)
+  assert.equal(await escolha.getAttribute('data-valor'),'segundo')
   assert(await p.getByText('Outro aviso.').count())
   assert(await p.getByText(/Participação comercial · Opção inicial/).count())
   await p.locator('#editar progress').waitFor()
@@ -50,16 +51,42 @@ try{
   liberar()
   await p.locator('#resposta').waitFor()
   assert.equal(pedidos,1)
-  assert.equal(logos,1)
+  const imagem=p.locator('#editar img[src^="/produtos/"]')
+  await imagem.evaluate(img=>img.decode())
+  assert.equal(await imagem.getAttribute('src'),'/produtos/marca.png')
+  assert.equal(logos.size,1)
   assert.match(await p.locator('#resposta').innerText(),/Poupança · SGS 195/)
+  await escolha.click()
+  const lista=p.getByRole('listbox',{name:'Rentabilidade'})
+  assert.equal(await lista.getByRole('option').count(),8)
+  await lista.locator('#taxa-produto img').evaluate(img=>img.decode())
+  assert.equal(await lista.locator('img').count(),2)
+  assert.equal(await lista.locator('svg').count(),6)
+  assert.equal(logos.size,2)
+  await lista.screenshot({path:'tmp/campanha/lista.png'})
+  await escolha.press('Home')
+  assert.equal(await escolha.getAttribute('aria-activedescendant'),'taxa-cdi')
+  await escolha.press('ArrowDown')
+  assert.equal(await escolha.getAttribute('aria-activedescendant'),'taxa-poupanca')
+  await escolha.press('Escape')
+  assert.equal(await escolha.getAttribute('data-valor'),'segundo')
+  await escolha.press('End')
+  await escolha.press('Enter')
+  assert.equal(await escolha.getAttribute('data-valor'),'terceiro')
+  assert.equal(await imagem.count(),0)
+  assert(await p.locator('#editar b').getByText('Sem ícone').count())
+  assert.equal(logos.size,2)
   assert(!await p.getByText('Aviso editorial').count())
   for(const id of ['cdi','selic','poupanca','ipca','produto','segundo']){
-    await escolha.selectOption(id)
+    await escolha.click()
+    await p.locator('#taxa-'+id).click()
     await enviar.click()
     await p.locator('#resposta').waitFor()
-    assert.equal(await escolha.inputValue(),id)
+    assert.equal(await escolha.getAttribute('data-valor'),id)
     if(id==='cdi')assert.equal(await p.locator('a[rel~=sponsored]').count(),0)
     if(id==='produto'){
+      await imagem.evaluate(img=>img.decode())
+      assert.equal(logos.size,2)
       await p.locator('#editar strong').getByText('Aviso editorial').waitFor()
       assert.equal(await p.locator('a[rel~=sponsored]').getAttribute('href'),comercial.url)
     }
@@ -69,7 +96,8 @@ try{
   await p.getByText('Divulgue seu produto nesta seleção').click()
   await p.getByText(/O anunciante não fornece/).waitFor()
   await p.getByRole('button',{name:'Fechar',exact:true}).click()
-  await escolha.selectOption('manual')
+  await escolha.press('c')
+  await escolha.press('Enter')
   await p.getByLabel('Período da taxa customizada').selectOption('anual')
   await p.fill('[name=i]','12')
   await enviar.click()
@@ -87,5 +115,5 @@ try{
   assert.deepEqual(erros,[])
   assert.equal(pedidos,1)
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-  console.log('CDI, poupança, SELIC, IPCA+, dois produtos, aviso Markdown, taxa anual, envio em espera, sem fuga de dados.')
+  console.log('CDI, poupança, SELIC, IPCA+, três produtos, padrão e ícones sob demanda, aviso Markdown, taxa anual, envio em espera, sem fuga de dados.')
 }finally{await browser.close();await server.close()}

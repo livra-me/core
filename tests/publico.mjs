@@ -35,7 +35,8 @@ try{
   assert.equal(inicial.status(),200)
   const modulo=readFileSync('dist/web/index.html','utf8').match(/src="(\/assets\/index-[\w-]+\.js)"/)[1]
   assert.equal(await p.locator('script[type=module][src]').first().getAttribute('src'),modulo)
-  await p.locator('#rentabilidade').selectOption('manual')
+  await p.locator('#rentabilidade').click()
+  await p.locator('#taxa-manual').click()
   await p.locator('#inflacao>summary').click()
   await p.getByLabel('Origem da inflação').selectOption('manual')
   for(const [campo,v] of Object.entries({pm:100,nm:12,i:0,pi:0}))await p.fill('input[name='+campo+']',String(v))

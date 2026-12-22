@@ -216,9 +216,9 @@ export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void
  {!ocultas.has(id)&&atalhos[id]&&<div class="links">{Object.entries(atalhos[id]!).filter(([k])=>!ocultas.has(k)).map(([rota,texto])=><a href={'#'+rota}>{texto}</a>)}</div>}
  {id==='participar'&&<>
    <h3>O que enviar</h3>
-   <p>Envie à equipe o nome da empresa e do produto, contato responsável, logotipo autorizado, página oficial em HTTPS e condições públicas de remuneração, prazos, custos e riscos.</p>
+   <p>Envie à equipe o nome da empresa e do produto, contato responsável, página oficial em HTTPS e condições públicas de remuneração, prazos, custos e riscos. Para exibir o ícone da marca, inclua o logotipo autorizado em PNG ou WebP.</p>
    <h3>Como aparece</h3>
-   <p>A opção identifica a participação comercial e a taxa de referência usada no cálculo. Quando há produtos, um deles aparece selecionado no início, com marca, aviso e link. A pessoa pode trocar a opção livremente.</p>
+   <p>A lista mostra o ícone da marca, quando disponível, e identifica a participação comercial e a taxa de referência usada no cálculo. Quando há produtos, um deles aparece selecionado no início, com marca, aviso e link. A pessoa pode trocar a opção livremente.</p>
    <p>O desenvolvedor escolhe a referência compatível e redige o aviso de forma independente. O anunciante não fornece o texto. A posição inicial é definida pelo desenvolvedor. O anunciante não tem acesso às simulações.</p>
    <a href="https://www.jeancarloem.com" target="_blank" rel="noreferrer noopener">Visitar o site do desenvolvedor (nova aba)</a>
  </>}

@@ -60,12 +60,14 @@ test('X15 · cadastro múltiplo, sem destino ativo ou imagem remota maliciosa',(
   const p={id:'instituicao',nome:'Exemplo',modalidade:'cdi',aviso:'**Teste**',url:'https://example.org/',logo:'/produtos/exemplo.webp'}
   const outro={...p,id:'segundo',modalidade:'selic',padrao:true}
   for(const base of ['cdi','selic','ipca','poupanca','manual'])expect(validarCatalogo([],base)).toBe(base)
+  const {logo,...semIcone}=p
+  expect(validarCatalogo([semIcone])).toBe(p.id)
   expect(validarCatalogo([p],'selic')).toBe(p.id)
   expect(validarCatalogo([p,{...outro,padrao:false}])).toBe(p.id)
   expect(validarCatalogo([p,outro])).toBe(outro.id)
   expect(()=>validarCatalogo([p],'inexistente')).toThrow(/padrão inválida/)
   expect(()=>validarCatalogo([{...p,padrao:true},outro])).toThrow(/apenas um/)
   expect(()=>validarCatalogo([{...p,padrao:'true' as unknown as boolean}])).toThrow(/true ou false/)
-  for(const dado of [{id:referencias[0]!.id},{url:'javascript:alert(1)'},{logo:'https://example.org/1.png'},{aviso:'<script>'},{modalidade:'outra'}])
+  for(const dado of [{id:referencias[0]!.id},{url:'javascript:alert(1)'},{logo:'https://example.org/1.png'},{logo:''},{logo:null as unknown as string},{aviso:'<script>'},{modalidade:'outra'}])
     expect(()=>validarCatalogo([{...p,...dado}])).toThrow()
 })
