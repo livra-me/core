@@ -1,0 +1,1 @@
+Aprovo a recomendação. Normatize e implemente como estudo de caso as mudanças persistentes de regime econômico e rentabilidade real. Repita os testes, compare com os métodos anteriores e documente integralmente os resultados.
