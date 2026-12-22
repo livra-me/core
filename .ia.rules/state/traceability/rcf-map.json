@@ -1281,6 +1281,27 @@
     },
     {
       "artifacts": [
+        "scripts/estatisticas.mjs",
+        "scripts/semana.mjs",
+        "src/integracoes/indices.ts",
+        "src/integracoes/mercado.ts",
+        "src/web/index.tsx",
+        "src/web/serie.tsx",
+        "src/web/simulador.tsx",
+        "tests/consolidacao.node.mjs",
+        "tests/mercado.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "ff1cebdb24ed1edc670a7f62",
+      "line": 48,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "b29bcb2dd68d578de7daa9c297a45267f58ccae32f758e2100cdf95c06fdfa1f",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/guia.tsx",
         "src/web/index.html",
