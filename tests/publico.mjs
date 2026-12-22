@@ -3,6 +3,7 @@ import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 import {readFileSync} from 'node:fs'
 import {registrosPrivados} from './privacidade.mjs'
+import {paridade} from './paridade.mjs'
 import assert from 'node:assert/strict'
 
 /** Confere a revisão efetivamente carregada e usa somente dados sintéticos. */
@@ -36,6 +37,7 @@ try{
   const modulo=readFileSync('dist/web/index.html','utf8').match(/src="(\/assets\/index-[\w-]+\.js)"/)[1]
   assert.equal(await p.locator('script[type=module][src]').first().getAttribute('src'),modulo)
   await p.locator('#rentabilidade').click()
+  await paridade(p,await p.locator('#rentabilidade').getAttribute('data-valor'))
   await p.locator('#taxa-manual').click()
   await p.locator('#inflacao>summary').click()
   await p.getByLabel('Origem da inflação').selectOption('manual')

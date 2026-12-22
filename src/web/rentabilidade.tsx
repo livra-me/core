@@ -46,12 +46,12 @@ export function Rentabilidade({id,taxa,escolher}:Props){
     if(ativo!==null)document.getElementById('taxa-'+opcoes[ativo]!.id)?.scrollIntoView({block:'nearest'})
   },[ativo])
   function conteudo(item:Opcao){
-    return <><Icone key={item.id} item={item}/>
-      <span>{item.nome}{item.id!=='manual'&&<span class={css.valor}> — {taxa(item.id)}</span>}
+    return <><span class={css.icone} aria-hidden="true"><Icone key={item.id} item={item}/></span>
+      <span class={css.legenda}><span>{item.nome}</span>{' '}{item.id!=='manual'&&<span class={css.valor}>{taxa(item.id)}</span>}
       {item.marca&&<small>Comercial · {referencia(item.id)!.nome}</small>}</span></>
   }
   return <div ref={caixa} class={css.escolha}>
-    <button type="button" role="combobox" id="rentabilidade" data-valor={id} ref={botao}
+    <button class={css.selecionada} type="button" role="combobox" id="rentabilidade" data-valor={id} ref={botao}
       aria-labelledby="titulo-rentabilidade" aria-expanded={aberto} aria-controls="lista-taxas" aria-haspopup="listbox"
       aria-activedescendant={ativo===null?undefined:'taxa-'+opcoes[ativo]!.id}
       onClick={()=>apontar(aberto?null:atual)}
@@ -76,7 +76,7 @@ export function Rentabilidade({id,taxa,escolher}:Props){
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={aberto?'M3 12l6-6 6 6':'M3 6l6 6 6-6'}/></svg>
     </button>
     <div id="lista-taxas" role="listbox" aria-labelledby="titulo-rentabilidade" hidden={!aberto}>
-      {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" id={'taxa-'+item.id} aria-selected={i===atual}
+      {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" class={i===atual?css.selecionada:undefined} id={'taxa-'+item.id} aria-selected={i===atual}
         data-ativo={i===ativo?'sim':undefined} onMouseDown={e=>e.preventDefault()} onClick={()=>confirmar(i)}>
         {conteudo(item)}{i===atual&&<span aria-hidden="true">✓</span>}
       </div>)}

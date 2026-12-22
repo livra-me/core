@@ -1,4 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {paridade} from './paridade.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -61,6 +62,7 @@ try{
   assert.equal(await lista.getByRole('option').count(),8)
   await lista.locator('#taxa-produto img').evaluate(img=>img.decode())
   assert.equal(await lista.locator('img').count(),2)
+  await paridade(p,'segundo')
   assert.equal(await lista.locator('svg').count(),6)
   assert.equal(logos.size,2)
   await lista.screenshot({path:'tmp/campanha/lista.png'})
@@ -80,6 +82,9 @@ try{
   for(const id of ['cdi','selic','poupanca','ipca','produto','segundo']){
     await escolha.click()
     await p.locator('#taxa-'+id).click()
+    await escolha.click()
+    await paridade(p,id)
+    await escolha.press('Escape')
     await enviar.click()
     await p.locator('#resposta').waitFor()
     assert.equal(await escolha.getAttribute('data-valor'),id)
