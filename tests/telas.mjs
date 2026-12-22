@@ -89,6 +89,10 @@ try{
   for(const id of destinos){
     if(telas.includes(id))continue
     await app.evaluate(id=>{location.hash=id},id)
+    if(id==='participar'){
+      await app.locator('dialog[open][data-tela=participar]').getByText(/O anunciante não fornece/).waitFor()
+      continue
+    }
     await app.waitForFunction(id=>!document.querySelector('dialog[open]')&&
       (document.getElementById(id)||document.querySelector('#calcular form')&&
       ['xmf','nmo','pm','xai','pa','na','nma','full','meus-planos','resposta','prova-calculo','avaliacao','extrato'].includes(id)),id)

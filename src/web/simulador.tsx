@@ -500,6 +500,13 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
       cancelar();derivar(undefined);const r=e.currentTarget.value as Relacao;ramo(r);trocar(r==='retirada'?'mi':'pm');operar('padrao')
     }}><option value="patrimonio">Acumulação</option>{modo===7&&<option value="retirada">Só retiradas</option>}
     <option value="renda">Acumulação e retiradas</option></select></label>}
+    <Serie escolha={escolha} dados={historico.dados} alterar={mudarReferencia} alvo={automatico?'':chave}
+      entrada={escolha.id==='manual'&&(vetor('i')?<p>Rendimentos mensais em Avançado.</p>:<>
+        {unidadeTaxa('Período da taxa customizada')}
+        {campo('i','Rendimento '+frequencia+' (%)','Taxa efetiva. Digite 1 para 1%.')}</>)}
+      inflacao={vetor('pi')?<p>Inflação mensal em Avançado.</p>:<>
+        {(escolha.id!=='manual'||vetor('i')||chave==='i'&&!automatico)&&unidadeTaxa('Período da inflação')}
+        {campo('pi','Inflação '+frequencia+' (%)',dicas.pi)}</>}/>
     <div class="grade"><label>Calcular<select value={automatico?'auto':chave} onChange={e=>{cancelar();derivar(undefined);detectar(e.currentTarget.value==='auto');if(e.currentTarget.value!=='auto')trocar(e.currentTarget.value as Campo);operar('padrao')}}>
       <option value="auto">Descobrir pelo campo vazio</option>
       {campos.map(k=><option value={k}>{nomes[k]}</option>)}</select></label>
@@ -540,13 +547,6 @@ export function Simulador({perfil,atual,atalho,destino}:{destino?:string;perfil:
     <p>{automatico?'Deixe em branco somente o valor que quer descobrir. Zero é um valor.':chave==='mf'?'Saldo nominal no vencimento.':relacao==='patrimonio'&&baseMeta==='futura'?'Meta nominal no vencimento.':'Valores de hoje.'} {relacao!=='patrimonio'&&'Saques corrigidos até cada mês. Informe uma duração manual, com margem para longevidade.'}</p>
     <div class="grade">{campos.filter(k=>!['i','pi','mi','ca'].includes(k)&&(automatico||k!==chave)).map(k=>
       prazo(k)?tempoCampo(k,nomes[k],dicas[k]):campo(k,nomes[k]+' ('+unidade(k)+')',dicas[k]))}</div>
-    <Serie escolha={escolha} dados={historico.dados} alterar={mudarReferencia} alvo={automatico?'':chave}
-      entrada={escolha.id==='manual'&&(vetor('i')?<p>Rendimentos mensais em Avançado.</p>:<>
-        {unidadeTaxa('Período da taxa customizada')}
-        {campo('i','Rendimento '+frequencia+' (%)','Taxa efetiva. Digite 1 para 1%.')}</>)}
-      inflacao={vetor('pi')?<p>Inflação mensal em Avançado.</p>:<>
-        {(escolha.id!=='manual'||vetor('i')||chave==='i'&&!automatico)&&unidadeTaxa('Período da inflação')}
-        {campo('pi','Inflação '+frequencia+' (%)',dicas.pi)}</>}/>
     <details id="opcoes"><summary>Avançado e comparação</summary>
       <p>Guarde o reajuste e as unidades de tempo e taxas como padrões para um novo plano nesta aba.</p>
       <div class="acoes"><button type="button" onClick={()=>memorizar({aporte,periodo,frequencia})}>Usar estas preferências</button>

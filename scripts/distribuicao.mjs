@@ -4,6 +4,7 @@ import {relative} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 const out='dist/web/'
+assert.deepEqual(readFileSync(out+'indicadores.json'),readFileSync('src/web/public/indicadores.json'))
 
 const catalogo=JSON.parse(readFileSync('config/rentabilidade.json','utf8'))
 const logos=new Set(catalogo.produtos.map(p=>p.logo.slice(1)))
@@ -42,10 +43,11 @@ for(const file of files){
   if(!file.isFile())continue
   const nome=file.name
   const path=relative(out,file.parentPath+'/'+nome).replaceAll('\\','/')
-  if(!logos.has(path))assert.match(path,/^(?:CNAME|\.nojekyll|licencas\.txt|404\.html|index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|recursos\/marca\.png|compartilhar\/artes\/v1-\d+x\d+\.jpg|assets\/[\w.-]+-[\w-]{8}\.(?:js|css|svg|webp|avif))$/)
+  if(!logos.has(path))assert.match(path,/^(?:indicadores\.json|CNAME|\.nojekyll|licencas\.txt|404\.html|index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|recursos\/marca\.png|compartilhar\/artes\/v1-\d+x\d+\.jpg|assets\/[\w.-]+-[\w-]{8}\.(?:js|css|svg|webp|avif))$/)
   if(semConta)assert(!nome.startsWith('firebase-'),'SDK desnecessário na distribuição aberta')
   const body=readFileSync(file.parentPath+'/'+nome)
   total+=body.length
+  if(nome.endsWith('.js'))assert.doesNotMatch(body.toString(),/api\.bcb\.gov\.br|servicodados\.ibge\.gov\.br|olinda\.bcb\.gov\.br/)
   if(!/\.(jpg|png|webp|avif)$/.test(nome)){
     assert.doesNotMatch(body.toString(),/BEGIN [A-Z ]*PRIVATE KEY|github_pat_|gh[pousr]_[\w]{36}|AIza[\w-]{35}|AKIA[0-9A-Z]{16}|docs\/prototipos|sessao-fixture|\.originais\/|sourceMappingURL=/)
     const bytes=gzipSync(body).length

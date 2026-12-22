@@ -21,8 +21,8 @@ const grupos:Record<string,Record<string,Item>>={
   participar:['Divulgue seu produto na seleção de rentabilidade','O Livra.me oferece uma participação comercial identificada. A inclusão depende de análise, contratação e cadastro manual pelo desenvolvedor.','calcular','Voltar à calculadora'],
   indices:['Qual taxa usar?','O IPCA representa a inflação geral. A Selic é uma referência de juros. Nenhum deles garante um preço ou retorno.','dados-publicos','Escolher indicador'],
   janela:['Compare períodos completos','Escolha de 1 a 120 meses encerrados. Para comparar dois anos seguidos, use ao menos 24.','dados-publicos','Definir período'],
-  fontes:['De onde vêm as taxas?','O Banco Central publica as séries 433 e 4390. Para o IPCA, o cliente confere também o índice nacional do IBGE. As demais fontes exigem hipóteses manuais.','dados-publicos','Ver indicadores'],
-  atualizacao:['Consulta dos indicadores','Somente o indicador e as datas seguem para a fonte pública. Você decide se quer aplicar a taxa ao plano.','dados-publicos','Abrir consulta'],
+  fontes:['De onde vêm as taxas?','O Livra.me consolida semanalmente IPCA (433), CDI (4391), Selic (4390) e poupança (195) do Banco Central. O IPCA é conferido com o IBGE.','dados-publicos','Ver indicadores'],
+  atualizacao:['Consulta dos indicadores','A calculadora lê um único arquivo do Livra.me. Suas escolhas e valores ficam no aparelho.','dados-publicos','Abrir consulta'],
   falhaDados:['Quando falta uma observação','Uma série incompleta impede a consulta. Tente outro período ou digite uma taxa manual.','dados-publicos','Rever o período'],
   indicePronto:['Antes de usar uma referência','Confira o intervalo, a média e a taxa equivalente. Aplicar uma hipótese substitui a taxa desse campo.','dados-publicos','Ver histórico'],
   correcao:['Dinheiro de hoje ou de amanhã?','A meta acompanha a inflação mesmo se o depósito for fixo. Nas retiradas, o valor de hoje é convertido a cada mês.','calcular','Rever o reajuste'],
@@ -218,8 +218,8 @@ export function Guia({rota,base,fechar}:{rota:string;base:number;fechar:()=>void
    <h3>O que enviar</h3>
    <p>Envie à equipe o nome da empresa e do produto, contato responsável, logotipo autorizado, página oficial em HTTPS e condições públicas de remuneração, prazos, custos e riscos.</p>
    <h3>Como aparece</h3>
-   <p>A opção identifica a participação comercial e a taxa de referência usada no cálculo. Ao escolher o produto, a pessoa vê a marca, o aviso e o link para conhecê-lo.</p>
-   <p>O desenvolvedor escolhe a referência compatível e redige o aviso de forma independente. O anunciante não fornece o texto. A contratação não altera a opção padrão nem dá acesso aos dados das simulações.</p>
+   <p>A opção identifica a participação comercial e a taxa de referência usada no cálculo. Quando há produtos, um deles aparece selecionado no início, com marca, aviso e link. A pessoa pode trocar a opção livremente.</p>
+   <p>O desenvolvedor escolhe a referência compatível e redige o aviso de forma independente. O anunciante não fornece o texto. A posição inicial é definida pelo desenvolvedor. O anunciante não tem acesso às simulações.</p>
    <a href="https://www.jeancarloem.com" target="_blank" rel="noreferrer noopener">Visitar o site do desenvolvedor (nova aba)</a>
  </>}
  {mapa&&<Mapa estados={id==='estados'}/>}

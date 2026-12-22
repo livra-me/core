@@ -17,7 +17,7 @@ export type Fonte={origem:string;expira:number;obtido:number;valor:string;recent
 /** Uma revisão por janela. A confirmação relê apenas as séries que afetam o resultado. */
 export function useSeries(janela:Janela){
   const [dados,definir]=useState<Leituras>({})
-  const revisao=useRef(0)
+  const revisao=useRef(0),ultimaLeitura=useRef(0)
   async function obter(serie:Codigo,id:number){
     let r:Historico|null=null
     try{r=await projetarSerie(serie,janela)}
@@ -27,6 +27,7 @@ export function useSeries(janela:Janela){
   }
   useEffect(()=>{
     const id=++revisao.current
+    ultimaLeitura.current=Date.now()
     definir({})
     for(const serie of series)void obter(serie,id)
     return ()=>{revisao.current++}
@@ -35,15 +36,17 @@ export function useSeries(janela:Janela){
     const horas=Object.values(dados).flatMap(r=>r?[r.expira]:[])
     if(!horas.length)return
     const verificar=()=>{
+      const renovar=Date.now()-ultimaLeitura.current>=86400000
+      if(renovar)ultimaLeitura.current=Date.now()
       for(const serie of series){
         const r=dados[serie]
-        if(r&&(Date.now()>=r.expira||Date.now()<r.obtido)){
+        if(renovar||r&&(Date.now()>=r.expira||Date.now()<r.obtido)){
           definir(antes=>({...antes,[serie]:undefined}))
           void obter(serie,revisao.current)
         }
       }
     }
-    const timer=setTimeout(verificar,Math.min(2147483647,Math.max(0,Math.min(...horas)-Date.now())))
+    const timer=setTimeout(verificar,Math.min(86400000,Math.max(60000,Math.min(...horas)-Date.now())))
     window.addEventListener('focus',verificar)
     return ()=>{clearTimeout(timer);window.removeEventListener('focus',verificar)}
   },[dados,janela])
@@ -58,7 +61,7 @@ export function useSeries(janela:Janela){
       if(!r)throw Error(nome(k)+' indisponível. '+(k==='433'?'Abra Inflação e informe uma taxa. Para o retorno, escolha outra referência ou Customizada.':'Escolha outra referência ou use Customizada.'))
       const base={obtido:r.obtido,expira:r.expira}
       if(k==='433'&&inflacao)fontes.pi={...base,valor:campo(r.mensal),origem:'IPCA · '+r.origem,
-        recente:r.recente===undefined?undefined:campo(Math.expm1(Math.log1p(r.recente)/12))}
+        recente:r.recenteMensal===undefined?undefined:campo(r.recenteMensal)}
       if(ref?.serie===k)fontes.i={...base,valor:campo(taxaProjetada(ref,r)),origem:ref.nome+' · '+r.origem}
     }))
     return fontes
@@ -78,6 +81,7 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
   const ref=referencia(id),item=produtos.find(p=>p.id===id)
   const ipca=dados['433']
   const n=series.filter(s=>dados[s]!==undefined).length
+  const [aberto,expandir]=useState(false)
   const [ver,selecionar]=useState<Codigo>('433')
   const [meses,periodo]=useState(String(janela.meses))
   const [fim,definir]=useState(janela.fim)
@@ -107,7 +111,7 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
     {inversa?<p>Você está calculando a rentabilidade necessária. A seleção serve apenas para consulta.</p>:entrada}
     {item&&<div class={css.produto}>
       <img width="46" height="46" src={item.logo} alt="" loading="lazy"/>
-      <div><b>{item.nome}</b> · Participação comercial<br/>{ref!.nome} · {taxa(id)}
+      <div><b>{item.nome}</b> · Participação comercial{item.id===padrao&&' · Opção inicial'}<br/>{ref!.nome} · {taxa(id)}
         <Aviso texto={item.aviso}/><a href={item.url} rel="sponsored noopener noreferrer" target="_blank">Conhecer o produto em nova aba</a></div>
     </div>}
     {ref?.realAnual&&<small>Hipótese de juro real composto com o IPCA histórico. Não é uma cotação do Tesouro.</small>}
@@ -115,6 +119,7 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
     <div class={css.andamento} role="status">{n<series.length?<><progress max={series.length} value={n}/> Atualizando referências · {n}/{series.length}</>:
       <>{Object.values(dados).includes(null)?'Há referências indisponíveis. Use taxas próprias ou outra modalidade.':'Média geométrica · '+janela.meses+' meses'}</>}</div>
     {!inversa&&ref&&dados[ref.serie]===null&&<p role="alert">Sem taxa para esta opção. Escolha outra modalidade ou Customizada.</p>}
+    {ipca&&ipca.fim!==janela.fim&&<small>IPCA disponível até {ipca.fim}. A última competência ainda não foi confirmada.</small>}
     {alvo==='pi'?<p>O cálculo vai descobrir a inflação.</p>:<details id="inflacao">
       <summary>Inflação · {manual?'informada por você':ipca?'IPCA '+pct(ipca.mensal)+' a.m.':ipca===null?'indisponível · informar taxa':'estimando…'}</summary>
       <label>Origem da inflação<select value={manual?'manual':'ipca'} onChange={e=>alterar({...escolha,manual:e.currentTarget.value==='manual'})}>
@@ -131,12 +136,12 @@ export function Serie({escolha,dados,alterar,alvo,entrada,inflacao}:Props){
       {!valida&&<p role="alert">Informe um mês encerrado e de 1 a 120 meses. A janela anterior continua ativa.</p>}
       <p>BCB · SGS {ver} (ODbL){ver==='433'?' e IBGE 1737/2266':ver==='195'?' · poupança nova, aniversário no dia 1º':''}. Reutilização por até 30 dias.</p>
       {r&&<><p>{r.origem} {r.temporario&&'· Apenas em memória.'}</p>
-        <p>Equivalente de {pct(r.mensal,6)} ao mês ou {pct(r.anual,6)} ao ano. Média simples mensal {pct(r.media,6)}.
+        <p>Equivalente de {pct(r.mensal,6)} ao mês ou {pct(r.anual,6)} ao ano. Média simples mensal {pct(r.media,6)}. {r.mediana!==undefined?'Mediana mensal '+pct(r.mediana,6)+'.':'Janela personalizada calculada neste aparelho.'}
           {ver==='433'&&' Variação anual do poder de compra de um valor fixo '+pct(-r.perda)+'.'}</p>
         <p>{r.recente!==undefined?'Últimos 12 meses '+pct(r.recente)+'. ':''}{r.tendencia===undefined?'Compare dois anos com pelo menos 24 meses.':
           'Diferença sobre os 12 meses anteriores '+(r.tendencia*100).toLocaleString('pt-BR',{maximumFractionDigits:3})+' pontos percentuais.'}</p>
-        <details><summary>Ver dados observados</summary><div class="table" tabindex={0}><table><thead><tr><th>Mês</th><th>Variação</th></tr></thead>
-          <tbody>{r.amostra.map(v=><tr><td>{v.mes}</td><td>{pct(v.taxa,6)}</td></tr>)}</tbody></table></div></details></>}
+        <details onToggle={e=>expandir(e.currentTarget.open)}><summary>Ver dados observados</summary><div class="table" tabindex={0}><table><thead><tr><th>Mês</th><th>Variação</th></tr></thead>
+          <tbody>{aberto&&r.observacoes().map(v=><tr><td>{v.mes}</td><td>{pct(v.taxa,6)}</td></tr>)}</tbody></table></div></details></>}
     </details>
     <a class={css.convite} href="#participar">Divulgue seu produto nesta seleção</a>
   </div>

@@ -1,4 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+import {mesCivil} from '../integracoes/referencia'
 import {render,type ComponentType} from 'preact'
 import {useState,useEffect,useRef} from 'preact/hooks'
 import type {Perfil} from '../integracoes/acesso'
@@ -27,10 +28,23 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
   const [mensagem,dizer]=useState('Conversão em reais indisponível.')
   const [direito,informar]=useState('Direito não confirmado.')
   async function atualizar(){
-    mostrar(undefined);dizer('Consultando referência…')
+    dizer('Consultando referência…')
     try{mostrar(await precos());dizer('Referência PTAX de venda.')}
-    catch{dizer('Conversão em reais indisponível. Calendário de publicação em homologação.')}
+    catch{mostrar(undefined);dizer('Conversão em reais indisponível. Calendário de publicação em homologação.')}
   }
+  useEffect(()=>{
+    if(!acessoWeb.assinatura)return
+    const verificar=()=>{if(document.getElementById('planos')?.getBoundingClientRect().top!<innerHeight||location.hash==='#planos')void atualizar()}
+    const observer=new IntersectionObserver(e=>{if(e.some(v=>v.isIntersecting))void atualizar()})
+    observer.observe(document.getElementById('planos')!)
+    const timer=setInterval(()=>{
+      if(valor&&valor.dia!==new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())){
+        mostrar(undefined);dizer('Cotação expirada.');verificar()
+      }
+    },60000)
+    window.addEventListener('focus',verificar)
+    return ()=>{clearInterval(timer);observer.disconnect();window.removeEventListener('focus',verificar)}
+  },[valor?.dia])
   const brl=(v:number)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
   if(!acessoWeb.assinatura)return <section id="planos"><small>ACESSO AO SIMULADOR</small>
     <h2>{acessoWeb.aberto?'Simule quantas vezes quiser':'Acesso ao simulador'}</h2>
@@ -49,8 +63,8 @@ function Planos({perfil,atual}:{perfil:Perfil|null;atual:()=>Perfil|null}){
       <tr><th>Conta Google</th>{produto.gratuito&&<td>{acessoWeb.aberto?'Dispensada':'Obrigatória'}</td>}<td>Obrigatória</td><td>Obrigatória</td></tr>
       <tr><th>Vigência</th>{produto.gratuito&&<td>{acessoWeb.aberto?'Acesso livre':'Janelas móveis'}</td>}<td>Um mês</td><td>Um ano</td></tr>
       <tr><th>Exige postar?</th>{produto.gratuito&&<td>Não</td>}<td>Não</td><td>Não</td></tr></tbody></table>
-    {valor&&<p>{brl(valor.equivalente)} por mês no anual (USD 1 equivalente). Economia de {valor.economia}% sobre doze mensalidades. PTAX {valor.competencia} · {valor.taxa}.</p>}
-    <p role="status">{mensagem}</p><button onClick={atualizar}>Rever cotação</button>
+    {valor&&<p>{brl(valor.equivalente)} por mês no anual (USD 1 equivalente). Economia de {valor.economia}% sobre doze mensalidades. PTAX {valor.competencia} · {valor.taxa}. Consulta {valor.instante}.</p>}
+    <p role="status">{mensagem}</p>
     {acessoWeb.franquia&&<p>O acesso básico se renova gratuitamente.</p>}{acessoWeb.bonus&&<p>O bônus de dez dias exige publicação pública comprovada.</p>}
     <p><a href="#retornoPlano">Voltou da contratação?</a>{acessoWeb.franquia&&<> · <a href="#franquia">Como se renovam os cálculos?</a></>}</p>
     <p>O acesso pago exige assinatura válida e verificação online. Portal em preparação. Voltar do site não ativa o plano.</p>
@@ -201,16 +215,17 @@ function Referencia(){
   const [r,mostrar]=useState<{valor:number;centavos:number;mes:number;inicial:string;final:string;instante:string}>()
   const [falha,avisar]=useState(false),[carregando,esperar]=useState(false)
   const proxima=useRef(0)
-  async function conferir(forcar=false){
+  async function conferir(){
     const agora=Date.now()
-    if(agora<Date.parse('2027-02-01T03:00:00Z')||!forcar&&agora<proxima.current)return
+    if(agora<Date.parse('2027-02-01T03:00:00Z')||agora<proxima.current)return
     esperar(true)
     proxima.current=agora+3600000
     try{
-      const m=await import('../integracoes/referencia')
-      const valor=await m.atualizar()
+      const {pacote}=await import('../integracoes/boletim')
+      const valor=(await pacote()).r
+      if(!valor||Date.now()-Date.parse(valor.instante)>=30*86400000)throw Error()
       baseExemplo=valor.valor;mostrar(valor);avisar(false)
-      const atual=m.mesCivil()
+      const atual=mesCivil()
       const virada=Date.UTC(Math.floor(atual/100),atual%100,1,3)
       proxima.current=Math.min(virada,agora+86400000)
     }catch{avisar(true)}finally{esperar(false)}
@@ -238,7 +253,7 @@ function Referencia(){
   <div class="links"><a href="#pa">Ajustar minha renda</a><a href="#nma">Rever a idade de aposentadoria</a></div>
   <details id="base-renda"><summary>De onde vem esse exemplo?</summary><p>Base de R$ 3.000 em dezembro de 2026. IPCA Brasil · IBGE 1737/2266. A primeira atualização depende de janeiro de 2027.</p>
   {r&&<p>Última competência conferida {r.mes}. Índices {r.inicial} e {r.final}. Equivalente econômico {moeda(r.centavos/100)}. Diferença comercial {moeda(r.valor-r.centavos/100)}. Consulta {r.instante}.</p>}
-  {carregando&&<p>Consultando o IBGE…</p>}
-  {falha&&<><p>Atualização indisponível. Referência histórica.</p><button disabled={carregando} onClick={()=>conferir(true)}>Tentar novamente</button></>}</details></>
+  {carregando&&<p>Conferindo o IPCA no boletim semanal…</p>}
+  {falha&&<><p>Atualização indisponível. Referência histórica.</p>Nova tentativa automática.</>}</details></>
 }
 render(<Referencia/>,document.getElementById('renda-exemplo')!)
