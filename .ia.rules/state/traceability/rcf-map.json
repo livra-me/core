@@ -1305,6 +1305,60 @@
     },
     {
       "artifacts": [
+        "docs/estudo-trajetorias-original.md",
+        "docs/estudo-trajetorias.md",
+        "scripts/estudo/comparar.mjs",
+        "scripts/estudo/perfis.py",
+        "scripts/estudo/trajetorias.mjs",
+        "tests/estudo.node.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "ed4d6d40d35e6d1257907725",
+      "line": 52,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "25cedb220d23d200e4662fccd1b98a36624d610b4fccb8e3df380f3076fe9d2b",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/estudo-trajetorias-original.md",
+        "docs/estudo-trajetorias.md",
+        "scripts/estudo/comparar.mjs",
+        "scripts/estudo/perfis.py",
+        "scripts/estudo/trajetorias.mjs",
+        "tests/estudo.node.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "2483222b425909523b13d3a7",
+      "line": 54,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "fc690016bab8c877ec3f0252903e0912ae39abb33a036e7205a0cb44f07589a9",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "docs/estudo-trajetorias-original.md",
+        "docs/estudo-trajetorias.md",
+        "scripts/estudo/comparar.mjs",
+        "scripts/estudo/perfis.py",
+        "scripts/estudo/trajetorias.mjs",
+        "tests/estudo.node.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-005",
+      "id": "ef8d696183dc7f3df93d82f5",
+      "line": 56,
+      "rcf": "_RCF/dados.md",
+      "sentenceSha256": "a24b86c6cad405cb16f796ae31581cf429fdb48226804ef4bb50815e13056745",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "config/produto.json",
         "src/web/guia.tsx",
         "src/web/index.html",
