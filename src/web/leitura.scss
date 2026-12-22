@@ -1,0 +1,18 @@
+/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · A14 FT-014 */
+.leitura{
+  max-width:43rem;margin:auto;padding:clamp(2rem,6vw,5rem) clamp(1.15rem,4vw,2rem);
+  font-size:clamp(1rem,1rem + .25vw,1.22rem);line-height:1.7;
+  h1{font-size:clamp(2.1rem,6vw,3.6rem);margin:.35em 0 .65em}
+  h2{font-size:1.45em;margin-top:1.65em}
+  img{max-width:100%}
+  pre{overflow:auto;padding:1rem;background:var(--papel)}
+  ol,ul{padding-left:1.5em}
+  li+li{margin-top:.7em}
+  sup{line-height:0}
+  sup a,.notas a[role]{display:inline-grid;place-items:center;min-width:1.6rem;min-height:1.6rem;border-radius:.4em;text-decoration:none}
+  .notas{font-size:.92em;border-top:1px solid var(--filete);margin-top:2.5rem;padding:0}
+  .notas li{padding:.45rem .7rem;border-radius:.45rem}
+  .notas li:target,sup a:target,a[role]:hover{background:var(--petala);outline:2px solid var(--destaque)}
+  [id]{scroll-margin-block:2rem}
+  footer{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid var(--filete)}
+}

@@ -28,18 +28,23 @@ function Icone({item}:{item:Opcao}){
     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={desenhos[item.marca?.modalidade??item.id]}/></svg>
 }
 type Props={nome:(id:string)=>string;id:string;taxa:(id:string)=>string;escolher:(id:string)=>void}
+/** U6. Apenas a confirmação de uma opção habilitada altera a taxa. */
 export function Rentabilidade({nome,id,taxa,escolher}:Props){
   const atual=opcoes.findIndex(o=>o.id===id)
   const [ativo,apontar]=useState<number|null>(null)
   const aberto=ativo!==null
   const caixa=useRef<HTMLDivElement>(null),botao=useRef<HTMLButtonElement>(null)
   const busca=useRef({texto:'',t:0})
+  /** O diálogo de participação precisa de uma origem que continue no DOM. */
+  function voltar(){
+    apontar(null)
+    botao.current?.focus({preventScroll:true})
+  }
   const indisponivel=(item:Opcao)=>item.id!=='manual'&&taxa(item.id)==='indisponível'
   function confirmar(n:number){
     if(indisponivel(opcoes[n]!))return
     busca.current={texto:'',t:0}
-    apontar(null)
-    botao.current?.focus({preventScroll:true})
+    voltar()
     if(n!==atual)escolher(opcoes[n]!.id)
   }
   useEffect(()=>{
@@ -65,7 +70,8 @@ export function Rentabilidade({nome,id,taxa,escolher}:Props){
       onClick={()=>apontar(aberto?null:atual)}
       onKeyDown={e=>{
         const k=e.key,n=ativo??atual,fim=opcoes.length-1
-        if(k==='Tab'){apontar(null);return}
+        // Tab alcança o convite. O focusin externo fecha o conjunto.
+        if(k==='Tab')return
         if(e.ctrlKey||e.metaKey)return
         if(k==='Escape'&&aberto){e.stopPropagation();apontar(null)}
         else if(k==='Enter'||k===' '){if(ativo===null)apontar(atual);else confirmar(ativo)}
@@ -83,12 +89,17 @@ export function Rentabilidade({nome,id,taxa,escolher}:Props){
       {conteudo(opcoes[atual]!)}
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={aberto?'M3 12l6-6 6 6':'M3 6l6 6 6-6'}/></svg>
     </button>
-    {aberto&&<small id="ajuda-taxas">Toque em uma opção ou use as setas e Enter. Escape fecha sem trocar. As taxas são mensais.</small>}
-    <div id="lista-taxas" role="listbox" aria-labelledby="titulo-rentabilidade" hidden={!aberto}>
+    {aberto&&<small id="ajuda-taxas">Toque em uma opção ou use as setas e Enter. Tab leva ao convite. Escape fecha sem trocar. As taxas são mensais.</small>}
+    <div id="lista-taxas" role="listbox" tabIndex={-1} aria-labelledby="titulo-rentabilidade" hidden={!aberto}>
       {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" aria-disabled={indisponivel(item)} class={i===atual?css.selecionada:undefined} id={'taxa-'+item.id} aria-selected={i===atual}
         data-ativo={i===ativo?'sim':undefined} onMouseDown={e=>e.preventDefault()} onClick={()=>confirmar(i)}>
         {conteudo(item)}{i===atual&&<span aria-hidden="true">✓</span>}
       </div>)}
     </div>
+    {aberto&&<a class={css.participar} href="#participar" onClick={voltar}
+      onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();voltar()}}}>
+      <span class={css.icone} aria-hidden="true">＋</span>
+      <span>Seu produto aqui</span><span aria-hidden="true">→</span>
+    </a>}
   </div>
 }

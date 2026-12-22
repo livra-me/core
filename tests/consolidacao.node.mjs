@@ -1,6 +1,7 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
+import {compararPacotes} from './compatibilidade.mjs'
 import {hash} from '../src/integracoes/consolidado.ts'
 import {spawnSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
@@ -130,4 +131,24 @@ for x in [float('nan'),float('inf'),-1,2]:
     else: raise AssertionError()
 `],{cwd:'scripts',encoding:'utf8'})
   assert.equal(teste.status,0,teste.stderr)
+})
+
+test('I30 · cobertura por corte exige mais que um hash válido',async()=>{
+  const agora=Math.max(...Object.values({...anterior.d,...anterior.b}).map(x=>x.t))+1000
+  const candidato=async alterar=>{
+    const {h,...dados}=structuredClone(anterior)
+    alterar(dados)
+    return {...dados,h:await hash(dados)}
+  }
+  await compararPacotes(anterior,await candidato(b=>b.d['433'].t++),agora)
+  await assert.rejects(compararPacotes(anterior,{indices:{tr:{current:0}}},agora))
+  for(const alterar of [
+    b=>b.d['433'].t--,
+    b=>b.d['195'].t=agora+1,
+    b=>b.d['4390'].a[0]++,
+    b=>b.d['4391'].j[12][1]+=.001,
+    b=>{delete b.o},
+    b=>{delete b.s},
+    b=>{delete b.b.ibov;delete b.o.ibov}
+  ])await assert.rejects(compararPacotes(anterior,await candidato(alterar),agora))
 })

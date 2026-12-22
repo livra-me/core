@@ -4,6 +4,7 @@ import {preview} from 'vite'
 import {readFileSync} from 'node:fs'
 import {registrosPrivados} from './privacidade.mjs'
 import {paridade} from './paridade.mjs'
+import {experienciaPublica} from './publicacoes.mjs'
 import assert from 'node:assert/strict'
 
 /** Confere a revisão efetivamente carregada e usa somente dados sintéticos. */
@@ -48,6 +49,7 @@ try{
   assert.equal(await p.getByRole('button',{name:/Google|Verificar assinatura/}).count(),0)
   assert.equal(pedidos.some(u=>/firebase|identitytoolkit|\/direitos|relatorio-|\/v1\/produtos\//i.test(u)),false)
   assert.deepEqual(await p.evaluate(registrosPrivados),[[],0,''])
+  await experienciaPublica(p,base,saldo)
   assert.deepEqual(falhas,[])
   console.log(base,modulo,saldo,'· cálculo anônimo confirmado')
 }finally{

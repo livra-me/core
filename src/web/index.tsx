@@ -1,5 +1,5 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
-import {abrirMenu,revelar} from './menu'
+import {abrirMenu,revelar,aplicarTema,atalhoTema} from './menu'
 import {mesCivil} from '../integracoes/referencia'
 import {render,type ComponentType} from 'preact'
 import {useState,useEffect,useRef} from 'preact/hooks'
@@ -94,20 +94,10 @@ function Tema(){
   const [tema,definir]=useState(document.documentElement.dataset.tema)
   const [msg,avisar]=useState('')
   function aplicar(valor:string,lembrar:boolean){
-    document.documentElement.dataset.tema=valor;definir(valor)
-    try{
-      if(lembrar)localStorage.setItem('livra-tema',valor)
-      else localStorage.removeItem('livra-tema')
-      avisar(lembrar?'Tema salvo neste navegador.':'Preferência apagada.')
-    }catch{avisar('Armazenamento indisponível. A mudança vale nesta aba.')}
+    definir(valor)
+    avisar(aplicarTema(valor,lembrar))
   }
-  useEffect(()=>{
-    const botao=document.getElementById('tema-rapido')!
-    const proximo=tema==='claro'?'escuro':'claro'
-    botao.setAttribute('aria-label','Ativar tema '+proximo)
-    botao.onclick=()=>aplicar(proximo,true)
-    return ()=>{botao.onclick=null}
-  },[tema])
+  useEffect(()=>atalhoTema(valor=>aplicar(valor,true)),[tema])
   return <section id="ajustes" ><h2>Preferências</h2>{acessoWeb.conta&&<p><a href="#meus-planos">Consultar ou apagar premissas e rever a autorização de armazenamento</a></p>}
     <p>Tema {tema}. Escolher um tema salva a preferência neste navegador. Remover restaura o tema claro.</p>
     <div class="acoes">{['claro','escuro'].map(v=><button aria-pressed={tema===v} onClick={()=>aplicar(v,true)}>Usar tema {v}</button>)}
@@ -262,9 +252,6 @@ function App(){
     <Tema/>
   </>
 }
-if(!acessoWeb.assinatura)document.getElementById('nav-planos')!.textContent='Comparar'
-if(!produto.compartilhar)document.querySelector('#mais a[href="#divulgar"]')?.remove()
-document.getElementById('nav-conta')!.textContent=acessoWeb.conta?'Conta':'Salvos'
 document.getElementById('dados-da-conta')!.textContent=acessoWeb.conta?
   'O login Google usa Firebase e cria a conta no primeiro acesso. Premissas salvas por escolha ficam até 30 dias no navegador, com expurgo na consulta. A franquia, quando ativa, registra horários e identificadores por até 24 horas de uso.':
   'Fechar ou recarregar a aba apaga os planos. A preferência de tema só é salva por escolha explícita.'

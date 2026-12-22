@@ -1434,7 +1434,9 @@
     },
     {
       "artifacts": [
-        "docs/transferencia-indices.md"
+        "docs/transferencia-indices.md",
+        "tests/compatibilidade.mjs",
+        "tests/consolidacao.node.mjs"
       ],
       "commit": "",
       "ft": "FT-014",

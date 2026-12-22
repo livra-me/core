@@ -3,6 +3,7 @@ import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {relative} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
+import {publicarLeituras} from './publicacoes.mjs'
 const out='dist/web/'
 assert.deepEqual(readFileSync(out+'indicadores.json'),readFileSync('src/web/public/indicadores.json'))
 
@@ -27,6 +28,7 @@ writeFileSync(out+'licencas.txt',['Livra.me · JeanCarloEM.com · Código própr
 writeFileSync(out+'.nojekyll','')
 writeFileSync(out+'CNAME','livra.me\n')
 writeFileSync(out+'404.html','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada · Livra.me</title><main><h1>Essa página não existe.</h1><a href="/">Voltar ao Livra.me</a></main></html>')
+const leituras=await publicarLeituras(out)
 const files=readdirSync(out,{recursive:true,withFileTypes:true})
 assert.equal(config.perfil,'2.2')
 assert.deepEqual(config.provas,[])
@@ -46,7 +48,7 @@ for(const file of files){
   if(!file.isFile())continue
   const nome=file.name
   const path=relative(out,file.parentPath+'/'+nome).replaceAll('\\','/')
-  if(!logos.has(path))assert.match(path,/^(?:indicadores\.json|CNAME|\.nojekyll|licencas\.txt|404\.html|index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|recursos\/marca\.png|compartilhar\/artes\/v1-\d+x\d+\.jpg|assets\/[\w.-]+-[\w-]{8}\.(?:js|css|svg|webp|avif))$/)
+  if(!logos.has(path)&&!leituras.has(path))assert.match(path,/^(?:indicadores\.json|CNAME|\.nojekyll|licencas\.txt|404\.html|index\.html|robots\.txt|sitemap\.xml|manifest\.webmanifest|recursos\/marca\.png|compartilhar\/artes\/v1-\d+x\d+\.jpg|assets\/[\w.-]+-[\w-]{8}\.(?:js|css|svg|webp|avif))$/)
   if(semConta)assert(!nome.startsWith('firebase-'),'SDK desnecessário na distribuição aberta')
   const body=readFileSync(file.parentPath+'/'+nome)
   total+=body.length
