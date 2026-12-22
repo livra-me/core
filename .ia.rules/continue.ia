@@ -220,3 +220,12 @@ aceite=API coerente, preservação de D3 e planos, retirada da dependência, doc
 2/2 Documento transferível [concluído]
   1/1 Conferir gestor, isolamento, custo, portabilidade e paridade do contrato [concluído]
 resultado=RCF_OK, 112 entradas, 17 revistas. docs/gestor/RCF.md autônomo com planos por produto. Aguardar aceite do DEV. Implementação e homologações não autorizadas nesta FT.
+
+FT-012|nome=Experiência do simulador e navegação responsiva|tipo=implementacao_codigo|criado_em=2026-12-21T23:56:58-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=.ia.rules/state/requests/FT-012/request.md
+objetivo=Revisar e evoluir as jornadas do cliente nos dois temas e em diferentes dimensões.
+plano=.ia.rules/state/contexts/FT-012/mestre.md
+dependencias=FT-005, FT-009 e FT-010. RCF U1–U5, X1–X14.
+aceite=Preservar identidade, funções e dados, comparar capturas e validar navegação, simulação e acessibilidade.
+1/2 Inspeção e implementação [em andamento]
+2/2 Verificação integrada e revisão visual [pendente]

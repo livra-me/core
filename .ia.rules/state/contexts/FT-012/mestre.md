@@ -1,0 +1,6 @@
+# FT-012 · Experiência do cliente
+
+Pedido direto do DEV de 21/12/2026 em ../../requests/FT-012/request.md, SHA-256 9abfa7ccc1de4a082e320dfe2dcdaf84cc75d2274982305d192f2e2d39347623. Índice de recusas vazio. Implementação local autorizada sobre f9804c4. Aplicar RCF.md, _RCF/interface.md U1–U5 e _RCF/experiencia.md X1–X14 já vigentes. Sem mudança de regra financeira ou comercial, serviço externo, publicação ou edição do legado.
+
+1. Cliente · Inspecionar o estudo FT-009 e testar a abertura, objetivos, simulador, resultado, comparações, planos, preferências e ajuda. Usar o cliente navegável como protótipo de evolução com dados fictícios, mantendo o catálogo histórico. Preact, HTML e SCSS permitem validar foco, teclado, estados assíncronos, cores e tamanhos reais sem exportação manual do Figma nem outra dependência. Confrontar a revisão estática localworker com testes. Entregar correções em src/web sem perder comandos, rotas, rascunhos, progressividade ou identidade.
+2. Aceite · Após a primeira etapa, validar build, suíte do produto, teclado, toque emulado, movimento reduzido, contrastes e refluxo em retrato e paisagem. Registrar regiões antes e depois, falhas e limites em docs. Preservar casos avançados e paridade entre entradas e resultados. Aguardar revisão do DEV.
