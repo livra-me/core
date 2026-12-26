@@ -34,6 +34,8 @@ A política é incorporada ao cliente. Para mudá-la, teste, reconstrua e publiq
 
 ## Rentabilidade e indicadores
 
+O convite “Seu produto aqui” aparece na primeira linha do painel. Tab leva ao convite. As setas percorrem produtos cadastrados, referências e taxa customizada. Enter confirma a opção e Esc fecha sem alterar o plano. Veja a [avaliação dos componentes e testes de formulário](docs/componentes.md) e o [estado da migração dos indicadores](docs/transferencia-indices.md).
+
 Em [config/rentabilidade.json](config/rentabilidade.json), `padrao` define a opção inicial sem produtos. Entre os produtos, use `"padrao": true` em um único item. Se nenhum estiver marcado, o primeiro produto será selecionado. O campo `logo` é opcional. Veja [cadastro, ícones, metodologias, medições, atualização semanal e recuperação](docs/indicadores.md).
 
 ## Primeira simulação local no legado
