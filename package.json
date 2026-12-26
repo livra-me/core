@@ -163,6 +163,7 @@
     "dev:web": "vite",
     "build:web": "npm run typecheck:web && vite build && node scripts/distribuicao.mjs",
     "build:wasm": "node scripts/motor.mjs",
+    "build:nativos": "node scripts/motor.mjs --nativos",
     "test:web": "npm run test:core",
     "test:core": "npm run build:wasm && vitest run",
     "typecheck": "npm run typecheck:web",

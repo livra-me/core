@@ -10,9 +10,11 @@ export function criarWasm(modulo:WebAssembly.Module){
   const calcular=instancia.exports.fase
   if(typeof calcular!=='function') throw Error('WASM incompatível')
   const fase:Fase=(b,p,n,i,c,emitir)=>{
+    // Um observador pode iniciar outra simulação na mesma instância.
+    const anterior=observar
     observar=emitir
     try { return calcular(b,p,n,i,c,Number(!!observar)) }
-    finally { observar=undefined }
+    finally { observar=anterior }
   }
   return {fase,resolver:motor(fase,'rust-wasm-v2')}
 }

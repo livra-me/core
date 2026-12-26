@@ -9,6 +9,17 @@ import {oraculo} from './oraculo'
 import type {Entrada} from '../src/core/ts/contrato'
 
 const wasm=criarWasm(new WebAssembly.Module(readFileSync('dist/core/motor.wasm')))
+test('N12 · cálculo aninhado e falha de observador não afetam os demais meses',()=>{
+  const saldos:number[]=[]
+  wasm.fase(0,100,3,0,0,s=>{
+    saldos.push(s)
+    expect(wasm.fase(1,1,1,0,0)).toBe(2)
+    expect(()=>wasm.fase(0,0,1,0,0,()=>{throw Error('interromper')})).toThrow('interromper')
+  })
+  expect(saldos).toEqual([100,200,300])
+  expect(wasm.fase(0,100,1,0,0)).toBe(100)
+  expect(saldos).toHaveLength(3)
+})
 test('N4 · vetores e 128 fluxos reproduzíveis nas duas linguagens',()=>{
   let seed=1947
   const inteiro=(max:number)=>{seed=seed*16807%2147483647;return seed%max}
