@@ -1,0 +1,1 @@
+Publicar as fontes próprias do CORE e da interface sob MPL-2.0, mantendo o histórico privado isolado

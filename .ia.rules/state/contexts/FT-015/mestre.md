@@ -8,3 +8,7 @@ Base privada dev 21bc50c, governança v0.1.27, sem aceite humano presumido. Pedi
 4. Conferir remoto, entrega e árvore. Nova raiz, domínio, aceite humano, lojas, identidade e direitos mantêm seus próprios requisitos. Nenhuma transição de issue sem aceite integral.
 
 FT-015 1/1. Comparação com 21bc50c sem remoções. U7 +424, N12 +552, A15 +765 e O1 +517 bytes. Cerca de 565 tokens adicionais por aproximação de quatro bytes, sem nova leitura de módulo. Extensão nos donos em vez de segundo índice. O1 mantém as garantias do app até a transferência. A15 prevalece sobre A12–14 e D4 só na distribuição futura verificada. N12 distingue distribuição de adoção. A governança recebida v0.1.27 coincide com a última release consultada. RCF_OK e trace validate 147/147 em 11 módulos. Implementação expressamente autorizada no pedido, sem aceite humano presumido.
+
+## Separação autorizada em 26/12/2026
+
+Adendos 05–06. Raízes Git independentes. Publicidade de ambos os repositórios confirmada pelo DEV e GitHub. Somente fontes próprias sob MPL-2.0, sem levar originais, histórico privado, stash, dados pessoais ou credenciais. FT-016 1/3 em 4e26d4d publicada em c2c728d, Actions 52026064586, 147 + 12 testes, 124 telas e 105 destinos. N12 em e587992 e 55e3e9e. Isolar pacote, documentação e CDN versionado. Migrar UI e consumidor de I30 para livra-me/livra.me, com contrato de preservação de renda e preço separados do boletim público. Conservar a distribuição anterior até verificação. Localworker 3dfd3ad6-31dd-4230-a72b-41467ebd7c91.

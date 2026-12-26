@@ -1,0 +1,1 @@
+Prossiga com o Localworker até concluir integralmente as pendências das issues #4 e #7, incluindo a separação dos produtos, os testes de regressão e as publicações autorizadas.
