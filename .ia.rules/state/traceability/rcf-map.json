@@ -1974,13 +1974,13 @@
         "src/web/simulador.module.scss",
         "tests/selecao.mjs"
       ],
-      "commit": "",
+      "commit": "4e26d4dda3ac04b64d0795c50458d28b1f02a5e2",
       "ft": "FT-016",
       "id": "0c2223d72b9cd911d182ddac",
       "line": 18,
       "rcf": "_RCF/interface.md",
       "sentenceSha256": "146da9b6830482b2c8809380346223eded83ea33a73241b823ef8c0364d95bdd",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
