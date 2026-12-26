@@ -4,9 +4,9 @@ import {produtos,referencias} from '../integracoes/rentabilidade'
 import css from './simulador.module.scss'
 
 const opcoes=[
+  ...produtos.map(marca=>({id:marca.id,nome:marca.nome,marca})),
   ...referencias.map(({id,nome})=>({id,nome,marca:undefined})),
-  {id:'manual',nome:'Customizada',marca:undefined},
-  ...produtos.map(marca=>({id:marca.id,nome:marca.nome,marca}))
+  {id:'manual',nome:'Customizada',marca:undefined}
 ]
 type Opcao=typeof opcoes[number]
 const desenhos:Record<string,string>={
@@ -89,17 +89,20 @@ export function Rentabilidade({nome,id,taxa,escolher}:Props){
       {conteudo(opcoes[atual]!)}
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={aberto?'M3 12l6-6 6 6':'M3 6l6 6 6-6'}/></svg>
     </button>
-    {aberto&&<small id="ajuda-taxas">Toque em uma opção ou use as setas e Enter. Tab leva ao convite. Escape fecha sem trocar. As taxas são mensais.</small>}
-    <div id="lista-taxas" role="listbox" tabIndex={-1} aria-labelledby="titulo-rentabilidade" hidden={!aberto}>
-      {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" aria-disabled={indisponivel(item)} class={i===atual?css.selecionada:undefined} id={'taxa-'+item.id} aria-selected={i===atual}
-        data-ativo={i===ativo?'sim':undefined} onMouseDown={e=>e.preventDefault()} onClick={()=>confirmar(i)}>
-        {conteudo(item)}{i===atual&&<span aria-hidden="true">✓</span>}
-      </div>)}
+    {/* U7. O convite integra o painel, mas só as taxas participam da navegação por setas. */}
+    <div class={css.painelTaxas} hidden={!aberto}>
+      {aberto&&<a class={css.participar} href="#participar" onClick={voltar}
+        onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();voltar()}}}>
+        <span class={css.icone} aria-hidden="true">＋</span>
+        <span>Seu produto aqui</span><span aria-hidden="true">→</span>
+      </a>}
+      <div id="lista-taxas" role="listbox" tabIndex={-1} aria-labelledby="titulo-rentabilidade" hidden={!aberto}>
+        {aberto&&opcoes.map((item,i)=><div key={item.id} role="option" aria-disabled={indisponivel(item)} class={i===atual?css.selecionada:undefined} id={'taxa-'+item.id} aria-selected={i===atual}
+          data-ativo={i===ativo?'sim':undefined} onMouseDown={e=>e.preventDefault()} onClick={()=>confirmar(i)}>
+          {conteudo(item)}{i===atual&&<span aria-hidden="true">✓</span>}
+        </div>)}
+      </div>
     </div>
-    {aberto&&<a class={css.participar} href="#participar" onClick={voltar}
-      onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();voltar()}}}>
-      <span class={css.icone} aria-hidden="true">＋</span>
-      <span>Seu produto aqui</span><span aria-hidden="true">→</span>
-    </a>}
+    {aberto&&<small id="ajuda-taxas">Taxas mensais. Use as setas e Enter para escolher, Tab para o convite ou Esc para fechar.</small>}
   </div>
 }
