@@ -523,6 +523,21 @@
     },
     {
       "artifacts": [
+        ".github/workflows/release.yml",
+        "package.json",
+        "scripts/biblioteca.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-016",
+      "id": "eb2ffa9d984c3c48f3d509af",
+      "line": 40,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "275de50e1da638c5391bee13b1114f8bbbd82b2fd79199ad32c98d2c6ab7f67f",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "src/core/rust/src/lib.rs",
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
