@@ -1,9 +1,9 @@
-FT-016|nome=Seletor e biblioteca autônoma|tipo=implementacao_codigo|criado_em=2026-12-26T20:25:01-03:00|escopo=Técnico|status=pendente|prioridade=alta
+FT-016|nome=Seletor e biblioteca autônoma|tipo=implementacao_codigo|criado_em=2026-12-26T20:25:01-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-015/request.md e adendos 01–04
 plano=.ia.rules/state/contexts/FT-015/mestre.md
 objetivo=Entregar #6 e separar o CORE para #7, preservando a migração da #4 na FT-014.
 dependencias=FT-015, FT-005, FT-012, FT-014
 aceite=Regressão, artefatos equivalentes, histórico e implantação comprovada em cada destino.
-1/3 Conferir formulários, navegação e seletor [pendente]
+1/3 Conferir formulários, navegação e seletor [em andamento]
 2/3 Gerar e testar biblioteca por alvo [pendente]
 3/3 Verificar distribuição e migração por canal [pendente]

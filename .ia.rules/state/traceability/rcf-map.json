@@ -509,6 +509,20 @@
     },
     {
       "artifacts": [
+        "package.json",
+        "scripts/motor.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-016",
+      "id": "c9c8c83a94479ea21a6d5baf",
+      "line": 38,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "a88c3e05f66a19fb4438ec43543adbfadf2f9d80c7586e81bc09e2daee33d52d",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "src/core/rust/src/lib.rs",
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
@@ -1956,6 +1970,21 @@
     },
     {
       "artifacts": [
+        "src/web/rentabilidade.tsx",
+        "src/web/simulador.module.scss",
+        "tests/selecao.mjs"
+      ],
+      "commit": "",
+      "ft": "FT-016",
+      "id": "0c2223d72b9cd911d182ddac",
+      "line": 18,
+      "rcf": "_RCF/interface.md",
+      "sentenceSha256": "146da9b6830482b2c8809380346223eded83ea33a73241b823ef8c0364d95bdd",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
         "capacitor.config.ts",
         "mobile/android/build.gradle"
       ],
@@ -2222,6 +2251,35 @@
       "line": 30,
       "rcf": "_RCF/nucleo.md",
       "sentenceSha256": "59b618a0d733c6b1bc62e063c1eb69aa60ffe8bcd4bb32ae427b11334c356999",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "scripts/motor.mjs",
+        "src/core/rust/src/lib.rs",
+        "src/core/ts/wasm.ts"
+      ],
+      "commit": "",
+      "ft": "FT-016",
+      "id": "3e93320db5093673ed6d849a",
+      "line": 32,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "13f906c7e2b25ba2282e6ea54240518e208ad9f101f2910b46b50c0047214649",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/ts/index.ts",
+        "src/web/calculo.worker.ts"
+      ],
+      "commit": "",
+      "ft": "FT-016",
+      "id": "5b17ac0a3766f76098762021",
+      "line": 24,
+      "rcf": "_RCF/organizacao.md",
+      "sentenceSha256": "aa1f5a6b0542b3edb095e81e569734ccb19c2d3fff0019f3f5163dacb3c14d06",
       "state": "pending",
       "syncCommit": ""
     },

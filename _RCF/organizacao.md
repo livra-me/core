@@ -20,3 +20,5 @@ Fontes de produto em src/web, src/core/ts, src/core/rust e src/integracoes. Conf
 
 
 A FT-003 substituiu onze valores em seis arquivos na dev saneada. A identidade da FT-002 refere-se ao material anterior ao saneamento. Os hashes acima identificam as origens e não ancestrais da dev. Consultar [verificações](../docs/verificacoes.md). docs/prototipos/livra preserva a especificação visual, evidências e demonstrações sem vínculo com a distribuição. A12 delimita repositórios futuros.
+
+O1. Na transição A15, o CORE DEVE reger C, N, projeções e contratos de entrada. A UI assume U, X, D3, P, V, M, conteúdo e consumo dos indicadores I30. G, privacidade, distribuição e equivalência atravessam a fronteira porque protegem as mesmas entradas e respostas. Conservar aqui os contratos da UI vigente até migração comprovada de cada capacidade, FT, issue e pendência, com governança independente e RCF próprio no destino. [#7](../.ia.rules/state/requests/FT-015/adendo-04.md). [PENDENTE-CODIGO]
