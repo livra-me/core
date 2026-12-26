@@ -162,6 +162,22 @@ test('I30 · cobertura por corte exige mais que um hash válido',async()=>{
   ])await assert.rejects(compararPacotes(anterior,await candidato(alterar),agora))
 })
 
+test('I30 · igualdade com referências nulas não comprova preservação da renda e da PTAX',async()=>{
+  const agora=Math.max(...Object.values({...anterior.d,...anterior.b}).map(x=>x.t))+1000
+  const instante=new Date(agora).toISOString()
+  const casos={
+    r:{mes:202701,valor:3030,centavos:303000,inicial:100,final:101,instante},
+    p:{dia:'2026-12-22',competencia:'2026-12-21',taxa:5,mensal:10,anual:60,equivalente:5,instante}
+  }
+  for(const [campo,valor] of Object.entries(casos)){
+    const {h,...dados}=anterior
+    const com={...dados,[campo]:valor},sem={...dados,[campo]:null}
+    const controle={...com,h:await hash(com)}
+    await compararPacotes(controle,controle,agora)
+    await assert.rejects(compararPacotes(controle,{...sem,h:await hash(sem)},agora),new RegExp('Divergência em '+campo))
+  }
+})
+
 test('I30 · a vigência inclui novas séries e termina exatamente aos 30 dias',async()=>{
   const {h,...dados}=structuredClone(anterior)
   const agora=Math.max(...Object.values({...dados.d,...dados.b}).map(x=>x.t))+1000

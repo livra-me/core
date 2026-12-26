@@ -64,3 +64,7 @@ FT-013 1/1 e FT-014 1/2. Registro e fechamento com autorização do adendo 10. A
 - [#5](https://github.com/livra-me/core/issues/5#issuecomment-7968302473) · A13–14, repositório de distribuição necessário ao domínio e ao workflow.
 
 FT-005. a509a14 e 643323e instrumentaram a jornada e os motores experimentais. 4768c20 preserva as amostras e adiciona os testes A11 e M1/M3. O fluxo oficial repetido sem envio passou com 147 + 11 testes e PUBLISH_OK. Os testes do pacote offline e do endereço de produção passaram novamente. Sem alteração de fontes da aplicação desde o envio. [Relatório](../../../../docs/validacao-web.md). Preservar o motor decimal e os indicadores do site. Somente #4 aberta, sem comentário ou transição nesta execução. Aguardar evidência I30 na conversa do destino. Permanecem os aceites humanos, a assinatura causal global e as dependências externas discriminadas no relatório.
+
+## FT-014 2/2 · Validação paralela solicitada em 22/12/2026
+
+Retorno da conversa de índices, fonte dacf653, oferta 2769f9b e renovação 51176632290. A oferta do mesmo corte passou pelo comparador da origem em f504766. Aplicar agora o item 4 do protocolo I30 em Chrome sobre a página pública, substituindo apenas o endereço no contexto de teste. Comparar planos e tabelas com controles frios, observar CORS, verificar cache, falhas, expiração, renovação e retorno à origem. Job Localworker fc1f6557-d12b-4853-b827-146f80fa5cb3. Sem mudança do cliente, produtor, controle, pipeline ou estado da issue.

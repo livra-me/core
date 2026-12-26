@@ -1,6 +1,14 @@
 <!-- Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · FT-013 I30 -->
 # O que muda de responsável na migração dos indicadores
 
+## Verificação de 26/12/2026 · FT-014, etapa 2
+
+O [destino](https://indices.jcem.pro/indicadores.json) publicou o corte de novembro, com [renovação](https://github.com/jcempro/indices/actions/runs/51629759635) e [implantação](https://github.com/jcempro/indices/actions/runs/51629861930). O [relatório da origem dos dados](https://github.com/jcempro/indices/blob/7364859/operacao/evidencias.md) cobre fontes, direitos, histórico, restauração e as APIs especializadas. Os [estudos](https://github.com/jcempro/indices/blob/7364859/RCF/estudos.md) distinguem regimes e erros estatísticos das decisões do plano. IFIX permanece indisponível nos dois produtos.
+
+Executar `node tests/oferta.mjs` com Chrome e rede. O teste usa contextos isolados sobre a página pública. Apenas redireciona a leitura dos indicadores no contexto candidato. Em 26/12, controle de 12.047 bytes (h c4e7e5518a) e candidato de 12.046 (045aac572e) passaram pela comparação do histórico, perfis, composições, opções, tabelas e resultados. A origem visível foi conferida contra cada coleta antes da comparação. A renda de R$ 1.101,23 e o saldo de R$ 476.028,03 coincidiram. CORS, ausência de credenciais, cache quente, HTTP 503, alteração de valor, truncamento, excesso de tamanho, renovação, expiração e cálculo manual passaram. Ao voltar ao controle mais antigo o leitor rejeitou o retrocesso e conservou o cache novo, repetindo a consulta ao abrir, calcular e comparar.
+
+**Bloqueio da retirada.** A [verificação do destino](https://github.com/jcempro/indices/blob/73648590166487101d9ad7635db70284e0ec103d/motor/pacote.ts) exige simultaneamente r e p nulos. O [produtor vigente](../scripts/estatisticas.mjs) calcula a referência após a primeira competência elegível e consulta PTAX quando existe calendário homologado. Duas respostas nulas hoje não provam essas capacidades futuras. A suíte de consolidação exige retenção dos dois valores em cenários sintéticos. Manter I14–16 até o destino aceitar, renovar e recuperar referências preenchidas e demonstrar as transições nulo → válido → falha sem apagar dados. Repetir o ensaio no mesmo corte antes da troca.
+
 A [issue 4](https://github.com/livra-me/core/issues/4) atribui a jcempro/indices a evolução dos recursos reutilizáveis. A transferência operacional depende das provas abaixo. Até lá, o produtor do Livra.me continua ativo. A referência é a [política I1–I30](../_RCF/dados.md), com [fontes, licenças, cobertura e limites](indicadores.md).
 
 | Origem no core | Responsabilidade de indices | Responsabilidade do Livra.me e motivo |
