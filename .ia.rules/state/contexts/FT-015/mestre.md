@@ -1,0 +1,8 @@
+# FT-015 e FT-016 · Livra.me em 26/12/2026
+
+Base privada dev 21bc50c, governança v0.1.27, sem aceite humano presumido. Pedido integral e complemento Localworker em ../../requests/FT-015. Adendos 02–04 são as respostas GitHub de livra-me/core #4, #6 e #7, com datas e referências. Sem recusas. TODO sem demandas após o marcador. O pedido autoriza norma, implementação e publicação verificada. Preservar todo o material das FTs anteriores, inclusive a investigação iniciada em tests/oferta.mjs e no mestre FT-013.
+
+1. FT-015. Manter #4 em FT-013/014, I30. Validar coleta, vigência e reversão sem derrubar a renovação. #6 especializa #1 em U6 e preserva #3. #7 altera organização e destino futuro, sem desativar #2 e #5 nem mudar cálculos. Especializar os módulos atuais, comparar bytes e vínculos. Não replicar governança.
+2. FT-016. Avaliar componentes para o simulador Preact vigente, usando o protótipo funcional da FT-012 e o catálogo fictício em tests/selecao.mjs. Comparar teclado, clique, foco, temas, ordem com e sem catálogo, estado, responsividade, dados e custo da abertura. Publicar a parcela autônoma por A13 após regressão.
+3. FT-016 e FT-005. Isolar biblioteca, comparar TS, WASM e nativo, testar produto compilado e falhas. Localworker 4627dd07-9399-489e-95ba-4f1b10c88a36 em leitura. Exigir paridade antes de promoção. Só distribuir por release e CDN após validar a matriz. Não transferir fontes privadas para o destino público.
+4. Conferir remoto, entrega e árvore. Nova raiz, domínio, aceite humano, lojas, identidade e direitos mantêm seus próprios requisitos. Nenhuma transição de issue sem aceite integral.

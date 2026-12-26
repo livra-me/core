@@ -253,3 +253,14 @@ node_modules/
 /.ia.rules/agents-update.lock.json
 /agents-governance-backups/
 # END agents-governance managed
+
+# Registros privados do produto, sem expor o cache da governança.
+!/.ia.rules/state/
+!/.ia.rules/state/fronts/
+!/.ia.rules/state/fronts/FT-*.ia
+!/.ia.rules/state/requests/
+!/.ia.rules/state/requests/FT-015/
+!/.ia.rules/state/requests/FT-015/*.md
+!/.ia.rules/state/contexts/
+!/.ia.rules/state/contexts/FT-015/
+!/.ia.rules/state/contexts/FT-015/mestre.md
