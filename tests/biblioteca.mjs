@@ -20,8 +20,23 @@ const programa=ts.createProgram(['livra','motor'].map(n=>dir+n+'.d.ts'),opcoes)
 const erros=ts.getPreEmitDiagnostics(programa)
 assert.equal(erros.length,0,ts.formatDiagnostics(erros,ts.createCompilerHost(opcoes)))
 
-/** Simula origens distintas. Nenhuma rede real ou fallback para o código-fonte. */
-const cdn='https://cdn.invalid/v1/',ui='https://site.invalid/'
+/** O ensaio isolado injeta falhas. O ensaio público confere todos os bytes e CORS. */
+const online=process.argv.includes('--online')
+const versao=JSON.parse(readFileSync('package.json')).version
+const cdn=online?'https://cdn.livra.me/v'+versao+'/':'https://cdn.invalid/v1/',ui='https://site.invalid/'
+const sufixo=online&&process.argv.includes('--pin')?'?sha256='+manifesto['livra.js'].sha256:''
+if(online){
+  for(const nome of Object.keys(manifesto)){
+    const r=await fetch(cdn+nome+(nome==='livra.js'?sufixo:''),{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(12000)})
+    assert.equal(r.status,200,nome)
+    assert.equal(r.headers.get('access-control-allow-origin'),'*',nome)
+    if(nome.endsWith('.wasm'))assert.match(r.headers.get('content-type'),/^application\/wasm/)
+    assert(readFileSync(dir+nome).equals(Buffer.from(await r.arrayBuffer())),nome)
+  }
+  for(const nome of ['index.html','livra.h','livra-x64-windows.dll','release.json']){
+    assert.equal((await fetch(cdn+nome,{method:'HEAD',redirect:'error'})).status,404,nome)
+  }
+}
 const browser=await chromium.launch({channel:'chrome'})
 try{
   const p=await browser.newPage()
@@ -30,7 +45,7 @@ try{
   await p.route('**/*',async rota=>{
     const req=rota.request(),url=req.url()
     if(url===ui)return rota.fulfill({contentType:'text/html',body:'<!doctype html><title>Cliente</title>'})
-    const nome=url.slice(cdn.length)
+    const nome=url.slice(cdn.length).split('?')[0]
     if(!url.startsWith(cdn)||!Object.hasOwn(manifesto,nome)||req.method()!=='GET'){
       indevidos.push(url)
       return rota.abort()
@@ -46,16 +61,17 @@ try{
       if(falha==='longo')body=Buffer.concat([body,Buffer.alloc(1)])
       if(falha==='integridade')body[body.length-1]^=1
     }
+    if(online&&!falha)return rota.continue()
     return rota.fulfill({body,headers:{'access-control-allow-origin':'*'},
       contentType:wasm?'application/wasm':'text/javascript'})
   })
   await p.goto(ui)
   const decimal=await p.evaluate(async url=>{
-    const {projetar,fechar}=await import(url+'livra.js')
+    const {projetar,fechar}=await import(url)
     const r=projetar({versao:2,perfil:'2.2',base:'hoje',data:'2026-12',serie:true,relacao:'patrimonio',
       aporte:'anual',criterio:'primeiro',inflacaoMensal:'0',dados:{mi:'0',mf:'1000',nm:12,i:'0.01',cm:'0'}})
     return [r.valor,r.pontos.map(p=>p.valor),r.serie.length,fechar(r.serie,12).final===r.serie[12].fim]
-  },cdn)
+  },cdn+'livra.js'+sufixo)
   assert.deepEqual(decimal,[78.85,[78.84,78.85],13,true])
   assert(!vistos.some(x=>/motor|precisao/.test(x)))
   const gzip=vistos.reduce((n,p)=>n+manifesto[p].gzip,0)
