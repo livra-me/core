@@ -69,9 +69,74 @@ def saldos(id):
         return [inicial+10000*(min(m, a)-max(m-a, 0)) for m in range(a+b+1)]
     if id.startswith('arredondamento-'):
         return [100, 101]
+    if id == 'prazo-1440':
+        return [10000*m for m in range(1441)]
     if id in ('direto', 'evolucao-dois'):
         return list(range(0, 120001 if id == 'direto' else 20001, 10000))
     raise ValueError('Falta memória de cálculo da série '+id)
+
+
+def fluxos_manuais(nome):
+    """C3–C11. Movimentos em centavos e fatores exatos do caderno, sem ler o motor."""
+    unidade = Fraction(1)
+    cem = 10000
+    bloco = [cem]*12+[11000]
+    planos = {
+        'virada': (0, [cem,5000,cem]),
+        'queda': (cem, [0,0]),
+        'indice': (0, [11000,9900]),
+        'real': (20000, [-9000,-8100]),
+        'liquido': (20000, [-8000*5//4]*2),
+        'passagem': (0, [cem]*2+[-cem]*2),
+        'reajuste': (131000, [-v for v in bloco]),
+        'anual': (0, bloco),
+        'tabua': (0, [cem]*12+[-cem]*12),
+    }
+    abertura, movimentos = planos[nome]
+    fatores = {'indice':[Fraction(11,10),Fraction(99,100)],
+               'real':[Fraction(9,10),Fraction(81,100)],
+               'anual':[Fraction(11,10)]*13}.get(nome,[unidade]*len(movimentos))
+    juros = [800,-1080] if nome=='queda' else [0]*len(movimentos)
+    fluxos = [0]+movimentos
+    fatores = [unidade]+fatores
+    # Valor presente dos lançamentos individuais. Não reproduzir o acumulador do cliente.
+    anterior = abertura
+    for mes, mov in enumerate(fluxos):
+        depositos = abertura+sum(max(0,v) for v in fluxos[:mes+1])
+        saques = sum(max(0,-v) for v in fluxos[:mes+1])
+        saldo = depositos-saques+sum(juros[:mes])
+        real = saldo/fatores[mes]
+        ganho = real-abertura-sum(fluxos[i]/fatores[i] for i in range(1,mes+1))
+        correcao = abs(mov)-cem if mes and nome in ('indice','anual','real','reajuste') else 0
+        yield dict(mes=mes,inicio=anterior,fim=saldo,mov=mov,juro=juros[mes-1] if mes else 0,
+                   ajuste=0,reforco=5000 if nome=='virada' and mes==2 else 0,
+                   desconto=200 if nome=='queda' and mes==1 else 0,correcao=correcao,
+                   depositos=depositos,saques=saques,real=real,ganhoReal=ganho,
+                   perda=saldo-real,principal=min(saldo,max(0,depositos-saques)),
+                   saldo=saldo,fluxo=mov,juros=juros[mes-1] if mes else 0,
+                   acumulados=sum(juros[:mes]),fator=fatores[mes])
+        anterior=saldo
+
+
+def validar_fluxos(id, serie, linhas):
+    """Confronta a ficha publicada e cada observação com as contas independentes."""
+    previstos=list(fluxos_manuais(id.removesuffix('-serie')))
+    exigir(isinstance(serie,list) and len(serie)==len(linhas)==len(previstos),id+' série incompleta')
+    for mes,(linha,ref,prev) in enumerate(zip(serie,linhas,previstos)):
+        for k,v in ref.items():
+            exigir(igual(prev[k],v),f'{id} ficha mês {mes} {k}')
+        for k,v in prev.items():
+            dado=linha.get(k)
+            ok=type(dado) in (int,float) and math.isfinite(dado)
+            if ok and k=='fator':
+                ok=abs(Fraction(str(dado))-v)<=Fraction(1,10**12)
+            elif ok and k in ('mes','inicio','fim','mov','juro','ajuste','reforco','desconto','correcao'):
+                ok=type(dado) is int and dado==v
+            elif ok:
+                ok=round(Fraction(str(dado))*100)==round(v)
+            exigir(ok,f'{id} mês {mes} {k}')
+        if id=='anual-serie':
+            exigir(igual(linha['ganhoReal'],0),f'{id} mês {mes} ganho real')
 
 
 def validar_resposta(alvo, caso, resposta):
@@ -95,12 +160,7 @@ def validar_resposta(alvo, caso, resposta):
     if com_serie:
         serie = resposta['serie']
         if 'linhas' in caso:
-            exigir(isinstance(serie,list) and len(serie)==len(caso['linhas']), id+' série incompleta')
-            for i,ref in enumerate(caso['linhas']):
-                if id=='anual-serie':
-                    exigir(igual(serie[i]['ganhoReal'],0), f'{id} mês {i} ganho real')
-                for k,v in ref.items():
-                    exigir(igual(serie[i][k],v), f'{id} mês {i} {k}')
+            validar_fluxos(id,serie,caso['linhas'])
             return
         previstos = saldos(id)
         exigir(isinstance(serie,list) and len(serie)==len(previstos), id+' série incompleta')

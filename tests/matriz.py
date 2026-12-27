@@ -51,7 +51,8 @@ def conferir(pasta, commit):
             exigir(sha256(arquivo.read_bytes()).hexdigest()==r['sha256'],canal+' pacote')
         exigir(r['assinaturaAuxiliares']==assinatura(extras) and igual(r['auxiliares'],aux),canal+' auxiliares')
         if alvo in alvos:
-            exigir(type(r['memoria']) is int and r['memoria']>0 and r['tempo']>0,canal+' medição')
+            exigir(type(r['memoria']) is int and r['memoria']>0 and
+                   type(r['tempo']) in (int,float) and r['tempo']>0,canal+' medição')
             exigir(igual(r['legado'],legado),canal+' regressões')
             if canal.endswith('-217'):
                 cpu=alvo.split('-')[0]

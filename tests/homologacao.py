@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import homologar as h
-from evidencias import decodificar, validar_resposta
+from evidencias import decodificar, validar_resposta, validar_fluxos
 
 
 class Controle(unittest.TestCase):
@@ -19,19 +19,22 @@ class Controle(unittest.TestCase):
         tmp=TemporaryDirectory(dir=h.ROOT)
         self.addCleanup(tmp.cleanup)
         self.pasta=Path(tmp.name)
+        extras=h.auxiliares()
+        self.assinatura=h.assinatura(extras)
+        legado=[r for _,r in h.historico()]
         for nome in h.PROVAS:
             self.relatorio(nome)
         for a in h.CANAIS:
             motor={'ts':'ts','wasm':'rust-wasm','worker':'rust-wasm'}.get(a,'rust-nativo')+'-decimal'
             self.m['destinos'][a]=dict(commit=self.m['commit'],sha256=self.hashes[h.pacote(a)],suite='v',target=self.alvos.get(a,a),
                 execucao='hardware',fallback=False,ambiente='teste',compilador='teste',comando='teste',
+                dispositivo='simulado',so='teste',abi=a,opcoes='teste',
                 memoria=1,tempo=1,casos={'exemplo':dict(estado='aprovado',operacao='projetar',observado=dict(estado='unico',valor=1,motor=motor,versao=2))})
 
-            extras=h.auxiliares()
-            self.m['destinos'][a].update(assinaturaAuxiliares=h.assinatura(extras),
+            self.m['destinos'][a].update(assinaturaAuxiliares=self.assinatura,
                 auxiliares={c['id']:c['esperado'] for c in extras})
             if a in h.NATIVOS:
-                self.m['destinos'][a]['legado']=[r for _,r in h.historico()]
+                self.m['destinos'][a]['legado']=legado
 
     def test_anexos_web_e_rust(self):
         for alvo in h.CANAIS-h.NATIVOS:
@@ -68,6 +71,11 @@ class Controle(unittest.TestCase):
         doc={k:self.m[k] for k in ('commit','suite','versao','pacotes')}
         doc.update(prova=nome,estado='aprovado',
                    resultados=[dict(id='controle',estado='aprovado',observado={'amostras':1})])
+        if nome=='oraculo':
+            doc.update(revisaoIndependente='teste',aceite='teste',assinaturaAuxiliares=self.assinatura)
+        if nome=='ci':
+            doc.update(execucao='teste',conclusao='success',
+                       resultados=self.canais())
         doc.update(alteracoes)
         p=self.pasta/(nome+'.json')
         p.write_text(json.dumps(doc),encoding='utf8')
@@ -75,6 +83,45 @@ class Controle(unittest.TestCase):
 
     def validar(self):
         h.conferir(self.m,self.alvos,self.casos,'v',self.hashes,self.pasta)
+
+    def canais(self):
+        """Evidências sintéticas exclusivas da pasta temporária desta prova negativa."""
+        return [dict(id=a,estado='aprovado',observado={'conclusao':'success'}) for a in sorted(h.CANAIS)]
+
+    def test_procedencia(self):
+        for campo in ('ambiente','compilador','comando','so','abi','dispositivo','opcoes'):
+            r=self.m['destinos']['ts']
+            for valor in (True, '  ', {}, None):
+                anterior=r[campo]
+                r[campo]=valor
+                with self.assertRaisesRegex(ValueError,'evidência'):
+                    self.validar()
+                r[campo]=anterior
+        for valor in [None,True,[],{'v':[None,' ']},'  ']:
+            self.relatorio('oraculo',resultados=[dict(id='teste',estado='aprovado',observado={'v':valor})])
+            with self.assertRaisesRegex(ValueError,'sem resultado bruto'):
+                self.validar()
+        for campo in ('revisaoIndependente','aceite','assinaturaAuxiliares'):
+            self.relatorio('oraculo',**{campo:None})
+            with self.assertRaisesRegex(ValueError,'oráculo'):
+                self.validar()
+        self.relatorio('oraculo')
+        self.validar()
+
+    def test_ci(self):
+        canais=self.canais()
+        for mudanca in (dict(execucao=''),dict(conclusao='failure'),dict(resultados=canais[:-1]),
+                        dict(resultados=canais+canais[:1])):
+            self.relatorio('ci',**mudanca)
+            with self.assertRaises(ValueError):
+                self.validar()
+        for falha in ('failure','cancelled','skipped'):
+            canais[0]['observado']['conclusao']=falha
+            self.relatorio('ci',resultados=canais)
+            with self.assertRaisesRegex(ValueError,'CI incompleta'):
+                self.validar()
+        self.relatorio('ci')
+        self.validar()
 
     def test_controles(self):
         self.validar()
@@ -164,6 +211,32 @@ class Controle(unittest.TestCase):
         r['serie'][1].update(mov=9999,juro=1)
         with self.assertRaises(ValueError):
             validar_resposta('wasm',c,r)
+
+    def test_retiradas(self):
+        """O extrato fecha, mas a deflação, o principal ou um saque pode estar incorreto."""
+        # Em reais de hoje saem 100 por mês. A 90% e 81% o custo é 90 e 81.
+        linhas=[]
+        for m,(ini,mov,fim,fator,saques) in enumerate([
+                (200,0,200,1,0),(200,-90,110,.9,90),(110,-81,29,.81,171)]):
+            linhas.append(dict(mes=m,inicio=ini*100,mov=mov*100,fim=fim*100,juro=0,ajuste=0,
+                               desconto=0,reforco=0,correcao=0 if not m else 100*(-mov-100),
+                               saldo=fim,principal=fim,fluxo=mov,juros=0,acumulados=0,
+                               depositos=200,saques=saques,fator=fator,real=fim/fator,
+                               perda=fim-fim/fator,ganhoReal=fim/fator-200+100*m))
+        caso=next(c for c in h.suite()[0] if c['id']=='real-serie')
+        def conferir():
+            validar_fluxos(caso['id'],linhas,caso['linhas'])
+        conferir()
+        for campo in linhas[1]:
+            with self.subTest(campo=campo):
+                original=linhas[1][campo]
+                linhas[1][campo]+=1
+                with self.assertRaisesRegex(ValueError,'mês 1 '+campo):
+                    conferir()
+                linhas[1][campo]=original
+        caso['linhas'][2]['mov']+=1
+        with self.assertRaisesRegex(ValueError,'ficha mês 2 mov'):
+            conferir()
 
 
 if __name__ == '__main__':

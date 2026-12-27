@@ -35,7 +35,21 @@ def ler(p, esperado=None):
     return decodificar(dados)
 
 
-def provas(m, pasta):
+def texto(valor):
+    """Não aceitar booleanos, campos em branco ou estruturas como identificação."""
+    return isinstance(valor, str) and bool(valor.strip())
+
+
+def medicao(valor):
+    """Distinguir um resultado zero de um recipiente vazio ou só com nulos."""
+    if isinstance(valor, dict):
+        return any(texto(k) and medicao(v) for k, v in valor.items())
+    if isinstance(valor, list):
+        return any(map(medicao, valor))
+    return texto(valor) or type(valor) in (int, float) and math.isfinite(valor)
+
+
+def provas(m, pasta, digest_aux):
     """A18. O manifesto guarda os hashes de relatórios distintos, sem caminhos externos."""
     exigir(pasta.is_dir() and not pasta.is_symlink(), 'pasta de evidências')
     refs = m['provas']
@@ -51,10 +65,19 @@ def provas(m, pasta):
         ids=set()
         for item in itens:
             id=item.get('id')
-            exigir(isinstance(id,str) and id.strip() and id not in ids,nome+' ID inválido')
+            exigir(texto(id) and id==id.strip() and id not in ids,nome+' ID inválido')
             ids.add(id)
             exigir(item.get('estado')=='aprovado' and isinstance(item.get('observado'),dict)
-                   and item['observado'],nome+' sem resultado bruto aprovado '+id)
+                   and medicao(item['observado']),nome+' sem resultado bruto aprovado '+id)
+        if nome=='oraculo':
+            # A aprovação documentada é específica da suíte e das fichas, não do plano.
+            exigir(texto(dados.get('revisaoIndependente')) and texto(dados.get('aceite'))
+                   and dados.get('assinaturaAuxiliares')==digest_aux, 'oráculo sem revisão ou aceite vinculado')
+        if nome=='ci':
+            exigir(texto(dados.get('execucao')) and dados.get('conclusao')=='success',
+                   'CI sem execução aprovada')
+            exigir(ids==CANAIS and all(i['observado'].get('conclusao')=='success' for i in itens),
+                   'CI incompleta ou com falha')
 
 
 def digest(p):
@@ -69,7 +92,7 @@ def conferir(m, alvos, casos, suite_hash, hashes, pasta):
     """Confere evidências de cada operação, mesmo em retomadas."""
     exigir(set(alvos) == NATIVOS and len(set(alvos.values())) == 13, 'matriz de alvos')
     exigir(m['suite'] == suite_hash and m['pacotes'] == hashes, 'suíte ou pacote divergente')
-    provas(m, pasta)
+    exigir(isinstance(m.get('commit'),str) and re.fullmatch('[0-9a-f]{40}',m['commit']), 'revisão inválida')
     exigir(set(m['destinos']) == CANAIS, 'destinos')
     esperados = {c['id']: c for c in casos}
     exigir(esperados and len(casos)==len(esperados), 'suíte vazia ou duplicada')
@@ -77,6 +100,7 @@ def conferir(m, alvos, casos, suite_hash, hashes, pasta):
     # A ordem dos destinos no manifesto não define uma implementação de referência.
     extras = auxiliares()
     digest_a1 = assinatura(extras)
+    provas(m, pasta, digest_a1)
     aux = {c['id']:c['esperado'] for c in extras}
     legado = [r for _,r in historico()]
     observados = {}
@@ -89,7 +113,8 @@ def conferir(m, alvos, casos, suite_hash, hashes, pasta):
             exigir(igual(r.get('legado'),legado), alvo+' regressões')
         exigir(r['target'] == alvos.get(alvo, alvo), alvo+' arquitetura')
         exigir(r['execucao'] in ('hardware', 'emulacao') and r['fallback'] is False, alvo+' execução')
-        exigir(all(r.get(c) for c in ('ambiente','compilador','comando')), alvo+' evidência')
+        exigir(all(texto(r.get(c)) for c in ('ambiente','compilador','comando','dispositivo','so','abi','opcoes')),
+               alvo+' evidência')
         for campo in ('memoria','tempo'):
             valor=r.get(campo)
             exigir(type(valor) in (int,float) and math.isfinite(valor) and valor>0, alvo+' '+campo)

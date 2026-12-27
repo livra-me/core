@@ -204,6 +204,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends valgrind
           sha256sum dist/core/livra-x64-linux.zip
+          cc -O2 tests/cliente.c -o dist/cliente -ldl
+          python3 -B tests/pressao.py x64-linux dist/cliente
           python3 -B -m zipfile -e dist/core/livra-x64-linux.zip dist/carga
           cp tests/carga.c tests/esgotamento.c dist/carga/
           cd dist/carga
