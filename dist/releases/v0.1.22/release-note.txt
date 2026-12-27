@@ -1,0 +1,213 @@
+Release v0.1.22
+
+- 2f5ff38 chore: prepara release v0.1.22
+- f74d1b1 FT-016 · Escolher o Python da plataforma no ensaio de ABI
+- 69d4a85 FT-015 · Delimitar os contratos do CORE e manter a correspondência com os do cliente (#4, #7)
+- 0c34ff6 FT-016 · Qualificar 13 pacotes nativos e o histórico de navegador na cadeia oficial (#7)
+- e760f93 FT-015 · Delimitar MPL-2.0 e o contrato dos pacotes v0.1.22
+- ec7f57a FT-015/016 · Registrar a separação em duas raízes e a licença das fontes próprias
+- 55e3e9e FT-016 · Distribuir as APIs de navegador isoladas e verificar o fallback do WASM (#7)
+- e587992 FT-016 · Compartilhar a fase Rust em 13 alvos nativos e isolar observadores WASM (#7)
+- db4d8b8 FT-016 · Registrar custos, manutenção e acessibilidade dos componentes
+- b7dabcb FT-016 · Sincronizar assinatura causal de U7 com 4e26d4d
+- 4e26d4d FT-016 · Integrar convite e priorizar os produtos no seletor de rentabilidade (#6)
+- 00b50a2 FT-014 · Provar compatibilidade de corte e proteger renda e câmbio na migração #4
+- 872a242 FT-015 · Delimitar seletor, API e transição de distribuição sem mudar o cálculo
+- c8e2457 FT-015/016 · Conciliar as issues 4, 6 e 7 com a entrega em andamento
+- 21bc50c ajuste: sincroniza governanca v0.1.27
+- a1c97a2 ajuste: sincroniza governanca v0.1.26
+- f504766 FT-010 e FT-014 · Registrar entrega web, validações e encerramento das issues 1, 2, 3 e 5
+- 4768c20 FT-005 · Proteger a abertura contra aumentos acumulados e validar o pacote offline
+- 643323e FT-005 · Conferir respostas completas e custo dos recálculos no domínio comum v2
+- a509a14 FT-005 · Medir a jornada desde a navegação e registrar autorização de encerramento
+- 558ac11 FT-014 · Conciliar execução independente e entregas da FT-005
+- 59ef6a2 Merge remote-tracking branch 'upstream/dev' into dev
+- 5bc68ba FT-014 · Registrar associação ao projeto índices e prova de cobertura parcial
+- 2e7dafd FT-014 · Barrar migração com coletas vencidas, futuras ou códigos ausentes
+- 5bc8e5f FT-014 · Retomar a issue 4 e registrar a validação do consumidor
+- 573ec1b FT-014 · Registrar validações e retomada segura da migração
+- 13f6a94 FT-014 · Integrar publicações Markdown, convite e Hero e comparar cobertura dos índices
+- 47ee162 FT-013 · Definir interface, publicação híbrida e critérios da migração de indicadores
+- e8d2f65 FT-013 e FT-014 · Registrar e conciliar issues 1 a 5
+- acaa3ec adição de mais variantes de ícones
+- 993df8d FT-010 · Registrar os limites de cobertura e vincular as evidências do adendo 33
+- 3ce7630 FT-005 · Medir revisões anuais e bienais em 70 cenários com contraprova dos aportes
+- 88f229a FT-010 · Normatizar a revisão periódica e a validação do alvo real em I28–29
+- 6187f9e FT-010 · Fixar o protocolo de revisão dos aportes com alvo real invariável
+- 0baa0d5 FT-012 · Registrar publicação em livra.me e conferência da experiência em produção
+- f219cd5 FT-010 · Vincular as evidências de regimes e registrar limites de suficiência
+- 584ab40 FT-005 · Confrontar regimes persistentes com 314 cortes e 42 cenários de aposentadoria
+- 121b30c FT-012 · Verificar telas e jornadas públicas no domínio sem sessão simulada
+- b5adfb9 FT-012 · Registrar envio da dev, publicação e verificação em produção
+- bd94b58 FT-010 · Normatizar persistência, validação temporal e suficiência em I26–27
+- 726e934 FT-012 · Aplicar o histórico antes de calcular e manter o seletor visível ao fechar
+- 3dc3b2f FT-010 · Fixar hipótese e controles para o estudo de regimes persistentes
+- a09a607 FT-010 · Vincular evidências e registrar os limites da hipótese experimental
+- fb810ad FT-005 · Comparar trajetórias com 252 cortes, fluxos reais e choques regionais em estudo isolado
+- 508679c FT-012 · Preservar gráfico e valores ao voltar do extrato à mesma pergunta
+- cd4918b FT-012 · Guiar a simulação, tornar a ajuda pesquisável e explorar resultados mês a mês
+- 2ab8248 FT-010 · Delimitar estudo contrafactual de trajetórias sem alterar projeções públicas
+- a9792aa FT-010 · Planejar comparação isolada das trajetórias e preservação do estudo original
+- 3d1df98 FT-012 · Registrar evolução da experiência e critérios de preservação
+- f9804c4 FT-010 · Registrar validação temporal, limites de projeção e medições do Pages
+- c8ff586 FT-005 · Consolidar dez anos, validar projeções limitadas e integrar trajetórias e aviso à interface
+- 30f5ca7 FT-010 · Vetar vieses unilaterais mesmo com redução do erro absoluto
+- 7c413d2 FT-010 · Limitar projeção do sinal e neutralizar deriva anual dos choques
+- 16d049f FT-010 · Exigir conferência contra deriva em projeções longas
+- 9069060 FT-010 · Exigir limites robustos, isolamento de falhas e medição no produtor
+- ca67437 FT-010 · Incluir estabilidade e custo do ajuste nas verificações
+- c4e66f3 FT-010 · Condicionar o sinal preditivo à validação temporal no Actions
+- 4d19b91 FT-010 · Planejar ajuste autorregressivo e avaliação temporal no produtor
+- 3a138c4 FT-010 · Normatizar oscilação sintética e referência externa de volatilidade
+- 5f73937 FT-010 · Desacoplar os cenários de oscilação da marca e do índice
+- 2b1b2ff FT-010 · Incluir trajetórias mensais de rentabilidade no plano integrado
+- 0929922 FT-010 · Preferir dez anos com bases verificáveis e sobrepor o aviso à capa
+- bbd7227 FT-010 · Planejar janela de dez anos e aviso sobre a fotografia da capa
+- a38090e FT-010 · Registrar a publicação do comparativo, menu e IPCA+ e a recuperação da fonte
+- e13a505 FT-005 · Compor IPCA com 45% da Selic em passos de 0,25 ponto e manter rótulo nos PDFs
+- 76cf111 FT-010 · Fixar a regra de cálculo e de apresentação do IPCA com adicional variável
+- 4e02a33 FT-005 · Incorporar índices da CVM, comparar poder de compra no PDF e fixar aviso no menu
+- a35d745 FT-010 · Definir I17, X17 e X18 para mercado, avisos e diferenças conservadoras
+- 48c02e6 FT-010 · Planejar índices abertos, comparação real, navegação e avisos
+- a4780ca FT-010 · Registrar equivalência visual, comparação direta e validação dos PDFs em produção
+- c102064 FT-005 · Comparar evolução direta em cenários isolados e gerar PDF A4 sob demanda
+- 80d3083 FT-010 · Restringir X16 à evolução direta sem inversão
+- 5117511 FT-010 · Exigir percurso único sem busca na comparação de saldos
+- bac73ce FT-005 · Unificar ícone e apresentação da opção ativa e do seletor fechado
+- ecbe4b6 FT-010 · Separar análise de capitalização e relatório comparativo em X16
+- 18ad9ea FT-010 · Planejar comparação opcional isolada após o resultado
+- 4738a19 FT-010 · Planejar verificação visual do estado selecionado de X15
+- 950522d FT-010 · Registrar medições e evidências da consolidação e publicação
+- 686e2be FT-005 · Preservar a identidade da execução de publicação no mesmo commit
+- dbcb6f0 FT-005 · Mostrar ícones e marcas no combobox com navegação por teclado
+- 1aab6dd FT-010 · Normatizar opções com ícones e operação por teclado
+- c32a14c FT-010 · Planejar combobox com ícones na própria lista
+- 055b492 FT-010 · Especificar ícone de marca opcional e sob demanda em X15
+- 189f050 FT-010 · Registrar suporte opcional a ícones de marca no seletor
+- 9fec147 FT-005 · Usar consolidado nos consumidores e priorizar produto padrão configurável
+- 47dc5bc FT-005 · Executar renovação no Pages com token próprio e proteger dados mais novos
+- 99ee850 FT-010 · Definir prioridade e transparência da rentabilidade inicial
+- f931597 FT-010 · Incorporar preferência comercial ao planejamento da seleção
+- 54e5613 FT-010 · Restringir atualização e implantação ao repositório do Pages
+- 153a730 FT-010 · Planejar agendamento no próprio Pages sem chave separada
+- 4791bf6 FT-005 · Consolidar dados oficiais no build e agendar atualização semanal validada
+- 0b6d288 FT-010 · Definir contrato único de indicadores e atualização parcial segura
+- f6890c6 FT-010 · Planejar consolidação e distribuição semanal dos indicadores
+- 37d3a18 FT-005 · Integrar seletor, projeções e medição de referência antes da consolidação
+- b523f5a FT-010 · Incluir medição de tráfego e tempo até a simulação
+- a0e7d89 FT-010 · Definir projeções, transparência e a exceção comercial do seletor
+- aa41335 FT-010 · Planejar projeções automáticas e seleção de rentabilidade
+- 73ba974 FT-010 · Registrar implantação pública 15e81fb e simulação validada em livra.me
+- 4deca7c FT-005 · Encaminhar acessos HTTP ao HTTPS e conferir o HTML servido
+- deb6798 FT-005 · Publicar somente o cliente verificado no Pages de livra.me
+- 47645e3 FT-010 · Registrar autorização para distribuição pública em livra.me
+- 530ebe8 FT-010 · Retirar a recusa DEC-20261219-001 após validação do acesso em 834251d
+- 834251d FT-005 · Abrir a simulação e controlar login, assinatura e bônus separadamente
+- 05ffb76 FT-010 · Autorizar o acesso público e separar login, assinatura e prova social
+- e96e08b FT-010 · Planejar acesso configurável e publicação estática de livra.me
+- 8afa35f FT-010 · Rastrear equivalência, evidências e limites da entrega privada
+- a0ef262 FT-005 · Confrontar o preço observado e verificar cada saque por valor presente
+- cae0619 FT-005 · Distinguir a data do preço e validar as rotas nos dois temas
+- 55923d7 FT-005 · Guardar premissas com consentimento e abrir extratos sob demanda
+- 57e9817 FT-005 · Fixar o contrato de migração e a regressão das sete operações históricas
+- 4bcea34 FT-005 · Validar consulta v1 e separar assinatura e franquia por sessão
+- 2923329 FT-005 · Integrar rotas, exemplos e revisão de metas ao simulador
+- 2937a5f FT-005 · Explicar déficits e diferenças de poder de compra em centavos
+- bc2ec0e FT-010 Planeja a revisão de cada tela e do motor com o RCF vigente
+- 75694ad ajuste: sincroniza governanca v0.1.25 (reconcilia commits locais)
+- a4c618b ajuste: sincroniza governanca v0.1.25
+- 3db88e0 ajuste: sincroniza governanca v0.1.25
+- 3a08c6a ajuste: sincroniza governanca v0.1.24 (reconcilia commits locais)
+- 7cb6777 ajuste: sincroniza governanca v0.1.24
+- 9c87a0c ajuste: sincroniza governanca v0.1.24
+- 464f903 ajuste: sincroniza governanca v0.1.23 (reconcilia commits locais)
+- 822a984 ajuste: sincroniza governanca v0.1.23
+- 4e3a6b2 ajuste: sincroniza governanca v0.1.23
+- 743b149 ajuste: sincroniza governanca v0.1.22 (reconcilia commits locais)
+- b9b1050 ajuste: sincroniza governanca v0.1.22
+- 9158ad4 ajuste: sincroniza governanca v0.1.22
+- 5b9b589 FT-011 Define consulta de direitos no Livra.me e gestor multiproduto com planos independentes
+- dcef06e FT-010 Registra verificação das 16 jornadas, núcleo e entrega privada da FT-005
+- 5fcfe93 FT-005 Vincula os testes e módulos da campanha às 43 entradas correspondentes do RCF de 482e21f
+- 6c8b00e FT-005 Mostra déficits, erros de campo e preferências com revisão em oito larguras
+- 3006cc5 FT-011 Registra revisão normativa do Livra.me e RCF portátil do gestor
+- 482e21f FT-005 Integra jornadas, índices, idades e extratos com busca otimizada e oráculo independente
+- 3a25f5f feat(dados): conferir IPCA e Selic por janela mensal no cliente [FT-005]
+- a8a25f8 feat(calculo): integrar inversões, calendário, imposto e horizonte ao perfil 2.2 [FT-005]
+- c2ea21f FT-010 Especifica a separação entre correção, pausas, reforços e rendimento líquido
+- bc60e0f FT-010 Planeja revisão do motor, equivalência das jornadas e envio privado em dev
+- 8410e59 FT-010 Registra inventário, validação do cliente e limites para homologação
+- 30ae1c9 FT-005 Vincula artefatos materiais de 3925f01 e bf2cc83 ao mapa sem antecipar a homologação
+- bf2cc83 FT-005 Integra cliente Preact, worker, compartilhamento e PDF mensal ou anual com testes no Chrome
+- 3925f01 FT-005 Implementa projeção decimal 2.2, comparação experimental WASM e adaptadores de acesso e dados
+- 38e4f0e FT-010 Separa capacidades de acesso, divulgação e avaliação educativa
+- 934647a FT-010 Planeja campanha, registra inventário remoto e retoma FT-005
+- 2c26786 Registra validação de descoberta e pendências de homologação das prévias
+- 742ff2e Gera metadados SEO, Open Graph e cartões do hero com seis imagens compartilhadas
+- 9e0d293 Define descoberta canônica e reutilização de imagens e avalia reciprocidade local
+- 1461984 Planeja metadados estáticos e reaproveitamento das prévias do Livra.me
+- 5faf33a Registra evidências da FT-009 e limites de homologação da FT-008
+- 77b9644 Prepara divulgação voluntária, retornos e relatórios sob demanda no protótipo
+- 4c4c81d Normatiza compartilhamento voluntário, verificação local e vantagem anual
+- 6598dca FT-008 Planeja divulgação voluntária, comprovação e autonomia do cliente
+- 59c13d9 FT-009 Registra equivalência dos PDFs e testes da oferta e do encaminhamento
+- 702066f FT-009 Oferece extrato anual conciliado e centraliza preços e link de contratação
+- c5e97ef FT-006 Define USD 2 mensais e encaminhamento para contratação externa
+- 8ed9810 FT-006 Planeja remissão configurável ao portal de contratação externo
+- 8f4a489 FT-006 Planeja alteração da assinatura mensal para USD 2
+- e5aa018 FT-009 Planeja comparação dos extratos mensal e anual no protótipo
+- 9103ddd FT-009 Registra validação do extrato em duas colunas e seus limites de largura
+- 7d75b44 FT-009 Reduz o extrato de 780 meses a oito páginas A4 com conferência por coluna
+- ecb8759 FT-009 Planeja compactação e conferência do extrato A4 em duas colunas
+- 00e09f1 FT-009 Registra validação das telas, downloads e limites de homologação
+- 1f8acbb FT-009 Gera PDF A4 dos cenários com calendário anual, gráfico e extrato conferido
+- 17d670b FT-008 Define o calendário anual e a conferência do relatório A4
+- bf08eb4 FT-009 Registra auditoria e planeja relatório financeiro A4
+- f0b64a0 FT-009 Atualiza a renda pelo IPCA e documenta a auditoria de 118 telas
+- 5e0d069 FT-008 Define IPCA de referência, divulgação mensal e arredondamento comercial
+- ab68543 FT-008 e FT-009 Planeja atualização pelo poder de compra de dezembro de 2026
+- 398d27d FT-009 Corrige percursos e rascunhos e detalha o poder de compra mês a mês
+- 9bc73e1 FT-009 Planeja auditoria integral de telas, interações e conformidade
+- 420357d FT-009 Registra validação de leitura e interação
+- 4be567e FT-009 Liga liberdade financeira ao poder de compra e separa planos, custos e ações
+- 563767c FT-008 Distingue informação, navegação e ação e define a paleta da marca
+- fc25adf FT-009 Distingue leitura, navegação e ações na revisão do protótipo
+- 1de5133 FT-009 Planeja matriz de preços e benefícios por modalidade
+- 6940185 FT-009 Planeja custos de manutenção como informação de transparência
+- 8a2db7e FT-009 Planeja narrativa de liberdade financeira e paleta orientada pela marca
+- b4dad68 FT-009 Registra validação da abertura e da identidade visual
+- 2e7ec0b FT-009 Abre o hero com o sonho de liberdade e restaura o tom areia do logotipo
+- 8f26611 FT-009 Planeja revisão da chamada de liberdade e restauração da cor original do logo
+- b7e9b99 FT-009 Registra a revisão das jornadas e as verificações de 112 telas
+- 2b40b0b FT-009 Mostra o que a renda compra da acumulação ao último saque e completa 12 telas do estudo
+- 88e9131 FT-009 Planeja demonstração do poder de compra da abertura ao último resgate
+- 657db86 FT-008 e FT-009 Registram auditoria e evidências para validação do DEV
+- 017a937 FT-009 Completa 100 telas do estudo local com identidade original, tema e jornadas de poder de compra
+- dff50d2 FT-008 Exige poder de compra em cada resgate e mede a carga de recálculos para avaliar WASM
+- 67b75b4 FT-008 Planeja critério obrigatório de evolução do núcleo pelo poder de compra
+- 433d81a FT-008 Vincula estudo Rust e WASM à carga completa de recálculos
+- a9985b5 FT-008 Planeja fluxos sazonais e medição da busca de hipóteses
+- d1a7e67 FT-008 Planeja evidência histórica de inflação e seus impactos nas metas
+- ad97856 FT-008 Registra o custo do próprio sonho como critério de alcance
+- 857e2df FT-008 Planeja paridade real para sonhos e renda e revisão do núcleo histórico
+- d0a38f7 FT-008 Registra vitalicidade estatística e margem de segurança
+- 7526e81 FT-008 Planeja preservação de poder aquisitivo ao longo das duas fases
+- c78bc50 FT-008 Delimita análise de poder de compra na acumulação e nas retiradas
+- 966c447 FT-009 Amplia cobertura documental a jornadas e estados ausentes
+- f99dc3d FT-008 Registra escopo de pesquisa e comparação de simuladores
+- f40bc8d FT-008 Define tema claro persistente, identidade original e continuidade das jornadas
+- 8cf329d FT-008 e FT-009 Incorpora revisão de identidade, persuasão e jornada
+- adec312 FT-008 e FT-009 Registra decisão de tema claro e persistência da escolha
+- 9025a29 FT-008 e FT-009 Audita coerência do RCF e atualiza critérios de retomada e aceite
+- a79d25d FT-009 Documenta diferenciais com T5 e entrega estudo responsivo isolado, mockups e vetores
+- 83f0a23 FT-008 Normatiza D6 a D11, experiência, diferenciais e domínios do Livra.me
+- a692413 FT-008 e FT-009 Reorganiza planejamento suspenso e registra aprovação D6 a D11 e design
+- 162451d FT-007 Registra parecer integral do RCF, conflitos de contrato e prioridades das frentes
+- f7d3713 FT-007 Delimita revisão documental de requisitos e planejamento
+- 76a6ba9 FT-006 Normatiza planos, referência PTAX e consulta privada a registros estáticos
+- c173749 FT-006 Delimita planos e registros como norma e suspende a FT-005
+- b33e579 FT-004 Normatiza D1 a D5 com login obrigatório e prova social verificável
+- 0114586 Registra homologação posterior dos provedores sem dispensar login
+- fa3a11f Registra aprovação D1–D5 com substituição de D3 e separa FT-004 e FT-005
+- c4ea354 Registra verificação do envio privado saneado na FT-003
+- fca5c34 Inicia Livra.me com legado saneado, RCF e registros de auditoria
