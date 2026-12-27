@@ -6,11 +6,11 @@ objetivo=Disponibilizar todo o CORE em Rust nativo e WASM com compatibilidade in
 plano=docs/plano-rust.md
 aceite=Gabarito previamente aprovado, todos os casos e alvos executados nos pacotes finais, bloqueio comprovado, retrocompatibilidade e evidências nas duas issues.
 1/6 Congelar contratos e gabaritos [v1–v5 preservadas, revisão independente integral pendente]
-2/6 Bloquear publicação incompleta e validar a infraestrutura [bloqueio local e no fluxo, auditoria administrativa pendente]
+2/6 Bloquear publicação incompleta e validar a infraestrutura [bloqueio local e no fluxo, dev sem proteção e regras administrativas pendentes]
 3/6 Implementar o domínio Rust [domínio e migração em validação]
 4/6 Estabilizar ABI, WASM e adaptadores [troca e retorno com cliente v0.1.22 sintético em 13 ABIs, consumidores históricos reais pendentes]
-5/6 Executar a matriz e comparar desempenho [566b359 anterior, nova matriz com 1.607 casos em validação, pisos de SO e A9/N5 pendentes]
+5/6 Executar a matriz e comparar desempenho [19/19 em 4871e1a, API 21 x86 e x64 aprovadas, demais pisos e A9/N5 pendentes]
 6/6 Homologar a entrega, integração e reversão [publicação bloqueada]
 autorizacao=DEV em .ia.rules/state/requests/FT-024/adendo-02.md, SHA-256 f798c70fcf3b5bdca4e4bdd41db4c28c88cd2f922158556686748e5231082622. WASM e nativos autônomos. Sem autorização de release.
 prova=FT-024/adendo-03.md exige contas manuais independentes. tests/gabarito.md, tests/conferencia.py e tests/gabarito.mjs confirmam 1.485 casos da v1. A homologação final requer ampliar as famílias.
-evidencia=FT-024/adendo-04.md preserva TS puro, TS + WASM e nativos. Adendo 05 limita a autorização à branch e aos testes gratuitos. docs/prova-ft025.md registra 1.519 casos, sete regressões, 14 hashes e 15 jobs aprovados na execução 52055781836 de homologacao/rust-ft025 em 566b359. Verificações locais de paridade, memória e interrupção em e8666e2. Release e pin inalterados.
+evidencia=FT-024/adendo-04.md preserva TS puro, TS + WASM e nativos. Adendo 05 limita a autorização à branch e aos testes gratuitos. docs/prova-ft025.md registra 1.519 casos, sete regressões, 14 hashes e 15 jobs aprovados na execução 52055781836 de homologacao/rust-ft025 em 566b359. Verificações locais de paridade, memória e interrupção em e8666e2. A execução 52059840534 da revisão 4871e1a aprovou 19 jobs e comparou 18 relatórios da v5, 1.607 casos, com o ganho real corrigido e sete regressões nativas. Ver docs/prova-ft025.md para limites. Release e pin inalterados.

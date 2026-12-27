@@ -1,7 +1,47 @@
 <!-- Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 -->
 # Prova funcional do candidato Rust
 
-## Candidato 566b359
+## Candidato 4871e1a · gabarito v5
+
+**Homologação parcial. Publicação bloqueada.** A [execução 52059840534](https://github.com/livra-me/core/actions/runs/52059840534) passou em **19 de 19 jobs** com os mesmos 14 ZIPs da [revisão 4871e1a](https://github.com/livra-me/core/commit/4871e1afe219d2e1239aac616edbb6870e9a04ee). Fonte de referência [87b12f3](https://github.com/livra-me/core/commit/87b12f3). A [conferência cruzada](https://github.com/livra-me/core/actions/runs/52059840534/job/160970817722) leu **18 relatórios com 1.607 IDs cada**. Os hashes abaixo são dos pacotes, com repetição quando o mesmo arquivo serve a dois ensaios. O teste Rust direto usa o código-fonte da revisão. Tempo e pico referem-se ao processo de teste nativo, incluindo o hospedeiro. No Android o tempo inclui a instalação e a comunicação. Os traços indicam medições ausentes nesta matriz.
+
+| Canal | Casos | SHA-256 do ZIP | Pico em bytes | Tempo em s |
+| --- | ---: | --- | ---: | ---: |
+| ts | 1607 | `5627186085f47d45f5e6eba8c7c686188094f457e21476f2b1a59c3ca573fd3d` | — | — |
+| arm32-android | 1607 | `8cafc6282be1d900f85047aac91dc7714f7c4f30c115badec1a7956b1ccc9806` | 133140480 | 36,786 |
+| arm32-linux | 1607 | `f685f09464b3448c668bfe858e583eb756fc489f0ee33856f1db40f541c296d7` | 28196864 | 5,067 |
+| arm64-android | 1607 | `1d76e66dba27a079752509ecd6731060d801fa3a7a607871b94d48142a9bfdc6` | 145989632 | 45,084 |
+| arm64-linux | 1607 | `2afa9147d03634de12fd977a8f4e93d20720b2253c63b8852afa4721005a1c5d` | 25837568 | 0,318 |
+| arm64-macos | 1607 | `26cd8417fa555c73917d9be9f43b6aab03d36ec0634cad9b8c5744f5f13b0c98` | 3112960 | 0,454 |
+| arm64-windows | 1607 | `90d7840c0bcb79a62e58c60a27d3a5d2d03fbb528be621fc0324ec8c8012d5e3` | 5713920 | 0,453 |
+| rust | 1607 | fonte Rust | — | — |
+| wasm | 1607 | `5627186085f47d45f5e6eba8c7c686188094f457e21476f2b1a59c3ca573fd3d` | — | — |
+| x64-android | 1607 | `25ae51ceea45deac3dab511fdad0f821464fb388160aed80525823f45b31917f` | 133672960 | 20,437 |
+| x64-android-21 | 1607 | `25ae51ceea45deac3dab511fdad0f821464fb388160aed80525823f45b31917f` | 1671168 | 10,863 |
+| x64-linux | 1607 | `773b5102371d0f03fd6b95181de2e015ba083229f9b455b3fb59b8e36ad5b797` | 27541504 | 0,303 |
+| x64-macos | 1607 | `2a835f9578f2fb3b5bbcd647644ba5b80a5453d6db5d6ea1261988bf1363384f` | 2125824 | 1,536 |
+| x64-windows | 1607 | `bdd0cd89675ef9452c3ff4da38cb2ffa3a5783ed37b9bdb18b701fb4cb0d4c87` | 4800512 | 0,578 |
+| x86-android | 1607 | `e1e067a43ec0b4e5fe5bb1a242e991bb9a0aa105543ccd4d3bc1adb78a3c38a2` | 121757696 | 27,083 |
+| x86-android-21 | 1607 | `e1e067a43ec0b4e5fe5bb1a242e991bb9a0aa105543ccd4d3bc1adb78a3c38a2` | 1499136 | 5,337 |
+| x86-linux | 1607 | `358496426ac917d4de7b8f1a29b854640164dae3b55e0e5be1af44ebd5d0ac3d` | 28577792 | 0,940 |
+| x86-windows | 1607 | `880cce11f787f7f8483bc0d1dedfadc9570cbc717d2dcaf20d14f5c9b8ceaca7` | 5881856 | 0,984 |
+
+### Evidências e limites
+
+- A [memória manual](../tests/gabarito.md) registra as 88 adições e as duas classificações de erro revistas na v5. O SHA-256 da suíte é `6f02608ddc7bd79bca28de62adbccd325a6125da4ed244ed5b1669654bdb5705`. A prova compara os campos definidos no gabarito e exige igualdade dos demais campos JSON entre implementações, exceto identificação e dois contadores de custo. São evidências distintas. A identidade entre implementações não comprova por si só o acerto dos campos sem cálculo manual. Dos 1.607 casos, 1.441 são prazos para depósitos constantes. O gabarito requer revisão independente.
+- A ficha anual detectou ganho real indevido de −10⁻⁷⁴ no quinto mês. A identidade mensal corrigiu o problema em Rust e TS sem tolerância nova. Os dois modos de potência do Node 24 passaram nos 48 testes, com os snapshots originais. Para a versão 0.1.22, os 15 arquivos do pin e o WASM e módulos JS do ZIP coincidiram com o CDN, incluindo CORS e tipos de conteúdo de JS e WASM. Quatro caminhos não publicados responderam 404.
+- A matriz executou a ABI nas 13 arquiteturas, sete regressões históricas por biblioteca e o cliente C sintético compilado uma vez contra a 0.1.22 por destino. Android API 30 usou APK em emulador com tradução para ARM. As duas provas adicionais em API 21 usaram cliente PIE no emulador x86 e x64. Linux ARMv7 usou QEMU. O Chrome local executou os Workers de TS puro e TS + WASM, com a mesma coleção do WASM isolado. A interface passou em 102 testes e nos seis cenários de integração e retorno. O pin permanece em 0.1.22.
+- Em [Linux x64](https://github.com/livra-me/core/actions/runs/52059840534/job/160970123683), 40 mil ciclos em quatro threads sob limite virtual de 64 MiB, 480 mil reentradas e uma entrada de 4 MiB. O Memcheck registrou 10.095 alocações, 10.095 liberações e zero bytes em uso ao sair. Na [primeira prova](https://github.com/livra-me/core/actions/runs/52059279954/job/160968287505) o runner falhou em criar uma thread. A reserva de pilha passou a ser explícita, 2 MiB por thread. Na [segunda](https://github.com/livra-me/core/actions/runs/52059636631/job/160969449321), o Helgrind apontou acessos aos dois ponteiros atômicos de seleção de função de `memchr` 2.8.4, em `memrchr_raw` e `count_raw`. A prova final do Helgrind inicializou esses caminhos em uma thread antes da concorrência e reportou zero erros, sem supressões adicionais. Não extrapolar para a primeira inicialização concorrente. Memcheck e a carga limitada preservaram essa condição.
+- O [ensaio exploratório](../benchmarks/candidato.mjs) em Node 24 no Windows x64 mediu p95 quente de 42,455 ms em TS e 11,129 ms em WASM no prazo vinculado de 1.440 meses. Na evolução direta foram 0,330 e 0,412 ms. Cem amostras após dez aquecimentos. Isso não determina a escolha web em aparelhos Android. O artefato WASM ocupa 575.430 bytes gzip.
+- Os relatórios brutos baixados ficam em `dist/matriz-52059840534`, fora do Git. Os artefatos do CI foram configurados para sete dias. A [reprodução](candidato.md) exige os bytes desta revisão. Não há tag de produto, liberação administrativa ou autorização para promover o candidato.
+
+### O que ainda impede a homologação
+
+1. Revisão independente de todas as expectativas e cobertura de campos auxiliares e do legado fora das sete regressões, incluindo refinamento de prazo. Ainda faltam consumidores históricos reais para complementar a prova sintética.
+2. Executar nos pisos Windows 10, macOS 11, Linux glibc 2.17 com kernels mínimos e Android API 21 ARMv7 e ARM64. Completar os ensaios físicos exigidos em A9 e N5, inclusive rede, memória, energia quando aplicável, dispersão e jornadas frias. A carga com limite não prova recuperação de uma falha real de alocação.
+3. A auditoria de leitura no GitHub encontrou `dev` sem proteção, nenhuma regra de repositório listada e permissão padrão de leitura nos workflows. O verificador local e o fluxo de release rejeitam o contrato antigo. Restringir rotas administrativas e provar a recuperação completa requerem controles adicionais do mantenedor. Preservar o pin e manter [#7](https://github.com/livra-me/core/issues/7) e [#8](https://github.com/livra-me/core/issues/8) abertas até o aceite. Nenhuma publicação nesta etapa.
+
+## Histórico do candidato 566b359
 
 **Publicação bloqueada.** A [revisão 566b359](https://github.com/livra-me/core/commit/566b359921c1a3e863523ff0d1da910f36774954) acrescenta somente os 14 ZIPs à fonte [2172453](https://github.com/livra-me/core/commit/21724535a66572e8479f70d4e0f1828a00e11f3c). A [execução 52055781836](https://github.com/livra-me/core/actions/runs/52055781836) terminou com **15 de 15 jobs aprovados**. A primeira tentativa aprovou 14 jobs. O GitHub cancelou o de macOS ARM64 por falta de runner, antes de qualquer etapa. Na [segunda tentativa](https://github.com/livra-me/core/actions/runs/52055781836/job/160962353376) só esse job rodou, com os mesmos bytes. Os 14 SHA-256 locais coincidiram com os logs das duas tentativas. Cada um dos 13 clientes nativos conferiu 1.519 casos e sete regressões. A [execução 52054681399](https://github.com/livra-me/core/actions/runs/52054681399) pertence ao candidato anterior, antes da correção da busca de taxas.
 
