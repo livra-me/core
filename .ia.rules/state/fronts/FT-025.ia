@@ -4,11 +4,12 @@ dependencias=FT-024 e FT-026 validadas e aprovação explícita do DEV antes de 
 objetivo=Disponibilizar todo o CORE em Rust nativo e WASM com compatibilidade integral.
 plano=docs/plano-rust.md
 aceite=Gabarito previamente aprovado, todos os casos e alvos executados nos pacotes finais, bloqueio comprovado, retrocompatibilidade e evidências nas duas issues.
-1/6 Congelar contratos e gabaritos [base v1 conferida]
-2/6 Bloquear publicação incompleta e validar a infraestrutura [em_andamento]
-3/6 Implementar o domínio Rust [pendente]
-4/6 Estabilizar ABI, WASM e adaptadores [pendente]
-5/6 Executar a matriz e comparar desempenho [pendente]
-6/6 Homologar a entrega, integração e reversão [pendente]
+1/6 Congelar contratos e gabaritos [v1–v3 preservadas, revisão integral pendente]
+2/6 Bloquear publicação incompleta e validar a infraestrutura [bloqueio local e no fluxo, auditoria administrativa pendente]
+3/6 Implementar o domínio Rust [domínio e migração em validação]
+4/6 Estabilizar ABI, WASM e adaptadores [candidato validado, clientes binários históricos pendentes]
+5/6 Executar a matriz e comparar desempenho [15/15 no CI, A9/N5 parciais]
+6/6 Homologar a entrega, integração e reversão [publicação bloqueada]
 autorizacao=DEV em .ia.rules/state/requests/FT-024/adendo-02.md, SHA-256 f798c70fcf3b5bdca4e4bdd41db4c28c88cd2f922158556686748e5231082622. WASM e nativos autônomos. Sem autorização de release.
 prova=FT-024/adendo-03.md exige contas manuais independentes. tests/gabarito.md, tests/conferencia.py e tests/gabarito.mjs confirmam 1.485 casos da v1. A homologação final requer ampliar as famílias.
+evidencia=FT-024/adendo-04.md preserva TS puro, TS + WASM e nativos. Adendo 05 limita a autorização à branch e aos testes gratuitos. docs/prova-ft025.md registra 1.519 casos, sete regressões históricas, 14 hashes e 15 jobs de homologacao/rust-ft025 em 9e72f30. Release e pin inalterados.

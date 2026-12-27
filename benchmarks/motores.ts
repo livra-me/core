@@ -82,6 +82,15 @@ test('N4 e N5 · paridade das perguntas completas e custo mensal v2',async()=>{
     expect(r.estado,id).toBe(estado)
     expect(r.valor,id).toBe(valor)
     expect(await motor(contar,'ts-v2')(entrada,sinal),id).toEqual(r)
+    // A sonda anterior mede a API de fase antiga. Esta chamada testa o
+    // pedido integral com o domínio no Rust, mesmo fora do benchmark longo.
+    const completo=await wasm.resolver(entrada,sinal)
+    expect(completo.motor,id).toBe('rust-wasm-v2')
+    expect(completo.estado,id).toBe(estado)
+    expect(completo.codigo,id).toBe(r.codigo)
+    expect(completo.valor,id).toBe(valor)
+    expect(completo.candidatos,id).toEqual(r.candidatos)
+    expect(completo.serie,id).toEqual(r.serie)
     expect(chamadas).toBe(2*r.avaliacoes)
     if(id==='multiplo')expect(r.candidatos).toEqual([0,12,24])
     if(id==='prazo')expect([r.avaliacoes,meses]).toEqual([1442,1440*1441/2+12])
@@ -109,7 +118,7 @@ test('N4 e N5 · paridade das perguntas completas e custo mensal v2',async()=>{
       for(const [nome,amostras] of Object.entries(tempos)){
         const v=amostras.slice().sort((a,b)=>a-b)
         resultados.push({id,nome,lote,estado,codigo:r.codigo,avaliacoes:r.avaliacoes,meses,
-          travessias:nome==='wasm'?chamadas+retornos:0,mediana:(v[49]!+v[50]!)/2,p95:v[94],
+          pedidosWasm:nome==='wasm'?lote:0,retornosMensais:0,mediana:(v[49]!+v[50]!)/2,p95:v[94],
           amplitude:v[99]!-v[0]!,porSegundo:lote*100000/v.reduce((a,b)=>a+b),amostras})
       }
     }
