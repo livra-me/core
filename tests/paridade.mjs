@@ -9,7 +9,7 @@ import {comparar,suite,validar} from './gabarito.mjs'
 const alvos=process.argv.slice(2)
 assert(alvos.length>0&&new Set(alvos).size===alvos.length,'Informe os destinos nativos sem repetição')
 const matriz=JSON.parse(readFileSync('config/alvos-core.json'))
-const casos=suite(),assinatura=readFileSync('tests/suite-v3.sha256','utf8').trim()
+const casos=suite(),assinatura=readFileSync('tests/suite-v5.sha256','utf8').trim()
 const dir=mkdtempSync('dist/core/web-')
 execFileSync(process.env.PYTHON||'python',['-B','-m','zipfile','-e','dist/core/livra-wasm32-browser.zip',dir])
 const ts=await validar(dir)
@@ -23,6 +23,8 @@ for(const alvo of alvos){
   const bytes=readFileSync('dist/core/livra-'+alvo+'.zip')
   assert.equal(rel.sha256,createHash('sha256').update(bytes).digest('hex'))
   assert.equal(Object.keys(rel.casos).length,casos.length)
+  assert(Number.isSafeInteger(rel.memoria)&&rel.memoria>0)
+  if(process.env.REVISAO_PROVA)assert.equal(rel.commit,process.env.REVISAO_PROVA)
   const nativo=casos.map(({id,operacao})=>{
     const item=rel.casos[id]
     assert.equal(item.estado,'aprovado',id)

@@ -18,6 +18,21 @@ case "$abi" in
 esac
 sdk=${ANDROID_HOME:?}
 ndk=${ANDROID_NDK_HOME:-${ANDROID_NDK_LATEST_HOME:?}}
+if [[ ${API_ANDROID:-30} == 21 ]]; then
+  # O piso de API é exercitado pelo executável PIE com o linker do próprio Android.
+  cc="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/${triple}21-clang"
+  "$cc" -fPIE -pie -O2 tests/cliente.c -ldl -o "$dir/cliente"
+  work=/data/local/tmp/livra
+  adb shell mkdir -p "$work"
+  adb push "$lib" "$work/liblivra.so"
+  adb push "$dir/cliente" "$dir/pedidos" "$work/"
+  adb shell "cd $work && chmod 755 cliente && ./cliente $work/liblivra.so < pedidos > respostas && echo ok > final"
+  adb pull "$work/final" "$dir/final"
+  grep -Fxq ok "$dir/final"
+  adb pull "$work/respostas" "$dir/respostas"
+  cat "$dir/respostas" >&3
+  exit 0
+fi
 build=$(find "$sdk/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
 jar=$sdk/platforms/android-35/android.jar
 base=$PWD/tests/android

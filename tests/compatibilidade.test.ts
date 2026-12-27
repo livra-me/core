@@ -1,5 +1,6 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 import {test,expect} from 'vitest'
+import {execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 import {argumentos,executarCompatibilidade,fases,type Operacao} from '../src/core/ts/compatibilidade'
 import {projetar} from '../src/core/ts/projecao'
@@ -29,7 +30,28 @@ test.each(Object.keys(casos) as Operacao[])('N3 · congelar todos os campos de %
    if(nome==='xai')expect(f.retirada!.movimentos[0]).toBe(-100)
    expect(r[2]).toEqual({i:.012})
  }
- expect(JSON.stringify(r)).toMatchSnapshot()
+ // O legado arquivado usa Math.pow. Rodar a referência histórica sem alterar
+ // o processo de teste e conferir também cada campo devolvido pelo runtime atual.
+ let referencia=r
+ if((nome==='pm'||nome==='pa')&&Math.pow(1.012,12)!==1.1538946241825863){
+   expect(Math.pow(1.012,12)).toBe(1.153894624182586)
+   const original:typeof motor=async(op,args)=>JSON.parse(execFileSync(process.execPath,[
+     '--no-use-std-math-pow','-e',
+     "const m=require('./legado/backend/calc.js');m[process.argv[1]](...JSON.parse(process.argv[2]),null,x=>process.stdout.write(JSON.stringify(x)))",
+     nomes[op],JSON.stringify(args)
+   ],{encoding:'utf8',timeout:10000}))
+   referencia=await executarCompatibilidade(nome,casos[nome],{i:.012},original)
+   if(!Array.isArray(referencia))throw Error(nome)
+   const moderno=structuredClone(referencia)
+   const fluxo=moderno[1][nome]
+   if(!Array.isArray(fluxo))throw Error(nome)
+   // Vencimento zero da segunda simulação. Bases 1.200 e −1.282, i=1,2%, n=12.
+   const parcela=(q:number)=>(nome==='pm'?1200:-1282)*(.012*q/(q-1))
+   expect(fluxo[0]).toBe(parcela(1.1538946241825863))
+   fluxo[0]=parcela(1.153894624182586)
+   expect(JSON.stringify(r)).toBe(JSON.stringify(moderno))
+ }
+ expect(JSON.stringify(referencia)).toMatchSnapshot()
 })
 test('N3 · idade, correção, x0 e limites sem inferir mi',()=>{
  expect(argumentos('nmflex',{...p,mi:500})).toEqual([480,0,.01,0,100,0,100,12,true,0])

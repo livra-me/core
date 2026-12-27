@@ -117,7 +117,7 @@ function simular(e:Pedido,sinal:AbortSignal|undefined,direto:boolean):Resposta{
       const mi=num('mi'),pm=num('pm'),i=num('i'),cm=um.plus(num('cm')),ca=um.plus(num('ca'))
       const liquido=um.minus(num('ir'))
       const pa=num('pa').div(liquido)
-      let B=mi,principal=mi,depositos=mi,saques=zero,fluxos=mi,acum=zero,extra=um
+      let B=mi,principal=mi,depositos=mi,saques=zero,ganhoReal=zero,acum=zero,extra=um
       let viavel=true,deficit:Ponto['deficit']
       if(emitir)serie.push({mes:0,saldo:+B,real:+B,principal:+B,fluxo:0,juros:0,acumulados:0,
         ganhoReal:0,perda:0,depositos:+B,saques:0,inicio:cents(B),fim:cents(B),mov:0,juro:0,ajuste:0,fator:1,parcelaReal:0,publicadoReal:0,desconto:0,reforco:0,correcao:0})
@@ -151,7 +151,9 @@ function simular(e:Pedido,sinal:AbortSignal|undefined,direto:boolean):Resposta{
           if(Math.abs(ajuste)>2||!Number.isFinite(+f)||f.toNumber()===0)throw Error('precisao')
           if(r)saques=saques.minus(fluxo);else depositos=depositos.plus(fluxo)
           acum=acum.plus(j)
-          fluxos=fluxos.plus(fluxo.div(f))
+          // ΔG = (juros líquidos − saldo anterior × inflação do mês) / fator.
+          const indice=k==='pi'?valor:e.precos?.[m-1]??e.inflacaoMensal!
+          ganhoReal=ganhoReal.plus(j.minus(anterior.times(indice)).div(f))
           const real=B.div(f)
           const liquidoDeFluxos=depositos.minus(saques)
           principal=B.lt(0)||liquidoDeFluxos.lt(0)?zero:B.lt(liquidoDeFluxos)?B:liquidoDeFluxos
@@ -162,7 +164,7 @@ function simular(e:Pedido,sinal:AbortSignal|undefined,direto:boolean):Resposta{
           const diferenca=r?publicado-cents(ideal):0
           const conferencia=diferenca?{diferenca,inferior:emReais(Math.max(0,-mov-1)),superior:emReais(-mov+1)}:undefined
           serie.push({mes:m,desconto:cents(desconto),reforco:cents(reforco),correcao:cents(parcela)-cents(regular),publicadoReal,conferencia,inicio,fim,mov,juro,ajuste,fator:+f,parcelaReal:+ideal,
-            saldo:+B,real:+real,principal:+principal,fluxo:+fluxo,juros:+j,acumulados:+acum,ganhoReal:+real.minus(fluxos),
+            saldo:+B,real:+real,principal:+principal,fluxo:+fluxo,juros:+j,acumulados:+acum,ganhoReal:+ganhoReal,
             perda:+B.minus(real),depositos:+depositos,saques:+saques})
         }
       }

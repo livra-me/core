@@ -28,8 +28,8 @@ function executar(pedido){
   }
 }
 assert.equal(w.livra_reservar(4194305),0)
-for(const {operacao,entrada,...c} of casos){
-  const r=executar({operacao,entrada})
+for(const {operacao,entrada,cancelado,...c} of casos){
+  const r=executar({operacao,entrada,cancelado})
   assert.match(r.motor,/^rust-wasm-/)
   conferir(c,r)
   isolados.push(r)
@@ -112,7 +112,7 @@ self.onmessage=async({data})=>{
     const {iniciarMotor}=await import('./motor.js')
     const api=await iniciarMotor()
     const resultados=[]
-    for(const {operacao,entrada} of data)resultados.push(await api[operacao](entrada))
+    for(const {operacao,entrada,cancelado} of data)resultados.push(await api[operacao](entrada,cancelado?AbortSignal.abort():undefined))
     let erro
     try{api.mensal('-1')}catch(e){erro=e.message}
     const direto=resultados[data.findIndex(c=>c.id==='direto')]
@@ -150,7 +150,7 @@ try{
       w.onerror=e=>erro(Error(e.message))
       w.onmessage=e=>{clearTimeout(t);w.terminate();ok(e.data)}
       w.postMessage(lista)
-    }),casos.map(({operacao,entrada,id})=>({operacao,entrada,id})))
+    }),casos.map(({operacao,entrada,id,cancelado})=>({operacao,entrada,id,cancelado})))
     assert(!falha,falha)
     assert.equal(motor,puro?'ts-v2':'rust-wasm-v2')
     assert.equal(vistos.filter(n=>n==='motor.wasm').length,puro?0:1)

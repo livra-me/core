@@ -128,12 +128,79 @@ def ampliacao():
                prova='C4 · não tributar retorno líquido de novo')
 
 
+def fronteiras():
+    """Ficha v4. Lançamentos manuais em centavos, incluindo o mês zero."""
+    def fluxo(id, dados, saldo, juros=None, valor=None, **extras):
+        pedido={**BASE,'dados':dados,**extras}
+        juros=juros or [0]*len(saldo)
+        assert len(juros)==len(saldo)
+        linhas=[dict(mes=m,inicio=saldo[max(m-1,0)],fim=fim,juro=juros[m],
+                     mov=fim-saldo[max(m-1,0)]-juros[m],ajuste=0) for m,fim in enumerate(saldo)]
+        esperado=dict(estado='unico',codigo='verificado',final=saldo[-1]/100,residuo=0,
+                      valor=saldo[-1]/100 if valor is None else valor)
+        for serie in (False,True):
+            yield dict(id=id+('-serie' if serie else '-simples'),operacao='projetar',
+                       entrada={**pedido,'serie':serie},esperado=esperado,
+                       **({'linhas':linhas} if serie else {}),prova='C3–11 · ficha manual v4 '+id)
+
+    for c in ampliacao():
+        if c['id'].startswith('inversa-'):
+            yield {**c,'id':'simples-'+c['id'],'entrada':{**c['entrada'],'serie':False}}
+    yield from fluxo('virada',{**A,'nm':3},[0,10000,15000,25000],data='2026-11',
+                     sazonal=dict(pausas=[1],mes=1,reforco='50'))
+    yield from fluxo('queda',{**A,'mi':'100','pm':'0','nm':2},[10000,10800,9720],[0,800,-1080],
+                     retornos=['0.1','-0.1'],retorno='bruto',impostoGanho='0.2')
+    yield from fluxo('indice',{**A,'nm':2},[0,11000,20900],aporte='mensal',precos=['0.1','-0.1'])
+    saque=dict(mi='200',pa='100',na=2,i='0',ca='0')
+    yield from fluxo('real',saque,[20000,11000,2900],relacao='retirada',base='hoje',inflacaoMensal='-0.1')
+    yield from fluxo('liquido',{**saque,'pa':'80','ir':'0.2'},[20000,10000,0],
+                     relacao='retirada',liquido=True)
+    yield from fluxo('passagem',{**A,'nm':2,'na':2,'ca':'0'},[0,10000,20000,10000,0],
+                     valor=100,relacao='renda')
+    anual=[m*10000 for m in range(13)]+[131000]
+    yield from fluxo('reajuste',{**saque,'mi':'1310','na':13,'ca':'0.1'},
+                     [131000-x for x in anual],relacao='retirada')
+    yield from fluxo('anual',{**A,'nm':13},anual,aporte='anual',precos=['0.1']+['0']*12)
+    tabela=dict(origem='manual',grupo='teste',ano=2026,revisao='1',aberta=101,
+                linhas=[dict(idade=99,vida=.5,sobreviventes=100),dict(idade=100,vida=0,sobreviventes=10)])
+    politica=dict(margem=6,epsilon=.1,versao='1',justificativa='teste')
+    renda=dict(relacao='renda',vincular=True,idade=1176,
+               estimativa=dict(tabua=tabela,politica=politica))
+    for c in fluxo('tabua',{**A,'ca':'0'},[10000*min(m,24-m) for m in range(25)],valor=100,**renda):
+        c['esperado']['sobrevida']=dict(H=1200,na=12,media=6,margem=6,riscoMaximo=.1)
+        yield c
+
+    def falha(id,codigo,dados=A,estado='invalido',**extras):
+        return dict(id=id,operacao='projetar',entrada={**BASE,'dados':dados,**extras},
+                    esperado=dict(estado=estado,codigo=codigo),prova='C1–11 · ficha manual v4 '+id)
+    yield falha('tabua-aberta','longevidade',{**A,'ca':'0'},'inconclusivo',
+                **{**renda,'estimativa':dict(tabua={**tabela,'linhas':tabela['linhas'][:1]},politica=politica)})
+    yield falha('extremos','precisao',{**A,'mi':'1000000000000','nm':6,'i':'1','pm':'0'},'inconclusivo')
+    yield falha('deficit-antecipado','deficit',{**saque,'mi':'150','na':3},'nenhum',relacao='retirada')
+    yield {**falha('cancelamento','abortado',estado='cancelado'),'cancelado':True}
+    for campo,invalidos in [('mi',['1000000000000.01','-0.01','00',True,{},[]]),
+                            ('pm',['1000000000.01','1e2','+1','1,00',' 1','1 ']),
+                            ('i',['NaN','Infinity','-Infinity','1.000000000001','0.0000000000001','-1.1']),
+                            ('nm',[True,False,-.1,1440.1,None,'0'])]:
+        for i,v in enumerate(invalidos):
+            yield falha(f'formato-{campo}-{i}',campo,{**A,campo:v})
+    for i,data in enumerate(['2026-00','2026-13','2026-1','26-01','2026/01']):
+        yield falha('data-'+str(i),'contrato',data=data)
+    for i,s in enumerate([None,False,1,'x',{},[1]]):
+        yield falha('dados-'+str(i),'contrato',s)
+    yield falha('precos-curtos','serie',precos=['0']*11)
+    yield falha('precos-longos','serie',precos=['0']*1441)
+    yield falha('cobertura-invalida','conflito',horizonteMeses=11)
+    yield falha('mes-invalido','calendario',sazonal=dict(pausas=[0],mes=1,reforco='0'))
+    yield falha('retorno-desconhecido','conflito',retorno='outro')
+
+
 def assinatura(rows):
     raw=json.dumps(rows,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
     return sha256(raw).hexdigest()
 
 
-def suite():
+def anteriores():
     """Verifica separadamente o conjunto histórico e sua extensão."""
     rows=list(vetores())
     if (ROOT/'suite-v1.sha256').read_text().strip()!=assinatura(rows):
@@ -150,6 +217,36 @@ def suite():
     h=assinatura(rows)
     if (ROOT/'suite-v3.sha256').read_text().strip()!=h:
         raise ValueError('Revisão de arredondamento divergente')
+    return rows
+
+
+def proposta_v4():
+    rows=anteriores()
+    rows.extend(fronteiras())
+    h=assinatura(rows)
+    if len(rows)!=len({c['id'] for c in rows}) or (ROOT/'suite-v4.sha256').read_text().strip()!=h:
+        raise ValueError('Gabarito v4 divergente')
+    return rows
+
+
+def revisao():
+    # C2a. Objeto vazio continua sendo mapa. O limite do campo precede a soma.
+    rows=proposta_v4()
+    for c in rows:
+        if c['id']=='dados-4':
+            c.update(esperado=dict(estado='indeterminado',codigo='faltam-dados'),
+                     prova='C2a · mapa válido, várias incógnitas')
+        if c['id']=='cobertura-invalida':
+            c.update(esperado=dict(estado='invalido',codigo='nm'),
+                     prova='C1 · 12 meses fora do intervalo de 0 a 11')
+    return rows
+
+
+def suite():
+    rows=revisao()
+    h=assinatura(rows)
+    if (ROOT/'suite-v5.sha256').read_text().strip()!=h:
+        raise ValueError('Gabarito v5 divergente')
     return rows,h
 
 

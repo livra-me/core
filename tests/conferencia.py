@@ -34,6 +34,22 @@ def verificar():
             assert (x+100*n-y)//100==valores[prefixo+'na']
     assert valores['vinculado-1440']==1440//2
     assert 100*2018977585869**12 < 112*2000000000000**12 < 100*2018977585871**12
+    assert len(casos)==1607
+    for c in casos:
+        if 'linhas' in c:
+            linhas=c['linhas']
+            assert linhas[0]['inicio']==100*F(c['entrada']['dados']['mi'])
+            for m,l in enumerate(linhas):
+                assert l['mes']==m and l['inicio']+l['mov']+l['juro']==l['fim']
+                if m:
+                    assert linhas[m-1]['fim']==l['inicio']
+            assert linhas[-1]['fim']==100*F(str(c['esperado']['final']))
+    assert 10000*(1+F(1,10)*F(4,5))*F(9,10)==9720
+    assert 20000-10000*(F(9,10)+F(81,100))==2900
+    assert 20000-2*8000/F(4,5)==0
+    assert 12*10000+11000==131000
+    assert 10**12*2**6>4*10**13
+    assert 100*12-99*12==12 and F(10,100)==F(1,10)
     print(len(casos),digest)
 
 

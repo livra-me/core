@@ -20,6 +20,7 @@ export function conferir({id,esperado},r){
     assert.deepEqual(r.serie.map(x=>x.fim),Array.from({length:a+b+1},(_,m)=>mi+10000*(Math.min(m,a)-Math.max(m-a,0))),id)
   }
   if(id==='poder-de-compra')assert.equal(r.serie.at(-1).fim,106178)
+  if(id==='deficit-antecipado')assert.deepEqual(r.pontos[0].deficit,{mes:2,falta:50})
   if(id==='deficit')assert.equal(r.pontos[0].deficit.mes,12)
   if(id==='direto')assert.deepEqual(r.serie.map(x=>x.fim),Array.from({length:13},(_,i)=>i*10000))
 }
@@ -38,7 +39,7 @@ export async function validar(dir,wasm=false){
   const casos=suite(),falhas=[],resultados=[]
   for(const c of casos){
     try{
-      const r=await api[c.operacao](c.entrada)
+      const r=await api[c.operacao](c.entrada,c.cancelado?AbortSignal.abort():undefined)
       conferir(c,r)
       resultados.push(r)
       if(wasm)assert.match(r.motor,/^rust-wasm/)

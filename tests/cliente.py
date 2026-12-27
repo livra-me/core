@@ -1,6 +1,7 @@
 # Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 N15
 """Executa a suíte pelo cliente C contra um único pacote final, também sob emulação."""
 import json
+import os
 import platform
 import re
 import subprocess
@@ -35,7 +36,7 @@ def executar(alvo, comando):
     arquivo = Path('dist/core', 'livra-'+alvo+'.zip')
     nome = arquivo.stem + {'windows':'.dll','macos':'.dylib'}.get(alvo.split('-')[1], '.so')
     casos, digest = suite()
-    linhas = ''.join(json.dumps({k:v[k] for k in ('operacao','entrada')})+'\n' for v in casos)
+    linhas = ''.join(json.dumps({k:v[k] for k in ('operacao','entrada','cancelado') if k in v})+'\n' for v in casos)
     legado=list(historico())
     linhas+=''.join(json.dumps(req)+'\n' for req,_ in legado)
     pacote = sha256(arquivo.read_bytes()).hexdigest()
@@ -49,6 +50,9 @@ def executar(alvo, comando):
                             stdout=subprocess.PIPE,timeout=600,check=True)
         duracao=time.monotonic()-inicio
     saida=proc.stdout.splitlines()
+    pico=re.fullmatch(rb'pico_bytes=([0-9]+)',saida.pop())
+    if not pico or int(pico[1])<=0:
+        raise ValueError('Pico de memória ausente')
     if len(saida)!=len(casos)+len(legado):
         raise ValueError('Resultado incompleto')
     for (req,esperado),line in zip(legado,saida[len(casos):]):
@@ -62,7 +66,12 @@ def executar(alvo, comando):
         resultados[id]=dict(estado='aprovado',operacao=v['operacao'],observado=r)
     if sha256(arquivo.read_bytes()).hexdigest()!=pacote:
         raise ValueError('Pacote alterado durante a execução')
+    emulado=alvo.endswith('-android') or any('qemu-' in a for a in comando)
     relatorio=dict(suite=digest,sha256=pacote,target=targets[alvo],fallback=False,
+                   commit=os.environ.get('GITHUB_SHA'),execucao='emulacao' if emulado else 'hardware',
+                   memoria=int(pico[1]),medida='pico de memória residente do processo em bytes',
+                   apiAndroid=os.environ.get('API_ANDROID'),arquiteturaHost=platform.machine(),
+                   legado=[decodificar(l) for l in saida[len(casos):]],
                    comando=comando,tempo=duracao,ambiente=platform.platform(),casos=resultados)
     pasta=Path('dist/provas')
     pasta.mkdir(exist_ok=True)

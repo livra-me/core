@@ -23,6 +23,7 @@ struct Contexto<'a> {
     idade: i64,
     minimo: i64,
     precos: Vec<D>,
+    indices: Vec<D>,
     retornos: Vec<D>,
     pausas: [bool; 13],
     mes: i64,
@@ -182,6 +183,7 @@ impl<'a> Contexto<'a> {
             idade,
             minimo,
             precos,
+            indices,
             retornos,
             pausas,
             mes,
@@ -223,7 +225,7 @@ impl<'a> Contexto<'a> {
         let mut b = d[MI];
         let mut depositos = b;
         let mut saques = Z;
-        let mut fluxos = b;
+        let mut ganho_real = Z;
         let mut acum = Z;
         let mut extra = U;
         let mut f = U;
@@ -320,7 +322,13 @@ impl<'a> Contexto<'a> {
                     depositos += fluxo
                 }
                 acum += j;
-                fluxos += fluxo / f;
+                // O fluxo do próprio mês não gera ganho real neste vencimento.
+                let indice = if k == PI {
+                    d[PI]
+                } else {
+                    self.indices.get(m as usize - 1).copied().unwrap_or(p.pi)
+                };
+                ganho_real += (j - anterior * indice) / f;
                 let real = b / f;
                 let principal = b.min(depositos - saques).max(Z);
                 cents(real)?;
@@ -334,7 +342,7 @@ impl<'a> Contexto<'a> {
  "desconto":cents(desconto)?,"reforco":cents(reforco)?,"correcao":cents(parcela)?-cents(regular)?,
  "fator":f.to_f64(),"parcelaReal":ideal.to_f64(),"publicadoReal":publicado as f64/100.,
  "saldo":b.to_f64(),"real":real.to_f64(),"principal":principal.to_f64(),"fluxo":fluxo.to_f64(),"juros":j.to_f64(),
- "acumulados":acum.to_f64(),"ganhoReal":(real-fluxos).to_f64(),"perda":(b-real).to_f64(),"depositos":depositos.to_f64(),"saques":saques.to_f64()});
+ "acumulados":acum.to_f64(),"ganhoReal":ganho_real.to_f64(),"perda":(b-real).to_f64(),"depositos":depositos.to_f64(),"saques":saques.to_f64()});
                 if dif != 0 {
                     v["conferencia"] = json!({"diferenca":dif,"inferior":em_reais((-mov-1).max(0))?,"superior":em_reais(-mov+1)?})
                 }

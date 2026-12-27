@@ -71,12 +71,22 @@ def validar_resposta(alvo, caso, resposta):
     if id.startswith('inversa-') and id.split('-')[-1] in ('ir','pi','ca'):
         vizinhos = [0] if id.endswith('-ir') else [-1e-12,0]
         exigir(igual([p['valor'] for p in resposta['pontos']],vizinhos), id+' fronteira da taxa')
+    if id=='deficit-antecipado':
+        exigir(igual(resposta['pontos'][0]['deficit'], {'mes':2,'falta':50}), id)
     if id=='deficit':
         exigir(igual(resposta['pontos'][0]['deficit'], {'mes':12,'falta':.01}), id)
     com_serie = caso['entrada'].get('serie') is True and resposta['estado']=='unico'
     exigir(('serie' in resposta)==com_serie, id+' presença da série')
     if com_serie:
         serie = resposta['serie']
+        if 'linhas' in caso:
+            exigir(isinstance(serie,list) and len(serie)==len(caso['linhas']), id+' série incompleta')
+            for i,ref in enumerate(caso['linhas']):
+                if id=='anual-serie':
+                    exigir(igual(serie[i]['ganhoReal'],0), f'{id} mês {i} ganho real')
+                for k,v in ref.items():
+                    exigir(igual(serie[i][k],v), f'{id} mês {i} {k}')
+            return
         previstos = saldos(id)
         exigir(isinstance(serie,list) and len(serie)==len(previstos), id+' série incompleta')
         for m, (linha, fim) in enumerate(zip(serie,previstos)):

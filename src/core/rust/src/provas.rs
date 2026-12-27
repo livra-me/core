@@ -20,9 +20,26 @@ fn gabarito_independente() {
         .unwrap();
     assert!(saida.status.success());
     let casos: Vec<Value> = serde_json::from_slice(&saida.stdout).unwrap();
-    assert_eq!(casos.len(), 1519);
+    assert_eq!(casos.len(), 1607);
+    let mut observados = json!({});
     for caso in casos {
-        let r = executar(&caso);
+        // O motor recebe apenas o pedido. Nenhum resultado esperado atravessa a ABI.
+        let mut pedido = json!({"operacao":caso["operacao"],"entrada":caso["entrada"]});
+        if let Some(sinal) = caso.get("cancelado") {
+            pedido["cancelado"] = sinal.clone();
+        }
+        let r = executar(&pedido);
+        if let Some(linhas) = caso["linhas"].as_array() {
+            assert_eq!(r["serie"].as_array().unwrap().len(), linhas.len());
+            for (i, linha) in linhas.iter().enumerate() {
+                if caso["id"] == "anual-serie" {
+                    assert_eq!(r["serie"][i]["ganhoReal"].as_f64(), Some(0.0));
+                }
+                for (k, v) in linha.as_object().unwrap() {
+                    assert_eq!(&r["serie"][i][k], v, "{} {i} {k}", caso["id"])
+                }
+            }
+        }
         if caso["id"] == "vinculado-1440" {
             assert!(r["avaliacoes"].as_u64().unwrap() <= 13)
         }
@@ -51,6 +68,10 @@ fn gabarito_independente() {
         if r["estado"] != "unico" {
             assert!(r.get("valor").is_none())
         }
+        observados[caso["id"].as_str().unwrap()] = r;
+    }
+    if let Some(path) = std::env::var_os("LIVRA_PROVA_RUST") {
+        std::fs::write(path, serde_json::to_vec(&observados).unwrap()).unwrap();
     }
 }
 #[test]

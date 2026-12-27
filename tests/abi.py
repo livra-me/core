@@ -71,7 +71,7 @@ def verificar(path):
     casos,hash_suite=suite()
     falhas=[]
     for caso in casos:
-        r=executar({k:caso[k] for k in ('operacao','entrada')})
+        r=executar({k:caso[k] for k in ('operacao','entrada','cancelado') if k in caso})
         if (not r.get('motor','').startswith('rust-nativo-') or
                 any(r.get(k)!=v for k,v in caso['esperado'].items()) or
                 (r['estado']!='unico' and 'valor' in r) or
