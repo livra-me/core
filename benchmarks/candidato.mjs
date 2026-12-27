@@ -37,5 +37,5 @@ for(const id of ['prazo-0001','prazo-0012','prazo-0360','prazo-0840','prazo-1440
 writeFileSync('dist/core/desempenho-local.json',JSON.stringify({cpu:cpus()[0].model,
   plataforma:process.platform,so:release(),node:process.version,wasm:sha(bytes),
   revisao:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
-  ts:sha(readFileSync('dist/core/ts.json')),suite:readFileSync('tests/suite-v3.sha256','utf8').trim(),
+  ts:sha(readFileSync('dist/core/ts.json')),suite:readFileSync('tests/suite-v5.sha256','utf8').trim(),
   resultados}))

@@ -40,7 +40,18 @@ int main(int argc,char **argv){
     if(!r||livra_tamanho(r)!=3||memcmp(livra_dados(r),"360",3))return 3;
     livra_liberar(r);
     pthread_t ids[4];
-    for(size_t i=0;i<4;i++)if(pthread_create(&ids[i],NULL,carga,&n))return 4;
+    /* Fixar a reserva das pilhas para o ensaio com limite de espaço virtual.
+       O limite padrão varia conforme o hospedeiro. */
+    pthread_attr_t attr;
+    if(pthread_attr_init(&attr)||pthread_attr_setstacksize(&attr,2*1024*1024))return 6;
+    for(size_t i=0;i<4;i++){
+        int e=pthread_create(&ids[i],&attr,carga,&n);
+        if(e){
+            fprintf(stderr,"pthread_create %zu: %s\n",i,strerror(e));
+            return 4;
+        }
+    }
+    if(pthread_attr_destroy(&attr))return 7;
     for(size_t i=0;i<4;i++)if(pthread_join(ids[i],NULL))return 5;
     printf("4 threads, %zu ciclos, %zu reentradas, entrada limite de 4 MiB OK\n",4*n,48*n);
     return 0;
