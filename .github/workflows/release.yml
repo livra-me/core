@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, "${{ inputs.macos || 'macos-latest' }}", ubuntu-24.04-arm]
+        os: [ubuntu-latest, windows-latest, "${{ inputs.macos || 'macos-15-intel' }}", ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -70,13 +70,17 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           tag=()
+          enviada=false
           if git show-ref --verify --quiet "refs/tags/v$VERSION"; then
             # A montagem já passou por prepare e verify. Retomar somente o upload faltante.
             test "$GITHUB_EVENT_NAME" = workflow_dispatch
             test "$(git rev-parse "refs/tags/v$VERSION^{commit}")" = "$revision"
             test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v$VERSION" --jq .sha)" = "$revision"
             gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name' > "$RUNNER_TEMP/tags"
-            if grep -Fxq "v$VERSION" "$RUNNER_TEMP/tags"; then exit 1; fi
+            if grep -Fxq "v$VERSION" "$RUNNER_TEMP/tags"; then
+              test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "v$VERSION"
+              enviada=true
+            fi
             node -e 'const p=require("./package.json"),r=require("./.ia.rules/core/runtime/scripts/release-trigger-policy.js"); if(p.version!==process.argv[1]||!r.productPlan(process.cwd(),p.version,p.agentsGovernance.release).metadata)throw Error("Montagem ausente")' "$VERSION"
             tag=(--verify-tag)
           else
@@ -84,7 +88,9 @@ jobs:
           fi
           mapfile -t files < <(jq -r --arg dir "$dir" '.assets[] | $dir + "/" + .name' "$dir/release.json")
           python3 -B scripts/pacotes.py cdn
-          gh release create "v$VERSION" "${tag[@]}" --target "$revision" --latest --title "Livra.me CORE v$VERSION" --notes-file "$dir/release-note.txt" "${files[@]}"
+          if [ "$enviada" = false ]; then
+            gh release create "v$VERSION" "${tag[@]}" --target "$revision" --latest --title "Livra.me CORE v$VERSION" --notes-file "$dir/release-note.txt" "${files[@]}"
+          fi
           gh release view "v$VERSION" --json assets > "$RUNNER_TEMP/remoto.json"
           node -e 'require("./.ia.rules/core/runtime/scripts/release-trigger-policy.js").assertProductAssets(require("./"+process.argv[1]+"/release.json"),require(process.argv[2]).assets)' "$dir" "$RUNNER_TEMP/remoto.json"
           node .ia.rules/scenarios/release/scripts/release-hooks.js published "$VERSION"
