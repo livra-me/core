@@ -15,5 +15,5 @@ Resumo operacional gerado de `.ia.rules/continue.ia`.
 - **FT-011** — RCFs de integração e gestão multiproduto. Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.
 - **FT-012** — Experiência do simulador e navegação responsiva. Aguardar aceite visual do DEV sobre a versão publicada em https://livra.me/.
 - **FT-013** — Contratos das issues 1–5. Especificar ações, publicação híbrida e transição dos indicadores.
-- **FT-014** — Interface, conteúdo e transição dos índices. Retomar #4 após a publicação compatível em jcempro/indices. #1–3 e #5 encerradas com FT-005 e FT-010.
-- **FT-024/025** — core#7 e #8. Normatizar e planejar a autonomia Rust. Implementação suspensa até aprovação explícita do DEV.
+- **FT-024** — Paridade Rust e condição de release. Eliminar as limitações de N10 e A16, distinguir entrega de adoção web e especificar prova integral por alvo.
+- **FT-025** — CORE autônomo em Rust. Disponibilizar todo o CORE em Rust nativo e WASM com compatibilidade integral.

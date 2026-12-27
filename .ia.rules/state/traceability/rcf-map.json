@@ -4,14 +4,15 @@
   "entries": [
     {
       "artifacts": [
-        "config/produto.json"
+        "scripts/biblioteca.mjs",
+        "scripts/pacotes.py"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "3f5d63cfdfaa4b089e36b0a6",
+      "ft": "FT-025",
+      "id": "9a0e9202575675c0409d1430",
       "line": 5,
       "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "36ad98e33cb1ad0ea11edcf01d05f2ef0bc75364cceab172f89e5df055be7727",
+      "sentenceSha256": "2c763bbb81540db3bf3c09095dc60323eef245aeeb031f6b69a6e16fc0ab334b",
       "state": "pending",
       "syncCommit": ""
     },
@@ -44,33 +45,86 @@
     {
       "artifacts": [
         ".github/workflows/release.yml",
-        "package.json",
-        "scripts/motor.mjs",
         "scripts/pacotes.py"
       ],
-      "commit": "0c34ff6ab2a45ca3fe3ed2738f7971bc1356d7d3",
-      "ft": "FT-016",
-      "id": "c9c8c83a94479ea21a6d5baf",
+      "commit": "",
+      "ft": "FT-025",
+      "id": "e594ff36bfcf83852608995f",
       "line": 11,
       "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "a88c3e05f66a19fb4438ec43543adbfadf2f9d80c7586e81bc09e2daee33d52d",
-      "state": "synchronized",
+      "sentenceSha256": "d722a5d5989c035ab2120acd6965b6ef8198ca9a193d95e2c42bba6a43c390b1",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "scripts/pacotes.py",
+        "tests/nativos.py"
+      ],
+      "commit": "",
+      "ft": "FT-025",
+      "id": "5edddfe8e5a6ff8f0116d5af",
+      "line": 13,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "94a3fd8ec77d01b06e86b8342490611ec107a825332059745d1191f6d5dbd3ee",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "config/alvos-core.json",
+        "scripts/motor.mjs",
+        "tests/nativos.py"
+      ],
+      "commit": "",
+      "ft": "FT-025",
+      "id": "21a35ed6dd70f5d95d85962b",
+      "line": 17,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "c149ed7a044d87295479e8f0e765cf4c49eda53012ad8f3c09acb225627a3c26",
+      "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
         ".github/workflows/release.yml",
-        "package.json",
-        "scripts/biblioteca.mjs",
+        "tests/nativos.py"
+      ],
+      "commit": "",
+      "ft": "FT-025",
+      "id": "049037f4523258ec79cf1f56",
+      "line": 26,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "6df77f9aa5c999a093090b67e27296f70d1a16662e567b82cde7a1d912ee7583",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/release.yml",
         "scripts/pacotes.py"
       ],
-      "commit": "0c34ff6ab2a45ca3fe3ed2738f7971bc1356d7d3",
-      "ft": "FT-016",
-      "id": "eb2ffa9d984c3c48f3d509af",
-      "line": 13,
+      "commit": "",
+      "ft": "FT-025",
+      "id": "3b62e8879d330c6b9f87c946",
+      "line": 28,
       "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "275de50e1da638c5391bee13b1114f8bbbd82b2fd79199ad32c98d2c6ab7f67f",
-      "state": "synchronized",
+      "sentenceSha256": "f37e8effe7af6a4462e1e777ca506b8cb09b51b798399b103685dfc4c559b7a2",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        ".github/workflows/release.yml",
+        "scripts/pacotes.py"
+      ],
+      "commit": "",
+      "ft": "FT-025",
+      "id": "4192186b1a78959ca5b554d2",
+      "line": 30,
+      "rcf": "_RCF/arquitetura.md",
+      "sentenceSha256": "6fc46f209f8374024285b0636b6169128b3929ecfa80a0679316fb5eca16b6c6",
+      "state": "pending",
       "syncCommit": ""
     },
     {
@@ -405,34 +459,29 @@
     },
     {
       "artifacts": [
-        "benchmarks/motores.ts",
-        "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "src/core/rust/livra.h",
+        "src/core/ts/wasm.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "fd5e70a3dd6e56c4ba0177b9",
+      "ft": "FT-025",
+      "id": "08bc484e5e6492059a33b1a2",
       "line": 6,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "1dedab50de5792ec340f99403a5fc62b45a7390f8c71a206ea2dedcbeeae5e6c",
+      "sentenceSha256": "baab3c3ee8e60c5054ccb93a9ca9b08d3c1d49110742183744d3e4d2b1574156",
       "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "benchmarks/motores.ts",
-        "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts",
-        "tests/precisao22.test.ts"
+        "src/core/ts/motor.ts",
+        "tests/biblioteca.mjs"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "2dc6e0a7028f8e1a63547c20",
+      "ft": "FT-025",
+      "id": "c68ddb647ae4c78aa54737a3",
       "line": 8,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "4769a5957b903caf9eb6a62eb6cf2a770ac440f3489b38bff3b178a06260cb29",
+      "sentenceSha256": "5333e2da81adf80a5cd157046299140cdbddef0c1d01936d663ea60c1a92c17e",
       "state": "pending",
       "syncCommit": ""
     },
@@ -456,17 +505,15 @@
     },
     {
       "artifacts": [
-        "benchmarks/motores.ts",
-        "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "tests/nativos.py",
+        "tests/vetores.test.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "5eb14c2b195ff159c09c5aae",
+      "ft": "FT-025",
+      "id": "8aac0f736e6a7e0fa6ed9e8a",
       "line": 12,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "c651edc06647fbb1a673497a82b020eacddc5513b2a70d417e58ef69a97bd173",
+      "sentenceSha256": "5f2a88e7afe42cf40e3e63cd6eb5965c44139a30cf8a156e9ee0fc5120654e41",
       "state": "pending",
       "syncCommit": ""
     },
@@ -488,17 +535,15 @@
     },
     {
       "artifacts": [
-        "benchmarks/motores.ts",
-        "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "src/core/ts/motor.ts",
+        "tests/biblioteca.mjs"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "d4058b53b40748395a49c4b7",
+      "ft": "FT-025",
+      "id": "ae230e2102b66027222f20c6",
       "line": 16,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "68875a0e48885db73c119d45e2790277adb8730a459d11347dc8585509f828f2",
+      "sentenceSha256": "07247b7496e3f6951c41120cb5ad6fc5baa9e946bf55003e9ba6aafb869ac6b9",
       "state": "pending",
       "syncCommit": ""
     },
@@ -536,33 +581,29 @@
     },
     {
       "artifacts": [
-        "benchmarks/motores.ts",
-        "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "src/core/ts/motor.ts",
+        "tests/biblioteca.mjs"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "2b18f234dd5694b9fa201840",
+      "ft": "FT-025",
+      "id": "1059c4420611066f5b21e764",
       "line": 24,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "b3e638381da819e0c92d223e08cb6b557cd2a15b9a693db1b0c523e60fe7a534",
+      "sentenceSha256": "26c666daf90646d7f239e7fc09dace9c3b6c3ee7f3a8ccebe5d05c81411a942d",
       "state": "pending",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "benchmarks/motores.ts",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/index.ts",
-        "src/core/ts/projecao.ts"
+        "src/core/ts/wasm.ts"
       ],
       "commit": "",
-      "ft": "FT-005",
-      "id": "b2c31cb429a76992167c0c20",
+      "ft": "FT-025",
+      "id": "b2c15ff6c1449e31d9d746e6",
       "line": 26,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "7e000cb9f13615e6eb53946bfa1631f18c272840e975444460bd2c7c7e2f35fb",
+      "sentenceSha256": "bdc2904c5b4eb77a3db60e54a325240c563162404f856f6d1e11d99129062d03",
       "state": "pending",
       "syncCommit": ""
     },
@@ -586,20 +627,60 @@
     },
     {
       "artifacts": [
-        "scripts/biblioteca.mjs",
-        "scripts/motor.mjs",
+        "src/core/rust/livra.h",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/motor.ts",
-        "src/core/ts/wasm.ts",
-        "tests/biblioteca.mjs"
+        "src/core/ts/wasm.ts"
       ],
-      "commit": "55e3e9ea712cd5fe895cf6a6736e58428452fdaa",
-      "ft": "FT-016",
-      "id": "3e93320db5093673ed6d849a",
+      "commit": "",
+      "ft": "FT-025",
+      "id": "5b6fa4f967d3fbcb63ef5280",
       "line": 32,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "13f906c7e2b25ba2282e6ea54240518e208ad9f101f2910b46b50c0047214649",
-      "state": "synchronized",
+      "sentenceSha256": "85adc580f3ff6d7060f32f66c7af49e91a32644ed5fe07f594c2e039e0675b21",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/livra.h",
+        "tests/compatibilidade.test.ts"
+      ],
+      "commit": "",
+      "ft": "FT-025",
+      "id": "c36d1da0dbb10508973b1407",
+      "line": 34,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "b830d4376f7d77e0a716669b6f74e2fcca1b0ce5145e38da1f091ab4537ce9dc",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "tests/oraculo.ts",
+        "tests/vetores.ts"
+      ],
+      "commit": "",
+      "ft": "FT-025",
+      "id": "183dac2e7132e10d3b421be5",
+      "line": 38,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "f3be74fcc8ae19f1012be43360860f728bbeafd60c237bc7c0a971289db57db3",
+      "state": "pending",
+      "syncCommit": ""
+    },
+    {
+      "artifacts": [
+        "src/core/rust/src/lib.rs",
+        "tests/biblioteca.mjs",
+        "tests/nativos.py"
+      ],
+      "commit": "",
+      "ft": "FT-025",
+      "id": "d7b1d594018a9492dd9ec7aa",
+      "line": 40,
+      "rcf": "_RCF/nucleo.md",
+      "sentenceSha256": "a51e0cd049703238b47b3c61f92883a9dd9fbdef3e75b5b9c901a95a1f5d45cf",
+      "state": "pending",
       "syncCommit": ""
     },
     {

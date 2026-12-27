@@ -106,6 +106,7 @@ O build grava os módulos em `dist/core/browser/`.
 - [Contratos do CORE](RCF.md) — consulte fórmulas, precisão e critérios de equivalência.
 - [Separação dos projetos](docs/separacao.md) — identifique as responsabilidades do motor e da interface.
 - [Auditoria histórica](docs/auditoria.md) e [README do monólito](https://github.com/livra-me/core/blob/0c34ff6/README.md) — acompanhe a origem dos algoritmos e a operação anterior.
+- [Plano de homologação do Rust](docs/plano-rust.md) e [frentes em andamento](handoff.md) — acompanhe os requisitos ainda em validação.
 - [Guia de governança](AGENTS.md) — confira as regras do repositório antes de contribuir.
 
 Para [relatar uma divergência](https://github.com/livra-me/core/issues), inclua a versão do CORE, o ambiente, um pedido mínimo com valores fictícios e os resultados esperado e obtido.
