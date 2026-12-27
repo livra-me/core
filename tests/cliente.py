@@ -31,7 +31,7 @@ def historico():
                    sugestao={'i':.012})),json.loads(linhas[nome])
 
 
-def executar(alvo, comando):
+def executar(alvo, comando, glibc=None):
     """O comando inclui o emulador opcional e termina com o executável de teste."""
     targets = json.loads(Path('config/alvos-core.json').read_bytes())
     arquivo = Path('dist/core', 'livra-'+alvo+'.zip')
@@ -79,7 +79,7 @@ def executar(alvo, comando):
     relatorio=dict(suite=digest,sha256=pacote,target=targets[alvo],fallback=False,
                    commit=os.environ.get('GITHUB_SHA'),execucao='emulacao' if emulado else 'hardware',
                    memoria=int(pico[1]),medida='pico de memória residente do processo em bytes',
-                   apiAndroid=os.environ.get('API_ANDROID'),arquiteturaHost=platform.machine(),
+                   apiAndroid=os.environ.get('API_ANDROID'),glibc=glibc,arquiteturaHost=platform.machine(),
                    legado=[decodificar(l) for l in saida[len(casos):len(casos)+len(legado)]],
                    auxiliares=aux,assinaturaAuxiliares=assinatura(extras),
                    comando=comando,tempo=duracao,ambiente=platform.platform(),casos=resultados)

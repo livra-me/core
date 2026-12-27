@@ -10,6 +10,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 from gabarito import suite
+from auxiliares import auxiliares, assinatura
+from cliente import historico
 from evidencias import conferir_armv7, decodificar, exigir, igual, validar_resposta
 
 WEB = 'livra-wasm32-browser.zip'
@@ -73,9 +75,18 @@ def conferir(m, alvos, casos, suite_hash, hashes, pasta):
     exigir(esperados and len(casos)==len(esperados), 'suíte vazia ou duplicada')
     # N2. Além do gabarito manual, exija igualdade dos demais dados públicos.
     # A ordem dos destinos no manifesto não define uma implementação de referência.
+    extras = auxiliares()
+    digest_a1 = assinatura(extras)
+    aux = {c['id']:c['esperado'] for c in extras}
+    legado = [r for _,r in historico()]
     observados = {}
     for alvo, r in m['destinos'].items():
         exigir(r['sha256'] == hashes[pacote(alvo)] and r['suite'] == suite_hash, alvo+' obsoleto')
+        exigir(r.get('commit') == m['commit'], alvo+' revisão')
+        if alvo in NATIVOS:
+            exigir(r.get('assinaturaAuxiliares') == digest_a1 and igual(r.get('auxiliares'),aux),
+                   alvo+' auxiliares')
+            exigir(igual(r.get('legado'),legado), alvo+' regressões')
         exigir(r['target'] == alvos.get(alvo, alvo), alvo+' arquitetura')
         exigir(r['execucao'] in ('hardware', 'emulacao') and r['fallback'] is False, alvo+' execução')
         exigir(all(r.get(c) for c in ('ambiente','compilador','comando')), alvo+' evidência')

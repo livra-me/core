@@ -6,6 +6,7 @@ import os
 import sys
 import re
 from cliente import historico
+from glibc import ARQUIVOS
 from auxiliares import auxiliares, assinatura
 from gabarito import suite
 from evidencias import decodificar, exigir, igual, validar_resposta
@@ -52,6 +53,12 @@ def conferir(pasta, commit):
             exigir(type(r['memoria']) is int and r['memoria']>0 and r['tempo']>0,canal+' medição')
             exigir(r['assinaturaAuxiliares']==assinatura(extras) and igual(r['auxiliares'],aux),canal+' auxiliares')
             exigir(igual(r['legado'],legado),canal+' regressões')
+            if canal.endswith('-217'):
+                cpu=alvo.split('-')[0]
+                g=r['glibc']
+                exigir(g['versao']=='2.17' and g['pacote']==ARQUIVOS[cpu][2]
+                       and all('dist/pisos/'+cpu+'/'+s in g['libs'] for s in ('libc.so.6','libdl.so.2')),
+                       canal+' glibc')
             if alvo.endswith('-android'):
                 exigir(r['apiAndroid']==('21' if canal.endswith('-21') else '30'),canal+' API')
         for c in casos:

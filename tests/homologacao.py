@@ -23,9 +23,36 @@ class Controle(unittest.TestCase):
             self.relatorio(nome)
         for a in h.CANAIS:
             motor={'ts':'ts','wasm':'rust-wasm','worker':'rust-wasm'}.get(a,'rust-nativo')+'-decimal'
-            self.m['destinos'][a]=dict(sha256=self.hashes[h.pacote(a)],suite='v',target=self.alvos.get(a,a),
+            self.m['destinos'][a]=dict(commit=self.m['commit'],sha256=self.hashes[h.pacote(a)],suite='v',target=self.alvos.get(a,a),
                 execucao='hardware',fallback=False,ambiente='teste',compilador='teste',comando='teste',
                 memoria=1,tempo=1,casos={'exemplo':dict(estado='aprovado',operacao='projetar',observado=dict(estado='unico',valor=1,motor=motor,versao=2))})
+
+            if a in h.NATIVOS:
+                extras=h.auxiliares()
+                self.m['destinos'][a].update(assinaturaAuxiliares=h.assinatura(extras),
+                    auxiliares={c['id']:c['esperado'] for c in extras},legado=[r for _,r in h.historico()])
+
+    def test_anexos_nativos(self):
+        self.validar()
+        for alvo in h.NATIVOS:
+            r=self.m['destinos'][alvo]
+            for campo in ('commit','assinaturaAuxiliares','auxiliares','legado'):
+                with self.subTest(alvo=alvo,campo=campo):
+                    anterior=r.pop(campo)
+                    with self.assertRaises(ValueError):
+                        self.validar()
+                    r[campo]=anterior
+            with self.subTest(alvo=alvo):
+                r['legado'].reverse()
+                with self.assertRaisesRegex(ValueError,'regressões'):
+                    self.validar()
+                r['legado'].reverse()
+                id=next(iter(r['auxiliares']))
+                anterior=r['auxiliares'][id]
+                r['auxiliares'][id]={'erro':'troca'}
+                with self.assertRaisesRegex(ValueError,'auxiliares'):
+                    self.validar()
+                r['auxiliares'][id]=anterior
 
     def relatorio(self,nome,**alteracoes):
         doc={k:self.m[k] for k in ('commit','suite','versao','pacotes')}

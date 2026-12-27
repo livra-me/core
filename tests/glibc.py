@@ -80,7 +80,8 @@ def testar(cpu,local):
     raiz=Path('dist/pisos')/cpu
     gcc,interpretador,qemu=COMPILADORES[cpu]
     if not local:
-        subprocess.run([gcc,'-O2','-fno-pie','-fno-stack-protector','-c','tests/cliente.c',
+        subprocess.run([gcc,'-O2',*(['-U_TIME_BITS','-D_TIME_BITS=32'] if cpu in ('arm32','x86') else []),
+                        '-fno-pie','-fno-stack-protector','-c','tests/cliente.c',
                         '-o',str(raiz/'cliente.o')],check=True)
         subprocess.run([gcc,'-nostdlib','-no-pie','-Wl,--dynamic-linker=/lib/'+interpretador,
                         '-o','cliente','crt1.o','crti.o','cliente.o','libc.so.6','libdl.so.2',
@@ -95,7 +96,7 @@ def testar(cpu,local):
             raise RuntimeError(libs)
     print(libs)
     os.environ['LIVRA_PASTA_PROVAS']='dist/provas-glibc217'
-    executar(cpu+'-linux',[*cmd,cliente])
+    executar(cpu+'-linux',[*cmd,cliente],glibc=dict(versao='2.17',pacote=ARQUIVOS[cpu][2],libs=libs))
 
 
 if __name__=='__main__':
