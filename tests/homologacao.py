@@ -111,6 +111,10 @@ class Controle(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validar_resposta('wasm',c,r)
                 r['serie'][1][campo]-=1
+        # A soma fecha, mas os juros foram indevidamente classificados como depósito.
+        r['serie'][1].update(mov=9999,juro=1)
+        with self.assertRaises(ValueError):
+            validar_resposta('wasm',c,r)
 
 
 if __name__ == '__main__':

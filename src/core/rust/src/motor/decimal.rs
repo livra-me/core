@@ -417,7 +417,18 @@ pub(super) fn projetar(p: &Pedido, a: &mut Stats, direto: bool) -> R<V> {
         g = Some(cents(r.s)?)
     } else if taxa(k) {
         let cresce = k == CM || k == I || k == PI && !p.hoje;
-        let sinal = |r: &Amostra| if cresce { r.erro() } else { -r.erro() };
+        // Na fronteira exata, inverter o sentido da busca não deve tornar
+        // o zero negativo menor que a própria raiz.
+        let sinal = |r: &Amostra| {
+            let erro = r.erro();
+            if erro.is_zero() {
+                Z
+            } else if cresce {
+                erro
+            } else {
+                -erro
+            }
+        };
         let esq = avaliar(l, a)?;
         let dir = avaliar(u, a)?;
         if sinal(&esq) == Z && sinal(&dir) == Z {

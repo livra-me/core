@@ -36,8 +36,7 @@ jobs:
           python3 -B tests/homologacao.py
           sha256sum dist/core/livra-wasm32-browser.zip
           python3 -B -m zipfile -e dist/core/livra-wasm32-browser.zip dist/core/browser
-          node tests/gabarito.mjs
-          node tests/gabarito.mjs dist/core/browser --wasm
+          node tests/gabarito.mjs dist/core/browser --comparar
           node tests/legado-wasm.mjs
   nativo:
     if: github.event.repository.private == false

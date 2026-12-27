@@ -68,6 +68,9 @@ def validar_resposta(alvo, caso, resposta):
     for k, valor in caso['esperado'].items():
         exigir(k in resposta and igual(resposta[k],valor), alvo+' '+id+' divergente em '+k)
     exigir(('valor' in resposta) == (resposta['estado']=='unico'), id+' valor indevido ou ausente')
+    if id.startswith('inversa-') and id.split('-')[-1] in ('ir','pi','ca'):
+        vizinhos = [0] if id.endswith('-ir') else [-1e-12,0]
+        exigir(igual([p['valor'] for p in resposta['pontos']],vizinhos), id+' fronteira da taxa')
     if id=='deficit':
         exigir(igual(resposta['pontos'][0]['deficit'], {'mes':12,'falta':.01}), id)
     com_serie = caso['entrada'].get('serie') is True and resposta['estado']=='unico'
@@ -82,5 +85,11 @@ def validar_resposta(alvo, caso, resposta):
                    id+' saldo no mês '+str(m))
             for campo in ('mov','juro','ajuste'):
                 exigir(type(linha[campo]) is int, id+' centavos de '+campo)
+            mov, juro = fim-inicio, 0
+            if m and id=='poder-de-compra':
+                mov, juro = 8372, round(8372*(Fraction(101,100)**(m-1)-1))
+            elif m and id.startswith('arredondamento-'):
+                mov, juro = 0, 1
+            exigir(linha['mov']==mov and linha['juro']==juro, id+' componentes no mês '+str(m))
             exigir(inicio+linha['mov']+linha['juro']+linha['ajuste']==fim and abs(linha['ajuste'])<=2,
                    id+' fechamento no mês '+str(m))

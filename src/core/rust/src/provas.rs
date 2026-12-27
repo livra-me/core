@@ -26,6 +26,21 @@ fn gabarito_independente() {
         if caso["id"] == "vinculado-1440" {
             assert!(r["avaliacoes"].as_u64().unwrap() <= 13)
         }
+        if caso["id"].as_str().unwrap().starts_with("inversa-") {
+            let pontos = r["pontos"].as_array().unwrap();
+            match caso["entrada"]["alvo"].as_str().unwrap() {
+                "ir" => {
+                    assert_eq!(pontos.len(), 1);
+                    assert_eq!(pontos[0]["valor"].as_f64(), Some(0.));
+                }
+                "pi" | "ca" => {
+                    assert_eq!(pontos.len(), 2);
+                    assert_eq!(pontos[0]["valor"].as_f64(), Some(-1e-12));
+                    assert_eq!(pontos[1]["valor"].as_f64(), Some(0.));
+                }
+                _ => {}
+            }
+        }
         for (k, v) in caso["esperado"].as_object().unwrap() {
             if v.is_number() {
                 assert_eq!(r[k].as_f64(), v.as_f64(), "{} {k}", caso["id"])

@@ -47,6 +47,22 @@ export async function validar(dir,wasm=false){
   assert.equal(falhas.length,0,falhas.slice(0,12).join('\n'))
   conferirLote(wasm?'wasm':'ts',casos,resultados)
   console.log(wasm?'Rust/WASM':'TS',casos.length,'casos aprovados')
+  return resultados
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href)
-  await validar(process.argv[2]||'dist/core/browser',process.argv.includes('--wasm'))
+
+/** N2. Compara a representação JSON pública. O nome e o custo do motor variam. */
+export function comparar(casos,origem,destino){
+  function observavel({motor,passos,avaliacoes,...dados}){
+    return JSON.parse(JSON.stringify(dados))
+  }
+  assert.equal(origem.length,casos.length)
+  assert.equal(destino.length,casos.length)
+  for(const [i,c] of casos.entries())
+    assert.deepEqual(observavel(origem[i]),observavel(destino[i]),c.id)
+  console.log('Comparação de respostas e séries completas',casos.length,'OK')
+}
+if(import.meta.url===pathToFileURL(process.argv[1]).href){
+  const dir=process.argv[2]||'dist/core/browser'
+  if(process.argv.includes('--comparar'))comparar(suite(),await validar(dir),await validar(dir,true))
+  else await validar(dir,process.argv.includes('--wasm'))
+}

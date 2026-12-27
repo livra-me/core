@@ -52,6 +52,14 @@ As sequências esperadas para os valores artificiais mi=1, i=2, cm=3, pm=4, nm=5
 
 A taxa mensal de 12% efetivos ao ano é a solução positiva de (1 + i)¹² = 112/100, isto é, i = (112/100)^(1/12) − 1. Para a grade de 12 casas, compare os dois pontos médios vizinhos por multiplicação inteira. Com D = 2.000.000.000.000, vale 100 × 2.018.977.585.869¹² < 112 × D¹² < 100 × 2.018.977.585.871¹². A potência é crescente nesse intervalo. Logo 0,0094887929345 < i < 0,0094887929355 e o resultado é **0,009488792935**. A expectativa inicial 0,009488792934 descartava a fração após o cinco. Esta correção afeta o teste auxiliar, fora das três suítes congeladas.
 
+## Conferência de movimentos e juros
+
+Nas inversões com taxas zero e na evolução direta, o movimento em centavos é a diferença dos saldos manuais e o juro é zero. Nos dois casos de arredondamento com um mês, o movimento é zero e o juro publicado é um centavo. Na meta de poder de compra, cada movimento vale 8.372 centavos e o juro do mês m vale 8.372 × ((101/100)^(m−1) − 1) centavos antes do arredondamento. O ajuste reconcilia o fechamento com essas parcelas arredondadas em separado. Na abertura todos os movimentos, juros e ajustes são nulos.
+
+## Raiz nula nas inversões decrescentes
+
+Na ficha v2, o saldo de R$ 3.600 cobre a meta de R$ 3.600 exatamente com imposto zero. Na retirada e na renda a taxa zero também resolve a igualdade por subtração dos fluxos. Para imposto, zero é o limite inferior da grade e o único ponto a registrar na igualdade. Para inflação da meta em valor de hoje ou reajuste de saques, há um vizinho admissível à esquerda. A fronteira da busca é a própria taxa zero e o par em ordem crescente é [−0,000000000001, 0]. O zero com sinal trocado continua uma igualdade. Aplicar aos três casos de imposto, aos três de inflação e aos dois de reajuste de saques.
+
 ## Regressão v3 de arredondamento
 
 Um real com taxa de 0,56% por um mês vale R$ 1,0056, ou 100,56 centavos. Está acima do meio centavo, então o saldo é 101 centavos. Um real com taxa de 1,49% vale 101,49 centavos e também resulta em 101 centavos. Apenas 100,50 e 101,50 centavos são empates nesses intervalos. A regra do par os leva a 100 e 102. Descartar as casas após o cinco criaria um empate falso.

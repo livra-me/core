@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {mkdtempSync,readFileSync,readdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {chromium} from 'playwright-core'
-import {suite,conferir,conferirLote} from './gabarito.mjs'
+import {suite,conferir,conferirLote,comparar} from './gabarito.mjs'
 
 const dir=mkdtempSync('dist/core/web-')
 execFileSync(process.env.PYTHON||'python',['-B','-m','zipfile','-e','dist/core/livra-wasm32-browser.zip',dir])
@@ -91,6 +91,7 @@ try{
     assert.equal(resultados.length,casos.length)
     resultados.forEach((r,i)=>{assert.match(r.motor,puro?/^ts-/:/^rust-wasm-/);conferir(casos[i],r)})
     conferirLote(puro?'ts':'worker',casos,resultados)
+    comparar(casos,isolados,resultados)
     console.log('Worker',motor,resultados.length,'casos e auxiliares OK')
     await ctx.close()
   }
