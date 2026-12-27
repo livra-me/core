@@ -4,398 +4,12 @@
   "entries": [
     {
       "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/mercado.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "dda36d80e3eb0eb1d035a0fc",
-      "line": 6,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "434c823674d6118fde2b54598586d60db6d9c53b42fb718e8c4bc820db48349d",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "4df4da1d297479bab832f703",
-      "line": 8,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "bf77a0dd90ad18b7b92d756eecd4f230a09871d6893e8f581c706398269d36f2",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "b3c6be2b3fae917e022f9eff",
-      "line": 10,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "2e1cd3c85c4029bd6f051f5dacda9e19e0ca21d1e7c9449abfa5eb8cc142250f",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "96bf24b9df083c737bb81df4",
-      "line": 12,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "78722559d8f51bdbca92a3a9315ad5cab51ff472b8f13d0d9ba772448f923eb1",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "521b94e6e9b4ab996a15b327",
-      "line": 14,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "922751b2a4b84dcf81346473853fc25d013d80288498594958708c3de6aeb915",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "6b8019e16ae3105343b9199a",
-      "line": 16,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "6ea674bc5e79b30a1a80e8352b57a32359190b8ebf09519f4a8feaa201bf2648",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "ddaa081385cc6f419f828e37",
-      "line": 18,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "e18f6bdff6ff7c4f7453b755d8c2cf3ea89f5cf06084bb8937735d6d986d0454",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "21d872670fdf62d4cd3b10c8",
-      "line": 20,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "bd8f7f3754191e5628ebe57a57379f2c8b1ea0ecf74860c68591d5444704e223",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "c3af23e2c8bbae64b4beee55",
-      "line": 22,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "d60bcbae4f7afdc5872b7fb5ceea9ac9dabee422e980c516303540068aa3a40e",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "b6c3c42daa8bc2ee086f872c",
-      "line": 24,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "caa6d69c40d871345e553506a2ac4caabbc2955d13d8587a6116af2e993fa116",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/divulgacao.json",
-        "src/web/compartilhar.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "c9f82bd0bee09394e3c48bc7",
-      "line": 26,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "bbd9a86b97950dc1ee13cfc7c28ff80bd59a7e6f26c36a32a00b23f8a3fb09c0",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "e0eb3ad241d94d86a4a4d1d3",
-      "line": 28,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "3f3416fd92bcce1b205625e21e50f64822ae961c669bb0734c18b819c8e1c721",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "32ea70a2810eb23d35063a20",
-      "line": 30,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "060518b707c96315ea3844ebcbc23baa0c1b6a3774d8624b71d8330cc84c9fda",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "5729ddc3df68613c0d1b870b",
-      "line": 32,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "5785b6668e5241484763c7e92cc03da0dbbbe4b1ef4ea63668edde12e0b85b5d",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/politica.ts",
-        "src/web/guia.tsx",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/navegacao.mjs",
-        "tests/politica.test.ts",
-        "tests/publico.mjs",
-        "vite.config.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "9e3902843380f7963e5520a6",
-      "line": 36,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "77601259a4221487d7bdc9850549a4360b75154fd9e4404016e052f949f9be47",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/politica.ts",
-        "src/web/guia.tsx",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/navegacao.mjs",
-        "tests/politica.test.ts",
-        "tests/publico.mjs",
-        "vite.config.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "bb30fe5501dd42c989217381",
-      "line": 38,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "ea47f24a2f3ae5fa7ae8906da56d8a681b6aa323c0b577f39da7e2ebee1b3cd5",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/politica.ts",
-        "src/web/guia.tsx",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/navegacao.mjs",
-        "tests/politica.test.ts",
-        "tests/publico.mjs",
-        "vite.config.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "4225721e3ba301f27f959551",
-      "line": 40,
-      "rcf": "_RCF/acesso.md",
-      "sentenceSha256": "3e8b4fb3eee216648c0a925a3d570de345033d24ac380b7e421ff7d2429f5c33",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "ab0867d459d3e84b905c83a5",
-      "line": 8,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "debea6ad8818abdf309e45a75d7a13e43a5ecc869acb035ff0af983f4ec129ba",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "59c0200ddec10733c07a2fcd",
-      "line": 10,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "37e7ca3d38dd06f43a986303a75c766f51ef566d8390aed42d3b83dceacc9741",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/banco.ts",
-        "src/integracoes/planos-locais.ts",
-        "src/web/arquivo.ts",
-        "src/web/index.tsx",
-        "src/web/locais.tsx",
-        "src/web/simulador.tsx",
-        "tests/locais.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "b8f7abda4ef5f589ba1f85ea",
-      "line": 12,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "1c0f3a210fb7412a7b110bb33a4b4ffd1e68c9ad352f7066df9b94ff15018e1b",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "12ef53f60f313fe03fa5cc52",
-      "line": 14,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "bb608b991ffffd5421ef46fd5ba21a64365e36bfe9a6fbdba286962e6e07a83d",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "d37ad3a50feea21101d5e2ca",
-      "line": 16,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "48dca177aad95061393e843dd6dd362ba077295cdee7772088cd81285ab32987",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "9d5c56e1d7d397aa274d2939",
-      "line": 18,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "70560c75b937fd1aeb08542c1e607dcbbfae15048e2add9ba19c4de7ad883ccb",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "fd4da65fbe1263074aebc32f",
-      "line": 22,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "4620979f13d3dc8a568b4bdfa0255552a45f58655d7a6752be275f3f7fb5bf71",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
+        "config/produto.json"
       ],
       "commit": "",
       "ft": "FT-005",
       "id": "3f5d63cfdfaa4b089e36b0a6",
-      "line": 24,
+      "line": 5,
       "rcf": "_RCF/arquitetura.md",
       "sentenceSha256": "36ad98e33cb1ad0ea11edcf01d05f2ef0bc75364cceab172f89e5df055be7727",
       "state": "pending",
@@ -403,13 +17,12 @@
     },
     {
       "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
+        "config/produto.json"
       ],
       "commit": "",
       "ft": "FT-005",
       "id": "8de50b664368285d6c3b9e42",
-      "line": 26,
+      "line": 7,
       "rcf": "_RCF/arquitetura.md",
       "sentenceSha256": "e8c79991148644d8e841302775c32ca1f99b3ad76307883d18339a84c45bf05d",
       "state": "pending",
@@ -417,93 +30,14 @@
     },
     {
       "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
+        "config/produto.json"
       ],
       "commit": "",
       "ft": "FT-005",
       "id": "e4813f2f5ba2b1c9aba6c454",
-      "line": 28,
+      "line": 9,
       "rcf": "_RCF/arquitetura.md",
       "sentenceSha256": "5966660cd1acf0662e1c510389e149b86e4c7460f6824f37ab57a41f40eea22c",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "25b728136f5d479d379710bf",
-      "line": 30,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "921da652117493d8612af9f513295984645b3dfda624085e02315a376cafa342",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "c48ed574276e085cfd11d226",
-      "line": 32,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "6fe1999bd2f08aaede9da78c409094fd5b6dcf4857ab93466eb78a1f2924762b",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        ".ia.rules/hooks/pages.js",
-        ".ia.rules/hooks/publish.js",
-        "config/produto.json",
-        "scripts/distribuicao.mjs",
-        "scripts/indicadores.mjs",
-        "scripts/semana.mjs",
-        "src/integracoes/boletim.ts",
-        "src/integracoes/consolidado.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts",
-        "tests/navegacao.mjs",
-        "tests/publico.mjs",
-        "tests/selecao.mjs",
-        "vite.config.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "e07063d1b1ed5d0e066c0366",
-      "line": 34,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "7f7dfdf9f8ae4e04ae4fd9a7f82bd73fc217cc4602568c862c1ae2719b44401f",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/distribuicao.mjs",
-        "scripts/publicacoes.mjs",
-        "src/web/index.html"
-      ],
-      "commit": "",
-      "ft": "FT-014",
-      "id": "e4f3a95e80da42672d7542fd",
-      "line": 36,
-      "rcf": "_RCF/arquitetura.md",
-      "sentenceSha256": "51c37a3e752e9d1246539f58080414c5396e3f8cfe7fad5585a03630a893b54d",
       "state": "pending",
       "syncCommit": ""
     },
@@ -515,7 +49,7 @@
       "commit": "",
       "ft": "FT-016",
       "id": "c9c8c83a94479ea21a6d5baf",
-      "line": 38,
+      "line": 11,
       "rcf": "_RCF/arquitetura.md",
       "sentenceSha256": "a88c3e05f66a19fb4438ec43543adbfadf2f9d80c7586e81bc09e2daee33d52d",
       "state": "pending",
@@ -523,14 +57,13 @@
     },
     {
       "artifacts": [
-        ".github/workflows/release.yml",
         "package.json",
         "scripts/biblioteca.mjs"
       ],
       "commit": "",
       "ft": "FT-016",
       "id": "eb2ffa9d984c3c48f3d509af",
-      "line": 40,
+      "line": 13,
       "rcf": "_RCF/arquitetura.md",
       "sentenceSha256": "275de50e1da638c5391bee13b1114f8bbbd82b2fd79199ad32c98d2c6ab7f67f",
       "state": "pending",
@@ -542,9 +75,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -563,9 +93,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -583,9 +110,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -603,9 +127,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -623,10 +144,7 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
         "tests/fronteiras.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -644,9 +162,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -664,9 +179,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -684,10 +196,7 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
         "tests/fronteiras.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -706,9 +215,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -727,10 +233,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
-        "tests/navegacao.mjs",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -748,9 +250,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -769,9 +268,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -790,9 +286,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -810,10 +303,7 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
         "tests/fronteiras.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -832,9 +322,6 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts",
         "tests/projecao.test.ts"
       ],
@@ -853,10 +340,7 @@
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
         "tests/fronteiras.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -874,9 +358,7 @@
         "src/core/ts/fechamento.ts",
         "src/core/ts/projecao.ts",
         "src/core/ts/validar.ts",
-        "src/web/relatorio.ts",
         "tests/fronteiras.test.ts",
-        "tests/matriz.test.ts",
         "tests/projecao.test.ts"
       ],
       "commit": "",
@@ -892,9 +374,6 @@
       "artifacts": [
         "src/core/ts/premissas.ts",
         "src/core/ts/projecao.ts",
-        "src/web/calculo.worker.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts",
         "tests/fronteiras.test.ts"
       ],
       "commit": "",
@@ -909,10 +388,7 @@
     {
       "artifacts": [
         "src/core/ts/premissas.ts",
-        "src/core/ts/projecao.ts",
-        "src/web/calculo.worker.ts",
-        "src/web/simulador.tsx",
-        "tests/equivalencia.test.ts"
+        "src/core/ts/projecao.ts"
       ],
       "commit": "",
       "ft": "FT-005",
@@ -920,1169 +396,6 @@
       "line": 76,
       "rcf": "_RCF/calculos.md",
       "sentenceSha256": "a0dd16844fce275d1785fb6395377934aede13e7726807bced584a1583274709",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/serie.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "ed965018d7ab4a05cca4e1aa",
-      "line": 6,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "71226cc6417eee81502eb0998dc74301cffc5fb2293cbcbd5be292b99d023207",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/serie.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "da3ffc9905f12a6031b21701",
-      "line": 8,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "a808ac02678ea33ef52f520513049b5adcdcbe8dd238c2e0ca9a489f616d8f45",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/serie.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "eada137f2ac74a4bdc23e4cc",
-      "line": 10,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "f918b5def8dab0892ce06ebcfbd448459a0eb9ff5b659dd5d0c1c98d6c9a7102",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/serie.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "04c820fefd8fcab1b19d8da7",
-      "line": 12,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "ebee9baa308e0de08b7d69113a1ed5238ca038272e7b9d5b66830e9641ee1e8d",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/serie.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "df7c149eb1df911fcbb0059f",
-      "line": 14,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "264a692b44d6fdc56847d681832b0e5b48b327152af0431d3c4a1b00d9614c8f",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/bolsa.mjs",
-        "scripts/cvm.py",
-        "scripts/semana.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/menu.mjs",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "6fcf0dfd5fe851f921d1e1e1",
-      "line": 16,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "569b1ba9ca683494d09ed9e5a55b67e159beda75308ddd6805c49bc748ddee26",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/serie.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "e15336ee4ad9cbb99cbc81fe",
-      "line": 18,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "594f330d5a63b81853cdda39452dd6d941f512b09df5f1037f81749927efe298",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/core/ts/premissas.ts",
-        "src/integracoes/indices.ts",
-        "tests/equivalencia.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "67f5e1b4e4106e8039d4a22c",
-      "line": 20,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "935122025ef95fff550892ee4f1383ee2e6c97e0ddb799c7896677b6ee631251",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/referencia.ts",
-        "src/web/serie.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "7470652cd8fe902885fd794b",
-      "line": 22,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "23993d3f4f02d849799fbcbb6d9bea70d2df06e2528e279ad020d3c42099cfce",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/referencia.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "020dc8b18e1607e99899a749",
-      "line": 26,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "a69c744ffe7b61b49389216f432d0620f5da2bb3e02edb5a581c5a1fce7e4c55",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/referencia.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "bdef7a8e2009ac5cc6b7f371",
-      "line": 28,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "3e3fe21fe9786de4136bab49d3152a6ff50b58f5b781293d5879b3344fce0c44",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/bolsa.mjs",
-        "scripts/cvm.py",
-        "scripts/semana.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/menu.mjs",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "2d07fb03d83bebc049723fe0",
-      "line": 30,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "9502a0375e61338216c9ccfc089735c602ec85c67c0ded2cbb8176fb7901af84",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "f337b650e654c61701b0190e",
-      "line": 32,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "41b82616376b99b87638d05d9ba60ed026b77547ea5cfcf2fdbe14ced6d5eecf",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/indicadores.mjs",
-        "scripts/semana.mjs",
-        "src/integracoes/boletim.ts",
-        "src/integracoes/consolidado.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts",
-        "tests/selecao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "c6a2e57382c4ecee9575d613",
-      "line": 34,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "89eab84e48537896792ae91ed0d1cc66c609e7f3be0148ef348ca5ad5aa348dc",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/indicadores.mjs",
-        "scripts/semana.mjs",
-        "src/integracoes/boletim.ts",
-        "src/integracoes/consolidado.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts",
-        "tests/selecao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "4ca0b79467b10d41d7323f53",
-      "line": 36,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "9de0f72a61f27235e227624d3f67dcb082e5ae66b4be1965df5b8ba07281216d",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/indicadores.mjs",
-        "scripts/semana.mjs",
-        "src/integracoes/boletim.ts",
-        "src/integracoes/consolidado.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts",
-        "tests/selecao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "9ee5a979ce9a6eeb108816d2",
-      "line": 38,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "1a37c72122b1a7c8c66fd12ed29213bd32ad813bc2e24c5f1f62292c47d1661d",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/cvm.py",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/comparar.ts",
-        "src/web/formato.ts",
-        "src/web/index.tsx",
-        "src/web/menu.ts",
-        "src/web/pdf-comparacao.ts",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/menu.mjs",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "d1ce83a503c188599e354840",
-      "line": 40,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "e1742c9afd2ae5d46dcb42f2f26c60d087ca7645b2e57070cb6cc68ff48a3bea",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/rentabilidade.json",
-        "scripts/estatisticas.mjs",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/rentabilidade.ts",
-        "src/web/comparar.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "e616423bce4ecb55d4c5bad3",
-      "line": 42,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "14ad8bff27959d56872c337a24c3276645252f3f02e8b1963a341cc7028407c8",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "dados/originais/decada.json",
-        "scripts/bolsa.mjs",
-        "scripts/cvm.py",
-        "scripts/historico.py",
-        "scripts/indicadores.mjs",
-        "scripts/semana.mjs",
-        "tests/consolidacao.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "5b2a093c12356cf41588e7e9",
-      "line": 44,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "fbe92e07b520bc4a2166b3ef1119b4b50b89b633270e976344a08076570cca01",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/rentabilidade.ts",
-        "src/integracoes/trajetoria.ts",
-        "src/web/comparar.ts",
-        "src/web/simulador.tsx",
-        "tests/trajetoria.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "7d83e5221fa1002a8d81465e",
-      "line": 46,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "ce18828f7f035ee548d8440a702b0b120b41b75f47960471104e0e75313efc23",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/aprender.py",
-        "scripts/gerador.mjs",
-        "scripts/modelos.mjs",
-        "scripts/semana.mjs",
-        "src/integracoes/consolidado.ts",
-        "tests/consolidacao.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "1e47fb9a0d05478ccbc4e504",
-      "line": 48,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "3daf88db052cd08607032286382ddc67c18000cfc0994bc3a512c3e04c10d7bb",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/aprender.py",
-        "src/integracoes/trajetoria.ts",
-        "tests/consolidacao.node.mjs",
-        "tests/trajetoria.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "12a14beb1c712083fab5a09c",
-      "line": 50,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "404a5802fcb8b5a67e855574f57d70271fc9dc5625bfd3c11c21886f418c25a2",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/estudo-trajetorias-original.md",
-        "docs/estudo-trajetorias.md",
-        "scripts/estudo/comparar.mjs",
-        "scripts/estudo/perfis.py",
-        "scripts/estudo/trajetorias.mjs",
-        "tests/estudo.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "ed4d6d40d35e6d1257907725",
-      "line": 52,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "25cedb220d23d200e4662fccd1b98a36624d610b4fccb8e3df380f3076fe9d2b",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/estudo-trajetorias-original.md",
-        "docs/estudo-trajetorias.md",
-        "scripts/estudo/comparar.mjs",
-        "scripts/estudo/perfis.py",
-        "scripts/estudo/trajetorias.mjs",
-        "tests/estudo.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "2483222b425909523b13d3a7",
-      "line": 54,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "fc690016bab8c877ec3f0252903e0912ae39abb33a036e7205a0cb44f07589a9",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/estudo-trajetorias-original.md",
-        "docs/estudo-trajetorias.md",
-        "scripts/estudo/comparar.mjs",
-        "scripts/estudo/perfis.py",
-        "scripts/estudo/trajetorias.mjs",
-        "tests/estudo.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "ef8d696183dc7f3df93d82f5",
-      "line": 56,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "a24b86c6cad405cb16f796ae31581cf429fdb48226804ef4bb50815e13056745",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/estudo-regimes.md",
-        "scripts/estudo/regimes.mjs",
-        "tests/regimes.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "2c7b4bc4cf0008248f295ea8",
-      "line": 58,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "6a78b2f1bd3b243422d5c55daee03385005c9cab9cfe92e1d2e7c6ff8d9f98a8",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/estudo-regimes.md",
-        "scripts/estudo/regimes.mjs",
-        "tests/regimes.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "b032f7afc026b1cd7868c20a",
-      "line": 60,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "eaf9afdc7441f27fa7ad460a93217c649cc5ec2cf5a592d4335babeb697c3098",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/estudo-aportes.md",
-        "scripts/estudo/aportes.mjs",
-        "tests/aportes.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "6483856618b8e88d18cde643",
-      "line": 62,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "dbb16f1954525793fc85b1dc31ab899508d89cb28eaf46bccf81ca6216a80ab8",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/estudo-aportes.md",
-        "scripts/estudo/aportes.mjs",
-        "tests/aportes.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "cab494b8ba9b2b986c5458ed",
-      "line": 64,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "10169d99715d641d5f96dd60decf18a3ffa1cade541a92514877fe1984a9a96e",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "docs/transferencia-indices.md",
-        "tests/compatibilidade.mjs",
-        "tests/consolidacao.node.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-014",
-      "id": "e6c1cef74b6d9aed9f0b5a10",
-      "line": 66,
-      "rcf": "_RCF/dados.md",
-      "sentenceSha256": "e46356f42069678f8db96fe913633d7d3f4955da6830ed91f30df7ba43917e5e",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "de534b6a73ba71351013f689",
-      "line": 6,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "340ccf100099942abe9b42f628bce97057613b9597f649faca88b449d0a26383",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "scripts/cvm.py",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/comparar.ts",
-        "src/web/formato.ts",
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/menu.ts",
-        "src/web/pdf-comparacao.ts",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/menu.mjs",
-        "tests/mercado.test.ts",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "c00fb82d177a56a274f123fd",
-      "line": 8,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "3a2a7ea96550d0d0d7de3a11f76fddd0c3e178a40eb05761af0f512e0a13f333",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "87c7b49e5d3e645e686ad21a",
-      "line": 10,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "53ee956111482db56a384e73bd3a13a8e6eaae863096473df75ff45ee15320bb",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "369b994433d737dbf4b53fad",
-      "line": 12,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "ee464d9ed7c70cf085d6f2afba1232ce7279aba9b5b101025ec3358ac29137f9",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/banco.ts",
-        "src/integracoes/planos-locais.ts",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/locais.tsx",
-        "src/web/simulador.tsx",
-        "tests/locais.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "50563c0069a369774ba4bfbd",
-      "line": 14,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "5743ed01c91714adaa519a4f944565b2dff17ed48ab1f5378a547022319b44a2",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/banco.ts",
-        "src/integracoes/planos-locais.ts",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/locais.tsx",
-        "src/web/simulador.tsx",
-        "tests/locais.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "fcf7ea416715220e03deaaea",
-      "line": 16,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "48c890df2d5f1d68b094d8ac69a8bf253165765e2e6b5e49051fcc78b085f292",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "46639200c04fcd562c2e8ac5",
-      "line": 18,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "e8017a966b77caef450f583ad3fc4a89c20d994cc642e9e3c54cffd454e41de5",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/guia.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "e0b96619268796d17a5fd40a",
-      "line": 20,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "c93fcc6811d533c4b60a64e80b6d71ff8f44dc759790ed109a20c9fad7f22a34",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/core/ts/fechamento.ts",
-        "src/web/relatorio.ts",
-        "src/web/simulador.tsx",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "1dabd5ad6c979403c07d8da7",
-      "line": 22,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "2226b9316376a212dd7b741f16ea0dbff060cbdfb0825fee252e189aba5081b8",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/direitos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "bf3768a5a4753cf9650217e0",
-      "line": 24,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "633b5b0fcaea2cfdf23f1a8d29054aae8f1aaef0407dcf1ed3d39584ad4e1ffc",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "3e9410775da2334ceca792af",
-      "line": 26,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "ed9d94e506524950ff99939e5b8f7fd150e5a366c968f0cfcec226e4bfc0dbcd",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "2e6a4c385c2680ad17718cbc",
-      "line": 28,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "f35f66e8c014034cad7b6746c54ace076706e913305d92fc3303f61a8b52bad3",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "d09b1e07eb211830a4341ccf",
-      "line": 30,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "dd33bd1a94df21b405cca4234a70d210b5b94ca527bcb916c5ae58d9c314bf3c",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/rentabilidade.json",
-        "scripts/cvm.py",
-        "scripts/estatisticas.mjs",
-        "scripts/indicadores.mjs",
-        "scripts/semana.mjs",
-        "src/integracoes/boletim.ts",
-        "src/integracoes/consolidado.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/rentabilidade.ts",
-        "src/web/comparar.ts",
-        "src/web/formato.ts",
-        "src/web/index.tsx",
-        "src/web/menu.ts",
-        "src/web/pdf-comparacao.ts",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/indicadores.test.ts",
-        "tests/menu.mjs",
-        "tests/mercado.test.ts",
-        "tests/selecao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "24d43a1a00d6c7e4143fdff6",
-      "line": 32,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "b23dd952d21b5efc732ccc102b1f590efa5a305054a8138b38009e70d501df27",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/indicadores.mjs",
-        "scripts/semana.mjs",
-        "src/integracoes/boletim.ts",
-        "src/integracoes/consolidado.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/index.tsx",
-        "src/web/rentabilidade.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/consolidacao.node.mjs",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts",
-        "tests/selecao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "735c6b6ad7433b60e920ed05",
-      "line": 34,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "af01fc390c079ed791699f323458c3fe60061ffe308adadb94b1915b2a387923",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/rentabilidade.json",
-        "scripts/estatisticas.mjs",
-        "src/core/ts/projecao.ts",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/rentabilidade.ts",
-        "src/web/calculo.worker.ts",
-        "src/web/comparacao.tsx",
-        "src/web/comparar.ts",
-        "src/web/index.tsx",
-        "src/web/relatorio.ts",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/comparacao.test.ts",
-        "tests/comparar.mjs",
-        "tests/indicadores.test.ts",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "b45c8a1d15ec8c37f280c431",
-      "line": 36,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "0604405772a59516655dba61dae7012d28e6a0642f3844cedb4599f99d627407",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "tests/menu.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "964b08b61822e969e4fb0982",
-      "line": 38,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "192d2e66fbc1d33941b36a60044d94b0df7d929ac7386df89f39b480631eec3d",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "scripts/cvm.py",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/web/comparar.ts",
-        "src/web/formato.ts",
-        "src/web/index.tsx",
-        "src/web/menu.ts",
-        "src/web/pdf-comparacao.ts",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/menu.mjs",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "0e2c2f3920c613d2c7bb09f0",
-      "line": 40,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "cf9c25c50dcbd10796ab795e26d92fb451f4d56fc3eb8b372c9264563524e090",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/comparacao.tsx",
-        "src/web/pdf-comparacao.ts",
-        "src/web/relatorio.ts",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/comparar.mjs",
-        "tests/selecao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "f20db2d4b8ec81eee861ddbc",
-      "line": 42,
-      "rcf": "_RCF/experiencia.md",
-      "sentenceSha256": "d1784c62a1178f659fda017f5d3adc490e6e5e59cb53d12312d504f200cea651",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "src/web/serie.tsx",
-        "src/web/simulador.module.scss",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "06d59ec1233b5d60ae013d83",
-      "line": 6,
-      "rcf": "_RCF/interface.md",
-      "sentenceSha256": "4c3caff15b35e4362f3a4b24614396764ce5439c9ec9bc8f8ad4013d5341aade",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "src/web/serie.tsx",
-        "src/web/simulador.module.scss",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "7f76863450815bbb2461386f",
-      "line": 8,
-      "rcf": "_RCF/interface.md",
-      "sentenceSha256": "ed57229ee46acd2d97e93a8b6cbe3c3d93143b57fafbc24730b57ad5510efd33",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "src/web/serie.tsx",
-        "src/web/simulador.module.scss",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "f8772e359cd3aa581a87f60d",
-      "line": 10,
-      "rcf": "_RCF/interface.md",
-      "sentenceSha256": "6b9d45ab01f09ea17b7efc58086eff526b15950f9594bc38be332ad265c3e93b",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "src/web/serie.tsx",
-        "src/web/simulador.module.scss",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "be3195d1beae34f0e3f69684",
-      "line": 12,
-      "rcf": "_RCF/interface.md",
-      "sentenceSha256": "65b6e453721fbf823dc983cad451f67b0f27290599ea5689d97646d3688ce0ce",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/guia.tsx",
-        "src/web/index.html",
-        "src/web/index.tsx",
-        "src/web/pagina.scss",
-        "src/web/serie.tsx",
-        "src/web/simulador.module.scss",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs",
-        "tests/telas.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "008616baca82636a71905834",
-      "line": 14,
-      "rcf": "_RCF/interface.md",
-      "sentenceSha256": "87fce91ff8514b08057757801e57505920dfddefd0164320f59cebbd0db7e5ac",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/pagina.scss",
-        "src/web/rentabilidade.tsx",
-        "src/web/simulador.module.scss"
-      ],
-      "commit": "",
-      "ft": "FT-014",
-      "id": "b3aecf1d336783f8441f67ff",
-      "line": 16,
-      "rcf": "_RCF/interface.md",
-      "sentenceSha256": "11d3dcd22feff0dd15954c38d5c959e3cb88223d2fb417facf238a1273f99c37",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/web/rentabilidade.tsx",
-        "src/web/simulador.module.scss",
-        "tests/selecao.mjs"
-      ],
-      "commit": "4e26d4dda3ac04b64d0795c50458d28b1f02a5e2",
-      "ft": "FT-016",
-      "id": "0c2223d72b9cd911d182ddac",
-      "line": 18,
-      "rcf": "_RCF/interface.md",
-      "sentenceSha256": "146da9b6830482b2c8809380346223eded83ea33a73241b823ef8c0364d95bdd",
-      "state": "synchronized",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "capacitor.config.ts",
-        "mobile/android/build.gradle"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "405cee953736016fca1d2520",
-      "line": 6,
-      "rcf": "_RCF/movel.md",
-      "sentenceSha256": "594a4f8e9ab9796e8ca90c6153fd4b4ec822de8f4f74c539fdea871d9b3eec9a",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "capacitor.config.ts",
-        "mobile/android/build.gradle"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "81fe795e614986f788189904",
-      "line": 8,
-      "rcf": "_RCF/movel.md",
-      "sentenceSha256": "0368c387442f674998c97ea7de7d0fdb857aa75c1b60f8b3329464fae1487ce6",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "capacitor.config.ts",
-        "config/produto.json",
-        "mobile/android/build.gradle",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "5706a208ab557074c8d73ce8",
-      "line": 10,
-      "rcf": "_RCF/movel.md",
-      "sentenceSha256": "120872450d74c76a3b96039ce4906bd206fb97f1bb8961aad75b77c52d231c9b",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "capacitor.config.ts",
-        "mobile/android/build.gradle"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "64c1ff614c1c130d0e26d926",
-      "line": 12,
-      "rcf": "_RCF/movel.md",
-      "sentenceSha256": "e056be80320ca0699637f6713203fa2b1de05089bbb0213b95c6ebfe9302c687",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "capacitor.config.ts",
-        "mobile/android/build.gradle"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "7476b001797712b218504b1c",
-      "line": 14,
-      "rcf": "_RCF/movel.md",
-      "sentenceSha256": "cccc063f75338a42cdcc6c56f48558c54e649017d5df709651546fb010cb14af",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "capacitor.config.ts",
-        "mobile/android/build.gradle"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "a30ac29fc54214342fba7e08",
-      "line": 16,
-      "rcf": "_RCF/movel.md",
-      "sentenceSha256": "b8919c60b15fadf8e8a108ca68d233d9d97f733b43b12dab28414c1c64c7002a",
       "state": "pending",
       "syncCommit": ""
     },
@@ -2255,9 +568,7 @@
         "src/core/rust/src/lib.rs",
         "src/core/ts/index.ts",
         "src/core/ts/projecao.ts",
-        "tests/equivalencia.test.ts",
         "tests/fronteiras.test.ts",
-        "tests/matriz.test.ts",
         "tests/precisao22.test.ts"
       ],
       "commit": "",
@@ -2286,13 +597,12 @@
     },
     {
       "artifacts": [
-        "src/core/ts/index.ts",
-        "src/web/calculo.worker.ts"
+        "src/core/ts/index.ts"
       ],
       "commit": "",
       "ft": "FT-016",
       "id": "5b17ac0a3766f76098762021",
-      "line": 24,
+      "line": 5,
       "rcf": "_RCF/organizacao.md",
       "sentenceSha256": "aa1f5a6b0542b3edb095e81e569734ccb19c2d3fff0019f3f5163dacb3c14d06",
       "state": "pending",
@@ -2300,367 +610,12 @@
     },
     {
       "artifacts": [
-        "config/produto.json",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "4b501259798edc13c2b2652d",
-      "line": 8,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "189c896b3945d0a95660b1beb394badca17a850906c7c314d9d196bc8701e94e",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/indices.ts",
-        "src/integracoes/mercado.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/serie.tsx",
-        "src/web/simulador.tsx",
-        "tests/mercado.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "767e6fbb3419861048c1e204",
-      "line": 10,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "4a03f94fbe482d4dd0ae2b3d3e0d1a4c540a0fc66d61e60b392dae0ef2ef7f41",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "a82110cf178b72af9df20c61",
-      "line": 12,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "83fe34cc0358790d2d1ebb1c9df259f338423a009665b5233faa6f102fadf6be",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "64df8915af2508ba0b401c81",
-      "line": 23,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "4c7d0358cc68abe593de55e3d5bc370170694177facd7684af1ea7c07f0b27f4",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "d3568449890e49f494fbd0b1",
-      "line": 27,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "76712a5b3e1418e16473c7fe435bf36e1e3ac6803e35022b76c24f03473d4003",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "a228bfced03e361009dc6385",
-      "line": 29,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "f51f1b3399cd9967c5723f8aab110df51d9fb0d7c4064a86b9ceb719c1b1d94a",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "9d47eec40318b44442420f32",
-      "line": 31,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "0679449176562fe936dd9128826b0012bba5dab809eae807271b9af247d0c816",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "a8c175a8acb2edaf5a53b8b9",
-      "line": 33,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "6454ff77ef5bf9eb6caa7046d0c0fb0537e99ff2e1839cac8ac78857de710764",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "c090cb7f280a3f53656cee4a",
-      "line": 37,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "f66b52904a1cc06c69a171d9fcab9df5dfb238756b6136144b87b06d7adfe579",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "5540e7df0fc716bc19db1515",
-      "line": 39,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "1727671fbfb01fbd8ab9f50b2e15773148b6da030d80eb49362581a89b47c074",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx"
-      ],
-      "commit": "",
-      "ft": "FT-005",
-      "id": "0c11d811df8e4af4b018ae6c",
-      "line": 41,
-      "rcf": "_RCF/planos.md",
-      "sentenceSha256": "06c982cbd8ff4520f42d453bf8fdabea070b7eb03cf0321e590be7e4d83851c7",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "a6548be9393318c0817d4011",
-      "line": 8,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "d22f88132853ebca0c44684bfee3944324451f269e516bf22d83340510f5e77e",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "06abafde8b8ad998a3563467",
-      "line": 10,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "2efeb1965d6dd5c60862a96dc50c3b2adfd716f82fcad0ba107bbf24e6febc46",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "155f64e446257a335802a9aa",
-      "line": 14,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "bcdc5fa71923ff4aac11d5730fdfd1921ffb2214a4f21e2cb5d0ac4acc4c3cd7",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "f40941d00eb68411955f2103",
-      "line": 16,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "e00f29a8e5ad5f92a3631d4714291556c70d160c56d97f7c13c73826c5c74239",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "src/integracoes/acesso.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "tests/integracao.test.ts"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "9471005f4f6a839d369d435e",
-      "line": 18,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "dee6851a8cbc92a08ce59e3a5f288232446893a6b2ecc53ed4365f1d79382900",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "c01eb887d1537ce27c616a2e",
-      "line": 22,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "ae93c329a95916cf44bebb6c76efbe5f12545ab65426df4b8cf2c056adbc60a7",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "1d6698ad8397722e0617af55",
-      "line": 24,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "420e6b3cf1a510f1752fb657fd3ee974eb1e508d700dd557bf3d33ba0341954f",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/integracoes/acesso.ts",
-        "src/integracoes/direitos.ts",
-        "src/integracoes/firebase.ts",
-        "src/integracoes/planos.ts",
-        "src/web/index.tsx",
-        "src/web/simulador.tsx",
-        "tests/direitos.test.ts",
-        "tests/integracao.test.ts",
-        "tests/navegacao.mjs"
-      ],
-      "commit": "",
-      "ft": "FT-011",
-      "id": "66bcef70a09745eeda2e3c89",
-      "line": 26,
-      "rcf": "_RCF/registro.md",
-      "sentenceSha256": "1f1b2194225bffa5cabffb1d24c8555cd29c6efcdf23a417c56f2f850e2b4bbe",
-      "state": "pending",
-      "syncCommit": ""
-    },
-    {
-      "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
+        "config/produto.json"
       ],
       "commit": "",
       "ft": "FT-005",
       "id": "c7fc5e98b3b7be9f0f353b93",
-      "line": 28,
+      "line": 7,
       "rcf": "RCF.md",
       "sentenceSha256": "6eac53e4a80f2a1ba8b345e0a040cbfb11e8e96a7cdc078fb928b8fc34049a1f",
       "state": "pending",
@@ -2668,13 +623,12 @@
     },
     {
       "artifacts": [
-        "config/produto.json",
-        "src/web/index.tsx"
+        "config/produto.json"
       ],
       "commit": "",
       "ft": "FT-005",
       "id": "88fe69378ba02c7dccd92484",
-      "line": 30,
+      "line": 9,
       "rcf": "RCF.md",
       "sentenceSha256": "b959c46bc9d32824d664efa1d406cce8e6e0f5554fe17b5c175347deef27a1a1",
       "state": "pending",
