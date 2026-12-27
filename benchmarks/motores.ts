@@ -1,4 +1,4 @@
-// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005
 import {writeFileSync,readFileSync} from 'node:fs'
 import {cpus,release} from 'node:os'
 import {createHash} from 'node:crypto'

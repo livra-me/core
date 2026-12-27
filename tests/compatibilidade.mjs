@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · FT-014 I30 */
+/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · MPL-2.0 · FT-014 I30 */
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'

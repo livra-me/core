@@ -1,4 +1,4 @@
-// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005
 import {fase,par} from './calculos'
 import {validar,faixa,prazo,taxa} from './validar'
 import type {Entrada,Resultado,Fase,Linha,Campo,Estado,Observar} from './contrato'

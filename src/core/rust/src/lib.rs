@@ -1,4 +1,4 @@
-// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005
 #![cfg_attr(not(target_arch = "wasm32"), no_std)]
 
 // C3. O observador só cruza a ponte quando a série foi solicitada.

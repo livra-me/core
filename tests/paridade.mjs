@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 import assert from 'node:assert/strict'
 
 /** Compara o conteúdo e a imagem efetivamente exibidos nos dois estados de X15. */

@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · N12 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · N12 */
 #ifndef LIVRA_CORE_H
 #define LIVRA_CORE_H
 #include <stdint.h>

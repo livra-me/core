@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 /** N3. Contrato de migração. Só o consumidor de origem injeta o executor histórico.
  * A ordem, o alvo e a sugestão pertencem ao pedido, sem taxa implícita. */
 const ordem={

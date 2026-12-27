@@ -1,4 +1,4 @@
-// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005
 // C1–C5, N1. A ausência identifica a incógnita, zero é um dado.
 export const campos = ['mi','pm','nm','i','cm','pa','na','ca','mf','ir','pi'] as const
 export type Campo = typeof campos[number]

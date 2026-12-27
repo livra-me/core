@@ -1,28 +1,26 @@
 {
-  "name": "agents-governance",
+  "name": "@livra-me/core",
   "version": "0.1.21",
-  "private": false,
+  "private": true,
   "files": [
-    ".ia.rules/",
-    "AGENTS.md",
-    "INIT-REPO.md",
-    "release.json"
+    "dist/core/browser/",
+    "LICENSE"
   ],
   "license": "MPL-2.0",
-  "description": "Axiotrel (agents.md) fornece normas, contratos e ferramentas de governança para agentes de IA.",
+  "description": "Livra.me · Núcleo de projeções e poder de compra",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Axiotrel/agents.md.git"
+    "url": "git+https://github.com/livra-me/core.git"
   },
-  "homepage": "https://github.com/Axiotrel/agents.md#readme",
+  "homepage": "https://github.com/livra-me/core#readme",
   "bugs": {
-    "url": "https://github.com/Axiotrel/agents.md/issues"
+    "url": "https://github.com/livra-me/core/issues"
   },
   "author": {
     "name": "JeanCarloEM.com",
     "url": "https://jeancarloem.com"
   },
-  "main": "AGENTS.md",
+  "main": "dist/core/browser/livra.js",
   "agentsUpstream": {
     "schema": 1,
     "upstreamRepository": "Axiotrel/governance",
@@ -33,7 +31,7 @@
     ]
   },
   "scripts": {
-    "build": "npm run build:web",
+    "build": "npm run build:core",
     "clean": "npm run agent:clean",
     "check": "npm run agent:verify",
     "lint": "npm run agent:lint",
@@ -169,7 +167,8 @@
     "test:web": "npm run test:core",
     "test:core": "npm run build:wasm && vitest run",
     "typecheck": "npm run typecheck:web",
-    "test:ui": "node tests/navegacao.mjs"
+    "test:ui": "node tests/navegacao.mjs",
+    "build:pacotes": "npm run test:distribuicao && npm run build:nativos && python -B tests/nativos.py && python -B scripts/pacotes.py"
   },
   "agentsGovernance": {
     "schema": 1,
@@ -197,7 +196,67 @@
     "dependencies": [],
     "optionalDependencies": [],
     "installedScripts": {},
-    "repositoryProfile": "consumer"
+    "repositoryProfile": "consumer",
+    "release": {
+      "assets": [
+        {
+          "source": "dist/core/livra-wasm32-browser.zip",
+          "name": "livra-wasm32-browser.zip"
+        },
+        {
+          "source": "dist/core/livra-x86-windows.zip",
+          "name": "livra-x86-windows.zip"
+        },
+        {
+          "source": "dist/core/livra-x64-windows.zip",
+          "name": "livra-x64-windows.zip"
+        },
+        {
+          "source": "dist/core/livra-arm64-windows.zip",
+          "name": "livra-arm64-windows.zip"
+        },
+        {
+          "source": "dist/core/livra-x86-linux.zip",
+          "name": "livra-x86-linux.zip"
+        },
+        {
+          "source": "dist/core/livra-x64-linux.zip",
+          "name": "livra-x64-linux.zip"
+        },
+        {
+          "source": "dist/core/livra-arm32-linux.zip",
+          "name": "livra-arm32-linux.zip"
+        },
+        {
+          "source": "dist/core/livra-arm64-linux.zip",
+          "name": "livra-arm64-linux.zip"
+        },
+        {
+          "source": "dist/core/livra-x64-macos.zip",
+          "name": "livra-x64-macos.zip"
+        },
+        {
+          "source": "dist/core/livra-arm64-macos.zip",
+          "name": "livra-arm64-macos.zip"
+        },
+        {
+          "source": "dist/core/livra-x86-android.zip",
+          "name": "livra-x86-android.zip"
+        },
+        {
+          "source": "dist/core/livra-x64-android.zip",
+          "name": "livra-x64-android.zip"
+        },
+        {
+          "source": "dist/core/livra-arm32-android.zip",
+          "name": "livra-arm32-android.zip"
+        },
+        {
+          "source": "dist/core/livra-arm64-android.zip",
+          "name": "livra-arm64-android.zip"
+        }
+      ]
+    }
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",
@@ -222,5 +281,6 @@
     "typescript": "5.9.3",
     "vite": "6.4.6",
     "vitest": "5.1.2"
-  }
+  },
+  "types": "dist/core/browser/livra.d.ts"
 }

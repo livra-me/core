@@ -1,4 +1,4 @@
-// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005
 import type { Entrada } from '../src/core/ts/contrato'
 export const base:Entrada={versao:2,relacao:'patrimonio',base:'futura',
   dados:{mi:'100',pm:'10',nm:2,i:'0.01',cm:'0'},alvo:'mf'}

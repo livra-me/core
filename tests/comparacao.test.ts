@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 import {test,expect,vi} from 'vitest'
 import {projetar,evoluir,type Pedido,type Resposta} from '../src/core/ts/projecao'
 import {comparar,copiarCapitalizacao} from '../src/web/comparar'

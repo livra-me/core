@@ -1,4 +1,4 @@
-// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005
 import Decimal from 'decimal.js'
 // Referência independente por valor futuro de cada pagamento na data final.
 const D = Decimal.clone({precision:60,rounding:Decimal.ROUND_HALF_EVEN})

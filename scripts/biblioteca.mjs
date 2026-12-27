@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · FT-016 N12 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-016 N12 */
 import {build} from 'vite'
 import ts from 'typescript'
 import {readFileSync,writeFileSync,readdirSync,copyFileSync} from 'node:fs'
@@ -11,7 +11,7 @@ const saida='dist/core/browser',fonte='src/core/ts/'
 const entradas={livra:fonte+'livra.ts',motor:fonte+'motor.ts'}
 const wasm=readFileSync('dist/core/motor.wasm')
 const hash=b=>createHash('sha256').update(b).digest('hex')
-const cabecalho='/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · N12 */'
+const cabecalho='/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · N12 */'
 const licencas=['decimal.js','decimal.js-light'].map(p=>readFileSync('node_modules/'+p+'/LICENCE.md','utf8'))
 const config=resolve('config/produto.json')
 const {versao,meses,limiteAvaliacoes,limitePassos}=JSON.parse(readFileSync(config))

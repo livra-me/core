@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · FT-014 U6 A14 */
+/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · MPL-2.0 · FT-014 U6 A14 */
 import assert from 'node:assert/strict'
 
 /** Exercita as duas entradas de participação depois de um cálculo real na mesma aba. */

@@ -10,3 +10,5 @@
 /_RCF/** text eol=lf
 /docs/** text eol=lf
 /handoff.md text eol=lf
+
+/dist/releases/** -text

@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 import Decimal from 'decimal.js-light'
 import {validar, prazo, taxa, faixa, ler} from './validar'
 import {campos,type Campo,type Entrada,type Resultado,type Linha} from './contrato'

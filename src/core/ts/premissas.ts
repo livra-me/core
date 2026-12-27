@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 import Decimal from 'decimal.js-light'
 const D=Decimal.clone({precision:72,rounding:Decimal.ROUND_HALF_EVEN})
 /** C1. Os anos são efetivos, sem divisão linear por doze. */

@@ -1,4 +1,4 @@
-# Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · FT-016 N12
+# Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-016 N12
 """Confere a matriz compilada e executa a ABI nativa na arquitetura do hospedeiro."""
 from ctypes import CDLL, CFUNCTYPE, c_double, c_uint32
 from pathlib import Path

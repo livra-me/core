@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 /** Índices públicos são permitidos. Uma simulação anônima não grava planos ou cotas. */
 export async function registrosPrivados(){
   const bancos=await indexedDB.databases()

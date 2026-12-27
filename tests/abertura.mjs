@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · FT-005 A11 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-005 A11 */
 import assert from 'node:assert/strict'
 import {gzipSync} from 'node:zlib'
 

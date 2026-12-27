@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · Proprietário · FT-005 A9 */
+/*! Livra.me · JeanCarloEM.com · github.com/livra-me/core · MPL-2.0 · FT-005 A9 */
 import {chromium} from 'playwright-core'
 import {preview} from 'vite'
 import assert from 'node:assert/strict'
