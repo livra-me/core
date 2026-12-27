@@ -1,7 +1,54 @@
 <!-- Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 -->
 # Prova funcional do candidato Rust
 
-## Candidato 4871e1a · gabarito v5
+## Candidato 696ce84 · v5, A1 e A2
+
+**Homologação parcial. Publicação bloqueada.** A [execução 52080998509](https://github.com/livra-me/core/actions/runs/52080998509) aprovou 23 de 23 jobs. A [revisão de teste](https://github.com/livra-me/core/commit/696ce84af8d2710001d1649c679fc0de707ccd77) acrescenta somente os 14 ZIPs à [fonte cc70836](https://github.com/livra-me/core/commit/cc70836). A [comparação](https://github.com/livra-me/core/actions/runs/52080998509/job/161039445367) revalidou 25 relatórios com 1.607 casos e 82 auxiliares cada. Há 21 execuções nativas, contando repetições nos pisos de biblioteca, cada uma com sete regressões adicionais. O Rust direto usa o código da revisão. Os picos e tempos são do processo de teste, incluem o hospedeiro e podem incluir emulação, instalação e transporte. Traço indica ausência de medição. As linhas não constituem um comparativo de desempenho entre plataformas.
+
+| Canal | Casos v5 | SHA-256 do ZIP | Pico em bytes | Tempo em s |
+| --- | ---: | --- | ---: | ---: |
+| ts | 1607 | `2f4d9f7c7b0b92c0330f83d98ab0560631462ee952ff917c2438325583703d84` | — | — |
+| arm32-android | 1607 | `9553e70d2b66bbb16b88fce89c72070fb311c49c4bfaa9efc9a38ac9266e351b` | 136777728 | 32,118 |
+| arm32-android-21 | 1607 | `9553e70d2b66bbb16b88fce89c72070fb311c49c4bfaa9efc9a38ac9266e351b` | 16293888 | 22,834 |
+| arm32-linux | 1607 | `23efdfd8c0e40e63bbf150d9f8daf60b9fe59f0b1d39d446c4a0fe8d462cd85f` | 28598272 | 4,960 |
+| arm32-linux-217 | 1607 | `23efdfd8c0e40e63bbf150d9f8daf60b9fe59f0b1d39d446c4a0fe8d462cd85f` | 53460992 | 6,660 |
+| arm64-android | 1607 | `70d0e33d466baa7f875c248dc1a1a0ecb4ae0ed6f6f2eb354d08e8cc8dca8513` | 146055168 | 29,478 |
+| arm64-android-21 | 1607 | `70d0e33d466baa7f875c248dc1a1a0ecb4ae0ed6f6f2eb354d08e8cc8dca8513` | 16158720 | 10,300 |
+| arm64-linux | 1607 | `e2a768f7e197b8c21f42e6d9a42748cb2a51db32722bc5e7a39c5f58e462695c` | 25903104 | 0,437 |
+| arm64-linux-217 | 1607 | `e2a768f7e197b8c21f42e6d9a42748cb2a51db32722bc5e7a39c5f58e462695c` | 53460992 | 3,962 |
+| arm64-macos | 1607 | `f89ea79b92ecca39a1cce1cb1d5ecdfb869499220d76592b836268e8cdb07fff` | 3178496 | 0,348 |
+| arm64-windows | 1607 | `a880d467cebaa6d2b3dd566181ebaad8a8ee0e3013a347ee12593cfbb9c2f840` | 5783552 | 0,344 |
+| rust | 1607 | fonte Rust | — | — |
+| wasm | 1607 | `2f4d9f7c7b0b92c0330f83d98ab0560631462ee952ff917c2438325583703d84` | — | — |
+| worker | 1607 | `2f4d9f7c7b0b92c0330f83d98ab0560631462ee952ff917c2438325583703d84` | — | — |
+| x64-android | 1607 | `680d7f795005d040e4bd33babf5a6e4316814844b4d6eccd65712740147c783f` | 129708032 | 22,855 |
+| x64-android-21 | 1607 | `680d7f795005d040e4bd33babf5a6e4316814844b4d6eccd65712740147c783f` | 1708032 | 5,642 |
+| x64-linux | 1607 | `f41e816ba33cba348c9966c9ee657ba91d6a195ccdfe51b276b705ef41f631fd` | 27443200 | 0,452 |
+| x64-linux-217 | 1607 | `f41e816ba33cba348c9966c9ee657ba91d6a195ccdfe51b276b705ef41f631fd` | 36945920 | 0,453 |
+| x64-macos | 1607 | `723d4dce61f20ea010ec61d64fb496ca861720ab6ba15bb66f2319905df4eae9` | 1925120 | 0,651 |
+| x64-windows | 1607 | `da4f8106a044cf28a6a23e0dc9f687bc987bd5eab792ddec125ef2b82a80ca69` | 4816896 | 0,594 |
+| x86-android | 1607 | `bb6d22560c06a0c1eab036c454636fe2889eff425e0276ea3e96b1a24138ad11` | 125997056 | 15,479 |
+| x86-android-21 | 1607 | `bb6d22560c06a0c1eab036c454636fe2889eff425e0276ea3e96b1a24138ad11` | 1536000 | 7,975 |
+| x86-linux | 1607 | `dec675d4316c7bb19b2455d64b0d891811f16baa6316f3105712ea3f97b32e00` | 29261824 | 0,919 |
+| x86-linux-217 | 1607 | `dec675d4316c7bb19b2455d64b0d891811f16baa6316f3105712ea3f97b32e00` | 53460992 | 6,299 |
+| x86-windows | 1607 | `643cdbdbd524aceffa5ea5fc2444e6f6c692b9c14e9cf5f67420d2cc151195c2` | 5836800 | 0,719 |
+
+### O que foi verificado
+
+- O [caderno](../tests/gabarito.md) e a [conferência por frações](../tests/conferencia.py) usam expectativas manuais, separadas dos snapshots históricos. A v5 tem 1.441 prazos de depósitos constantes entre os 1.607 casos. SHA-256 da v5 `6f02608ddc7bd79bca28de62adbccd325a6125da4ed244ed5b1669654bdb5705`. SHA-256 conjunto das fichas A1 e A2 `3a299f999edcf3577b4317fb23fa6d899052ff3d4ef2bc312234e348ff5c0679`. O comparador exige igualdade nas respostas públicas, exceto identificação de motor e contadores de custo. A concordância não valida por si só campos sem conta independente.
+- O Linux ARMv7 anterior falhava ao carregar com glibc 2.17. Separar as tabelas de relocação por uma seção de exceções era incompatível com esse carregador. O linker agora agrupa as tabelas e o verificador inspeciona o ELF. O [ensaio de glibc](https://github.com/livra-me/core/actions/runs/52080998509/job/161037467559) carregou os mesmos ZIPs com a libc 2.17 em quatro arquiteturas. O Android 21 usou emuladores x86 e x64 e o carregador e a Bionic das imagens oficiais ARMv7 e ARM64 em QEMU de espaço de usuário. Android 30 usou APK, com tradução nas ABIs ARM. Os sufixos `-217` e `-21` indicam esses ensaios adicionais.
+- Em `xai` a recusa prematura de prazo foi reproduzida antes da correção. A2 verifica quatro casos do refinamento de parcela de 1% da v1, inclusive o limite de 500 e o desempate. Mantido o erro original de `na` no legado. A duração em 2.2 usa a operação própria. A prova de troca e retorno com cliente C sintético da v0.1.22 cobre as 13 ABIs.
+- O [teste web](https://github.com/livra-me/core/actions/runs/52080998509/job/161037467499) passou no Chrome 158.0.8127.88 com Workers TS puro e WASM, cada um com 1.607 casos e 82 auxiliares. O módulo isolado não delegou o cálculo ao hospedeiro. A memória linear ficou em 6.160.384 bytes após aquecimento e 16 lotes. O relatório `worker` é o do WASM integrado. A interface local passou nos 102 testes e nos seis ensaios de integração, inclusive adulteração, ausência do módulo e reversão ao pin 0.1.22.
+- No [ensaio Linux x64](https://github.com/livra-me/core/actions/runs/52080998509/job/161037467181), o filho que antes encerrava com SIGABRT recusou um pedido de 1 MiB com ponteiro nulo sob limite de espaço virtual e voltou a calcular 360 após a restauração do limite. O pai também calculou 360. A prova cobre a reserva inicial. Ainda há risco de aborto por esgotamento posterior dentro do parser ou do cálculo. A carga de 40 mil ciclos sob 64 MiB teve 480 mil reentradas. Memcheck registrou 10.096 alocações e liberações, sem erro. Helgrind passou com inicialização prévia. O [ThreadSanitizer](https://github.com/livra-me/core/actions/runs/52080998509/job/161037467595) verificou a primeira chamada concorrente em oito threads no Rust instrumentado com a biblioteca padrão, separadamente da biblioteca nativa de produção.
+- Os artefatos de CI têm retenção de sete dias. A cópia local fica em `dist/matriz-52080998509`. Os 25 relatórios foram revalidados no Windows contra os 14 ZIPs. O arquivo de evidências `dist/evidencias-52080998509.zip` reúne os relatórios e a lista de hashes, sem bibliotecas ou autorização de publicação. Para [reproduzir](candidato.md), use os scripts e bytes da própria revisão. As matrizes anteriores têm outros conjuntos de canais. A [rodada intermediária](https://github.com/livra-me/core/actions/runs/52079565479) comprovou a correção dos testes de tempo de 32 bits e de instrumentação, antes da A2 e da nova reserva.
+
+### Pendências para #7 e #8
+
+1. Obter revisão independente das contas e da abrangência, inclusive saques, correções e variantes históricas, e formalizar a aprovação N14. A validação técnica já executada não comprova aprovação prévia. Repetir a qualificação após o aceite e toda mudança relevante. Complementar a prova sintética com consumidores antigos disponíveis.
+2. Executar nos mínimos Windows 10 e macOS 11, nos kernels Linux 3.2 e 4.1 conforme A17 e no ambiente Android ARM completo. Completar A9 e N5 em equipamentos representativos, inclusive Android de entrada e Safari no iOS, com redes livre e 2G, jornadas e lotes frios e quentes. Qualificar a falha de memória além da reserva inicial. Manter TS como escolha vigente.
+3. O responsável pelo repositório precisa decidir as restrições administrativas de `dev`, tags e publicação, inclusive exceções. Provar o bloqueio de todas as rotas e a recuperação completa, reunir manifesto e evidências A18 e anexar a decisão às duas issues antes do encerramento. Nenhum efeito de publicação nesta campanha.
+
+## Histórico do candidato 4871e1a · gabarito v5
 
 **Homologação parcial. Publicação bloqueada.** A [execução 52059840534](https://github.com/livra-me/core/actions/runs/52059840534) passou em **19 de 19 jobs** com os mesmos 14 ZIPs da [revisão 4871e1a](https://github.com/livra-me/core/commit/4871e1afe219d2e1239aac616edbb6870e9a04ee). Fonte de referência [87b12f3](https://github.com/livra-me/core/commit/87b12f3). A [conferência cruzada](https://github.com/livra-me/core/actions/runs/52059840534/job/160970817722) leu **18 relatórios com 1.607 IDs cada**. Os hashes abaixo são dos pacotes, com repetição quando o mesmo arquivo serve a dois ensaios. O teste Rust direto usa o código-fonte da revisão. Tempo e pico referem-se ao processo de teste nativo, incluindo o hospedeiro. No Android o tempo inclui a instalação e a comunicação. Os traços indicam medições ausentes nesta matriz.
 
@@ -35,7 +82,7 @@
 - O [ensaio exploratório](../benchmarks/candidato.mjs) em Node 24 no Windows x64 mediu p95 quente de 42,455 ms em TS e 11,129 ms em WASM no prazo vinculado de 1.440 meses. Na evolução direta foram 0,330 e 0,412 ms. Cem amostras após dez aquecimentos. Isso não determina a escolha web em aparelhos Android. O artefato WASM ocupa 575.430 bytes gzip.
 - Os relatórios brutos baixados ficam em `dist/matriz-52059840534`, fora do Git. Os artefatos do CI foram configurados para sete dias. A [reprodução](candidato.md) exige os bytes desta revisão. Não há tag de produto, liberação administrativa ou autorização para promover o candidato.
 
-### O que ainda impede a homologação
+### Pendências identificadas naquela revisão
 
 1. Revisão independente de todas as expectativas e cobertura de campos auxiliares e do legado fora das sete regressões, incluindo refinamento de prazo. Ainda faltam consumidores históricos reais para complementar a prova sintética.
 2. Executar nos pisos Windows 10, macOS 11, Linux glibc 2.17 com kernels mínimos e Android API 21 ARMv7 e ARM64. Completar os ensaios físicos exigidos em A9 e N5, inclusive rede, memória, energia quando aplicável, dispersão e jornadas frias. A carga com limite não prova recuperação de uma falha real de alocação.
