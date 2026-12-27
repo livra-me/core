@@ -1,0 +1,1 @@
+Autorizar branch e testes em runners gratuitos disponíveis, sem release

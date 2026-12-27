@@ -1,6 +1,7 @@
 /*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-016 N12 */
 import {fase} from './calculos'
 import {resolver} from './index'
+import {iniciarMotor as iniciarTS} from './puro'
 import {criarWasm} from './wasm'
 export {fase,resolver,criarWasm}
 export {argumentos,fases,executarCompatibilidade,type Operacao} from './compatibilidade'
@@ -30,6 +31,6 @@ export async function iniciarMotor(){
     return {...criarWasm(await WebAssembly.compile(bytes)),motor:'rust-wasm-v2' as const}
   }catch{
     // A escolha antecede a emissão de linhas. Nenhum callback de cliente é repetido.
-    return {fase,resolver,motor:'ts-v2' as const}
+    return iniciarTS()
   }
 }

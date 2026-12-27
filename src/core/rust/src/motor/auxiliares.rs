@@ -127,6 +127,7 @@ pub(super) fn operar(op: &str, e: &V) -> R<V> {
         })
     };
     match op {
+        "argumentos" | "fases" | "executarCompatibilidade" => compatibilidade::operar(op, e),
         "mensal" => {
             let t = texto(e);
             let raw = t.strip_prefix('-').unwrap_or(t);
@@ -145,7 +146,7 @@ pub(super) fn operar(op: &str, e: &V) -> R<V> {
                 t.len() <= 22 && a.is_finite() && a > -U && a <= dec(4095),
                 "Taxa anual fora da faixa.",
             )?;
-            let r = ((a + U).nth_root(12) - U).round(12);
+            let r = par_decimal((a + U).nth_root(12) - U, 1_000_000_000_000);
             exigir(r > -U && r <= U, "Conversão fora da grade.")?;
             let v = (r * dec(1_000_000_000_000))
                 .to_i64()

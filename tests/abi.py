@@ -4,6 +4,8 @@ import ctypes as c
 import json
 from pathlib import Path
 import platform
+import threading
+import time
 import sys
 from zipfile import ZipFile
 from tempfile import TemporaryDirectory
@@ -17,12 +19,39 @@ def cliente(arquivo):
         ('livra_executar',[c.c_char_p, c.c_size_t],c.c_void_p),
         ('livra_dados',[c.c_void_p],c.c_void_p),
         ('livra_tamanho',[c.c_void_p],c.c_size_t),
-        ('livra_liberar',[c.c_void_p],None)]:
+        ('livra_liberar',[c.c_void_p],None),
+        ('livra_controle_novo',[],c.c_void_p),
+        ('livra_controle_liberar',[c.c_void_p],None),
+        ('livra_cancelar',[c.c_void_p],None),
+        ('livra_executar_controlado',[c.c_char_p,c.c_size_t,c.c_void_p],c.c_void_p)]:
         fn=getattr(lib,nome)
         fn.argtypes=args
         fn.restype=retorno
     assert not lib.livra_executar(None,0)
     assert not lib.livra_executar(b'x',4*1024*1024+1)
+
+    # Busca longa em duas fases. A chamada externa de ctypes libera o GIL.
+    pedido=json.dumps(dict(operacao='projetar',entrada=dict(versao=2,perfil='2.2',relacao='renda',
+        base='futura',aporte='fixo',criterio='igual',data='2026-01',inflacaoMensal='0',
+        dados=dict(mi='0',pa='100',pm='100',na=720,i='0',cm='0',ca='0')))).encode()
+    ctrl=lib.livra_controle_novo()
+    assert ctrl
+    resultado=[]
+    def longa():
+        r=lib.livra_executar_controlado(pedido,len(pedido),ctrl)
+        if r:
+            try:
+                resultado.append(json.loads(c.string_at(lib.livra_dados(r),lib.livra_tamanho(r))))
+            finally:
+                lib.livra_liberar(r)
+    t=threading.Thread(target=longa)
+    t.start()
+    time.sleep(.02)
+    lib.livra_cancelar(ctrl)
+    t.join()
+    lib.livra_controle_liberar(ctrl)
+    assert len(resultado)==1 and resultado[0]['estado']=='cancelado' and resultado[0]['passos']>0
+    print('Cancelamento cooperativo após',resultado[0]['passos'],'passos')
 
     def executar(v):
         dados=json.dumps(v,separators=(',',':')).encode()

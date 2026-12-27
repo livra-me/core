@@ -20,6 +20,19 @@ def verificar():
     saldos = [round(sum(pm * F(101,100)**i for i in range(12))) for pm in (8371,8372,8373)]
     assert meta == 106168 and saldos == [106165,106178,106191]
     assert F(str(valores['poder-de-compra'])) == F(8372,100)
+    for i in ('0.0056','0.0149'):
+        assert round(100*(1+F(i)))==101==F(str(valores['arredondamento-'+i]))*100
+    for ramo,x,y,n,m in [('patrimonio',1200,3600,24,0),('retirada',3600,1200,0,24),
+                         ('renda',1200,0,24,36)]:
+        prefixo='inversa-'+ramo+'-'
+        assert x==valores[prefixo+'mi'] and x+100*(n-m)==y
+        if n:
+            assert (y+100*m-x)//n==valores[prefixo+'pm']
+            assert (y+100*m-x)//100==valores[prefixo+'nm']
+        if m:
+            assert (x+100*n-y)//m==valores[prefixo+'pa']
+            assert (x+100*n-y)//100==valores[prefixo+'na']
+    assert valores['vinculado-1440']==1440//2
     print(len(casos),digest)
 
 

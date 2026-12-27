@@ -2,6 +2,7 @@
 """Autoriza exclusivamente os bytes qualificados. Sem rede, escrita ou fallback."""
 import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -58,11 +59,15 @@ def conferir(m, alvos, casos, suite_hash, hashes):
     exigir(set(m['provas']) == PROVAS and all(p is True for p in m['provas'].values()), 'provas')
     exigir(set(m['destinos']) == CANAIS, 'destinos')
     esperados = {c['id']: c for c in casos}
+    exigir(esperados and len(casos)==len(esperados), 'suíte vazia ou duplicada')
     for alvo, r in m['destinos'].items():
         exigir(r['sha256'] == hashes[pacote(alvo)] and r['suite'] == suite_hash, alvo+' obsoleto')
         exigir(r['target'] == alvos.get(alvo, alvo), alvo+' arquitetura')
         exigir(r['execucao'] in ('hardware', 'emulacao') and r['fallback'] is False, alvo+' execução')
-        exigir(all(r.get(c) for c in ('ambiente','compilador','comando','memoria','tempo')), alvo+' evidência')
+        exigir(all(r.get(c) for c in ('ambiente','compilador','comando')), alvo+' evidência')
+        for campo in ('memoria','tempo'):
+            valor=r.get(campo)
+            exigir(type(valor) in (int,float) and math.isfinite(valor) and valor>0, alvo+' '+campo)
         exigir(set(r['casos']) == set(esperados), alvo+' IDs ausentes ou extras')
         for id, c in esperados.items():
             item = r['casos'][id]
@@ -91,7 +96,16 @@ def validar(versao):
             exigir(len(z.namelist()) == len(set(z.namelist())), 'entradas duplicadas')
             ext = {'windows':'dll','macos':'dylib'}.get(a.split('-')[-1],'so')
             arquivo = 'motor.wasm' if a == 'wasm' else f'livra-{a}.{ext}'
-            exigir(b'livra_executar' in z.read(arquivo), a+' sem contrato integral')
+            binario=z.read(arquivo)
+            simbolos=['fase','livra_executar','livra_dados','livra_tamanho','livra_liberar',
+                      'livra_executar_controlado','livra_cancelar','livra_controle_liberar','livra_controle_novo']
+            if a=='wasm':
+                simbolos+=['livra_reservar','livra_devolver']
+                exigir({'motor.js','livra.js','livra.d.ts','motor.d.ts'}<=set(z.namelist()),'web incompleta')
+            else:
+                cabecalho=z.read('livra.h')
+                exigir(all(s.encode() in cabecalho for s in simbolos), a+' cabeçalho')
+            exigir(all(s.encode() in binario for s in simbolos), a+' sem contrato integral')
     evidencia = ler(ROOT/'homologacao'/('v'+versao+'.json'))
     exigir(evidencia['commit'] == m['commit'] and evidencia['versao'] == versao, 'revisão divergente')
     conferir(evidencia, alvos, *suite(), hashes)

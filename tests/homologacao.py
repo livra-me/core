@@ -24,7 +24,8 @@ class Controle(unittest.TestCase):
     def test_controles(self):
         self.validar()
         for campo,valor in [('suite','outra'),('sha256','troca'),('target','outro'),('fallback',True),
-                            ('execucao','compilado'),('casos',{}),('tempo',None)]:
+                            ('execucao','compilado'),('casos',{}),('tempo',None),('tempo',-1),
+                            ('memoria',True),('memoria',float('nan'))]:
             with self.subTest(campo=campo):
                 self.setUp()
                 self.m['destinos']['wasm'][campo]=valor

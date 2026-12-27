@@ -39,6 +39,7 @@ for i in {1..120}; do
     adb exec-out run-as me.livra.teste cat files/respostas >&3
     exit 0
   fi
+  if ! adb shell pidof me.livra.teste >/dev/null; then break; fi
   sleep 1
 done
 adb logcat -d | grep -E "AndroidRuntime|linker|livra|FATAL" | tail -100

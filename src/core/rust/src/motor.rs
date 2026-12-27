@@ -8,6 +8,7 @@ use fastnum::{
 };
 use serde_json::{json, Value as V};
 mod auxiliares;
+mod compatibilidade;
 mod decimal;
 mod legado;
 type R<T> = Result<T, &'static str>;
@@ -32,6 +33,17 @@ const Z: D = D::ZERO.with_ctx(CTX);
 const U: D = D::ONE.with_ctx(CTX);
 fn dec(n: i64) -> D {
     D::from(n).with_ctx(CTX)
+}
+/// C4a. Comparar a fração completa antes de decidir se há empate.
+/// A casa seguinte isolada não distingue 100,50 de 100,56 centavos.
+fn par_decimal(x: D, escala: i64) -> D {
+    let s = dec(escala);
+    let y = x.abs() * s;
+    let inteiro = y.trunc().with_ctx(CTX);
+    let dobro = (y - inteiro) * dec(2);
+    let proximo = dobro > U || (dobro == U && inteiro % dec(2) != Z);
+    let valor = if proximo { inteiro + U } else { inteiro };
+    (if x < Z { -valor } else { valor }) / s
 }
 fn mes(k: usize) -> bool {
     k == NM || k == NA
@@ -219,6 +231,9 @@ fn estado(s: &str, c: &str) -> V {
 }
 /// Resolve localmente o pedido. A camada externa só serializa e identifica o motor.
 pub fn executar(req: &V) -> V {
+    controlado(req, None)
+}
+pub fn controlado(req: &V, sinal: Option<&core::sync::atomic::AtomicBool>) -> V {
     let op = texto(&req["operacao"]);
     let e = &req["entrada"];
     let wasm = cfg!(target_arch = "wasm32");
@@ -226,10 +241,14 @@ pub fn executar(req: &V) -> V {
     if !matches!(op, "projetar" | "evoluir" | "resolver") {
         return auxiliares::operar(op, e).unwrap_or_else(|c| estado(erro(c), c));
     }
-    let mut stats = Stats::default();
+    let mut stats = Stats {
+        sinal,
+        perfil,
+        ..Stats::default()
+    };
     let mut alvo = None;
     let res = (|| -> R<V> {
-        if req["cancelado"] == true {
+        if req["cancelado"] == true || stats.cancelado() {
             return Err(if perfil { "abortado" } else { "interrompido" });
         }
         if perfil {
@@ -305,18 +324,36 @@ pub fn executar(req: &V) -> V {
     r
 }
 #[derive(Default)]
-struct Stats {
+struct Stats<'a> {
+    sinal: Option<&'a core::sync::atomic::AtomicBool>,
+    perfil: bool,
     av: u32,
     passos: u32,
     pontos: Vec<V>,
     limites: Option<(i64, i64, i64)>,
 }
-impl Stats {
+impl Stats<'_> {
+    fn cancelado(&self) -> bool {
+        self.sinal
+            .is_some_and(|s| s.load(core::sync::atomic::Ordering::Relaxed))
+    }
+    fn verificar(&self) -> R<()> {
+        exigir(
+            !self.cancelado(),
+            if self.perfil {
+                "abortado"
+            } else {
+                "interrompido"
+            },
+        )
+    }
     fn tentativa(&mut self) -> R<()> {
+        self.verificar()?;
         self.av += 1;
         exigir(self.av <= 1500, "limite")
     }
     fn passo(&mut self) -> R<()> {
+        self.verificar()?;
         self.passos += 1;
         exigir(self.passos <= 2200000, "limite")
     }

@@ -5,7 +5,9 @@ use super::*;
 
 fn cents(d: D) -> R<i64> {
     exigir(d.is_finite() && d.abs() <= dec(40000000000000), "precisao")?;
-    (d * dec(100)).round(0).to_i64().map_err(|_| "precisao")
+    par_decimal(d * dec(100), 1)
+        .to_i64()
+        .map_err(|_| "precisao")
 }
 #[derive(Clone, Copy)]
 struct Prefixo {
@@ -48,9 +50,9 @@ impl Amostra {
     fn aceita(&self, c: &str) -> bool {
         self.ok()
             && if c == "igual" {
-                self.s.round(2) == self.m.round(2)
+                par_decimal(self.s, 100) == par_decimal(self.m, 100)
             } else {
-                self.s.round(2) >= self.m.round(2)
+                par_decimal(self.s, 100) >= par_decimal(self.m, 100)
             }
     }
     fn incluir(&self, a: &mut Stats, s: i64) {
@@ -448,6 +450,24 @@ pub(super) fn projetar(p: &Pedido, a: &mut Stats, direto: bool) -> R<V> {
                 g = Some(j)
             }
         }
+    } else if k == NM && p.vinc && e.get("estimativa").is_none() && p.d[CA] == Z && c == "primeiro"
+    {
+        // Com horizonte fixo e sem adicional na retirada, adiar a transição
+        // substitui um saque por um aporte sem alterar os fluxos seguintes.
+        let (mut lo, mut hi) = (l, u + 1);
+        while lo < hi {
+            let m = lo + (hi - lo) / 2;
+            if avaliar(m, a)?.aceita(c) {
+                hi = m
+            } else {
+                lo = m + 1
+            }
+        }
+        if lo <= u {
+            g = Some(lo)
+        } else {
+            avaliar(u, a)?.incluir(a, s)
+        }
     } else if mes(k) {
         let mut opcoes = Vec::new();
         let mut abaixo: Option<Amostra> = None;
@@ -512,10 +532,36 @@ pub(super) fn projetar(p: &Pedido, a: &mut Stats, direto: bool) -> R<V> {
             g = Some(extremo.g)
         } else {
             let (mut lo, mut hi) = (l, u + 1);
+            // O palpite afim só reduz os limites após confirmar a mudança
+            // de sinal na grade. Uma aproximação ruim mantém a busca inteira.
+            let inclinacao = (fim.erro() - inicio.erro()) / dec(u - l);
+            if inclinacao.is_finite() && inclinacao != Z {
+                let meio_centavo = U / dec(200);
+                let distancia = if k == MF {
+                    inicio.m - par_decimal(inicio.s, 100) - meio_centavo
+                } else {
+                    (par_decimal(inicio.m, 100) - meio_centavo).max(Z) - inicio.s
+                };
+                if let Ok(n) = (distancia / inclinacao).floor().to_i64() {
+                    if (l..=u).contains(&n) {
+                        let inferior = l.max(n - 1);
+                        let superior = u.min(n + 2);
+                        let cruzou = |r: Amostra| {
+                            (r.ok() && par_decimal(r.s, 100) >= par_decimal(r.m, 100)) == cresce
+                        };
+                        if !cruzou(avaliar(inferior, a)?) {
+                            lo = inferior + 1
+                        }
+                        if cruzou(avaliar(superior, a)?) {
+                            hi = superior
+                        }
+                    }
+                }
+            }
             while lo < hi {
                 let m = lo + (hi - lo) / 2;
                 let r = avaliar(m, a)?;
-                let viavel = r.ok() && r.s.round(2) >= r.m.round(2);
+                let viavel = r.ok() && par_decimal(r.s, 100) >= par_decimal(r.m, 100);
                 if viavel == cresce {
                     hi = m
                 } else {

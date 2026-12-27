@@ -3,10 +3,10 @@
 extern crate alloc;
 mod abi;
 mod motor;
-#[cfg(test)]
-mod provas;
 #[cfg(not(any(test, target_arch = "wasm32")))]
 mod nativo;
+#[cfg(test)]
+mod provas;
 
 // C3. O observador só cruza a ponte quando a série foi solicitada.
 #[cfg(target_arch = "wasm32")]

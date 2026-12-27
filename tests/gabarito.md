@@ -31,3 +31,23 @@ O multiplicador é positivo. R$ 83,72 é o menor aporte na grade de centavos que
 ## Limite da evidência
 
 A versão 1 cobre 1.485 casos, dos quais 1.441 são prazos. Não comprova por si só a cobertura integral de N13–15, a equivalência de todos os campos das séries ou a execução em cada arquitetura. Uma mudança de expectativas exige outra versão acompanhada de revisão.
+
+## Ampliação v2 para revisão
+
+Cada inversão omite um único dado da linha correspondente. Valores em reais, durações em meses. Os juros, a inflação, os reajustes e o imposto são zero. Em cada caso o valor esperado é a posição omitida. Com saldo positivo e depósitos ou saques em dois ou mais anos, mudar qualquer uma das taxas afeta a igualdade. O sinal do efeito é dado pelo fluxo em que incide. As quantias e os prazos decorrem das três contas abaixo.
+
+- Patrimônio de 1.200 + 24 × 100 = 3.600. Na série, o saldo do mês m em centavos é 120.000 + 10.000 × m.
+- Retirada de 3.600 − 24 × 100 = 1.200. Na série, o saldo é 360.000 − 10.000 × m.
+- Renda de 1.200 + 24 × 100 − 36 × 100 = 0. Até o mês 24 vale a linha do patrimônio, depois 360.000 − 10.000 × (m − 24).
+
+Nas três idades, 1.200 iniciais e doze aportes de 100 financiam 24 retiradas de 100. A idade inicial de 720 meses leva a 732 na aposentadoria e 756 no último saque. Com prazo vinculado de 1.440 meses e saldo inicial zero, 720 depósitos de 100 pagam exatamente 720 retiradas. Apenas 719 depósitos deixariam dois saques descobertos. A evolução direta em dois meses termina com 200. Retorno líquido com nova tributação deve falhar com imposto-duplicado. A v2 mantém todos os IDs e a assinatura da v1 em separado. A revisão independente da extensão permanece pendente.
+
+## Conferência separada do perfil histórico
+
+A série v1 tem uma posição inicial em pm. No exemplo fv com inicial 100, aporte 10, juros de 1% e um mês, o fim é 111, o capital 110 e o juro 1. A posição inicial do aporte é repetida. Na comparação com 2%, o saldo é 112 e o juro 2. Em xai o sinal de uma retirada de 100 é negativo e a primeira posição não é um movimento. Para uma retirada única de 101 após um mês a 1%, o valor presente é 100. O saldo final é zero.
+
+As sequências esperadas para os valores artificiais mi=1, i=2, cm=3, pm=4, nm=5, ca=6, na=7, pa=8, mf=9, idade=10, x0=11, corrigir=0 servem unicamente para conferir a ordem. fv recebe 1,2,3,4,5. pm recebe 1,2,3,5,6,7,8,9. na recebe 1,2,3,4,5,6,8. pa recebe 1,2,3,6,7,4,5. xai recebe 1,9,7,2,6,8. nmx recebe 1,9,2,3,4,0,9. nmflex recebe 10,11,2,3,4,6,8,7,true,0. Uma omissão invalida a tripla. O arquivo histórico de snapshots é teste de regressão separado e não gera os valores financeiros de referência.
+
+## Regressão v3 de arredondamento
+
+Um real com taxa de 0,56% por um mês vale R$ 1,0056, ou 100,56 centavos. Está acima do meio centavo, então o saldo é 101 centavos. Um real com taxa de 1,49% vale 101,49 centavos e também resulta em 101 centavos. Apenas 100,50 e 101,50 centavos são empates nesses intervalos. A regra do par os leva a 100 e 102. Descartar as casas após o cinco criaria um empate falso.

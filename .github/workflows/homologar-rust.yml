@@ -6,6 +6,26 @@ on:
 permissions:
   contents: read
 jobs:
+  web:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Conferir JS e WASM do mesmo arquivo e comparar os esquemas históricos
+        env:
+          PYTHON: python3
+        run: |
+          set -euo pipefail
+          node --version
+          python3 -B tests/conferencia.py
+          sha256sum dist/core/livra-wasm32-browser.zip
+          python3 -B -m zipfile -e dist/core/livra-wasm32-browser.zip dist/core/browser
+          node tests/gabarito.mjs
+          node tests/gabarito.mjs dist/core/browser --wasm
+          node tests/legado-wasm.mjs
   nativo:
     if: github.event.repository.private == false
     strategy:
@@ -16,6 +36,9 @@ jobs:
           - {os: macos-15, alvo: arm64-macos}
           - {os: windows-11-arm, alvo: arm64-windows}
           - {os: windows-latest, alvo: x64-windows}
+          - {os: windows-latest, alvo: x86-windows}
+          - {os: ubuntu-24.04, alvo: x86-linux}
+          - {os: ubuntu-24.04, alvo: arm32-linux}
           - {os: ubuntu-24.04, alvo: x64-linux}
           - {os: ubuntu-24.04-arm, alvo: arm64-linux}
     timeout-minutes: 10
@@ -28,15 +51,29 @@ jobs:
         env:
           ALVO: ${{ matrix.alvo }}
         run: |
-          cc -O2 tests/cliente.c -o cliente -ldl
-          python3 -B tests/cliente.py "$ALVO" ./cliente
+          set -euo pipefail
+          case "$ALVO" in
+            x86-linux)
+              sudo apt-get update -qq
+              sudo apt-get install -y --no-install-recommends gcc-multilib
+              cc -m32 -O2 tests/cliente.c -o cliente -ldl
+              python3 -B tests/cliente.py "$ALVO" ./cliente ;;
+            arm32-linux)
+              sudo apt-get update -qq
+              sudo apt-get install -y --no-install-recommends gcc-arm-linux-gnueabihf libc6-dev-armhf-cross qemu-user
+              arm-linux-gnueabihf-gcc -O2 tests/cliente.c -o cliente -ldl
+              python3 -B tests/cliente.py "$ALVO" qemu-arm -L /usr/arm-linux-gnueabihf ./cliente ;;
+            *)
+              cc -O2 tests/cliente.c -o cliente -ldl
+              python3 -B tests/cliente.py "$ALVO" ./cliente ;;
+          esac
       - if: runner.os == 'Windows'
         shell: pwsh
         env:
           ALVO: ${{ matrix.alvo }}
         run: |
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -property installationPath
-          $arch = if ($env:ALVO -eq 'arm64-windows') {'arm64'} else {'x64'}
+          $arch = $env:ALVO.Split('-')[0]
           Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
           Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments "-arch=$arch"
           cl.exe /O2 /Fe:cliente.exe tests/cliente.c

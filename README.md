@@ -77,6 +77,8 @@ Confira sempre `estado` antes de usar `valor`. Se o resultado for inconclusivo, 
 
 ## Escolha a integração
 
+A tabela descreve a **v0.1.22 publicada**. A [implementação candidata](docs/candidato.md) adiciona uma distribuição TS pura e cálculo completo por pedido em Rust para WASM e bibliotecas nativas. A homologação continua aberta.
+
 | Distribuição | Quando usar | Entrada |
 | --- | --- | --- |
 | JavaScript decimal 2.2 | Simular planos, descobrir um valor desconhecido ou gerar extratos | `livra.js` com `projetar` e `evoluir` |

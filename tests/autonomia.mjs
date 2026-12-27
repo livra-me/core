@@ -1,0 +1,94 @@
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 N10–15 */
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {mkdtempSync,readFileSync,readdirSync} from 'node:fs'
+import {join} from 'node:path'
+import {chromium} from 'playwright-core'
+import {suite,conferir} from './gabarito.mjs'
+
+const dir=mkdtempSync('dist/core/web-')
+execFileSync(process.env.PYTHON||'python',['-B','-m','zipfile','-e','dist/core/livra-wasm32-browser.zip',dir])
+const casos=suite()
+const mod=new WebAssembly.Module(readFileSync(join(dir,'motor.wasm')))
+assert.deepEqual(WebAssembly.Module.imports(mod),[{module:'env',name:'linha',kind:'function'}])
+const w=new WebAssembly.Instance(mod,{env:{linha(){throw Error('Retorno ao JS durante cálculo')}}}).exports
+function executar(pedido){
+  const b=Buffer.from(JSON.stringify(pedido)),p=w.livra_reservar(b.length)
+  assert(p)
+  let r
+  try{
+    new Uint8Array(w.memory.buffer,p,b.length).set(b)
+    r=w.livra_executar(p,b.length)
+    assert(r)
+    return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(
+      new Uint8Array(w.memory.buffer,w.livra_dados(r),w.livra_tamanho(r))))
+  }finally{
+    if(r)w.livra_liberar(r)
+    w.livra_devolver(p,b.length)
+  }
+}
+assert.equal(w.livra_reservar(4194305),0)
+for(const {operacao,entrada,...c} of casos){
+  const r=executar({operacao,entrada})
+  assert.match(r.motor,/^rust-wasm-/)
+  conferir(c,r)
+}
+console.log('WASM isolado',casos.length,'casos, memória linear',w.memory.buffer.byteLength)
+const worker=`
+self.onmessage=async({data})=>{
+  try{
+    const {iniciarMotor}=await import('./motor.js')
+    const api=await iniciarMotor()
+    const resultados=[]
+    for(const {operacao,entrada} of data)resultados.push(await api[operacao](entrada))
+    let erro
+    try{api.mensal('-1')}catch(e){erro=e.message}
+    const direto=resultados[data.findIndex(c=>c.id==='direto')]
+    postMessage({motor:api.motor,resultados,erro,total:api.fechar(direto.serie,12).final,
+      mensal:api.mensal('4095'),duracao:api.duracao(120,480),prazo:api.prazo('nm'),
+      taxa:api.taxa('ir'),ler:api.ler('mi','0.01',12),faixa:api.faixa('nm',1440),
+      campos:api.campos,ativos:api.independentes('retirada'),alvo:api.validar(data[0].entrada).alvo})
+  }catch(e){postMessage({falha:String(e.stack||e)})}
+}`
+const browser=await chromium.launch({channel:'chrome'})
+try{
+  for(const puro of [true,false]){
+    const base=puro?'dist/core/ts':dir
+    const arquivos=readdirSync(base)
+    if(puro)for(const n of arquivos){
+      assert(!n.endsWith('.wasm'))
+      if(n.endsWith('.js'))assert.doesNotMatch(readFileSync(join(base,n),'utf8'),/WebAssembly|motor\.wasm/)
+    }
+    const ctx=await browser.newContext({serviceWorkers:'block'})
+    const raiz='https://core.invalid/',vistos=[]
+    await ctx.route('**/*',rota=>{
+      const n=rota.request().url().slice(raiz.length)
+      if(!n)return rota.fulfill({contentType:'text/html',body:'<!doctype html>'})
+      if(n==='worker.js')return rota.fulfill({contentType:'text/javascript',body:worker})
+      vistos.push(n)
+      if(!arquivos.includes(n))return rota.abort()
+      return rota.fulfill({contentType:n.endsWith('wasm')?'application/wasm':'text/javascript',body:readFileSync(join(base,n))})
+    })
+    const p=await ctx.newPage()
+    await p.goto(raiz)
+    const {motor,resultados,falha,...aux}=await p.evaluate(lista=>new Promise((ok,erro)=>{
+      const w=new Worker('/worker.js',{type:'module'})
+      const t=setTimeout(()=>{w.terminate();erro(Error('Tempo excedido'))},120000)
+      w.onerror=e=>erro(Error(e.message))
+      w.onmessage=e=>{clearTimeout(t);w.terminate();ok(e.data)}
+      w.postMessage(lista)
+    }),casos.map(({operacao,entrada,id})=>({operacao,entrada,id})))
+    assert(!falha,falha)
+    assert.equal(motor,puro?'ts-v2':'rust-wasm-v2')
+    assert.equal(vistos.filter(n=>n==='motor.wasm').length,puro?0:1)
+    if(!puro)assert(!vistos.some(n=>n.startsWith('livra')||n.startsWith('precisao')))
+    assert.deepEqual(aux,{erro:'Taxa anual fora da faixa.',total:120000,mensal:'1.000000000000',
+      duracao:360,prazo:true,taxa:true,ler:.01,faixa:[0,1440],alvo:'mf',
+      campos:['mi','pm','nm','i','cm','pa','na','ca','mf','ir','pi'],
+      ativos:['mi','i','pa','ca','na','mf']})
+    assert.equal(resultados.length,casos.length)
+    resultados.forEach((r,i)=>{assert.match(r.motor,puro?/^ts-/:/^rust-wasm-/);conferir(casos[i],r)})
+    console.log('Worker',motor,resultados.length,'casos e auxiliares OK')
+    await ctx.close()
+  }
+}finally{await browser.close()}

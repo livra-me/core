@@ -19,7 +19,8 @@ const lld=join(info('--print','sysroot'),'lib','rustlib',host,'bin','rust-lld'+s
 const alvoDir=resolve('dist/cargo')
 const pasta='dist/core/nativos'
 const config=JSON.parse(readFileSync('config/alvos-core.json'))
-const simbolos=['fase','livra_executar','livra_dados','livra_tamanho','livra_liberar']
+const simbolos=['fase','livra_executar','livra_dados','livra_tamanho','livra_liberar',
+  'livra_controle_novo','livra_cancelar','livra_executar_controlado','livra_controle_liberar']
 const run=(cmd,args)=>execFileSync(cmd,args,{stdio:'inherit',windowsHide:true})
 const args=process.argv.slice(2)
 mkdirSync('dist/core',{recursive:true})
@@ -73,10 +74,21 @@ function ligar(id,target){
       ...simbolos.flatMap(n=>['-u','_'+n,'-exported_symbol','_'+n]),'-undefined','dynamic_lookup','-o',base+'.dylib',lib])
   }else{
     const mapa=base+'.map'
+    // Declarar DT_NEEDED. O namespace de um APK não oferece símbolos de outra
+    // biblioteca por herança. O descritor de importação nunca é empacotado.
+    const deps=[]
+    if(os==='android'){
+      const formato={arm32:'armelf_linux_eabi',arm64:'aarch64linux',x86:'elf_i386',x64:'elf_x86_64'}[arch]
+      const arquivo=base+'.libc.ld',iface=base+'.libc.so'
+      writeFileSync(arquivo,'SECTIONS { .rodata : { BYTE(0) } }\n'+
+        ['abort','malloc','free','memcmp','memcpy','memset','memmove','strlen'].map(s=>s+' = 0;').join('\n'))
+      run(lld,['-flavor','gnu','-m',formato,'-shared','-soname','libc.so','-o',iface,arquivo])
+      deps.push('-z','defs','--no-as-needed',iface)
+    }
     writeFileSync(mapa,'{ global: '+simbolos.join('; ')+'; local: *; };\n')
     run(lld,['-flavor','gnu','-shared','--gc-sections','--version-script='+mapa,
       ...simbolos.map(n=>'--undefined='+n),'-z','noexecstack','-z','max-page-size=16384',
-      '-soname',nome+'.so','-o',base+'.so',lib])
+      '-soname',nome+'.so','-o',base+'.so',lib,...deps])
   }
   console.log(id,target)
 }

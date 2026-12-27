@@ -12,12 +12,43 @@ pub struct Resposta(Vec<u8>);
 /// Segurança: ponteiro legível para n bytes durante a chamada, ou nulo.
 #[no_mangle]
 pub unsafe extern "C" fn livra_executar(p: *const u8, n: usize) -> *mut Resposta {
+    livra_executar_controlado(p, n, ptr::null())
+}
+use core::sync::atomic::{AtomicBool, Ordering};
+
+/// Um controle por operação. Só o cliente decide quando encerrar sua vida.
+#[no_mangle]
+pub extern "C" fn livra_controle_novo() -> *mut AtomicBool {
+    Box::into_raw(Box::new(AtomicBool::new(false)))
+}
+/// Pode ser chamado por outra thread enquanto o identificador estiver vivo.
+#[no_mangle]
+pub unsafe extern "C" fn livra_cancelar(ctrl: *const AtomicBool) {
+    if let Some(s) = ctrl.as_ref() {
+        s.store(true, Ordering::Relaxed)
+    }
+}
+/// O cliente espera o término da operação e das notificações antes de liberar.
+#[no_mangle]
+pub unsafe extern "C" fn livra_controle_liberar(ctrl: *mut AtomicBool) {
+    if !ctrl.is_null() {
+        drop(Box::from_raw(ctrl))
+    }
+}
+/// Mesmos requisitos de livra_executar. Controle opcional emprestado até o retorno.
+#[no_mangle]
+pub unsafe extern "C" fn livra_executar_controlado(
+    p: *const u8,
+    n: usize,
+    ctrl: *const AtomicBool,
+) -> *mut Resposta {
     if p.is_null() || n == 0 || n > MAX {
         return ptr::null_mut();
     }
     let entrada = slice::from_raw_parts(p, n);
     let r = match serde_json::from_slice::<V>(entrada) {
-        Ok(v) => crate::motor::executar(&v),
+        Ok(v) if ctrl.is_null() => crate::motor::executar(&v),
+        Ok(v) => crate::motor::controlado(&v, ctrl.as_ref()),
         Err(_) => json!({"estado":"invalido","codigo":"json"}),
     };
     match serde_json::to_vec(&r) {

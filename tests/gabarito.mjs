@@ -14,6 +14,11 @@ export function conferir({id,esperado},r){
   for(const [key,value] of Object.entries(esperado))
     assert.deepEqual(r[key],value,id+' '+key+' '+JSON.stringify([r[key],value]))
   if(r.estado!=='unico')assert.equal(r.valor,undefined,id)
+  if(id.startsWith('inversa-')){
+    const ramo=id.split('-')[1],a=ramo==='retirada'?0:24,b={patrimonio:0,retirada:24,renda:36}[ramo]
+    const mi=ramo==='retirada'?360000:120000
+    assert.deepEqual(r.serie.map(x=>x.fim),Array.from({length:a+b+1},(_,m)=>mi+10000*(Math.min(m,a)-Math.max(m-a,0))),id)
+  }
   if(id==='poder-de-compra')assert.equal(r.serie.at(-1).fim,106178)
   if(id==='deficit')assert.equal(r.pontos[0].deficit.mes,12)
   if(id==='direto')assert.deepEqual(r.serie.map(x=>x.fim),Array.from({length:13},(_,i)=>i*10000))

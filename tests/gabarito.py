@@ -84,14 +84,72 @@ def vetores():
                op='resolver',base='hoje',horizonteMeses=24)
 
 
+def ampliacao():
+    """Ficha manual v2. Cada posição conhecida é omitida uma única vez."""
+    for relacao, dados in [
+        ('patrimonio',dict(mi='1200',i='0',pm='100',nm=24,cm='0',mf='3600',ir='0')),
+        ('retirada',dict(mi='3600',i='0',pa='100',na=24,ca='0',mf='1200',ir='0')),
+        ('renda',dict(mi='1200',i='0',pm='100',nm=24,cm='0',pa='100',na=36,ca='0',ir='0'))
+    ]:
+        for alvo in [*dados,'pi']:
+            e={**BASE,'relacao':relacao,'alvo':alvo,'horizonteMeses':60,'aporte':'proprio',
+               'base':'hoje','liquido':True,'serie':True,'dados':{k:v for k,v in dados.items() if k!=alvo}}
+            if alvo=='pi':
+                del e['inflacaoMensal']
+            unidade='meses' if alvo in ('na','nm') else 'fracao' if alvo in ('cm','ca','i','ir','pi') else 'BRL'
+            valor=int(dados.get(alvo,0))
+            yield dict(id='inversa-'+relacao+'-'+alvo,operacao='projetar',entrada=e,
+                       esperado=dict(estado='unico',codigo='verificado',valor=valor,alvo=alvo,
+                                     unidade=unidade,final={'patrimonio':3600,'retirada':1200,'renda':0}[relacao]),
+                       prova='C7 · ficha manual de inversões v2')
+    for qual in ['atual','final','aposentadoria']:
+        aposentadoria=qual=='aposentadoria'
+        dados=dict(mi='1200',pm='100',pa='100',cm='0',ca='0',i='0')
+        dados.update(dict(na=24) if aposentadoria else dict(nm=12))
+        e={**BASE,'relacao':'renda','base':'hoje','calcularIdade':qual,'minimoRenda':1,
+           'criterio':'primeiro' if aposentadoria else 'ultimo','dados':dados}
+        e.update(dict(horizonteMeses=756) if qual=='atual' else dict(idade=720))
+        yield dict(id='idade-'+qual,operacao='projetar',entrada=e,
+                   esperado=dict(estado='unico',codigo='verificado',valor=12 if aposentadoria else 24,
+                                 idades=dict(atual=720,aposentadoria=732,final=756)),
+                   prova='C11 · 720 + 12 + 24 = 756')
+    yield dict(id='vinculado-1440',operacao='projetar',
+               entrada={**BASE,'relacao':'renda','base':'hoje','vincular':True,'minimoRenda':1,
+                        'horizonteMeses':1440,'criterio':'primeiro',
+                        'dados':dict(mi='0',pm='100',pa='100',i='0',cm='0',ca='0')},
+               esperado=dict(estado='unico',codigo='verificado',valor=720,final=0),
+               prova='C2 · cada mês de depósito financia um mês de retirada')
+    yield dict(id='evolucao-dois',operacao='evoluir',entrada={**BASE,'serie':True,'dados':{**A,'nm':2}},
+               esperado=dict(estado='unico',codigo='evolucao',valor=200,final=200),
+               prova='C3 · 100 + 100 = 200')
+    yield dict(id='tributacao-dupla',operacao='projetar',
+               entrada={**BASE,'dados':A,'retorno':'liquido','impostoGanho':'0.15'},
+               esperado=dict(estado='invalido',codigo='imposto-duplicado'),
+               prova='C4 · não tributar retorno líquido de novo')
+
+
+def assinatura(rows):
+    raw=json.dumps(rows,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+    return sha256(raw).hexdigest()
+
+
 def suite():
-    """Vincula todos os pedidos e resultados à revisão aprovada."""
+    """Verifica separadamente o conjunto histórico e sua extensão."""
     rows=list(vetores())
-    assert len(rows)==len({r['id'] for r in rows})
-    raw=json.dumps(rows, ensure_ascii=False, sort_keys=True,separators=(',',':')).encode()
-    h=sha256(raw).hexdigest()
-    if (ROOT/'suite-v1.sha256').read_text().strip()!=h:
+    if (ROOT/'suite-v1.sha256').read_text().strip()!=assinatura(rows):
+        raise ValueError('Gabarito original alterado')
+    rows.extend(ampliacao())
+    h=assinatura(rows)
+    if len(rows)!=len({r['id'] for r in rows}) or (ROOT/'suite-v2.sha256').read_text().strip()!=h:
         raise ValueError('Gabarito alterado sem revisão')
+    for taxa in ('0.0056','0.0149'):
+        rows.append(dict(id='arredondamento-'+taxa,operacao='projetar',
+                         entrada={**BASE,'serie':True,'dados':dict(mi='1',pm='0',i=taxa,nm=1,cm='0')},
+                         esperado=dict(estado='unico',codigo='verificado',valor=1.01),
+                         prova='C4a · 100,56 e 101,49 centavos dão 101'))
+    h=assinatura(rows)
+    if (ROOT/'suite-v3.sha256').read_text().strip()!=h:
+        raise ValueError('Revisão de arredondamento divergente')
     return rows,h
 
 

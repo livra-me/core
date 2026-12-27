@@ -1,0 +1,62 @@
+<!-- Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 -->
+# Candidato do CORE em homologação
+
+A [versão distribuída](core.md) permanece em 0.1.22. A branch de homologação contém pacotes experimentais, sem tag, atualização de CDN ou autorização de publicação. As [issues 7](https://github.com/livra-me/core/issues/7) e [8](https://github.com/livra-me/core/issues/8) permanecem abertas.
+
+## Três formas de execução
+
+| Caminho | Como construir | Execução |
+| --- | --- | --- |
+| TypeScript puro | `npm ci` e `npm run build:ts` | Usar os módulos ES de `dist/core/ts`. A distribuição não requer Rust, WebAssembly nem rede para resolver o pedido. |
+| TS + WASM | `npm run build:core` | `dist/core/browser/motor.js` seleciona o motor antes da primeira operação. A contingência TS é identificada. O Rust calcula o pedido completo. |
+| Rust nativo | `node scripts/motor.mjs --nativos` | Cada biblioteca de [alvos-core.json](../config/alvos-core.json) recebe pedidos por ABI C em um processo da arquitetura correspondente. A biblioteca usa o alocador do sistema. |
+
+O build Rust usa Cargo, rustc 1.90, rust-lld, o [lockfile](../src/core/rust/Cargo.lock), os componentes rust-std dos destinos e wasm32-unknown-unknown. As dependências precisam estar disponíveis antes de compilar offline. Rode `python -B scripts/pacotes.py` após construir navegador e nativos. Os arquivos de ligação intermediários ficam fora dos ZIPs. Os avisos de terceiros acompanham os pacotes. O build TS puro é independente. O ZIP web combinado mantém o acesso a JS sem carregar o módulo WASM.
+
+```js
+import {iniciarMotor} from './motor.js'
+const core = await iniciarMotor()
+console.log(core.motor)
+const resposta = core.projetar({
+  versao: 2, perfil: '2.2', data: '2026-01', relacao: 'patrimonio',
+  base: 'futura', aporte: 'fixo', criterio: 'igual', inflacaoMensal: '0',
+  dados: {mi: '0', pm: '100', nm: 12, i: '0', cm: '0'}
+})
+console.log(resposta.estado, resposta.valor) // unico 1200
+```
+
+A identificação de carga é `ts-v2` ou `rust-wasm-v2`. No perfil 2.2, confirme `ts-decimal`, `rust-wasm-decimal` ou `rust-nativo-decimal` na resposta. A homologação Rust reprova qualquer contingência. Só a chamada explícita de `fase` usa o observador legado.
+
+## ABI por pedido
+
+Inclua [livra.h](../src/core/rust/livra.h). O cliente mantém um buffer legível durante a chamada, sem terminador obrigatório, em UTF-8 com até 4 MiB. O envelope é um objeto JSON com `operacao`, `entrada` e o opcional `cancelado`. A versão do cálculo pertence à entrada. Use `resolver` para v2 e `projetar` ou `evoluir` para 2.2. Os formatos são os de [contrato.ts](../src/core/ts/contrato.ts) e [projecao.ts](../src/core/ts/projecao.ts). A moeda de entrada é em reais e os lançamentos de fechamento são em centavos.
+
+```c
+#include "livra.h"
+#include <stdio.h>
+int main(void) {
+    const uint8_t pedido[] = "{\"operacao\":\"mensal\",\"entrada\":\"0\"}";
+    livra_resposta *r = livra_executar(pedido, sizeof pedido - 1);
+    if (!r) return 1;
+    size_t n = livra_tamanho(r);
+    int falhou = fwrite(livra_dados(r), 1, n, stdout) != n;
+    livra_liberar(r);
+    return falhou;
+}
+```
+
+O ponteiro de resposta é opaco. Leia exatamente o comprimento indicado e libere uma única vez na mesma biblioteca. Entrada nula, vazia ou excessiva retorna ponteiro nulo. JSON malformado retorna erro de código `json`. Use apenas ponteiros válidos. A falta de memória no alocador ainda pode encerrar o processo. Não há garantia de recuperação de OOM.
+
+Para interromper uma busca, crie um identificador com `livra_controle_novo`, passe a `livra_executar_controlado` e sinalize `livra_cancelar` por outra thread. Espere as chamadas terminarem antes de `livra_controle_liberar`. Use um controle por pedido. A busca verifica entre tentativas e a evolução decimal verifica a cada mês. Em WASM síncrono o sinal inicial é lido antes do transporte. Para interromper um cálculo ativo no navegador, encerre o Worker dedicado e descarte sua instância.
+
+As operações auxiliares incluem `mensal`, `longevidade`, `fechar`, `validar`, `ler`, `faixa`, `taxa`, `prazo`, `duracao`, `campos` e `independentes`. Consulte os envelopes no [adaptador](../src/core/ts/wasm.ts). O perfil de migração aceita `argumentos`, `fases` e `executarCompatibilidade` com nome da operação, parâmetros e sugestão. A API TS histórica mantém o executor injetado pelo consumidor original. As sete amostras históricas são regressões de formato e comportamento. A falha histórica de `na` permanece erro nessa interface. Para calcular a duração, use o alvo `na` do perfil 2.2. A equivalência fora dessas amostras, incluindo refinamentos da busca histórica de prazo, continua em revisão.
+
+## Provas reproduzíveis
+
+1. Execute `python -B tests/conferencia.py` para conferir o [caderno manual](../tests/gabarito.md) e suas três assinaturas. Nenhum resultado financeiro de referência é extraído de uma execução do produto.
+2. Execute `cargo test --release --locked --manifest-path src/core/rust/Cargo.toml --lib`. Se necessário, configure PYTHON. A suíte direta inclui concorrência, bytes inválidos, ABI, controle de cancelamento e operações históricas.
+3. Depois de montar os ZIPs, execute `npm run test:autonomia` e `node tests/biblioteca.mjs` com Chrome instalado. O ensaio isolado falha se uma operação tentar chamar o observador. Os Workers verificam o motor efetivo e os saldos mensais das inversões.
+4. Em Linux x64, por exemplo, execute `cc -O2 tests/cliente.c -o cliente -ldl` e `python3 -B tests/cliente.py x64-linux ./cliente`. O [workflow](../.github/workflows/homologar-rust.yml) detalha as outras plataformas. Android usa um APK de teste em emulador API 30, com ABI de instalação e processo conferida. ARM usa tradução do emulador. Isso não comprova API 21 nem hardware físico.
+5. Execute `python -B tests/homologacao.py` para verificar rejeições. A prova negativa `python -B scripts/homologar.py 0.1.22` deve recusar os pacotes antigos. Os relatórios de execução em `dist/provas` são parciais. Por si sós não satisfazem o manifesto de promoção.
+
+A aprovação do [plano](plano-rust.md) não substitui revisão dos gabaritos, homologação das versões mínimas, medições A9/N5, testes de memória e de compatibilidade binária anterior ou controle administrativo das rotas externas. O pin da aplicação só pode mudar depois de autorização e publicação dos mesmos bytes verificados.

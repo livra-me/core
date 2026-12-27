@@ -1,5 +1,7 @@
 # Integrar o CORE
 
+Este guia descreve a v0.1.22 publicada. Consulte as [instruções do candidato](candidato.md) para a ABI por pedido e o build independente em TS.
+
 Use `import {projetar, evoluir} from 'https://cdn.livra.me/v0.1.22/livra.js'` em módulo ES2022. Passe o objeto Pedido conforme livra.d.ts. O perfil 2.2 mantém o motor decimal. Para instalar offline, confira o SHA-256 do ZIP na release e extraia todos os arquivos lado a lado. As licenças de decimal.js e decimal.js-light acompanham os módulos.
 
 Para v2, importe iniciarMotor de motor.js e use `const motor = await iniciarMotor()`. A fachada confere tamanho e SHA-256 de motor.wasm e admite falha com execução TS. Os módulos não recebem dados de identificação. Nenhum parâmetro financeiro sai do processo de cálculo.

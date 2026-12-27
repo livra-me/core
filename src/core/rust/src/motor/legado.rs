@@ -6,10 +6,11 @@ fn par(x: f64, n: i16) -> R<f64> {
     if !x.is_finite() {
         return Err("precisao");
     }
-    Ok(D::from_str(&x.to_string(), CTX)
-        .map_err(|_| "precisao")?
-        .round(n)
-        .to_f64())
+    Ok(par_decimal(
+        D::from_str(&x.to_string(), CTX).map_err(|_| "precisao")?,
+        10i64.pow(n as u32),
+    )
+    .to_f64())
 }
 pub(super) fn resolver(p: &Pedido, a: &mut Stats) -> R<V> {
     let k = p.k;
@@ -170,7 +171,7 @@ pub(super) fn resolver(p: &Pedido, a: &mut Stats) -> R<V> {
             d[k] = U;
             let coef = calcular(&d);
             exigir(coef != Z, "precisao")?;
-            (-b / coef).round(2).to_f64()
+            par_decimal(-b / coef, 100).to_f64()
         } else {
             arred
         }

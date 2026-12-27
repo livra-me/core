@@ -7,6 +7,7 @@ public final class Prova extends android.app.Activity implements Runnable {
     private static native int executar(String pedido, String resposta, String biblioteca);
     @Override public void onCreate(android.os.Bundle b) {
         super.onCreate(b);
+        System.loadLibrary("livra");
         System.loadLibrary("cliente");
         new Thread(this).start();
     }

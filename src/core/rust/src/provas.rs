@@ -20,9 +20,12 @@ fn gabarito_independente() {
         .unwrap();
     assert!(saida.status.success());
     let casos: Vec<Value> = serde_json::from_slice(&saida.stdout).unwrap();
-    assert_eq!(casos.len(), 1485);
+    assert_eq!(casos.len(), 1519);
     for caso in casos {
         let r = executar(&caso);
+        if caso["id"] == "vinculado-1440" {
+            assert!(r["avaliacoes"].as_u64().unwrap() <= 13)
+        }
         for (k, v) in caso["esperado"].as_object().unwrap() {
             if v.is_number() {
                 assert_eq!(r[k].as_f64(), v.as_f64(), "{} {k}", caso["id"])
@@ -76,5 +79,80 @@ fn concorrencia_e_isolamento() {
         .collect();
     for h in trabalhos {
         h.join().unwrap()
+    }
+}
+
+#[test]
+fn contrato_historico() {
+    let p = json!({"mi":1,"i":2,"cm":3,"pm":4,"nm":5,"ca":6,"na":7,"pa":8,"mf":9,"idade":10,"x0":11,"corrigir":0});
+    for (nome, esperado) in [
+        ("fv", json!([1, 2, 3, 4, 5])),
+        ("pm", json!([1, 2, 3, 5, 6, 7, 8, 9])),
+        ("na", json!([1, 2, 3, 4, 5, 6, 8])),
+        ("pa", json!([1, 2, 3, 6, 7, 4, 5])),
+        ("xai", json!([1, 9, 7, 2, 6, 8])),
+        ("nmx", json!([1, 9, 2, 3, 4, 0, 9])),
+        ("nmflex", json!([10, 11, 2, 3, 4, 6, 8, 7, true, 0])),
+    ] {
+        assert_eq!(
+            executar(&json!({"operacao":"argumentos","entrada":{"nome":nome,"parametros":p}})),
+            esperado
+        );
+    }
+    let r = executar(
+        &json!({"operacao":"executarCompatibilidade","entrada":{"nome":"fv",
+        "parametros":{"mi":100,"i":0.01,"cm":0,"pm":10,"nm":1},"sugestao":{"i":0.02}}}),
+    );
+    for (j, f) in [(0, 111.), (1, 112.)] {
+        assert_eq!(r[j]["xm"][1].as_f64(), Some(f));
+        assert_eq!(r[j]["am"][1].as_f64(), Some(110.));
+    }
+}
+#[test]
+fn cancelamento_e_abi() {
+    use crate::abi::*;
+    let bytes = br#"{"operacao":"projetar","entrada":{}}"#;
+    unsafe {
+        let ctrl = livra_controle_novo();
+        livra_cancelar(ctrl);
+        let r = livra_executar_controlado(bytes.as_ptr(), bytes.len(), ctrl);
+        assert!(!r.is_null());
+        let v: Value = serde_json::from_slice(core::slice::from_raw_parts(
+            livra_dados(r),
+            livra_tamanho(r),
+        ))
+        .unwrap();
+        assert_eq!(v["estado"], "cancelado");
+        livra_liberar(r);
+        livra_controle_liberar(ctrl);
+        assert!(livra_executar(core::ptr::null(), 1).is_null());
+        assert!(livra_executar(bytes.as_ptr(), 4194305).is_null());
+        assert!(livra_dados(core::ptr::null()).is_null());
+        assert_eq!(livra_tamanho(core::ptr::null()), 0);
+        livra_liberar(core::ptr::null_mut());
+    }
+}
+#[test]
+fn bytes_adversos_semente_1947() {
+    use crate::abi::*;
+    let mut estado = 1947u32;
+    let mut buf = [0u8; 256];
+    for n in 1..=4096 {
+        for b in &mut buf {
+            estado = estado.wrapping_mul(1664525).wrapping_add(1013904223);
+            *b = (estado >> 24) as u8
+        }
+        buf[n % 256] = 0xff;
+        unsafe {
+            let r = livra_executar(buf.as_ptr(), n % 256 + 1);
+            assert!(!r.is_null());
+            let v: Value = serde_json::from_slice(core::slice::from_raw_parts(
+                livra_dados(r),
+                livra_tamanho(r),
+            ))
+            .unwrap();
+            assert_eq!(v["codigo"], "json");
+            livra_liberar(r)
+        }
     }
 }
