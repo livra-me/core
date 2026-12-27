@@ -5,6 +5,8 @@ set -euo pipefail
 abi=$1
 lib=$2
 dir=$(mktemp -d)
+alvo=$(basename "$lib" .so)
+alvo=${alvo#livra-}
 cat > "$dir/pedidos"
 exec 3>&1 1>&2
 case "$abi" in
@@ -23,8 +25,13 @@ mkdir -p "$dir/lib/$abi" "$dir/assets" "$dir/classes"
 cp "$lib" "$dir/lib/$abi/liblivra.so"
 cp "$dir/pedidos" "$dir/assets/"
 "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/${triple}21-clang" -shared -fPIC -O2 "$base/ponte.c" -o "$dir/lib/$abi/libcliente.so" -ldl
+antiga=$(python3 -B tests/retrocompatibilidade.py "$alvo" --android "$dir")
+cp "$dir/$antiga" "$dir/lib/$abi/libhistorica.so"
+"$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/${triple}21-clang" -std=c11 -O2 -DNDEBUG -shared -fPIC \
+  -I"$dir" "$base/anterior.c" "$dir/$antiga" -Wl,-z,defs -o "$dir/lib/$abi/libconsumidor.so"
 cd "$dir"
-javac --release 8 -cp "$jar" -d classes "$base/Prova.java"
+sha256sum lib/"$abi"/lib{consumidor,livra,historica}.so
+javac --release 8 -cp "$jar" -d classes "$base/Prova.java" "$base/Anterior.java"
 "$build/d8" --min-api 21 --lib "$jar" --output . classes/me/livra/teste/*.class
 "$build/aapt" package -f -M "$base/AndroidManifest.xml" -I "$jar" -A assets -F base.apk
 zip -q base.apk classes.dex lib/"$abi"/*.so
@@ -33,7 +40,19 @@ keytool -genkeypair -alias teste -keystore teste.jks -storepass android -keypass
 "$build/apksigner" sign --ks teste.jks --ks-pass pass:android app.apk
 adb install --abi "$abi" app.apk
 adb shell dumpsys package me.livra.teste | grep -F "primaryCpuAbi=$abi"
-adb shell am start -W -n me.livra.teste/.Prova
+for etapa in anterior candidato retorno; do
+  adb shell am start -S -W -n me.livra.teste/.Anterior --es etapa "$etapa"
+  for i in {1..20}; do
+    if adb shell run-as me.livra.teste test -f "files/$etapa"; then break; fi
+    sleep 1
+  done
+  adb shell run-as me.livra.teste test -f "files/$etapa" || {
+    adb logcat -d -b crash | tail -60
+    exit 1
+  }
+  echo "$alvo $etapa 8 verificações no mesmo consumidor"
+done
+adb shell am start -S -W -n me.livra.teste/.Prova
 for i in {1..120}; do
   if adb shell run-as me.livra.teste test -f files/fim; then
     adb exec-out run-as me.livra.teste cat files/respostas >&3

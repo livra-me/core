@@ -69,14 +69,17 @@ jobs:
             x86-linux)
               sudo apt-get update -qq
               sudo apt-get install -y --no-install-recommends gcc-multilib
+              python3 -B tests/retrocompatibilidade.py "$ALVO" cc -m32
               cc -m32 -O2 tests/cliente.c -o cliente -ldl
               python3 -B tests/cliente.py "$ALVO" ./cliente ;;
             arm32-linux)
               sudo apt-get update -qq
               sudo apt-get install -y --no-install-recommends gcc-arm-linux-gnueabihf libc6-dev-armhf-cross qemu-user
+              python3 -B tests/retrocompatibilidade.py "$ALVO" arm-linux-gnueabihf-gcc -- qemu-arm -L /usr/arm-linux-gnueabihf
               arm-linux-gnueabihf-gcc -O2 tests/cliente.c -o cliente -ldl
               python3 -B tests/cliente.py "$ALVO" qemu-arm -L /usr/arm-linux-gnueabihf ./cliente ;;
             *)
+              python3 -B tests/retrocompatibilidade.py "$ALVO"
               cc -O2 tests/cliente.c -o cliente -ldl
               python3 -B tests/cliente.py "$ALVO" ./cliente ;;
           esac
@@ -89,6 +92,8 @@ jobs:
           $arch = $env:ALVO.Split('-')[0]
           Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
           Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments "-arch=$arch"
+          python -B tests/retrocompatibilidade.py $env:ALVO cl.exe
+          if ($LASTEXITCODE) { exit 1 }
           cl.exe /O2 /Fe:cliente.exe tests/cliente.c
           if ($LASTEXITCODE) { exit 1 }
           python -B tests/cliente.py $env:ALVO .\cliente.exe
