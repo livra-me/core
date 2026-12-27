@@ -5,5 +5,6 @@ objetivo=Entregar #6 e separar o CORE para #7, preservando a migração da #4 na
 dependencias=FT-015, FT-005, FT-012, FT-014
 aceite=Regressão, artefatos equivalentes, histórico e implantação comprovada em cada destino.
 1/3 Conferir formulários, navegação e seletor [concluído]
-2/3 Gerar e testar biblioteca por alvo [em andamento]
+2/3 Gerar e testar biblioteca por alvo [concluído]
 3/3 Verificar distribuição e migração por canal [em andamento]
+resultado=v0.1.22 em f10f6db, 16 anexos com hashes remotos verificados. Actions 52032818141. Convergência c8fe854. CDN verificado em 5612f3d. Interface em FT-018.

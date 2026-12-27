@@ -5,5 +5,5 @@ plano=.ia.rules/state/contexts/FT-013/mestre.md
 dependencias=FT-013, FT-005, FT-012 e oferta pública de jcempro/indices para a troca.
 aceite=Suítes do produto, publicação estática segura, decisão sobre Pages e prova de equivalência antes da migração.
 1/2 Integrar interface, publicações e diagnóstico de hospedagem [concluído]
-2/2 Verificar oferta publicada antes de migrar consumidor [em andamento]
-resultado=13f6a94 e 2e7dafd publicados na dev. Pages f8414b4 e Actions 51173701660. 147 + 11 testes. #1, #2, #3 e #5 verificadas e encerradas. #4 na conversa vinculada a índices, sem troca da API. Ver docs/validacao-web.md, docs/publicacoes.md e docs/transferencia-indices.md.
+2/2 Verificar oferta publicada antes de migrar consumidor [concluído]
+resultado=13f6a94 e 2e7dafd publicados na dev. Pages f8414b4 e Actions 51173701660. 147 + 11 testes. #1, #2, #3 e #5 verificadas e encerradas. #4 verificada em paralelo em Chrome. Oferta v1 de jcempro/indices@7364859 conferida. O cliente em livra-me/livra.me@971a808 passou a consumir o boletim e preservar r/p. Ver docs/validacao-web.md, docs/publicacoes.md e docs/transferencia-indices.md.

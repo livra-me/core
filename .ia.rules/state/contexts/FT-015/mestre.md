@@ -12,3 +12,9 @@ FT-015 1/1. Comparação com 21bc50c sem remoções. U7 +424, N12 +552, A15 +765
 ## Separação autorizada em 26/12/2026
 
 Adendos 05–06. Raízes Git independentes. Publicidade de ambos os repositórios confirmada pelo DEV e GitHub. Somente fontes próprias sob MPL-2.0, sem levar originais, histórico privado, stash, dados pessoais ou credenciais. FT-016 1/3 em 4e26d4d publicada em c2c728d, Actions 52026064586, 147 + 12 testes, 124 telas e 105 destinos. N12 em e587992 e 55e3e9e. Isolar pacote, documentação e CDN versionado. Migrar UI e consumidor de I30 para livra-me/livra.me, com contrato de preservação de renda e preço separados do boletim público. Conservar a distribuição anterior até verificação. Localworker 3dfd3ad6-31dd-4230-a72b-41467ebd7c91.
+
+## Entrega v0.1.22
+
+FT-016, item 2. Matriz de 13 bibliotecas e 133 fluxos por hospedeiro em Windows x64, Linux x64, Linux ARM64 e macOS Intel. O primeiro runner macOS ARM64 não recebeu capacidade. Os demais destinos têm verificação cruzada de formato e símbolo. Produção decimal 2.2 preservada. Os testes ESM e WASM remotos conferiram 17 arquivos, integridade, CORS, MIME WASM e ausência de HTML e nativos no conteúdo distribuído. Após um 404 armazenado na borda antes da implantação, o cliente confirmou o mesmo arquivo por chave de digest no próprio CDN. Teste de recusa a bytes adulterados em livra-me/livra.me@8f7db22.
+
+Gatilho f10f6db. Primeira execução 52030502083 esgotou a fila do Mac. A matriz 52032209453 passou, mas o token do Actions recebeu 403 ao publicar. O CLI autenticado concluiu tag e envio na mesma revisão, sem recriar pacotes. A execução 52032818141 conferiu as 16 identidades e hashes contra o manifesto, aplicou published, finalizou o marcador e implantou o histórico do CDN. Branches convergiram em c8fe854. Ver docs/separacao.md e docs/core.md.
