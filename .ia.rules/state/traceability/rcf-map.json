@@ -43,30 +43,34 @@
     },
     {
       "artifacts": [
+        ".github/workflows/release.yml",
         "package.json",
-        "scripts/motor.mjs"
+        "scripts/motor.mjs",
+        "scripts/pacotes.py"
       ],
-      "commit": "",
+      "commit": "0c34ff6ab2a45ca3fe3ed2738f7971bc1356d7d3",
       "ft": "FT-016",
       "id": "c9c8c83a94479ea21a6d5baf",
       "line": 11,
       "rcf": "_RCF/arquitetura.md",
       "sentenceSha256": "a88c3e05f66a19fb4438ec43543adbfadf2f9d80c7586e81bc09e2daee33d52d",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
       "artifacts": [
+        ".github/workflows/release.yml",
         "package.json",
-        "scripts/biblioteca.mjs"
+        "scripts/biblioteca.mjs",
+        "scripts/pacotes.py"
       ],
-      "commit": "",
+      "commit": "0c34ff6ab2a45ca3fe3ed2738f7971bc1356d7d3",
       "ft": "FT-016",
       "id": "eb2ffa9d984c3c48f3d509af",
       "line": 13,
       "rcf": "_RCF/arquitetura.md",
       "sentenceSha256": "275de50e1da638c5391bee13b1114f8bbbd82b2fd79199ad32c98d2c6ab7f67f",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
@@ -582,30 +586,34 @@
     },
     {
       "artifacts": [
+        "scripts/biblioteca.mjs",
         "scripts/motor.mjs",
         "src/core/rust/src/lib.rs",
-        "src/core/ts/wasm.ts"
+        "src/core/ts/motor.ts",
+        "src/core/ts/wasm.ts",
+        "tests/biblioteca.mjs"
       ],
-      "commit": "",
+      "commit": "55e3e9ea712cd5fe895cf6a6736e58428452fdaa",
       "ft": "FT-016",
       "id": "3e93320db5093673ed6d849a",
       "line": 32,
       "rcf": "_RCF/nucleo.md",
       "sentenceSha256": "13f906c7e2b25ba2282e6ea54240518e208ad9f101f2910b46b50c0047214649",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
       "artifacts": [
-        "src/core/ts/index.ts"
+        "legado/monolito/README.md",
+        "package.json"
       ],
-      "commit": "",
+      "commit": "f9fbb3f96f5a0a9cb5749e2634728a548a3f4b0a",
       "ft": "FT-016",
       "id": "5b17ac0a3766f76098762021",
       "line": 5,
       "rcf": "_RCF/organizacao.md",
       "sentenceSha256": "aa1f5a6b0542b3edb095e81e569734ccb19c2d3fff0019f3f5163dacb3c14d06",
-      "state": "pending",
+      "state": "synchronized",
       "syncCommit": ""
     },
     {
