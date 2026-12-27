@@ -64,3 +64,18 @@ Nos snapshots da calculadora original, o Node 22.21.0 retorna 1,1538946241825863
 5. Execute `python -B tests/homologacao.py` para verificar rejeições. A prova negativa `python -B scripts/homologar.py 0.1.22` deve recusar os pacotes antigos. Os relatórios de execução em `dist/provas` são parciais. Por si sós não satisfazem o manifesto de promoção.
 
 A aprovação do [plano](plano-rust.md) não substitui revisão dos gabaritos, homologação das versões mínimas, medições A9/N5, testes de memória e de compatibilidade binária anterior ou controle administrativo das rotas externas. O pin da aplicação só pode mudar depois de autorização e publicação dos mesmos bytes verificados.
+
+## Evidências exigidas para promoção
+
+A conferência lê `homologacao/v<versao>.json`. Cada caso em `destinos.<canal>.casos.<id>.observado` deve conter a resposta bruta, inclusive motor, versão, código e série se solicitada. O verificador rejeita contingência silenciosa, tipos divergentes, números não finitos e chaves duplicadas. Os clientes web e nativo usam [os mesmos critérios](../scripts/evidencias.py) para os saldos e o fechamento de cada mês das séries v3.
+
+Para cada nome de `PROVAS` em [homologar.py](../scripts/homologar.py), a entrada `provas.<nome>` contém o SHA-256 do arquivo `homologacao/v<versao>/<nome>.json`. O arquivo identifica a prova em `prova`, registra `estado` aprovado e repete `commit`, `versao`, `suite` e `pacotes` do manifesto. A lista `resultados` deve ser não vazia e cada elemento deve trazer ID único em `id`, estado aprovado e dados brutos em `observado`. O registro de aprovação isolado é insuficiente. Verificar a procedência e o significado de cada medição continua sendo parte da revisão de A18–20. Os hashes detectam divergência dos arquivos e não autenticam o autor.
+
+## Ensaio de substituição da biblioteca
+
+O cliente de referência deve ser compilado uma única vez com o cabeçalho de v0.1.22. Na primeira execução usa a biblioteca daquela versão, na segunda a candidata e na terceira a antiga outra vez. O SHA-256 do executável deve permanecer igual. As três execuções devem confirmar as assinaturas e os mesmos resultados manuais abaixo, com e sem observador. Esse ensaio sintético complementa a prova com executáveis históricos de terceiros.
+
+- Com saldo zero, 13 depósitos de 100, juros zero e reajuste anual de 10%, os primeiros doze fechamentos são 100 vezes o mês, o último depósito é 110 e o saldo final é 1.310.
+- Com 1.200 iniciais e doze saques de 100 sem juros, o saldo de cada mês é 1.200 menos 100 vezes o mês e termina em zero.
+- Com 100 iniciais, dois depósitos de 10 e juros de 1% ao mês, os juros são 1 e 1,11. Os saldos são 111 e 122,11. Compare os doubles com tolerância absoluta de 10⁻⁹.
+- Sem meses, saldo inicial 50 permanece 50 e nenhuma observação é emitida.

@@ -23,21 +23,29 @@ export function conferir({id,esperado},r){
   if(id==='deficit')assert.equal(r.pontos[0].deficit.mes,12)
   if(id==='direto')assert.deepEqual(r.serie.map(x=>x.fim),Array.from({length:13},(_,i)=>i*10000))
 }
+/** Reaplica a mesma prova de motor, série e fechamento usada pela ABI nativa. */
+export function conferirLote(alvo,casos,resultados){
+  assert.equal(resultados.length,casos.length)
+  const input=JSON.stringify(Object.fromEntries(casos.map(({id},i)=>[id,resultados[i]])))
+  execFileSync(process.env.PYTHON||'python',['-B','tests/resultados.py',alvo],{input})
+}
 /** Exercita o ESM ou o adaptador Rust sem aceitar contingência silenciosa. */
 export async function validar(dir,wasm=false){
   const importar=n=>import(pathToFileURL(resolve(dir,n)))
   const m=await importar('motor.js')
   const api=wasm?m.criarWasm(new WebAssembly.Module((await import('node:fs')).readFileSync(resolve(dir,'motor.wasm')))):
     {...await importar('livra.js'),resolver:m.resolver}
-  const casos=suite(),falhas=[]
+  const casos=suite(),falhas=[],resultados=[]
   for(const c of casos){
     try{
       const r=await api[c.operacao](c.entrada)
       conferir(c,r)
+      resultados.push(r)
       if(wasm)assert.match(r.motor,/^rust-wasm/)
     }catch(err){falhas.push(c.id+' '+err.message)}
   }
   assert.equal(falhas.length,0,falhas.slice(0,12).join('\n'))
+  conferirLote(wasm?'wasm':'ts',casos,resultados)
   console.log(wasm?'Rust/WASM':'TS',casos.length,'casos aprovados')
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href)

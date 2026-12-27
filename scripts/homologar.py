@@ -1,7 +1,6 @@
 # Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · A17–20
 """Autoriza exclusivamente os bytes qualificados. Sem rede, escrita ou fallback."""
 import hashlib
-import json
 import math
 import re
 import sys
@@ -11,6 +10,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 from gabarito import suite
+from evidencias import decodificar, exigir, validar_resposta
 
 WEB = 'livra-wasm32-browser.zip'
 MATRIZ = {
@@ -25,23 +25,34 @@ PROVAS = {'retrocompatibilidade', 'oraculo', 'memoria', 'concorrencia', 'cancela
           'cobertura', 'desempenho', 'reversao', 'controles', 'autonomia', 'ci'}
 
 
-def exigir(ok, motivo):
-    if not ok:
-        raise ValueError('Release bloqueada · '+motivo)
-
-
-def unicos(pares):
-    """Impede que uma chave repetida oculte falha, caso ou destino."""
-    saida = {}
-    for k, v in pares:
-        exigir(k not in saida, 'chave duplicada '+k)
-        saida[k] = v
-    return saida
-
-
-def ler(p):
+def ler(p, esperado=None):
     exigir(p.is_file() and not p.is_symlink(), 'arquivo ausente ou indireto '+p.name)
-    return json.loads(p.read_bytes(), object_pairs_hook=unicos)
+    dados = p.read_bytes()
+    if esperado is not None:
+        exigir(hashlib.sha256(dados).hexdigest()==esperado, 'hash incorreto '+p.name)
+    return decodificar(dados)
+
+
+def provas(m, pasta):
+    """A18. O manifesto guarda os hashes de relatórios distintos, sem caminhos externos."""
+    exigir(pasta.is_dir() and not pasta.is_symlink(), 'pasta de evidências')
+    refs = m['provas']
+    exigir(isinstance(refs,dict) and set(refs)==PROVAS, 'conjunto de provas')
+    for nome, sha in refs.items():
+        exigir(isinstance(sha,str) and re.fullmatch('[0-9a-f]{64}',sha), nome+' sem relatório')
+        dados=ler(pasta/(nome+'.json'),sha)
+        exigir(dados.get('prova')==nome and dados.get('estado')=='aprovado',nome+' reprovado')
+        for campo in ('commit','versao','suite','pacotes'):
+            exigir(dados.get(campo)==m[campo],nome+' divergente em '+campo)
+        itens=dados.get('resultados')
+        exigir(isinstance(itens,list) and itens,nome+' sem medições')
+        ids=set()
+        for item in itens:
+            id=item.get('id')
+            exigir(isinstance(id,str) and id.strip() and id not in ids,nome+' ID inválido')
+            ids.add(id)
+            exigir(item.get('estado')=='aprovado' and isinstance(item.get('observado'),dict)
+                   and item['observado'],nome+' sem resultado bruto aprovado '+id)
 
 
 def digest(p):
@@ -52,11 +63,11 @@ def pacote(alvo):
     return 'livra-'+alvo+'.zip' if alvo in NATIVOS else WEB
 
 
-def conferir(m, alvos, casos, suite_hash, hashes):
+def conferir(m, alvos, casos, suite_hash, hashes, pasta):
     """Confere evidências de cada operação, mesmo em retomadas."""
     exigir(set(alvos) == NATIVOS and len(set(alvos.values())) == 13, 'matriz de alvos')
     exigir(m['suite'] == suite_hash and m['pacotes'] == hashes, 'suíte ou pacote divergente')
-    exigir(set(m['provas']) == PROVAS and all(p is True for p in m['provas'].values()), 'provas')
+    provas(m, pasta)
     exigir(set(m['destinos']) == CANAIS, 'destinos')
     esperados = {c['id']: c for c in casos}
     exigir(esperados and len(casos)==len(esperados), 'suíte vazia ou duplicada')
@@ -72,7 +83,7 @@ def conferir(m, alvos, casos, suite_hash, hashes):
         for id, c in esperados.items():
             item = r['casos'][id]
             exigir(item['estado'] == 'aprovado' and item['operacao'] == c['operacao'], alvo+' '+id)
-            exigir(item['observado'] == c['esperado'], alvo+' '+id+' divergente')
+            validar_resposta(alvo, c, item['observado'])
 
 
 def validar(versao):
@@ -108,7 +119,7 @@ def validar(versao):
             exigir(all(s.encode() in binario for s in simbolos), a+' sem contrato integral')
     evidencia = ler(ROOT/'homologacao'/('v'+versao+'.json'))
     exigir(evidencia['commit'] == m['commit'] and evidencia['versao'] == versao, 'revisão divergente')
-    conferir(evidencia, alvos, *suite(), hashes)
+    conferir(evidencia, alvos, *suite(), hashes, ROOT/'homologacao'/('v'+versao))
 
 
 if __name__ == '__main__':

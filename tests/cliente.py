@@ -11,6 +11,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from gabarito import suite
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from evidencias import decodificar, igual, validar_resposta
 
 
 def historico():
@@ -50,34 +52,14 @@ def executar(alvo, comando):
     if len(saida)!=len(casos)+len(legado):
         raise ValueError('Resultado incompleto')
     for (req,esperado),line in zip(legado,saida[len(casos):]):
-        if json.loads(line)!=esperado:
+        if not igual(decodificar(line),esperado):
             raise ValueError('Divergência histórica em '+req['entrada']['nome'])
     resultados={}
     for v,line in zip(casos,saida):
         id=v['id']
-        r=json.loads(line)
-        if not r.get('motor','').startswith('rust-nativo-'):
-            raise ValueError(id+' · motor incorreto')
-        if r.get('estado')!='unico' and 'valor' in r:
-            raise ValueError(id+' · valor indevido')
-        observado={k:r[k] for k in v['esperado']}
-        if observado!=v['esperado']:
-            raise ValueError((id,observado,v['esperado']))
-        if id=='poder-de-compra' and r['serie'][-1]['fim']!=106178:
-            raise ValueError(id)
-        if id=='direto' and [l['fim'] for l in r['serie']]!=list(range(0,120001,10000)):
-            raise ValueError(id)
-        if id=='deficit' and r['pontos'][0]['deficit']!={'mes':12,'falta':.01}:
-            raise ValueError(id)
-        if id.startswith('inversa-'):
-            ramo=v['entrada']['relacao']
-            a=0 if ramo=='retirada' else 24
-            b={'renda':36,'patrimonio':0,'retirada':24}[ramo]
-            inicial=360000 if ramo=='retirada' else 120000
-            saldos=[inicial+10000*(min(m,a)-max(m-a,0)) for m in range(a+b+1)]
-            if [x['fim'] for x in r['serie']]!=saldos:
-                raise ValueError(id+' · saldo mensal')
-        resultados[id]=dict(estado='aprovado',operacao=v['operacao'],observado=observado)
+        r=decodificar(line)
+        validar_resposta(alvo,v,r)
+        resultados[id]=dict(estado='aprovado',operacao=v['operacao'],observado=r)
     if sha256(arquivo.read_bytes()).hexdigest()!=pacote:
         raise ValueError('Pacote alterado durante a execução')
     relatorio=dict(suite=digest,sha256=pacote,target=targets[alvo],fallback=False,

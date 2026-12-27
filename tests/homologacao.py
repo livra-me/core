@@ -2,24 +2,42 @@
 """Provas negativas sem credenciais, rede, publicação ou produção de relatórios."""
 from pathlib import Path
 import sys
+import json
+from tempfile import TemporaryDirectory
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import homologar as h
+from evidencias import decodificar, validar_resposta
 
 
 class Controle(unittest.TestCase):
     def setUp(self):
         self.alvos = h.ler(h.ROOT/'config/alvos-core.json')
-        self.casos = [dict(id='exemplo',operacao='projetar',esperado={'valor':1})]
+        self.casos = [dict(id='exemplo',operacao='projetar',entrada={},esperado={'estado':'unico','valor':1})]
         self.hashes = {h.pacote(a):a for a in sorted(h.CANAIS)}
-        self.m = dict(suite='v',pacotes=self.hashes,provas=dict.fromkeys(h.PROVAS,True),destinos={})
+        self.m = dict(versao='1.0.0',commit='a'*40,suite='v',pacotes=self.hashes,provas={},destinos={})
+        tmp=TemporaryDirectory(dir=h.ROOT)
+        self.addCleanup(tmp.cleanup)
+        self.pasta=Path(tmp.name)
+        for nome in h.PROVAS:
+            self.relatorio(nome)
         for a in h.CANAIS:
+            motor={'ts':'ts','wasm':'rust-wasm','worker':'rust-wasm'}.get(a,'rust-nativo')+'-decimal'
             self.m['destinos'][a]=dict(sha256=self.hashes[h.pacote(a)],suite='v',target=self.alvos.get(a,a),
                 execucao='hardware',fallback=False,ambiente='teste',compilador='teste',comando='teste',
-                memoria=1,tempo=1,casos={'exemplo':dict(estado='aprovado',operacao='projetar',observado={'valor':1})})
+                memoria=1,tempo=1,casos={'exemplo':dict(estado='aprovado',operacao='projetar',observado=dict(estado='unico',valor=1,motor=motor,versao=2))})
+
+    def relatorio(self,nome,**alteracoes):
+        doc={k:self.m[k] for k in ('commit','suite','versao','pacotes')}
+        doc.update(prova=nome,estado='aprovado',
+                   resultados=[dict(id='controle',estado='aprovado',observado={'amostras':1})])
+        doc.update(alteracoes)
+        p=self.pasta/(nome+'.json')
+        p.write_text(json.dumps(doc),encoding='utf8')
+        self.m['provas'][nome]=h.digest(p)
 
     def validar(self):
-        h.conferir(self.m,self.alvos,self.casos,'v',self.hashes)
+        h.conferir(self.m,self.alvos,self.casos,'v',self.hashes,self.pasta)
 
     def test_controles(self):
         self.validar()
@@ -51,7 +69,48 @@ class Controle(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.validar()
         with self.assertRaises(ValueError):
-            h.unicos([('id',1),('id',2)])
+            decodificar('{"id":1,"id":2}')
+
+    def test_provas_externas(self):
+        for mudanca in (dict(commit='antigo'),dict(pacotes={}),dict(suite='outra'),
+                        dict(versao='0'),dict(prova='ci'),dict(estado='falhou'),dict(resultados=[]),
+                        dict(resultados=[dict(id='a',estado='ignorado',observado={'v':1})])):
+            with self.subTest(mudanca=mudanca):
+                self.relatorio('memoria',**mudanca)
+                with self.assertRaises(ValueError):
+                    self.validar()
+        self.relatorio('memoria')
+        (self.pasta/'memoria.json').write_text('{}',encoding='utf8')
+        with self.assertRaises(ValueError):
+            self.validar()
+        self.m['provas']=dict.fromkeys(h.PROVAS,True)
+        with self.assertRaises(ValueError):
+            self.validar()
+
+    def test_resultado_bruto(self):
+        for campo,valor in [('valor',True),('versao',True),('motor','ts-decimal'),
+                            ('motor','rust-wasm-v2'),('serie',[])]:
+            with self.subTest(campo=campo):
+                r=self.m['destinos']['worker']['casos']['exemplo']['observado']
+                with self.assertRaises(ValueError):
+                    validar_resposta('worker',self.casos[0],{**r,campo:valor})
+        for x in ['NaN','Infinity','1e999']:
+            with self.assertRaises(ValueError):
+                decodificar(x)
+
+    def test_serie(self):
+        c=dict(id='evolucao-dois',operacao='evoluir',entrada={'serie':True},
+               esperado={'estado':'unico','valor':200})
+        r=dict(estado='unico',motor='rust-wasm-decimal',versao=2,valor=200,serie=[
+            dict(mes=m,inicio=max(m-1,0)*10000,mov=10000 if m else 0,
+                 juro=0,ajuste=0,fim=m*10000) for m in range(3)])
+        validar_resposta('wasm',c,r)
+        for campo in ('mes','mov','inicio','fim','juro','ajuste'):
+            with self.subTest(campo=campo):
+                r['serie'][1][campo]+=1
+                with self.assertRaises(ValueError):
+                    validar_resposta('wasm',c,r)
+                r['serie'][1][campo]-=1
 
 
 if __name__ == '__main__':

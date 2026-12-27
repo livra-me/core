@@ -1,0 +1,86 @@
+# Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 N14–15
+"""Critérios partilhados pelo cliente de ABI e pela validação de promoção."""
+from fractions import Fraction
+import json
+import math
+
+
+def exigir(ok, motivo):
+    if not ok:
+        raise ValueError('Release bloqueada · '+motivo)
+
+
+def unicos(pares):
+    saida = {}
+    for k, v in pares:
+        exigir(k not in saida, 'chave duplicada '+k)
+        saida[k] = v
+    return saida
+
+
+def finito(texto):
+    n = float(texto)
+    exigir(math.isfinite(n), 'número não finito')
+    return n
+
+
+def decodificar(dados):
+    return json.loads(dados, object_pairs_hook=unicos, parse_constant=finito, parse_float=finito)
+
+
+def igual(a, b):
+    """O JSON numérico admite 1 e 1.0. O booleano true nunca vale um real."""
+    if type(a) in (int, float) and type(b) in (int, float):
+        return a == b and (type(a) is int or math.isfinite(a))
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(igual(v, b[k]) for k, v in a.items())
+    if isinstance(a, list):
+        return len(a) == len(b) and all(igual(x, y) for x, y in zip(a, b))
+    return a == b
+
+
+def saldos(id):
+    """Identidades manuais do caderno, em centavos. Nenhum motor é importado."""
+    if id == 'poder-de-compra':
+        # Cada aporte rende de zero a m-1 períodos. Soma geométrica racional.
+        return [round(8372 * (Fraction(101, 100)**m - 1) * 100) for m in range(13)]
+    if id.startswith('inversa-'):
+        ramo = id.split('-')[1]
+        a = 0 if ramo == 'retirada' else 24
+        b = {'renda': 36, 'patrimonio': 0, 'retirada': 24}[ramo]
+        inicial = 360000 if ramo == 'retirada' else 120000
+        return [inicial+10000*(min(m, a)-max(m-a, 0)) for m in range(a+b+1)]
+    if id.startswith('arredondamento-'):
+        return [100, 101]
+    if id in ('direto', 'evolucao-dois'):
+        return list(range(0, 120001 if id == 'direto' else 20001, 10000))
+    raise ValueError('Falta memória de cálculo da série '+id)
+
+
+def validar_resposta(alvo, caso, resposta):
+    id = caso['id']
+    prefixo = {'ts':'ts', 'worker':'rust-wasm', 'wasm':'rust-wasm'}.get(alvo,'rust-nativo')
+    motor = prefixo + ('-v2' if caso['operacao']=='resolver' else '-decimal')
+    exigir(isinstance(resposta, dict) and resposta.get('motor') == motor, alvo+' '+id+' motor')
+    exigir(igual(resposta.get('versao'), 2), id+' versão')
+    for k, valor in caso['esperado'].items():
+        exigir(k in resposta and igual(resposta[k],valor), alvo+' '+id+' divergente em '+k)
+    exigir(('valor' in resposta) == (resposta['estado']=='unico'), id+' valor indevido ou ausente')
+    if id=='deficit':
+        exigir(igual(resposta['pontos'][0]['deficit'], {'mes':12,'falta':.01}), id)
+    com_serie = caso['entrada'].get('serie') is True and resposta['estado']=='unico'
+    exigir(('serie' in resposta)==com_serie, id+' presença da série')
+    if com_serie:
+        serie = resposta['serie']
+        previstos = saldos(id)
+        exigir(isinstance(serie,list) and len(serie)==len(previstos), id+' série incompleta')
+        for m, (linha, fim) in enumerate(zip(serie,previstos)):
+            inicio = previstos[max(0, m-1)]
+            exigir(igual(linha['mes'],m) and igual(linha['fim'],fim) and igual(linha['inicio'],inicio),
+                   id+' saldo no mês '+str(m))
+            for campo in ('mov','juro','ajuste'):
+                exigir(type(linha[campo]) is int, id+' centavos de '+campo)
+            exigir(inicio+linha['mov']+linha['juro']+linha['ajuste']==fim and abs(linha['ajuste'])<=2,
+                   id+' fechamento no mês '+str(m))
