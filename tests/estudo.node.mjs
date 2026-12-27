@@ -94,8 +94,8 @@ for v in [-1,1.1,float('nan'),float('inf')]:
 })
 
 test('I25 · contraprova independente com 50 dígitos e o centavo imediatamente anterior',()=>{
-  const b=JSON.parse(readFileSync('src/web/public/indicadores.json'))
-  const historico=b.h===a.hash?b:JSON.parse(execFileSync('git',['show','c8ff586:src/web/public/indicadores.json']))
+  const historico=JSON.parse(readFileSync('legado/monolito/src/web/public/indicadores.json'))
+  assert.equal(historico.h,a.hash)
   execFileSync(process.platform==='win32'?'python':'python3',['-I','-B','-c',`
 import sys,json
 from decimal import Decimal as D,getcontext

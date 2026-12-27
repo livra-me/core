@@ -1,4 +1,4 @@
-/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · Proprietário · RCF.md FT-005 */
+/*! Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005 */
 import {readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {pathToFileURL} from 'node:url'
@@ -8,16 +8,15 @@ import {acumular,caminhos,decimal,adaptar,formas} from './trajetorias.mjs'
 
 // Executa as fontes TS do motor sem servir ou escrever o site.
 const bundle=buildSync({stdin:{contents:`
-  export {trajetoria} from './src/integracoes/trajetoria'
+  export {trajetoria} from './legado/monolito/src/integracoes/trajetoria'
   export {evoluir,projetar} from './src/core/ts/projecao'
-  export {conferir,escala} from './src/integracoes/consolidado'
+  export {conferir,escala} from './legado/monolito/src/integracoes/consolidado'
 `,resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm'})
 const motor=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'))
-const boletim='src/web/public/indicadores.json'
+const boletim='legado/monolito/src/web/public/indicadores.json'
 const arquivo=JSON.parse(readFileSync(boletim))
 const hashBase='a7fe2d7742ad61fe6effdcf7120c4dc511355044d92be185f0e2fedcf752e4c2'
-const b=await motor.conferir(arquivo.h===hashBase?arquivo:
-  JSON.parse(execFileSync('git',['show','c8ff586771819677a68dffeaaec8b846356ba144:'+boletim])))
+const b=await motor.conferir(arquivo)
 assert.equal(b.h,hashBase,'Usar o boletim congelado do estudo')
 const series={...b.d,...b.b}, nomes={'195':'Poupança','4391':'CDI','4390':'Selic','433':'IPCA',ibov:'Ibovespa',idiv:'IDIV',sp500:'S&P 500 BRL'}
 const valores=k=>series[k].a.map(v=>v/motor.escala(k))

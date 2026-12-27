@@ -1,4 +1,4 @@
-# Livra.me · JeanCarloEM.com · Proprietário · FT-005 · RCF I23–25
+# Livra.me · JeanCarloEM.com · MPL-2.0 · FT-005 · RCF I23–25
 """Conferência temporal em lote. Nenhum corte conhece seu desfecho."""
 import json
 import math
@@ -6,7 +6,7 @@ from pathlib import Path
 import statistics as st
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from aprender import ajustar, aceitar
 
 # +1 penaliza excesso. -1 penaliza insuficiência.

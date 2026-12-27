@@ -157,18 +157,15 @@
     "agent:state": "node .ia.rules/core/runtime/scripts/state-manager.js",
     "agent:editorial": "node .ia.rules/core/runtime/scripts/editorial-authoring.js",
     "agent:spoken": "node .ia.rules/core/runtime/scripts/spoken-normalization.js",
-    "typecheck:web": "tsc --noEmit",
-    "dev:web": "vite",
-    "build:web": "npm run typecheck:web && vite build && node scripts/distribuicao.mjs",
     "build:wasm": "node scripts/motor.mjs",
     "build:nativos": "node scripts/motor.mjs --nativos",
     "build:core": "npm run build:wasm && node scripts/biblioteca.mjs",
     "test:distribuicao": "npm run build:core && node tests/biblioteca.mjs",
-    "test:web": "npm run test:core",
     "test:core": "npm run build:wasm && vitest run",
-    "typecheck": "npm run typecheck:web",
-    "test:ui": "node tests/navegacao.mjs",
-    "build:pacotes": "npm run test:distribuicao && npm run build:nativos && python -B tests/nativos.py && python -B scripts/pacotes.py"
+    "typecheck": "tsc --noEmit",
+    "build:pacotes": "npm run test:distribuicao && npm run build:nativos && python -B tests/nativos.py && python -B scripts/pacotes.py",
+    "test:estudos": "node --test tests/estudo.node.mjs tests/regimes.node.mjs tests/aportes.node.mjs",
+    "test:cdn": "node tests/biblioteca.mjs --online"
   },
   "agentsGovernance": {
     "schema": 1,
@@ -259,28 +256,16 @@
     }
   },
   "dependencies": {
-    "@capacitor/android": "8.7.1",
-    "@capacitor/core": "8.7.1",
-    "@firebase/app": "0.14.6",
-    "@firebase/auth": "1.11.1",
     "decimal.js": "10.6.0",
-    "decimal.js-light": "2.5.1",
-    "preact": "10.29.8",
-    "vanilla-cookieconsent": "3.3.1"
+    "decimal.js-light": "2.5.1"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.8",
-    "@capacitor/cli": "8.7.1",
     "@types/node": "22.20.8",
-    "fake-indexeddb": "6.2.9",
-    "markdown-it": "14.3.4",
-    "markdown-it-footnote": "4.1.0",
     "playwright-core": "1.57.0",
-    "sass": "1.93.3",
-    "sharp": "0.35.6",
     "typescript": "5.9.3",
     "vite": "6.4.6",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "esbuild": "0.25.12"
   },
   "types": "dist/core/browser/livra.d.ts"
 }
