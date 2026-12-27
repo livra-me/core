@@ -13,7 +13,7 @@ const mod=new WebAssembly.Module(readFileSync(join(dir,'motor.wasm')))
 assert.deepEqual(WebAssembly.Module.imports(mod),[{module:'env',name:'linha',kind:'function'}])
 const w=new WebAssembly.Instance(mod,{env:{linha(){throw Error('Retorno ao JS durante cálculo')}}}).exports
 function executar(pedido){
-  const b=Buffer.from(JSON.stringify(pedido)),p=w.livra_reservar(b.length)
+  const b=Buffer.isBuffer(pedido)?pedido:Buffer.from(JSON.stringify(pedido)),p=w.livra_reservar(b.length)
   assert(p)
   let r
   try{
@@ -36,6 +36,76 @@ for(const {operacao,entrada,...c} of casos){
 }
 conferirLote('wasm',casos,isolados)
 console.log('WASM isolado',casos.length,'casos, memória linear',w.memory.buffer.byteLength)
+// N12. Alternar respostas válidas, canceladas e inválidas na mesma instância.
+// A memória linear só cresce. Após aquecer o alocador, o lote deve reutilizar as páginas.
+const direto=casos.find(c=>c.id==='direto')
+const pedido={operacao:direto.operacao,entrada:direto.entrada}
+const invalido=Buffer.alloc(4*1024*1024,0xff)
+assert.equal(w.livra_reservar(0),0)
+function lote(){
+  assert.deepEqual(executar(invalido),{estado:'invalido',codigo:'json'})
+  for(let i=0;i<64;i++){
+    assert.equal(executar({...pedido,cancelado:true}).estado,'cancelado')
+    assert.deepEqual(executar(Buffer.from('{')),{estado:'invalido',codigo:'json'})
+    conferir(direto,executar(pedido))
+  }
+}
+lote()
+lote()
+const memoria=w.memory.buffer.byteLength
+for(let i=0;i<16;i++){
+  lote()
+  assert.equal(w.memory.buffer.byteLength,memoria)
+}
+console.log('WASM após aquecimento, 16 lotes sem crescimento de memória linear',memoria)
+
+// O primeiro resultado confirma que o Worker entrou no lote com o motor correto.
+// A interrupção é do Worker inteiro. O consumidor cria outra instância para retomar.
+const interrupcao=`
+self.onmessage=async({data})=>{
+  try{
+    const {iniciarMotor}=await import('./motor.js')
+    const api=await iniciarMotor()
+    for(let i=0;i<data.quantidade;i++){
+      const r=api.projetar(data.entrada)
+      if(i===0)postMessage({motor:r.motor,valor:r.valor})
+    }
+    postMessage({fim:true})
+  }catch(e){postMessage({erro:String(e)})}
+}`
+async function interromper(p){
+  const entrada=casos.find(c=>c.id==='vinculado-1440').entrada
+  const eventos=await p.evaluate(entrada=>new Promise((ok,erro)=>{
+    const lista=[]
+    let ativo
+    const limite=setTimeout(()=>{ativo?.terminate();erro(Error('Lote não concluído'))},30000)
+    function rodar(quantidade){
+      const w=ativo=new Worker('/lote.js',{type:'module'})
+      w.onerror=e=>{clearTimeout(limite);w.terminate();erro(Error(e.message))}
+      w.onmessage=({data})=>{
+        lista.push({quantidade,...data})
+        if(data.erro){clearTimeout(limite);w.terminate();erro(Error(data.erro));return}
+        if(quantidade>1){
+          w.terminate()
+          rodar(1)
+        }else if(data.fim){
+          w.terminate()
+          clearTimeout(limite)
+          ok(lista)
+        }
+      }
+      w.postMessage({entrada,quantidade})
+    }
+    rodar(100)
+  }),entrada)
+  assert.deepEqual(eventos,[
+    {quantidade:100,motor:'rust-wasm-decimal',valor:720},
+    {quantidade:1,motor:'rust-wasm-decimal',valor:720},
+    {quantidade:1,fim:true}
+  ])
+  console.log('Worker WASM interrompido durante o lote e recriado com sucesso')
+}
+
 const worker=`
 self.onmessage=async({data})=>{
   try{
@@ -67,6 +137,7 @@ try{
       const n=rota.request().url().slice(raiz.length)
       if(!n)return rota.fulfill({contentType:'text/html',body:'<!doctype html>'})
       if(n==='worker.js')return rota.fulfill({contentType:'text/javascript',body:worker})
+      if(n==='lote.js')return rota.fulfill({contentType:'text/javascript',body:interrupcao})
       vistos.push(n)
       if(!arquivos.includes(n))return rota.abort()
       return rota.fulfill({contentType:n.endsWith('wasm')?'application/wasm':'text/javascript',body:readFileSync(join(base,n))})
@@ -93,6 +164,11 @@ try{
     conferirLote(puro?'ts':'worker',casos,resultados)
     comparar(casos,isolados,resultados)
     console.log('Worker',motor,resultados.length,'casos e auxiliares OK')
+    if(!puro){
+      await interromper(p)
+      assert.equal(vistos.filter(n=>n==='motor.wasm').length,3)
+      assert(!vistos.some(n=>n.startsWith('livra')||n.startsWith('precisao')))
+    }
     await ctx.close()
   }
 }finally{await browser.close()}

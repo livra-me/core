@@ -10,7 +10,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 from gabarito import suite
-from evidencias import decodificar, exigir, validar_resposta
+from evidencias import decodificar, exigir, igual, validar_resposta
 
 WEB = 'livra-wasm32-browser.zip'
 MATRIZ = {
@@ -71,6 +71,9 @@ def conferir(m, alvos, casos, suite_hash, hashes, pasta):
     exigir(set(m['destinos']) == CANAIS, 'destinos')
     esperados = {c['id']: c for c in casos}
     exigir(esperados and len(casos)==len(esperados), 'suíte vazia ou duplicada')
+    # N2. Além do gabarito manual, exija igualdade dos demais dados públicos.
+    # A ordem dos destinos no manifesto não define uma implementação de referência.
+    observados = {}
     for alvo, r in m['destinos'].items():
         exigir(r['sha256'] == hashes[pacote(alvo)] and r['suite'] == suite_hash, alvo+' obsoleto')
         exigir(r['target'] == alvos.get(alvo, alvo), alvo+' arquitetura')
@@ -84,6 +87,13 @@ def conferir(m, alvos, casos, suite_hash, hashes, pasta):
             item = r['casos'][id]
             exigir(item['estado'] == 'aprovado' and item['operacao'] == c['operacao'], alvo+' '+id)
             validar_resposta(alvo, c, item['observado'])
+            dados = {k:v for k,v in item['observado'].items()
+                     if k not in ('motor','passos','avaliacoes')}
+            if id not in observados:
+                observados[id] = (alvo,dados)
+            else:
+                origem, anterior = observados[id]
+                exigir(igual(anterior,dados), id+' resposta divergente entre '+origem+' e '+alvo)
 
 
 def validar(versao):

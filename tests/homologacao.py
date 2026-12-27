@@ -71,6 +71,18 @@ class Controle(unittest.TestCase):
         with self.assertRaises(ValueError):
             decodificar('{"id":1,"id":2}')
 
+    def test_paridade(self):
+        # O valor principal é correto, mas só um alvo acrescentou um déficit indevido.
+        for alvo in h.CANAIS:
+            with self.subTest(alvo=alvo):
+                r=self.m['destinos'][alvo]['casos']['exemplo']['observado']
+                r['pontos']=[{'deficit':{'mes':1,'falta':.01}}]
+                with self.assertRaisesRegex(ValueError,'resposta divergente'):
+                    self.validar()
+                del r['pontos']
+                r.update(passos=42,avaliacoes=2)
+                self.validar()
+
     def test_provas_externas(self):
         for mudanca in (dict(commit='antigo'),dict(pacotes={}),dict(suite='outra'),
                         dict(versao='0'),dict(prova='ci'),dict(estado='falhou'),dict(resultados=[]),
