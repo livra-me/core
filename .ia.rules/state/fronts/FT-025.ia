@@ -1,0 +1,12 @@
+FT-025|nome=CORE autônomo em Rust|tipo=implementacao_codigo|criado_em=2026-12-26T23:00:11-03:00|escopo=Técnico|status=pendente|prioridade=alta
+origem=FT-024/request.md e FT-024/adendo-01.md, core#7 e #8
+dependencias=FT-024 e FT-026 validadas e aprovação explícita do DEV antes de programar
+objetivo=Disponibilizar todo o CORE em Rust nativo e WASM com compatibilidade integral.
+plano=docs/plano-rust.md
+aceite=Gabarito previamente aprovado, todos os casos e alvos executados nos pacotes finais, bloqueio comprovado, retrocompatibilidade e evidências nas duas issues.
+1/6 Congelar contratos e gabaritos [pendente]
+2/6 Bloquear publicação incompleta e validar a infraestrutura [pendente]
+3/6 Implementar o domínio Rust [pendente]
+4/6 Estabilizar ABI, WASM e adaptadores [pendente]
+5/6 Executar a matriz e comparar desempenho [pendente]
+6/6 Homologar a entrega, integração e reversão [pendente]

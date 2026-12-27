@@ -1,0 +1,1 @@
+Prossiga com a normatização do RCF e o planejamento para atender integralmente as issues #7 e #8. Antes de iniciar a implementação, apresente o planejamento para minha aprovação.

@@ -288,3 +288,26 @@ aceite=Marca, casos de uso, recursos e limites comprovados, início reproduzíve
 1/2 Conferir a documentação e o produto [concluído]
 2/2 Redigir e validar a documentação [concluído]
 resultado=README.md e docs/livra-core.svg conferidos em fundos claro e escuro. RCF +234 bytes para manutenção dos indicadores. Links, licença e badges validados. Chrome com CDN 0.1.22 e build local confirmaram R$ 83,72 e R$ 78,85. npm test 48/48 com Node 22.21.0. No Node 24.24.0, build e test:distribuicao aprovados, 46/48 em npm test por diferenças decimais nos snapshots legados pm e pa. Sem alterar o motor.
+
+FT-024|nome=Paridade Rust e condição de release|tipo=implementacao_normativa|criado_em=2026-12-26T23:00:10-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
+origem=DEV, .ia.rules/state/requests/FT-024/request.md, SHA-256 3ec04f87f5e66de77714dd7ac86c60b306ea937716d23f8dce613caf74d8daf7
+fontes=livra-me/core#7 em FT-015/adendo-04.md e #8 com comentários da #7 em FT-024/adendo-01.md. SHA-256 a45367d5a7b52ff0f5a9d2049b050b1db44c56519f631cf20772866357f1b5da
+objetivo=Eliminar as limitações de N10 e A16, distinguir entrega de adoção web e especificar prova integral por alvo.
+dependencias=FT-005, FT-015/016 e contrato do cliente FT-026. Base 7cde496 · RCF.md 2337 B, _RCF/nucleo.md 11322 B, _RCF/arquitetura.md 4574 B. Leitores do índice, rcf-trace e consumidores da API. Preservar IDs e a referência 0.1.22.
+plano=docs/plano-rust.md
+aceite=RCF e matriz cobrem #7 e #8, retrocompatibilidade, gabarito prévio, riscos, controles e reversão. Apresentar ao DEV.
+1/2 Normatizar o produto antes do código [pendente]
+2/2 Validar os contratos e submeter o plano [pendente]
+
+FT-025|nome=CORE autônomo em Rust|tipo=implementacao_codigo|criado_em=2026-12-26T23:00:11-03:00|escopo=Técnico|status=pendente|prioridade=alta
+origem=FT-024/request.md e FT-024/adendo-01.md, core#7 e #8
+dependencias=FT-024 e FT-026 validadas e aprovação explícita do DEV antes de programar
+objetivo=Disponibilizar todo o CORE em Rust nativo e WASM com compatibilidade integral.
+plano=docs/plano-rust.md
+aceite=Gabarito previamente aprovado, todos os casos e alvos executados nos pacotes finais, bloqueio comprovado, retrocompatibilidade e evidências nas duas issues.
+1/6 Congelar contratos e gabaritos [pendente]
+2/6 Bloquear publicação incompleta e validar a infraestrutura [pendente]
+3/6 Implementar o domínio Rust [pendente]
+4/6 Estabilizar ABI, WASM e adaptadores [pendente]
+5/6 Executar a matriz e comparar desempenho [pendente]
+6/6 Homologar a entrega, integração e reversão [pendente]
