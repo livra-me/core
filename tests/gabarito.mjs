@@ -1,0 +1,39 @@
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 N14
+import {execFileSync} from 'node:child_process'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+
+/** Carrega os mesmos casos do oráculo sem deduzir respostas do produto. */
+export function suite(){
+  return JSON.parse(execFileSync(process.env.PYTHON||'python',['-B','tests/gabarito.py'],
+    {encoding:'utf8',maxBuffer:16*1024*1024}))
+}
+/** Confere o contrato observável inclusive a ausência de valor nos erros. */
+export function conferir({id,esperado},r){
+  for(const [key,value] of Object.entries(esperado))
+    assert.deepEqual(r[key],value,id+' '+key+' '+JSON.stringify([r[key],value]))
+  if(r.estado!=='unico')assert.equal(r.valor,undefined,id)
+  if(id==='poder-de-compra')assert.equal(r.serie.at(-1).fim,106178)
+  if(id==='deficit')assert.equal(r.pontos[0].deficit.mes,12)
+  if(id==='direto')assert.deepEqual(r.serie.map(x=>x.fim),Array.from({length:13},(_,i)=>i*10000))
+}
+/** Exercita o ESM ou o adaptador Rust sem aceitar contingência silenciosa. */
+export async function validar(dir,wasm=false){
+  const importar=n=>import(pathToFileURL(resolve(dir,n)))
+  const m=await importar('motor.js')
+  const api=wasm?m.criarWasm(new WebAssembly.Module((await import('node:fs')).readFileSync(resolve(dir,'motor.wasm')))):
+    {...await importar('livra.js'),resolver:m.resolver}
+  const casos=suite(),falhas=[]
+  for(const c of casos){
+    try{
+      const r=await api[c.operacao](c.entrada)
+      conferir(c,r)
+      if(wasm)assert.match(r.motor,/^rust-wasm/)
+    }catch(err){falhas.push(c.id+' '+err.message)}
+  }
+  assert.equal(falhas.length,0,falhas.slice(0,12).join('\n'))
+  console.log(wasm?'Rust/WASM':'TS',casos.length,'casos aprovados')
+}
+if(import.meta.url===pathToFileURL(process.argv[1]).href)
+  await validar(process.argv[2]||'dist/core/browser',process.argv.includes('--wasm'))

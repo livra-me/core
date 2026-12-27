@@ -1,0 +1,1 @@
+O gabarito DEVE ser calculado manutalmentel por meio independentes do nucleo/calculadora, para evitar falsos positivos.
