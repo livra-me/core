@@ -15,7 +15,7 @@ case "$abi" in
   *) exit 2 ;;
 esac
 sdk=${ANDROID_HOME:?}
-ndk=${ANDROID_NDK_HOME:?}
+ndk=${ANDROID_NDK_HOME:-${ANDROID_NDK_LATEST_HOME:?}}
 build=$(find "$sdk/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
 jar=$sdk/platforms/android-35/android.jar
 base=$PWD/tests/android
@@ -41,5 +41,5 @@ for i in {1..120}; do
   fi
   sleep 1
 done
-adb logcat -d -t 100
+adb logcat -d | grep -E "AndroidRuntime|linker|livra|FATAL" | tail -100
 exit 1
