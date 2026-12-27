@@ -46,6 +46,7 @@ jobs:
           python3 -B -m zipfile -e dist/core/livra-wasm32-browser.zip dist/core/browser
           LIVRA_REGISTRAR=1 node tests/gabarito.mjs dist/core/browser --comparar
           node tests/legado-wasm.mjs
+          node tests/auxiliares.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: prova-web-${{ github.run_attempt }}
@@ -116,6 +117,71 @@ jobs:
           path: dist/provas/${{ matrix.alvo }}.json
           if-no-files-found: error
           retention-days: 7
+  glibc:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Carregador e bibliotecas GNU 2.17 por ABI
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-user gcc-i686-linux-gnu gcc-arm-linux-gnueabihf gcc-aarch64-linux-gnu libc6-dev-i386-cross libc6-dev-armhf-cross libc6-dev-arm64-cross
+          python3 -B tests/glibc.py --executar
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prova-glibc217-${{ github.run_attempt }}
+          path: dist/provas-glibc217/*.json
+          if-no-files-found: error
+          retention-days: 7
+  bionic:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {alvo: arm32-android, abi: armeabi-v7a}
+          - {alvo: arm64-android, abi: arm64-v8a}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Carregar a biblioteca no espaço de usuário do Android 21 ARM
+        env:
+          ALVO: ${{ matrix.alvo }}
+          ABI: ${{ matrix.abi }}
+          API_ANDROID: '21'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-user android-sdk-libsparse-utils e2fsprogs
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "system-images;android-21;default;$ABI"
+          python3 -B tests/cliente.py "$ALVO" bash tests/android/arm21.sh "$ABI"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prova-api21-${{ matrix.alvo }}-${{ github.run_attempt }}
+          path: dist/provas/${{ matrix.alvo }}.json
+          if-no-files-found: error
+          retention-days: 7
+  concorrencia:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: ThreadSanitizer na primeira chamada, incluindo alocação e JSON
+        run: |
+          set -euo pipefail
+          rustup toolchain install nightly --profile minimal --component rust-src
+          rustc +nightly -vV
+          RUSTFLAGS="-Zsanitizer=thread" cargo +nightly test -Zbuild-std --target x86_64-unknown-linux-gnu --manifest-path src/core/rust/Cargo.toml --lib --release --locked provas::primeira_chamada_concorrente -- --exact --test-threads=1
   memoria:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -191,7 +257,7 @@ jobs:
           retention-days: 7
   paridade:
     if: github.event.repository.private == false
-    needs: [rust, web, nativo, android]
+    needs: [rust, web, nativo, android, glibc, bionic]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

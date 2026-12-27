@@ -6,6 +6,7 @@ import os
 import sys
 import re
 from cliente import historico
+from auxiliares import auxiliares, assinatura
 from gabarito import suite
 from evidencias import decodificar, exigir, igual, validar_resposta
 
@@ -16,10 +17,15 @@ def conferir(pasta, commit):
     alvos=decodificar((raiz/'config/alvos-core.json').read_bytes())
     casos,digest=suite()
     ids={c['id'] for c in casos}
-    chaves={'rust','ts','wasm',*alvos,'x86-android-21','x64-android-21'}
+    chaves={'rust','ts','wasm',*alvos}
+    chaves.update(a+'-21' for a in alvos if a.endswith('-android'))
+    chaves.update(a+'-217' for a in alvos if a.endswith('-linux'))
     arquivos={}
     for p in pasta.glob('prova-*/*.json'):
-        canal=p.stem+('-21' if p.parent.name.startswith('prova-api21-') else '')
+        sufixo='-21' if p.parent.name.startswith('prova-api21-') else ''
+        if p.parent.name.startswith('prova-glibc217-'):
+            sufixo='-217'
+        canal=p.stem+sufixo
         exigir(canal in chaves,canal+' desconhecido')
         tentativa=int(p.parent.name.rsplit('-',1)[1])
         if canal in arquivos:
@@ -30,6 +36,8 @@ def conferir(pasta, commit):
     exigir(set(arquivos)==chaves,'faltam relatórios '+str(chaves-set(arquivos)))
     referencia={}
     legado=[r for _,r in historico()]
+    extras=auxiliares()
+    aux={c['id']:c['esperado'] for c in extras}
     for canal in ['ts',*sorted(chaves-{'ts'})]:
         _,p=arquivos[canal]
         alvo=p.stem
@@ -42,6 +50,7 @@ def conferir(pasta, commit):
             exigir(sha256(arquivo.read_bytes()).hexdigest()==r['sha256'],canal+' pacote')
         if alvo in alvos:
             exigir(type(r['memoria']) is int and r['memoria']>0 and r['tempo']>0,canal+' medição')
+            exigir(r['assinaturaAuxiliares']==assinatura(extras) and igual(r['auxiliares'],aux),canal+' auxiliares')
             exigir(igual(r['legado'],legado),canal+' regressões')
             if alvo.endswith('-android'):
                 exigir(r['apiAndroid']==('21' if canal.endswith('-21') else '30'),canal+' API')

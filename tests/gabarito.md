@@ -91,3 +91,13 @@ A primeira conferência apontou duas classificações incorretas na proposta. Ma
 ## Ganho real acumulado na ficha anual
 
 Para o fator de preços F no mês e a variação π, o fator anterior é F/(1+π). Do saldo novo dividido por F, subtrair o fluxo dividido por F e o saldo anterior dividido pelo fator anterior. A variação do ganho real é (juros líquidos − saldo anterior × π)/F. Na ficha anual a única variação de preços ocorre antes do primeiro aporte, com saldo anterior zero. Todos os juros são zero. Assim o ganho real é exatamente zero em cada uma das 14 linhas, mesmo quando a divisão dos aportes por 1,1 resulta em dízima. Este controle específico complementa as assinaturas anteriores.
+
+## Operações auxiliares e migração · ficha independente A1
+
+Os campos são mi, pm, nm, i, cm, pa, na, ca, mf, ir, pi, nesta ordem. Só nm e na são prazos, em meses inteiros de 0 a 24 na ficha. As taxas i, cm, ca e pi vão de −1 mais 10⁻¹² a 1. O imposto ir vai de 0 a 1 menos 10⁻¹². Para valores monetários, o mínimo é zero e o máximo é 10¹² para capital e meta ou 10⁹ para parcelas. Um centavo e o limite mensal de 24 são válidos. Milésimo monetário, porcentagem escrita e mês 25 são inválidos. Entre as idades em meses 120 e 480 contam-se 360 meses. As idades iguais não caracterizam um intervalo.
+
+Por capitalização, zero permanece zero e (1+1)¹²−1 = 4095. Uma perda anual de 100% está excluída. A taxa de 12% usa a demonstração inteira anterior. A tábua manual v4 aplica-se à aposentadoria de 1.188 meses. Sem a última linha não há percentil observável.
+
+Fechamento em centavos com tempo de aporte de um mês. Abertura 10.000, depósito 1.000, juros 100, fechamento 11.100. No mês seguinte, saque 2.000 e juros 111 dão saldo 9.211. Totais de juros 211 e de ajustes zero. Testar abertura divergente, lançamento que não fecha e prazo maior do que a série.
+
+Usar as sete ordens de argumentos já demonstradas. Para nmx corrigido, a posição seis recebe a idade 10. As listas de movimento das duas fases excluem a posição zero e preservam o sinal. Em xai a primeira lista é retirada. Divergência de comprimentos é inválida. Para cada função, omitir o primeiro argumento obrigatório invalida a tripla. Para fv com um mês, 100 iniciais e parcela de 10, comparar 1% e 2%. Saldos de 111 e 112, principal de 110, juros e lucros de 1 e 2. Não há reajuste nem perda de poder de compra. A sugestão permanece 0,02.

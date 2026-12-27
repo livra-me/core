@@ -10,7 +10,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 from gabarito import suite
-from evidencias import decodificar, exigir, igual, validar_resposta
+from evidencias import conferir_armv7, decodificar, exigir, igual, validar_resposta
 
 WEB = 'livra-wasm32-browser.zip'
 MATRIZ = {
@@ -118,6 +118,8 @@ def validar(versao):
             ext = {'windows':'dll','macos':'dylib'}.get(a.split('-')[-1],'so')
             arquivo = 'motor.wasm' if a == 'wasm' else f'livra-{a}.{ext}'
             binario=z.read(arquivo)
+            if a=='arm32-linux':
+                conferir_armv7(binario)
             simbolos=['fase','livra_executar','livra_dados','livra_tamanho','livra_liberar',
                       'livra_executar_controlado','livra_cancelar','livra_controle_liberar','livra_controle_novo']
             if a=='wasm':

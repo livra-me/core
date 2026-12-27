@@ -3,11 +3,26 @@
 from fractions import Fraction
 import json
 import math
+from struct import unpack_from
 
 
 def exigir(ok, motivo):
     if not ok:
         raise ValueError('Release bloqueada · '+motivo)
+
+
+def conferir_armv7(b):
+    """A17. Verificar DT_REL, DT_RELSZ e DT_JMPREL nos bytes do pacote ARM."""
+    exigir(b[:6]==b'\x7fELF\x01\x01' and unpack_from('<HH',b,16)==(3,40),'ELF ARM32')
+    offset=unpack_from('<I',b,28)[0]
+    tamanho,n=unpack_from('<HH',b,42)
+    exigir(tamanho==32 and offset+tamanho*n<=len(b),'cabeçalhos ARM')
+    dinamico,=[h for h in (unpack_from('<8I',b,offset+i*tamanho) for i in range(n)) if h[0]==2]
+    inicio,fim=dinamico[1],dinamico[1]+dinamico[4]
+    exigir(fim<=len(b) and inicio<fim and (fim-inicio)%8==0,'tabela dinâmica ARM')
+    tags=dict(unpack_from('<II',b,p) for p in range(inicio,fim,8))
+    exigir(tags[19]==8 and tags[18]>0 and tags[20]==17 and tags[2]>0 and
+           tags[17]+tags[18]==tags[23],'relocações ARMv7 incompatíveis com glibc 2.17')
 
 
 def unicos(pares):

@@ -85,6 +85,13 @@ function ligar(id,target){
       run(lld,['-flavor','gnu','-m',formato,'-shared','-soname','libc.so','-o',iface,arquivo])
       deps.push('-z','defs','--no-as-needed',iface)
     }
+    // glibc 2.17 ARMv7 percorre as relocações de carga e PLT como uma tabela
+    // contígua. Não deixar .ARM.exidx entre .rel.dyn e .rel.plt.
+    if(id==='arm32-linux'){
+      const ordem=base+'.ordem.ld'
+      writeFileSync(ordem,'SECTIONS { .ARM.exidx : { *(.ARM.exidx*) } } INSERT AFTER .rel.plt;\n')
+      deps.push('--script='+ordem)
+    }
     writeFileSync(mapa,'{ global: '+simbolos.join('; ')+'; local: *; };\n')
     run(lld,['-flavor','gnu','-shared','--gc-sections','--version-script='+mapa,
       ...simbolos.map(n=>'--undefined='+n),'-z','noexecstack','-z','max-page-size=16384',

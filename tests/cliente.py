@@ -12,6 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from gabarito import suite
+from auxiliares import auxiliares, assinatura
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from evidencias import decodificar, igual, validar_resposta
 
@@ -39,6 +40,8 @@ def executar(alvo, comando):
     linhas = ''.join(json.dumps({k:v[k] for k in ('operacao','entrada','cancelado') if k in v})+'\n' for v in casos)
     legado=list(historico())
     linhas+=''.join(json.dumps(req)+'\n' for req,_ in legado)
+    extras=auxiliares()
+    linhas+=''.join(json.dumps({k:c[k] for k in ('operacao','entrada')})+'\n' for c in extras)
     pacote = sha256(arquivo.read_bytes()).hexdigest()
     with TemporaryDirectory(dir='dist/core') as pasta, ZipFile(arquivo) as z:
         if z.namelist().count(nome)!=1:
@@ -53,11 +56,17 @@ def executar(alvo, comando):
     pico=re.fullmatch(rb'pico_bytes=([0-9]+)',saida.pop())
     if not pico or int(pico[1])<=0:
         raise ValueError('Pico de memória ausente')
-    if len(saida)!=len(casos)+len(legado):
+    if len(saida)!=len(casos)+len(legado)+len(extras):
         raise ValueError('Resultado incompleto')
     for (req,esperado),line in zip(legado,saida[len(casos):]):
         if not igual(decodificar(line),esperado):
             raise ValueError('Divergência histórica em '+req['entrada']['nome'])
+    aux={}
+    for c,line in zip(extras,saida[len(casos)+len(legado):]):
+        observado=decodificar(line)
+        if not igual(observado,c['esperado']):
+            raise ValueError(f"{c['id']} {c['operacao']} divergente: {observado}")
+        aux[c['id']]=observado
     resultados={}
     for v,line in zip(casos,saida):
         id=v['id']
@@ -71,12 +80,13 @@ def executar(alvo, comando):
                    commit=os.environ.get('GITHUB_SHA'),execucao='emulacao' if emulado else 'hardware',
                    memoria=int(pico[1]),medida='pico de memória residente do processo em bytes',
                    apiAndroid=os.environ.get('API_ANDROID'),arquiteturaHost=platform.machine(),
-                   legado=[decodificar(l) for l in saida[len(casos):]],
+                   legado=[decodificar(l) for l in saida[len(casos):len(casos)+len(legado)]],
+                   auxiliares=aux,assinaturaAuxiliares=assinatura(extras),
                    comando=comando,tempo=duracao,ambiente=platform.platform(),casos=resultados)
-    pasta=Path('dist/provas')
+    pasta=Path(os.environ.get('LIVRA_PASTA_PROVAS','dist/provas'))
     pasta.mkdir(exist_ok=True)
     (pasta/(alvo+'.json')).write_text(json.dumps(relatorio),encoding='utf8')
-    print(alvo,len(resultados),'casos + 7 regressões pelo cliente C',round(duracao,3),'s',pacote)
+    print(alvo,len(resultados),'casos + 7 regressões +',len(aux),'auxiliares pelo cliente C',round(duracao,3),'s',pacote)
 
 
 if __name__=='__main__':

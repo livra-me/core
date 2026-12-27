@@ -6,6 +6,9 @@ from platform import machine, system
 from struct import unpack_from
 import json
 import random
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from evidencias import conferir_armv7
 
 
 def biblioteca(alvo):
@@ -14,6 +17,8 @@ def biblioteca(alvo):
     sufixo = {'windows': 'dll', 'macos': 'dylib'}.get(so, 'so')
     arquivo = Path('dist/core/nativos', f'livra-{alvo}.{sufixo}')
     b = arquivo.read_bytes()
+    if alvo=='arm32-linux':
+        conferir_armv7(b)
     if so == 'windows':
         pe = unpack_from('<I', b, 60)[0]
         assert b[:2] == b'MZ' and b[pe:pe+4] == b'PE\0\0'

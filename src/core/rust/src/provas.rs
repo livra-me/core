@@ -75,6 +75,40 @@ fn gabarito_independente() {
     }
 }
 #[test]
+fn auxiliares_a1() {
+    fn igual(a: &Value, b: &Value) -> bool {
+        match (a, b) {
+            (Value::Number(x), Value::Number(y)) => x.as_f64() == y.as_f64(),
+            (Value::Array(x), Value::Array(y)) => {
+                x.len() == y.len() && x.iter().zip(y).all(|(u, v)| igual(u, v))
+            }
+            (Value::Object(x), Value::Object(y)) => {
+                x.len() == y.len() && x.iter().all(|(k, v)| y.get(k).is_some_and(|t| igual(v, t)))
+            }
+            _ => a == b,
+        }
+    }
+    let python = std::env::var("PYTHON").unwrap_or_else(|_| {
+        if cfg!(windows) {
+            "python".into()
+        } else {
+            "python3".into()
+        }
+    });
+    let saida = Command::new(python)
+        .args(["-B", "../../../tests/auxiliares.py"])
+        .output()
+        .unwrap();
+    assert!(saida.status.success());
+    let casos: Vec<Value> = serde_json::from_slice(&saida.stdout).unwrap();
+    assert_eq!(casos.len(), 78);
+    for c in casos {
+        let r = executar(&json!({"operacao":c["operacao"],"entrada":c["entrada"]}));
+        assert!(igual(&r, &c["esperado"]), "{} {}", c["id"], r);
+    }
+}
+
+#[test]
 fn controles() {
     for (taxa, esperado) in [
         ("0", "0.000000000000"),
@@ -190,5 +224,44 @@ fn bytes_adversos_semente_1947() {
             assert_eq!(v["codigo"], "json");
             livra_liberar(r)
         }
+    }
+}
+
+// O processo do teste deve iniciar sem uma chamada anterior ao domínio.
+#[test]
+fn primeira_chamada_concorrente() {
+    use std::sync::{Arc, Barrier};
+    let barreira = Arc::new(Barrier::new(8));
+    let threads: Vec<_> = (0..8)
+        .map(|_| {
+            let inicio = barreira.clone();
+            std::thread::spawn(move || {
+                inicio.wait();
+                for _ in 0..32 {
+                    for pedido in [
+                        b"{".as_slice(),
+                        br#"{"operacao":"duracao","entrada":{"atual":120,"final":480}}"#,
+                    ] {
+                        unsafe {
+                            use crate::abi::*;
+                            let r = livra_executar(pedido.as_ptr(), pedido.len());
+                            assert!(!r.is_null());
+                            let bytes =
+                                core::slice::from_raw_parts(livra_dados(r), livra_tamanho(r));
+                            let v: Value = serde_json::from_slice(bytes).unwrap();
+                            livra_liberar(r);
+                            if pedido.len() == 1 {
+                                assert_eq!(v["codigo"], "json")
+                            } else {
+                                assert_eq!(v, 360)
+                            }
+                        }
+                    }
+                }
+            })
+        })
+        .collect();
+    for t in threads {
+        t.join().unwrap()
     }
 }

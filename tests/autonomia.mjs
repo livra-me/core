@@ -6,6 +6,8 @@ import {join} from 'node:path'
 import {chromium} from 'playwright-core'
 import {suite,conferir,conferirLote,comparar} from './gabarito.mjs'
 
+import {validarA1} from './auxiliares.mjs'
+
 const dir=mkdtempSync('dist/core/web-')
 execFileSync(process.env.PYTHON||'python',['-B','-m','zipfile','-e','dist/core/livra-wasm32-browser.zip',dir])
 const casos=suite(),isolados=[]
@@ -27,6 +29,7 @@ function executar(pedido){
     w.livra_devolver(p,b.length)
   }
 }
+validarA1(executar)
 assert.equal(w.livra_reservar(4194305),0)
 for(const {operacao,entrada,cancelado,...c} of casos){
   const r=executar({operacao,entrada,cancelado})
