@@ -43,7 +43,7 @@ fn controles() {
     for (taxa, esperado) in [
         ("0", "0.000000000000"),
         ("4095", "1.000000000000"),
-        ("0.12", "0.009488792934"),
+        ("0.12", "0.009488792935"),
     ] {
         assert_eq!(
             executar(&json!({"operacao":"mensal","entrada":taxa})),

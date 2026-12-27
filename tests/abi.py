@@ -7,6 +7,7 @@ import platform
 import threading
 import time
 import sys
+import subprocess
 from zipfile import ZipFile
 from tempfile import TemporaryDirectory
 from gabarito import suite
@@ -90,12 +91,13 @@ if __name__=='__main__':
         raise RuntimeError('Executar sem -O')
     p=Path(sys.argv[1])
     if p.suffix=='.zip':
-        with TemporaryDirectory() as d, ZipFile(p) as z:
+        with TemporaryDirectory(dir=p.parent) as d, ZipFile(p) as z:
             nome=p.stem+('.dll' if sys.platform=='win32' else '.dylib' if sys.platform=='darwin' else '.so')
             if z.namelist().count(nome)!=1:
                 raise ValueError(nome)
             arq=Path(d)/nome
             arq.write_bytes(z.read(nome))
-            verificar(arq)
+            # O Windows mantém a DLL aberta até o término do processo que a carregou.
+            subprocess.run([sys.executable,'-B',__file__,str(arq.resolve())],check=True)
     else:
         verificar(p)

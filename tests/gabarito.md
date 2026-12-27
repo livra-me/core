@@ -48,6 +48,10 @@ A série v1 tem uma posição inicial em pm. No exemplo fv com inicial 100, apor
 
 As sequências esperadas para os valores artificiais mi=1, i=2, cm=3, pm=4, nm=5, ca=6, na=7, pa=8, mf=9, idade=10, x0=11, corrigir=0 servem unicamente para conferir a ordem. fv recebe 1,2,3,4,5. pm recebe 1,2,3,5,6,7,8,9. na recebe 1,2,3,4,5,6,8. pa recebe 1,2,3,6,7,4,5. xai recebe 1,9,7,2,6,8. nmx recebe 1,9,2,3,4,0,9. nmflex recebe 10,11,2,3,4,6,8,7,true,0. Uma omissão invalida a tripla. O arquivo histórico de snapshots é teste de regressão separado e não gera os valores financeiros de referência.
 
+## Conversão anual em teste unitário
+
+A taxa mensal de 12% efetivos ao ano é a solução positiva de (1 + i)¹² = 112/100, isto é, i = (112/100)^(1/12) − 1. Para a grade de 12 casas, compare os dois pontos médios vizinhos por multiplicação inteira. Com D = 2.000.000.000.000, vale 100 × 2.018.977.585.869¹² < 112 × D¹² < 100 × 2.018.977.585.871¹². A potência é crescente nesse intervalo. Logo 0,0094887929345 < i < 0,0094887929355 e o resultado é **0,009488792935**. A expectativa inicial 0,009488792934 descartava a fração após o cinco. Esta correção afeta o teste auxiliar, fora das três suítes congeladas.
+
 ## Regressão v3 de arredondamento
 
 Um real com taxa de 0,56% por um mês vale R$ 1,0056, ou 100,56 centavos. Está acima do meio centavo, então o saldo é 101 centavos. Um real com taxa de 1,49% vale 101,49 centavos e também resulta em 101 centavos. Apenas 100,50 e 101,50 centavos são empates nesses intervalos. A regra do par os leva a 100 e 102. Descartar as casas após o cinco criaria um empate falso.

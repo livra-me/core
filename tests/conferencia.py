@@ -33,6 +33,7 @@ def verificar():
             assert (x+100*n-y)//m==valores[prefixo+'pa']
             assert (x+100*n-y)//100==valores[prefixo+'na']
     assert valores['vinculado-1440']==1440//2
+    assert 100*2018977585869**12 < 112*2000000000000**12 < 100*2018977585871**12
     print(len(casos),digest)
 
 

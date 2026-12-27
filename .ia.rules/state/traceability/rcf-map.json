@@ -627,16 +627,18 @@
     },
     {
       "artifacts": [
+        "scripts/biblioteca.mjs",
         "src/core/rust/livra.h",
         "src/core/rust/src/lib.rs",
+        "src/core/ts/puro.ts",
         "src/core/ts/wasm.ts"
       ],
       "commit": "",
       "ft": "FT-025",
-      "id": "5b6fa4f967d3fbcb63ef5280",
+      "id": "67e1907831ae9ebe0d9e6bcd",
       "line": 32,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "85adc580f3ff6d7060f32f66c7af49e91a32644ed5fe07f594c2e039e0675b21",
+      "sentenceSha256": "bf0ae06a6612b1490e89d4beaaeb9b24d7a2aeea52a94f980a54d96ec6ab8a0e",
       "state": "pending",
       "syncCommit": ""
     },
@@ -656,15 +658,16 @@
     },
     {
       "artifacts": [
-        "tests/oraculo.ts",
-        "tests/vetores.ts"
+        "tests/conferencia.py",
+        "tests/gabarito.md",
+        "tests/gabarito.py"
       ],
       "commit": "",
       "ft": "FT-025",
-      "id": "183dac2e7132e10d3b421be5",
+      "id": "dfe6d0ff985b13562a0b5d4e",
       "line": 38,
       "rcf": "_RCF/nucleo.md",
-      "sentenceSha256": "f3be74fcc8ae19f1012be43360860f728bbeafd60c237bc7c0a971289db57db3",
+      "sentenceSha256": "d4557b00c617a49484d64a5e0ef5abc77b43ec8730a18555d97cee3636d47b6b",
       "state": "pending",
       "syncCommit": ""
     },

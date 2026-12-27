@@ -51,6 +51,10 @@ Para interromper uma busca, crie um identificador com `livra_controle_novo`, pas
 
 As operações auxiliares incluem `mensal`, `longevidade`, `fechar`, `validar`, `ler`, `faixa`, `taxa`, `prazo`, `duracao`, `campos` e `independentes`. Consulte os envelopes no [adaptador](../src/core/ts/wasm.ts). O perfil de migração aceita `argumentos`, `fases` e `executarCompatibilidade` com nome da operação, parâmetros e sugestão. A API TS histórica mantém o executor injetado pelo consumidor original. As sete amostras históricas são regressões de formato e comportamento. A falha histórica de `na` permanece erro nessa interface. Para calcular a duração, use o alvo `na` do perfil 2.2. A equivalência fora dessas amostras, incluindo refinamentos da busca histórica de prazo, continua em revisão.
 
+## Compatibilidade do ambiente histórico
+
+Nos snapshots da calculadora original, o Node 22.21.0 retorna 1,1538946241825863 para `Math.pow(1.012, 12)`. O Node 24.24.0 com a opção padrão `--use-std-math-pow` retorna 1,153894624182586. A diferença afeta a primeira posição das parcelas de comparação em `pm` e `pa`. Em Node 24, `npm run test:referencia:node24` reproduz a implementação de potência histórica apenas para diagnóstico. A execução padrão continua expondo as duas divergências. Os snapshots permanecem intactos.
+
 ## Provas reproduzíveis
 
 1. Execute `python -B tests/conferencia.py` para conferir o [caderno manual](../tests/gabarito.md) e suas três assinaturas. Nenhum resultado financeiro de referência é extraído de uma execução do produto.
