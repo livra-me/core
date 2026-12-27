@@ -35,6 +35,7 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then py=python; fi
           "$py" -B scripts/pacotes.py nativos
           "$py" -B tests/nativos.py
+          "$py" -B tests/homologacao.py
   release:
     needs: abi
     runs-on: ubuntu-latest
@@ -69,6 +70,7 @@ jobs:
           dir="dist/releases/v$VERSION"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -B scripts/homologar.py "$VERSION"
           tag=()
           enviada=false
           if git show-ref --verify --quiet "refs/tags/v$VERSION"; then
@@ -88,11 +90,13 @@ jobs:
           fi
           mapfile -t files < <(jq -r --arg dir "$dir" '.assets[] | $dir + "/" + .name' "$dir/release.json")
           python3 -B scripts/pacotes.py cdn
+          python3 -B scripts/homologar.py "$VERSION"
           if [ "$enviada" = false ]; then
             gh release create "v$VERSION" "${tag[@]}" --target "$revision" --latest --title "Livra.me CORE v$VERSION" --notes-file "$dir/release-note.txt" "${files[@]}"
           fi
           gh release view "v$VERSION" --json assets > "$RUNNER_TEMP/remoto.json"
           node -e 'require("./.ia.rules/core/runtime/scripts/release-trigger-policy.js").assertProductAssets(require("./"+process.argv[1]+"/release.json"),require(process.argv[2]).assets)' "$dir" "$RUNNER_TEMP/remoto.json"
+          python3 -B scripts/homologar.py "$VERSION"
           node .ia.rules/scenarios/release/scripts/release-hooks.js published "$VERSION"
           git checkout --detach "$GITHUB_SHA"
           node .ia.rules/scenarios/release/scripts/release-workflow.js finalize "$VERSION"
