@@ -21,7 +21,7 @@ def historico():
     p=dict(mi=0,i=.01,cm=0,ca=0,pm=100,pa=100,nm=12,na=12,mf=0,x0=0,idade=480,corrigir=0)
     familia={'fv':dict(p,mi=100),'pm':dict(p,na=0,pa=0,mf=1200),'pa':p,'na':p,
              'xai':p,'nmflex':dict(p,na=24),'nmx':dict(p,mf=1200)}
-    arquivo=Path('tests/__snapshots__/compatibilidade.test.ts.snap').read_text(encoding='utf8')
+    arquivo=(Path(__file__).resolve().parent/'__snapshots__/compatibilidade.test.ts.snap').read_text(encoding='utf8')
     linhas=dict(re.findall(r'de (\w+) sem banco ou servidor 1.*?= `"(.*)"`;',arquivo))
     if set(linhas)!=set(familia):
         raise ValueError('Inventário legado incompleto')

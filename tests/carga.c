@@ -29,7 +29,7 @@ static void *carga(void *p){
     return NULL;
 }
 int main(int argc,char **argv){
-    size_t n=argc==2?strtoul(argv[1],NULL,10):32;
+    size_t n=argc>=2?strtoul(argv[1],NULL,10):32;
     if(!n||n>100000)return 1;
     uint8_t *b=malloc(4194304);
     if(!b)return 2;
@@ -39,6 +39,14 @@ int main(int argc,char **argv){
     free(b);
     if(!r||livra_tamanho(r)!=3||memcmp(livra_dados(r),"360",3))return 3;
     livra_liberar(r);
+    /* Helgrind não distingue, em x86_64, a carga/store Relaxed dos ponteiros
+       de despacho de memchr 2.8.4. Só para essa medição, exercitar antes
+       os dois caminhos de JSON. A carga limitada e Memcheck partem a frio. */
+    if(argc==3){
+        if(strcmp(argv[2],"inicializar"))return 8;
+        size_t um=1;
+        carga(&um);
+    }
     pthread_t ids[4];
     /* Fixar a reserva das pilhas para o ensaio com limite de espaço virtual.
        O limite padrão varia conforme o hospedeiro. */
