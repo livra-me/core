@@ -1,0 +1,1 @@
+Aprovo o planejamento. Prossiga com a implementação das seis etapas para atender integralmente as issues #7 e #8, garantindo a retrocompatibilidade e a homologação em todos os targets. O wasm também, assim como os nativos de OS, deve ser um núcleo soberano.
