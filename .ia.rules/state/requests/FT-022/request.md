@@ -1,0 +1,1 @@
+O readme.md dos dois repositórios `core` e `livra.me` devem seguir o padrão da industria, em especial o de `core` que é o produto real em si, já que `livra.me` é apenas a interface que utiliza a ferramente real, \`core\`. Indicar features, diferencias, descrição, porque usar, quando usar, badges, logotipo do produto (no caso do core, crie uma derivaç) 

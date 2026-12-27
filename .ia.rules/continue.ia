@@ -278,3 +278,12 @@ release=0.1.22
 2/3 Gerar e testar biblioteca por alvo [concluído]
 3/3 Verificar distribuição e migração por canal [concluído]
 resultado=v0.1.22 em f10f6db, 16 anexos com hashes remotos verificados. Actions 52032818141. Convergência c8fe854. CDN verificado em 5612f3d. Interface FT-018 no Pages e verificação integral em www.livra.me. A separação em f9fbb3f preservou os 14 ZIPs byte a byte. Estudos 17/17 e CORE 48/48.
+
+FT-022|nome=Apresentação do Livra.me CORE|tipo=operacional|criado_em=2026-12-26T22:30:50-03:00|escopo=Técnico|status=em_andamento|prioridade=normal
+origem=DEV via chat, .ia.rules/state/requests/FT-022/request.md, SHA-256 a0d5349c0b8f1c9f2eba9ef21567ed13d7473ee0b23a41f1d4745b406d1b125e
+objetivo=Apresentar a biblioteca, seu uso e seus diferenciais no README.md com uma derivação vetorial da marca.
+dependencias=FT-016, base 9fac355, RCF.md (2103 bytes) e cenário de README.
+plano=Revisar a apresentação, vincular cada indicador à fonte e prever sua manutenção no RCF. Preservar os contratos, o código e a operação.
+aceite=Marca, casos de uso, recursos e limites comprovados, início reproduzível, links, badges e licença conferidos.
+1/2 Conferir a documentação e o produto [concluído]
+2/2 Redigir e validar a documentação [em andamento]
