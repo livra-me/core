@@ -27,10 +27,20 @@ class Controle(unittest.TestCase):
                 execucao='hardware',fallback=False,ambiente='teste',compilador='teste',comando='teste',
                 memoria=1,tempo=1,casos={'exemplo':dict(estado='aprovado',operacao='projetar',observado=dict(estado='unico',valor=1,motor=motor,versao=2))})
 
+            extras=h.auxiliares()
+            self.m['destinos'][a].update(assinaturaAuxiliares=h.assinatura(extras),
+                auxiliares={c['id']:c['esperado'] for c in extras})
             if a in h.NATIVOS:
-                extras=h.auxiliares()
-                self.m['destinos'][a].update(assinaturaAuxiliares=h.assinatura(extras),
-                    auxiliares={c['id']:c['esperado'] for c in extras},legado=[r for _,r in h.historico()])
+                self.m['destinos'][a]['legado']=[r for _,r in h.historico()]
+
+    def test_anexos_web_e_rust(self):
+        for alvo in h.CANAIS-h.NATIVOS:
+            for campo in ('assinaturaAuxiliares','auxiliares'):
+                r=self.m['destinos'][alvo]
+                anterior=r.pop(campo)
+                with self.assertRaisesRegex(ValueError,'auxiliares'):
+                    self.validar()
+                r[campo]=anterior
 
     def test_anexos_nativos(self):
         self.validar()

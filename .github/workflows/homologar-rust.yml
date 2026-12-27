@@ -20,6 +20,7 @@ jobs:
           export LIVRA_PROVA_RUST="$RUNNER_TEMP/observados.json"
           cargo test --locked --release --manifest-path src/core/rust/Cargo.toml --lib
           LIVRA_REGISTRAR=1 python3 -B tests/resultados.py rust < "$LIVRA_PROVA_RUST"
+          python3 -B tests/resultados.py rust aux < "$LIVRA_PROVA_RUST.aux"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: prova-rust-${{ github.run_attempt }}
@@ -34,6 +35,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
       - name: Conferir JS e WASM do mesmo arquivo e comparar os esquemas históricos
         env:
           PYTHON: python3
@@ -46,7 +50,11 @@ jobs:
           python3 -B -m zipfile -e dist/core/livra-wasm32-browser.zip dist/core/browser
           LIVRA_REGISTRAR=1 node tests/gabarito.mjs dist/core/browser --comparar
           node tests/legado-wasm.mjs
-          node tests/auxiliares.mjs
+          LIVRA_REGISTRAR=1 node tests/auxiliares.mjs
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build:ts
+          google-chrome --version
+          LIVRA_REGISTRAR=1 node tests/autonomia.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: prova-web-${{ github.run_attempt }}
@@ -197,9 +205,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends valgrind
           sha256sum dist/core/livra-x64-linux.zip
           python3 -B -m zipfile -e dist/core/livra-x64-linux.zip dist/carga
-          cp tests/carga.c dist/carga/
+          cp tests/carga.c tests/esgotamento.c dist/carga/
           cd dist/carga
           cc -O2 -g -pthread carga.c livra-x64-linux.so -Wl,-rpath,'$ORIGIN' -o carga
+          cc -O2 esgotamento.c livra-x64-linux.so -Wl,-rpath,'$ORIGIN' -o esgotamento
+          ./esgotamento
           (ulimit -v 65536; MALLOC_ARENA_MAX=1 ./carga 10000)
           valgrind --tool=memcheck --leak-check=full --errors-for-leak-kinds=definite,indirect,possible --error-exitcode=77 ./carga 20
           valgrind --tool=helgrind --error-exitcode=78 ./carga 20 inicializar

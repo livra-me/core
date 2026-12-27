@@ -25,10 +25,11 @@ export function conferir({id,esperado},r){
   if(id==='direto')assert.deepEqual(r.serie.map(x=>x.fim),Array.from({length:13},(_,i)=>i*10000))
 }
 /** Reaplica a mesma prova de motor, série e fechamento usada pela ABI nativa. */
-export function conferirLote(alvo,casos,resultados){
+export function conferirLote(alvo,casos,resultados,registrar=true){
   assert.equal(resultados.length,casos.length)
   const input=JSON.stringify(Object.fromEntries(casos.map(({id},i)=>[id,resultados[i]])))
-  execFileSync(process.env.PYTHON||'python',['-B','tests/resultados.py',alvo],{input})
+  execFileSync(process.env.PYTHON||'python',['-B','tests/resultados.py',alvo],{input,
+    env:registrar?process.env:{...process.env,LIVRA_REGISTRAR:'0'}})
 }
 /** Exercita o ESM ou o adaptador Rust sem aceitar contingência silenciosa. */
 export async function validar(dir,wasm=false){

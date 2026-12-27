@@ -8,7 +8,7 @@ extern "C" {
 #endif
 /* Callback síncrono opcional. Taxas em frações, pagamentos negativos para saques. */
 /* N13. O pedido JSON pertence ao chamador durante a chamada. Resposta opaca,
-   UTF-8 sem terminador. Liberar uma única vez na biblioteca de origem. */
+   UTF-8 sem terminador. Verifique retorno nulo inclusive ao criar controle. Liberar uma única vez na biblioteca de origem. */
 typedef struct livra_resposta livra_resposta;
 livra_resposta *livra_executar(const uint8_t *pedido, size_t tamanho);
 const uint8_t *livra_dados(const livra_resposta *resposta);

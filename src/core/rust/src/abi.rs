@@ -1,12 +1,33 @@
 // Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 N12–15
 
 //! ABI por pedido. O consumidor copia a resposta e libera o identificador opaco.
-use alloc::{boxed::Box, vec::Vec};
+use alloc::{
+    alloc::{alloc, Layout},
+    boxed::Box,
+    vec::Vec,
+};
 use core::{ptr, slice};
 use serde_json::{json, Value as V};
 const MAX: usize = 4 * 1024 * 1024;
 
 pub struct Resposta(Vec<u8>);
+
+// Somente para os dois identificadores não vazios da ABI. Usar o alocador
+// global e o mesmo layout de Box<T> permite liberar por Box::from_raw.
+fn identificador<T>(valor: T) -> Option<Box<T>> {
+    let layout = Layout::new::<T>();
+    if layout.size() == 0 {
+        return None;
+    }
+    unsafe {
+        let p = alloc(layout).cast::<T>();
+        if p.is_null() {
+            return None;
+        }
+        p.write(valor);
+        Some(Box::from_raw(p))
+    }
+}
 
 /// Entrada UTF-8 não terminada em zero, emprestada até o retorno.
 /// Segurança: ponteiro legível para n bytes durante a chamada, ou nulo.
@@ -19,7 +40,7 @@ use core::sync::atomic::{AtomicBool, Ordering};
 /// Um controle por operação. Só o cliente decide quando encerrar sua vida.
 #[no_mangle]
 pub extern "C" fn livra_controle_novo() -> *mut AtomicBool {
-    Box::into_raw(Box::new(AtomicBool::new(false)))
+    identificador(AtomicBool::new(false)).map_or(ptr::null_mut(), Box::into_raw)
 }
 /// Pode ser chamado por outra thread enquanto o identificador estiver vivo.
 #[no_mangle]
@@ -45,6 +66,16 @@ pub unsafe extern "C" fn livra_executar_controlado(
     if p.is_null() || n == 0 || n > MAX {
         return ptr::null_mut();
     }
+    let Some(mut resposta) = identificador(Resposta(Vec::new())) else {
+        return ptr::null_mut();
+    };
+    // Para entradas grandes, recusar antes do parser se nem um buffer do
+    // tamanho da mensagem cabe. Liberar sem copiar o pedido. Esta sondagem
+    // não garante que alocações posteriores de serde_json terão sucesso.
+    #[cfg(not(target_arch = "wasm32"))]
+    if n >= 65536 && Vec::<u8>::new().try_reserve_exact(n).is_err() {
+        return ptr::null_mut();
+    }
     let entrada = slice::from_raw_parts(p, n);
     let r = match serde_json::from_slice::<V>(entrada) {
         Ok(v) if ctrl.is_null() => crate::motor::executar(&v),
@@ -52,7 +83,10 @@ pub unsafe extern "C" fn livra_executar_controlado(
         Err(_) => json!({"estado":"invalido","codigo":"json"}),
     };
     match serde_json::to_vec(&r) {
-        Ok(bytes) => Box::into_raw(Box::new(Resposta(bytes))),
+        Ok(bytes) => {
+            resposta.0 = bytes;
+            Box::into_raw(resposta)
+        }
         Err(_) => ptr::null_mut(),
     }
 }
@@ -80,7 +114,8 @@ pub extern "C" fn livra_reservar(n: usize) -> *mut u8 {
     if n == 0 || n > MAX {
         return ptr::null_mut();
     }
-    Box::into_raw(alloc::vec![0u8;n].into_boxed_slice()) as *mut u8
+    // n é positivo e limitado por MAX. A liberação usa o mesmo layout.
+    unsafe { alloc::alloc::alloc_zeroed(Layout::array::<u8>(n).unwrap()) }
 }
 /// Devolve exatamente os n bytes reservados na instância.
 #[cfg(target_arch = "wasm32")]

@@ -130,6 +130,59 @@ fn fv(mi: f64, i: f64, c: f64, pm: f64, n: i64) -> R<V> {
     }
     Ok(json!({"pm":pagamentos,"xm":x,"am":a,"rm":juros,"lm":lucros,"vm":poder,"i":i,"cm":c,"ca":0}))
 }
+// Quando sobra só um mês no intervalo, a v1 percorre pares de parcelas
+// a ±1% da tentativa anterior. Guardar apenas o par atual e o anterior.
+// A comparação do lado superior também usa o saldo inferior anterior na v1.
+struct Ajuste {
+    par: [f64; 2],
+    saldos: [f64; 2],
+    anterior: Option<(f64, [f64; 2])>,
+    escolhas: [Option<f64>; 2],
+}
+impl Ajuste {
+    fn novo(pm: f64) -> Self {
+        Self {
+            par: [pm; 2],
+            saldos: [0.; 2],
+            anterior: None,
+            escolhas: [None; 2],
+        }
+    }
+
+    fn proxima(&mut self, saldo: f64, meta: f64, pm: f64) -> (f64, bool) {
+        if self.saldos[0] == 0. {
+            self.saldos[0] = saldo;
+        } else if self.saldos[1] == 0. {
+            self.saldos[1] = saldo;
+        } else {
+            self.anterior = Some((self.saldos[0], self.par));
+            self.par = [self.par[0] * 0.99, self.par[1] * 1.01];
+            self.saldos = [0.; 2];
+        }
+        if self.escolhas[0].is_none() && self.saldos[0] == 0. {
+            return (self.par[0], false);
+        }
+        let inferior = self.saldos[0] != 0. && self.saldos[1] == 0.;
+        let lado = usize::from(!inferior);
+        let cruzou = if inferior {
+            saldo < meta - 500.
+        } else {
+            saldo > meta + 500.
+        };
+        if self.escolhas[lado].is_none() && cruzou {
+            let par = match self.anterior {
+                Some((z, par)) if (saldo.abs() - meta).abs() > (z.abs() - meta).abs() => par,
+                _ => self.par,
+            };
+            self.escolhas[lado] = Some(par[lado]);
+        }
+        if let [Some(a), Some(b)] = self.escolhas {
+            let (da, db) = ((a - pm).abs(), (b - pm).abs());
+            return (if da <= db { pm - da } else { pm + db }, true);
+        }
+        (self.par[1 - lado], false)
+    }
+}
 /// Limites históricos de iterações e diferença. Não tratar a tolerância v1 como precisão decimal.
 fn estimar(mi: f64, mf: f64, n: f64, i: f64, c: f64, pm: f64) -> R<V> {
     let (mut b, mf, mut n, i, c, pm) = (
@@ -166,6 +219,7 @@ fn estimar(mi: f64, mf: f64, n: f64, i: f64, c: f64, pm: f64) -> R<V> {
         (0., p * 2.)
     };
     let mut encerrar = false;
+    let mut ajuste: Option<Ajuste> = None;
     for _ in 0..=500 {
         let mut r = fv(b, i, c, if saque { -p } else { p }, n as i64)?;
         let z = fim(&r)?;
@@ -187,8 +241,12 @@ fn estimar(mi: f64, mf: f64, n: f64, i: f64, c: f64, pm: f64) -> R<V> {
             b = round((lo + hi) / 2.);
         } else if prazo {
             if (round(lo) - round(hi)).abs() <= 1. {
-                // Só aceitar uma parcela viável. Fora do domínio comprovado, recusar a tripla.
-                return Err(FALHA);
+                if let Some(a) = &mut ajuste {
+                    (p, encerrar) = a.proxima(z, mf, pm);
+                } else {
+                    ajuste = Some(Ajuste::novo(p));
+                }
+                continue;
             }
             if (z > mf + 500.) == saque {
                 lo = n

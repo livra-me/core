@@ -6,6 +6,11 @@ import {createRequire} from 'node:module'
 import {pathToFileURL} from 'node:url'
 
 export const casosA1=JSON.parse(execFileSync(process.env.PYTHON||'python',['-B','tests/auxiliares.py']))
+export function anexar(canal,respostas){
+  if(process.env.LIVRA_REGISTRAR!=='1')return
+  const input=JSON.stringify(Object.fromEntries(casosA1.map(({id},i)=>[id,respostas[i]])))
+  execFileSync(process.env.PYTHON||'python',['-B','tests/resultados.py',canal,'aux'],{input})
+}
 export function validarA1(executar){
   for(const {operacao,entrada,esperado,id} of casosA1)
     assert.deepEqual(executar({operacao,entrada}),esperado,id+' '+operacao)
@@ -35,12 +40,17 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
   const wasm=m.criarWasm(new WebAssembly.Module(readFileSync('dist/core/browser/motor.wasm')))
   const legado=createRequire(import.meta.url)('../legado/backend/calc.js')
   const executor=(nome,args)=>new Promise((ok,erro)=>{
-    if(nome!=='fv')return erro(Error('Executor inesperado'))
-    if(legado.__fv(...args,null,ok))erro(Error('fv'))
+    if(!['fv','xai'].includes(nome))return erro(Error('Executor inesperado'))
+    if(legado['__'+nome](...args,null,ok))erro(Error(nome))
   })
-  for(const {operacao,entrada,esperado,id} of casosA1){
-    assert.deepEqual(await chamar(ts,operacao,entrada,executor),esperado,id+' TS')
-    assert.deepEqual(await chamar(wasm,operacao,entrada),esperado,id+' WASM')
+  for(const [canal,api] of Object.entries({ts,wasm})){
+    const respostas=[]
+    for(const {operacao,entrada,esperado,id} of casosA1){
+      const r=await chamar(api,operacao,entrada,canal==='ts'?executor:undefined)
+      assert.deepEqual(r,esperado,id+' '+canal)
+      respostas.push(r)
+    }
+    anexar(canal,respostas)
   }
-  console.log('A1 ·',casosA1.length,'casos TS e WASM')
+  console.log('A1 e A2 ·',casosA1.length,'casos TS e WASM')
 }

@@ -6,8 +6,9 @@ import os
 import json
 from hashlib import sha256
 from gabarito import suite
+from auxiliares import auxiliares, assinatura
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from evidencias import decodificar, exigir, validar_resposta
+from evidencias import decodificar, exigir, igual, validar_resposta
 
 
 def validar(alvo, raw):
@@ -28,5 +29,20 @@ def validar(alvo, raw):
         (pasta/(alvo+'.json')).write_text(json.dumps(rel),encoding='utf8')
 
 
+def anexar(alvo, raw):
+    exigir(alvo in ('ts','wasm','worker','rust'),'canal desconhecido')
+    extras=auxiliares()
+    observado=decodificar(raw)
+    exigir(igual(observado,{c['id']:c['esperado'] for c in extras}),alvo+' auxiliares')
+    p=Path('dist/provas')/(alvo+'.json')
+    rel=decodificar(p.read_bytes())
+    exigir(rel['commit']==os.environ['GITHUB_SHA'] and rel['target']==alvo,alvo+' revisão')
+    rel.update(assinaturaAuxiliares=assinatura(extras),auxiliares=observado)
+    p.write_text(json.dumps(rel),encoding='utf8')
+
+
 if __name__=='__main__':
-    validar(sys.argv[1],sys.stdin.buffer.read())
+    if sys.argv[2:]==['aux']:
+        anexar(sys.argv[1],sys.stdin.buffer.read())
+    else:
+        validar(sys.argv[1],sys.stdin.buffer.read())

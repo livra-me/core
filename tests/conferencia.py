@@ -2,6 +2,7 @@
 """Confere identidades aritméticas do caderno por frações exatas, sem carregar motor."""
 from fractions import Fraction as F
 from gabarito import suite
+from auxiliares import auxiliares, assinatura
 
 
 def verificar():
@@ -51,6 +52,26 @@ def verificar():
     assert 10**12*2**6>4*10**13
     assert 100*12-99*12==12 and F(10,100)==F(1,10)
     print(len(casos),digest)
+    extras=auxiliares()
+    assert len(extras)==82
+    assert [c['id'] for c in extras]==[f'A{v}-{i:03}' for v,n in [(1,78),(2,4)] for i in range(1,n+1)]
+    fv=extras[77]['esperado']
+    for r,taxa in zip(fv[:2],[F(1,100),F(2,100)]):
+        assert r['xm']==[100,100*(1+taxa)+10] and r['am']==[100,110]
+        assert r['rm']==r['lm']==r['vm']==[100*taxa]
+    for c,k in zip(extras[78:],[1,2,0,0]):
+        p=c['entrada']['parametros']
+        valor=p['pa']*F(99,100)**k
+        if c['id']=='A2-003':
+            assert valor-p['mf']==p['mf']-valor*F(99,100)==1000
+        else:
+            assert 0<=valor-p['mf']<=500
+            if k:
+                assert valor*F(100,99)-p['mf']>500
+        for r in c['esperado'][:2]:
+            assert r['xm']==r['am']==[0,valor] and r['pm']==[valor,valor]
+            assert r['rm']==r['lm']==r['vm']==[0]
+    print('A1 + A2',len(extras),assinatura(extras))
 
 
 if __name__ == '__main__':

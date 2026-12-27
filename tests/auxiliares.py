@@ -1,5 +1,5 @@
 # Livra.me · JeanCarloEM.com · MPL-2.0 · FT-025 N13–15
-"""Ficha A1. Somente expectativas manuais. Não importa nem consulta o produto."""
+"""Fichas A1 e A2. Somente expectativas manuais. Não importa nem consulta o produto."""
 from pathlib import Path
 from hashlib import sha256
 import json
@@ -76,6 +76,18 @@ def ficha():
     return casos
 
 
+def refinamento():
+    casos=[]
+    for id,p,meta,final in [('A2-001',10000,9400,9900),('A2-002',10000,9350,9801),
+                            ('A2-003',200000,199000,200000),('A2-004',10000,9500,10000)]:
+        def linha(i):
+            return dict(pm=[final,final],xm=[0,final],am=[0,final],lm=[0],vm=[0],rm=[0],i=i,cm=0)
+        e=dict(nome='xai',parametros=dict(mi=0,mf=meta,na=0,i=.01,ca=0,pa=p),sugestao={'i':.02})
+        casos.append(dict(id=id,operacao='executarCompatibilidade',entrada=e,
+                          esperado=[linha(.01),linha(.02),{'i':.02}]))
+    return casos
+
+
 def assinatura(casos):
     return sha256(json.dumps(casos,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
@@ -84,7 +96,10 @@ def auxiliares():
     casos=ficha()
     if assinatura(casos)!=Path(__file__).with_name('auxiliares.sha256').read_text().strip():
         raise ValueError('A1 alterada sem revisão')
-    return casos
+    a2=refinamento()
+    if assinatura(a2)!=Path(__file__).with_name('refinamento.sha256').read_text().strip():
+        raise ValueError('A2 alterada sem revisão')
+    return casos+a2
 
 
 if __name__=='__main__':

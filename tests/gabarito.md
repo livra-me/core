@@ -101,3 +101,12 @@ Por capitalização, zero permanece zero e (1+1)¹²−1 = 4095. Uma perda anual
 Fechamento em centavos com tempo de aporte de um mês. Abertura 10.000, depósito 1.000, juros 100, fechamento 11.100. No mês seguinte, saque 2.000 e juros 111 dão saldo 9.211. Totais de juros 211 e de ajustes zero. Testar abertura divergente, lançamento que não fecha e prazo maior do que a série.
 
 Usar as sete ordens de argumentos já demonstradas. Para nmx corrigido, a posição seis recebe a idade 10. As listas de movimento das duas fases excluem a posição zero e preservam o sinal. Em xai a primeira lista é retirada. Divergência de comprimentos é inválida. Para cada função, omitir o primeiro argumento obrigatório invalida a tripla. Para fv com um mês, 100 iniciais e parcela de 10, comparar 1% e 2%. Saldos de 111 e 112, principal de 110, juros e lucros de 1 e 2. Não há reajuste nem perda de poder de compra. A sugestão permanece 0,02.
+
+## Refinamento de prazo histórico · ficha A2
+
+Conta manual anterior ao teste. Em xai com saldo inicial zero, sem correção, prazo desconhecido e meta positiva inferior à parcela, basta um mês. A parcela entra no fim do mês. Tanto a 1% quanto a 2%, saldo e principal terminam iguais ao depósito, e juros, lucro nominal e real são zero. O intervalo inteiro cai de [0, 3] para [0, 1] quando a sobra excede 500. Só no perfil antigo, refinar a parcela em passos de 1% em cada direção.
+
+- 10.000 para meta de 9.400 deixa sobra de 600. Reduzir 100 dá 9.900, sobra de 500, inclusiva.
+- Para meta de 9.350, 9.900 ainda excede em 550. Outra redução de 99 dá 9.801, sobra de 451.
+- Para 200.000 e meta de 199.000, 198.000 e 200.000 distam igualmente da meta, fora da faixa. Ao cruzar nos dois sentidos o critério histórico escolhe a menor mudança da parcela original, portanto 200.000.
+- Para 10.000 e meta de 9.500 a sobra inicial já é 500. Não alterar a parcela.

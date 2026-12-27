@@ -75,7 +75,7 @@ fn gabarito_independente() {
     }
 }
 #[test]
-fn auxiliares_a1() {
+fn auxiliares_a1_a2() {
     fn igual(a: &Value, b: &Value) -> bool {
         match (a, b) {
             (Value::Number(x), Value::Number(y)) => x.as_f64() == y.as_f64(),
@@ -101,10 +101,16 @@ fn auxiliares_a1() {
         .unwrap();
     assert!(saida.status.success());
     let casos: Vec<Value> = serde_json::from_slice(&saida.stdout).unwrap();
-    assert_eq!(casos.len(), 78);
+    assert_eq!(casos.len(), 82);
+    let mut observados = json!({});
     for c in casos {
         let r = executar(&json!({"operacao":c["operacao"],"entrada":c["entrada"]}));
         assert!(igual(&r, &c["esperado"]), "{} {}", c["id"], r);
+        observados[c["id"].as_str().unwrap()] = r;
+    }
+    if let Some(mut path) = std::env::var_os("LIVRA_PROVA_RUST") {
+        path.push(".aux");
+        std::fs::write(path, serde_json::to_vec(&observados).unwrap()).unwrap();
     }
 }
 

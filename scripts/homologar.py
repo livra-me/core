@@ -83,9 +83,9 @@ def conferir(m, alvos, casos, suite_hash, hashes, pasta):
     for alvo, r in m['destinos'].items():
         exigir(r['sha256'] == hashes[pacote(alvo)] and r['suite'] == suite_hash, alvo+' obsoleto')
         exigir(r.get('commit') == m['commit'], alvo+' revisão')
+        exigir(r.get('assinaturaAuxiliares') == digest_a1 and igual(r.get('auxiliares'),aux),
+               alvo+' auxiliares')
         if alvo in NATIVOS:
-            exigir(r.get('assinaturaAuxiliares') == digest_a1 and igual(r.get('auxiliares'),aux),
-                   alvo+' auxiliares')
             exigir(igual(r.get('legado'),legado), alvo+' regressões')
         exigir(r['target'] == alvos.get(alvo, alvo), alvo+' arquitetura')
         exigir(r['execucao'] in ('hardware', 'emulacao') and r['fallback'] is False, alvo+' execução')

@@ -18,7 +18,7 @@ def conferir(pasta, commit):
     alvos=decodificar((raiz/'config/alvos-core.json').read_bytes())
     casos,digest=suite()
     ids={c['id'] for c in casos}
-    chaves={'rust','ts','wasm',*alvos}
+    chaves={'rust','ts','wasm','worker',*alvos}
     chaves.update(a+'-21' for a in alvos if a.endswith('-android'))
     chaves.update(a+'-217' for a in alvos if a.endswith('-linux'))
     arquivos={}
@@ -49,9 +49,9 @@ def conferir(pasta, commit):
             nome=alvo if alvo in alvos else 'wasm32-browser'
             arquivo=raiz/'dist/core'/('livra-'+nome+'.zip')
             exigir(sha256(arquivo.read_bytes()).hexdigest()==r['sha256'],canal+' pacote')
+        exigir(r['assinaturaAuxiliares']==assinatura(extras) and igual(r['auxiliares'],aux),canal+' auxiliares')
         if alvo in alvos:
             exigir(type(r['memoria']) is int and r['memoria']>0 and r['tempo']>0,canal+' medição')
-            exigir(r['assinaturaAuxiliares']==assinatura(extras) and igual(r['auxiliares'],aux),canal+' auxiliares')
             exigir(igual(r['legado'],legado),canal+' regressões')
             if canal.endswith('-217'):
                 cpu=alvo.split('-')[0]

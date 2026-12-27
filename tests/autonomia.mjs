@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {chromium} from 'playwright-core'
 import {suite,conferir,conferirLote,comparar} from './gabarito.mjs'
 
-import {validarA1} from './auxiliares.mjs'
+import {validarA1,casosA1,chamar,anexar} from './auxiliares.mjs'
 
 const dir=mkdtempSync('dist/core/web-')
 execFileSync(process.env.PYTHON||'python',['-B','-m','zipfile','-e','dist/core/livra-wasm32-browser.zip',dir])
@@ -37,7 +37,7 @@ for(const {operacao,entrada,cancelado,...c} of casos){
   conferir(c,r)
   isolados.push(r)
 }
-conferirLote('wasm',casos,isolados)
+conferirLote('wasm',casos,isolados,false)
 console.log('WASM isolado',casos.length,'casos, memória linear',w.memory.buffer.byteLength)
 // N12. Alternar respostas válidas, canceladas e inválidas na mesma instância.
 // A memória linear só cresce. Após aquecer o alocador, o lote deve reutilizar as páginas.
@@ -109,17 +109,26 @@ async function interromper(p){
   console.log('Worker WASM interrompido durante o lote e recriado com sucesso')
 }
 
+// A distribuição TS recebe um executor v1 de teste. O Worker WASM não o recebe.
+const legado='var module={exports:{}};\n'+readFileSync('legado/backend/calc.js','utf8')+'\n'
 const worker=`
-self.onmessage=async({data})=>{
+${chamar.toString()}
+self.onmessage=async({data:{lista:data,fichas}})=>{
   try{
-    const {iniciarMotor}=await import('./motor.js')
-    const api=await iniciarMotor()
+    const m=await import('./motor.js')
+    const api={...m,...await m.iniciarMotor()}
+    const executor=(nome,args)=>new Promise((ok,erro)=>{
+      if(api.motor!=='ts-v2'||!['fv','xai'].includes(nome))return erro(Error('Executor inesperado'))
+      if(module.exports['__'+nome](...args,null,ok))erro(Error(nome))
+    })
+    const respostas=[]
+    for(const {operacao,entrada} of fichas)respostas.push(await chamar(api,operacao,entrada,executor))
     const resultados=[]
     for(const {operacao,entrada,cancelado} of data)resultados.push(await api[operacao](entrada,cancelado?AbortSignal.abort():undefined))
     let erro
     try{api.mensal('-1')}catch(e){erro=e.message}
     const direto=resultados[data.findIndex(c=>c.id==='direto')]
-    postMessage({motor:api.motor,resultados,erro,total:api.fechar(direto.serie,12).final,
+    postMessage({motor:api.motor,resultados,respostas,erro,total:api.fechar(direto.serie,12).final,
       mensal:api.mensal('4095'),duracao:api.duracao(120,480),prazo:api.prazo('nm'),
       taxa:api.taxa('ir'),ler:api.ler('mi','0.01',12),faixa:api.faixa('nm',1440),
       campos:api.campos,ativos:api.independentes('retirada'),alvo:api.validar(data[0].entrada).alvo})
@@ -139,7 +148,7 @@ try{
     await ctx.route('**/*',rota=>{
       const n=rota.request().url().slice(raiz.length)
       if(!n)return rota.fulfill({contentType:'text/html',body:'<!doctype html>'})
-      if(n==='worker.js')return rota.fulfill({contentType:'text/javascript',body:worker})
+      if(n==='worker.js')return rota.fulfill({contentType:'text/javascript',body:(puro?legado:'')+worker})
       if(n==='lote.js')return rota.fulfill({contentType:'text/javascript',body:interrupcao})
       vistos.push(n)
       if(!arquivos.includes(n))return rota.abort()
@@ -147,14 +156,17 @@ try{
     })
     const p=await ctx.newPage()
     await p.goto(raiz)
-    const {motor,resultados,falha,...aux}=await p.evaluate(lista=>new Promise((ok,erro)=>{
-      const w=new Worker('/worker.js',{type:'module'})
+    const {motor,resultados,respostas,falha,...aux}=await p.evaluate(lista=>new Promise((ok,erro)=>{
+      const w=new Worker('/worker.js',{type:lista.tipo})
       const t=setTimeout(()=>{w.terminate();erro(Error('Tempo excedido'))},120000)
       w.onerror=e=>erro(Error(e.message))
       w.onmessage=e=>{clearTimeout(t);w.terminate();ok(e.data)}
       w.postMessage(lista)
-    }),casos.map(({operacao,entrada,id,cancelado})=>({operacao,entrada,id,cancelado})))
+    }),{tipo:puro?'classic':'module',lista:casos.map(({operacao,entrada,id,cancelado})=>({operacao,entrada,id,cancelado})),
+        fichas:casosA1.map(({operacao,entrada})=>({operacao,entrada}))})
     assert(!falha,falha)
+    assert.equal(respostas.length,casosA1.length)
+    respostas.forEach((r,i)=>assert.deepEqual(r,casosA1[i].esperado,motor+' '+casosA1[i].id))
     assert.equal(motor,puro?'ts-v2':'rust-wasm-v2')
     assert.equal(vistos.filter(n=>n==='motor.wasm').length,puro?0:1)
     if(!puro)assert(!vistos.some(n=>n.startsWith('livra')||n.startsWith('precisao')))
@@ -164,9 +176,10 @@ try{
       ativos:['mi','i','pa','ca','na','mf']})
     assert.equal(resultados.length,casos.length)
     resultados.forEach((r,i)=>{assert.match(r.motor,puro?/^ts-/:/^rust-wasm-/);conferir(casos[i],r)})
-    conferirLote(puro?'ts':'worker',casos,resultados)
+    conferirLote(puro?'ts':'worker',casos,resultados,!puro)
+    if(!puro)anexar('worker',respostas)
     comparar(casos,isolados,resultados)
-    console.log('Worker',motor,resultados.length,'casos e auxiliares OK')
+    console.log('Worker',motor,resultados.length,'casos e',respostas.length,'auxiliares OK')
     if(!puro){
       await interromper(p)
       assert.equal(vistos.filter(n=>n==='motor.wasm').length,3)
