@@ -20,8 +20,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - run: python -B scripts/pacotes.py nativos
-      - run: python -B tests/nativos.py
+      - shell: bash
+        run: |
+          set -euo pipefail
+          py=python3
+          if [ "$RUNNER_OS" = Windows ]; then py=python; fi
+          "$py" -B scripts/pacotes.py nativos
+          "$py" -B tests/nativos.py
   release:
     needs: abi
     runs-on: ubuntu-latest
