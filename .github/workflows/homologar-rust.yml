@@ -1,0 +1,77 @@
+# Livra.me · MPL-2.0 · FT-025 N15. Sem release, credenciais persistentes ou permissão de escrita.
+name: Homologação Rust
+on:
+  push:
+    branches: ['homologacao/rust-*']
+permissions:
+  contents: read
+jobs:
+  nativo:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15-intel, alvo: x64-macos}
+          - {os: macos-15, alvo: arm64-macos}
+          - {os: windows-11-arm, alvo: arm64-windows}
+          - {os: windows-latest, alvo: x64-windows}
+          - {os: ubuntu-24.04, alvo: x64-linux}
+          - {os: ubuntu-24.04-arm, alvo: arm64-linux}
+    timeout-minutes: 10
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - if: runner.os != 'Windows'
+        env:
+          ALVO: ${{ matrix.alvo }}
+        run: |
+          cc -O2 tests/cliente.c -o cliente -ldl
+          python3 -B tests/cliente.py "$ALVO" ./cliente
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          ALVO: ${{ matrix.alvo }}
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -property installationPath
+          $arch = if ($env:ALVO -eq 'arm64-windows') {'arm64'} else {'x64'}
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments "-arch=$arch"
+          cl.exe /O2 /Fe:cliente.exe tests/cliente.c
+          if ($LASTEXITCODE) { exit 1 }
+          python -B tests/cliente.py $env:ALVO .\cliente.exe
+  android:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {alvo: x86-android, abi: x86}
+          - {alvo: x64-android, abi: x86_64}
+          - {alvo: arm32-android, abi: armeabi-v7a}
+          - {alvo: arm64-android, abi: arm64-v8a}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Executar pacote no Android com ABI explícita
+        env:
+          ALVO: ${{ matrix.alvo }}
+          ABI: ${{ matrix.abi }}
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sudo setfacl -m u:"$USER":rw /dev/kvm
+          img="system-images;android-30;google_apis;x86_64"
+          sdkmanager "platforms;android-35" "emulator" "$img"
+          echo no | avdmanager create avd -n prova -k "$img"
+          emulator -avd prova -no-window -noaudio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 180 adb wait-for-device || { tail "$RUNNER_TEMP/emulator.log"; exit 1; }
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 3; done'
+          adb shell getprop ro.product.cpu.abilist
+          python3 -B tests/cliente.py "$ALVO" bash tests/android/executar.sh "$ABI"

@@ -25,7 +25,8 @@ def biblioteca(alvo):
     else:
         assert b[:4] == b'\x7fELF' and b[4] == (2 if cpu.endswith('64') else 1)
         assert unpack_from('<HH', b, 16) == (3, {'x86': 3, 'x64': 62, 'arm32': 40, 'arm64': 183}[cpu])
-    assert b'fase\0' in b
+    for funcao in (b'fase', b'livra_executar', b'livra_dados', b'livra_tamanho', b'livra_liberar'):
+        assert funcao+b'\0' in b, (alvo,funcao)
     return arquivo.resolve()
 
 

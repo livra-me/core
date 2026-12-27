@@ -1,0 +1,1 @@
+Nota: A existencia e Rust soberano, incluindo com saída wasm, não elimina a implementação soberana puro TS, existe targets TS puro, TS+Wasm (que tranpila para JS+Wasm), e Rust para nativos OS.

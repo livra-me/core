@@ -1,48 +1,82 @@
-// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · RCF.md FT-005
-import { mkdirSync, existsSync, readFileSync, copyFileSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
-import { join } from 'node:path'
+// Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · FT-025 A17
+import {mkdirSync,existsSync,readFileSync,copyFileSync,writeFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {join,resolve,delimiter} from 'node:path'
 import assert from 'node:assert/strict'
 
-// Compilação isolada, sem dependências Cargo ou toolchain nativo de ligação.
-const portable = '.ia.rules/cache/rust/rustc-1.90.0-x86_64-pc-windows-msvc/rustc/bin/rustc.exe'
-const rustc = process.env.RUSTC || (existsSync(portable) ? portable : 'rustc')
-mkdirSync('dist/core', { recursive:true })
-const fonte='src/core/rust/src/lib.rs'
-const flags=['--edition=2021','-Copt-level=3','-Cpanic=abort','-Cstrip=symbols']
-const executar=(cmd,args)=>execFileSync(cmd,args,{stdio:'inherit',windowsHide:true})
+// Cargo fixa as dependências. A ligação dos pacotes independe do SDK de cada destino.
+const local=resolve('.ia.rules/cache/rust/rustc-1.90.0-x86_64-pc-windows-msvc/rustc/bin')
+if(!process.env.RUSTC&&existsSync(join(local,'cargo.exe'))){
+  process.env.PATH=local+delimiter+process.env.PATH
+  process.env.CARGO_HOME??=resolve('.ia.rules/cache/cargo')
+}
+const rustc=process.env.RUSTC||'rustc'
+const cargo=process.env.CARGO||'cargo'
+const info=(...args)=>execFileSync(rustc,args,{encoding:'utf8',windowsHide:true}).trim()
+const host=info('-vV').match(/^host: (.+)$/m)[1]
+const sufixo=process.platform==='win32'?'.exe':''
+const lld=join(info('--print','sysroot'),'lib','rustlib',host,'bin','rust-lld'+sufixo)
+const alvoDir=resolve('dist/cargo')
+const pasta='dist/core/nativos'
+const config=JSON.parse(readFileSync('config/alvos-core.json'))
+const simbolos=['fase','livra_executar','livra_dados','livra_tamanho','livra_liberar']
+const run=(cmd,args)=>execFileSync(cmd,args,{stdio:'inherit',windowsHide:true})
 const args=process.argv.slice(2)
+mkdirSync('dist/core',{recursive:true})
+
+/** Um build por conjunto de targets. Nunca copiar um binário de outra arquitetura. */
+function compilar(tipo,targets){
+  if(process.env.LIVRA_SYSROOT)process.env.RUSTFLAGS=(process.env.RUSTFLAGS||'')+' --sysroot='+process.env.LIVRA_SYSROOT
+  run(cargo,[tipo==='staticlib'?'build':'rustc','--locked','--manifest-path','src/core/rust/Cargo.toml','--target-dir',alvoDir,
+    '--lib','--release',...(tipo==='staticlib'?[]:['--crate-type',tipo]),'-j',process.env.LIVRA_JOBS||'5',...targets.flatMap(t=>['--target',t])])
+}
 if(!args.length){
-  executar(rustc,[...flags,'--crate-type=cdylib','--target=wasm32-unknown-unknown',fonte,'-o','dist/core/motor.wasm'])
+  const target='wasm32-unknown-unknown'
+  compilar('cdylib',[target])
+  copyFileSync(join(alvoDir,target,'release/livra.wasm'),'dist/core/motor.wasm')
 }else{
   assert.deepEqual(args,['--nativos'])
-  nativos()
-}
-
-/** N12. Um objeto independente do sistema por alvo, sem SDK, CRT ou estado compartilhado. */
-function nativos(){
-  const info=(...args)=>execFileSync(rustc,args,{encoding:'utf8',windowsHide:true}).trim()
-  const host=info('-vV').match(/^host: (.+)$/m)[1]
-  const lld=join(info('--print','sysroot'),'lib','rustlib',host,'bin',process.platform==='win32'?'rust-lld.exe':'rust-lld')
-  const raiz=process.env.LIVRA_SYSROOT
-  const alvos=JSON.parse(readFileSync('config/alvos-core.json'))
-  const pasta='dist/core/nativos'
+  const targets=Object.entries(config).filter(([id])=>!process.env.LIVRA_TARGET||id===process.env.LIVRA_TARGET)
+  assert(targets.length,'Destino nativo desconhecido')
+  compilar('staticlib',targets.map(([,target])=>target))
   mkdirSync(pasta,{recursive:true})
   copyFileSync('src/core/rust/livra.h',pasta+'/livra.h')
-  for(const [id,alvo] of Object.entries(alvos)){
-    const [arch,os]=id.split('-')
-    const objeto='dist/core/'+id+'.o'
-    const nome='livra-'+id
-    const base=pasta+'/'+nome
-    executar(rustc,[...flags,'--crate-type=lib','--emit=obj','-Crelocation-model=pic',
-      '--target',alvo,...(raiz?['--sysroot',raiz]:[]),fonte,'-o',objeto])
-    // O linker do Rust usa o formato do destino, sem executar o binário produzido.
-    if(os==='windows')executar(lld,['-flavor','link','/dll','/noentry','/nodefaultlib','/Brepro',
-      '/export:fase','/out:'+base+'.dll','/implib:'+base+'.lib',objeto])
-    else if(os==='macos')executar(lld,['-flavor','darwin','-dylib','-arch',arch==='arm64'?'arm64':'x86_64',
-      '-platform_version','macos','11.0','11.0','-install_name','@rpath/'+nome+'.dylib','-o',base+'.dylib',objeto])
-    else executar(lld,['-flavor','gnu','-shared','-z','defs','-z','noexecstack','-z','max-page-size=16384',
-      '-soname',nome+'.so','-o',base+'.so',objeto])
-    console.log(id,alvo)
+  for(const [id,target] of targets) ligar(id,target)
+}
+
+/** Gera somente uma biblioteca de importação. O runtime C do SO provê a memória. */
+function windows(arch,base,lib){
+  const machine={x64:'x64',x86:'x86',arm64:'arm64'}[arch]
+  const crt=base+'.crt'
+  writeFileSync(crt+'.def','LIBRARY msvcrt.dll\nEXPORTS\n  malloc\n  free\n  abort\n  memcpy\n  memmove\n  memset\n  memcmp\n  strlen\n  fmod\n  __CxxFrameHandler3\n')
+  run(lld,['-flavor','link','/lib','/machine:'+machine,'/def:'+crt+'.def','/out:'+crt+'.lib'])
+  const extras=[]
+  if(arch==='x86'){
+    // Funções auxiliares de divisão de 64 bits da ABI x86 do Windows.
+    const nt=base+'.nt'
+    writeFileSync(nt+'.def','LIBRARY ntdll.dll\nEXPORTS\n  _alldiv\n  _aulldiv\n  _aullrem\n  _allrem\n')
+    run(lld,['-flavor','link','/lib','/machine:x86','/def:'+nt+'.def','/out:'+nt+'.lib'])
+    extras.push(nt+'.lib')
   }
+  run(lld,['-flavor','link','/dll','/noentry','/nodefaultlib','/brepro','/opt:ref','/machine:'+machine,
+    ...simbolos.map(n=>'/export:'+n),'/out:'+base+'.dll','/implib:'+base+'.lib',lib,crt+'.lib',...extras])
+}
+
+/** Expõe só a ABI pública, preservando a primitiva legada. */
+function ligar(id,target){
+  const [arch,os]=id.split('-'),nome='livra-'+id,base=join(pasta,nome)
+  const lib=join(alvoDir,target,'release',os==='windows'?'livra.lib':'liblivra.a')
+  if(os==='windows')windows(arch,base,lib)
+  else if(os==='macos'){
+    run(lld,['-flavor','darwin','-dylib','-arch',arch==='arm64'?'arm64':'x86_64','-dead_strip',
+      '-platform_version','macos','11.0','11.0','-install_name','@rpath/'+nome+'.dylib',
+      ...simbolos.flatMap(n=>['-u','_'+n,'-exported_symbol','_'+n]),'-undefined','dynamic_lookup','-o',base+'.dylib',lib])
+  }else{
+    const mapa=base+'.map'
+    writeFileSync(mapa,'{ global: '+simbolos.join('; ')+'; local: *; };\n')
+    run(lld,['-flavor','gnu','-shared','--gc-sections','--version-script='+mapa,
+      ...simbolos.map(n=>'--undefined='+n),'-z','noexecstack','-z','max-page-size=16384',
+      '-soname',nome+'.so','-o',base+'.so',lib])
+  }
+  console.log(id,target)
 }

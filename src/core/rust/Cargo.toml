@@ -1,0 +1,22 @@
+# Livra.me · JeanCarloEM.com · https://github.com/livra-me/core · MPL-2.0 · N12
+[package]
+name = "livra"
+version = "0.1.22"
+edition = "2021"
+publish = false
+license = "MPL-2.0"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+serde_json = { version = "=1.0.145", default-features = false, features = ["alloc","float_roundtrip"] }
+fastnum = { version = "=0.7.3", default-features = false }
+libm = "=0.2.15"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

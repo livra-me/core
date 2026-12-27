@@ -19,7 +19,8 @@ def exigir(ok, nome):
 
 def empacotar(nome, pasta, arquivos):
     conteudo = {n: (saida / pasta / n).read_bytes() for n in arquivos}
-    conteudo['LICENSE'] = Path('LICENSE').read_bytes()
+    conteudo['LICENSE'] = (Path('LICENSE').read_bytes() + b'\n\n' +
+                            Path('docs/licencas-rust.txt').read_bytes())
     with ZipFile(saida / nome, 'w') as z:
         for n, b in sorted(conteudo.items()):
             z.writestr(ZipInfo(n), b, compress_type=ZIP_DEFLATED, compresslevel=9)

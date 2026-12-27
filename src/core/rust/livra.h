@@ -2,10 +2,18 @@
 #ifndef LIVRA_CORE_H
 #define LIVRA_CORE_H
 #include <stdint.h>
+#include <stddef.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
 /* Callback síncrono opcional. Taxas em frações, pagamentos negativos para saques. */
+/* N13. O pedido JSON pertence ao chamador durante a chamada. Resposta opaca,
+   UTF-8 sem terminador. Liberar uma única vez na biblioteca de origem. */
+typedef struct livra_resposta livra_resposta;
+livra_resposta *livra_executar(const uint8_t *pedido, size_t tamanho);
+const uint8_t *livra_dados(const livra_resposta *resposta);
+size_t livra_tamanho(const livra_resposta *resposta);
+void livra_liberar(livra_resposta *resposta);
 typedef void (*livra_linha)(double saldo, double juros, double fluxo);
 double fase(double saldo, double pagamento, uint32_t meses, double taxa,
             double ajuste, livra_linha observar);

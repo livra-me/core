@@ -1,0 +1,7 @@
+<!-- Livra.me · MPL-2.0 · FT-025 N15 · Exclusivo do emulador -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="me.livra.teste">
+  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="30"/>
+  <application android:debuggable="true" android:extractNativeLibs="true">
+    <activity android:name=".Prova" android:exported="true"/>
+  </application>
+</manifest>
