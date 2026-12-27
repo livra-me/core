@@ -1,6 +1,6 @@
 FT-012|nome=Experiência do simulador e navegação responsiva|tipo=implementacao_codigo|criado_em=2026-12-21T23:56:58-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-012/request.md
-objetivo=Aguardar aceite visual do DEV sobre a versão publicada em https://livra.me/.
+objetivo=Aguardar aceite visual do simulador documentado em docs/experiencia-cliente.md. Dispositivos sob responsabilidade da aplicação.
 plano=.ia.rules/state/contexts/FT-012/mestre.md
 dependencias=FT-005, FT-009 e FT-010. RCF U1–U5, X1–X19.
 aceite=Preservar identidade, funções e dados, comparar capturas e validar navegação, simulação e acessibilidade.

@@ -1,7 +1,7 @@
 FT-013|nome=Contratos das issues 1–5|tipo=implementacao_normativa|criado_em=2026-12-22T16:42:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–10
-objetivo=Especificar ações, publicação híbrida e transição dos indicadores.
+objetivo=Aguardar aceite documental de U6, A14 e I30. Issues #1–5 já encerradas.
 plano=.ia.rules/state/contexts/FT-013/mestre.md
 aceite=Preservar U1–5, A11–13 e I1–29 e vincular contratos às cinco issues.
 1/1 Consolidar RCF e validar vínculos [concluído]
-resultado=47ee162. U6, A14 e I30. 143 vínculos válidos. Assinatura global e aceite humano pendentes. Ver mestre.
+resultado=47ee162. 143 vínculos na árvore conjunta. Após a separação, 46 vínculos no CORE. A assinatura histórica e o aceite humano continuam pendentes.

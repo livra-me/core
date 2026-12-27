@@ -2,7 +2,7 @@ FT-001|nome=Auditoria e RCF do Livra.me|tipo=implementacao_normativa|criado_em=2
 objetivo=Aguardar aceite do DEV sobre inventário e auditoria v1, com evolução D1–D11.
 origem=.ia.rules/state/requests/FT-001/request.md + adendos 01 a 05
 plano=.ia.rules/state/contexts/FT-001/mestre.md
-resultado=docs/auditoria.md, docs/algoritmos.md e docs/verificacoes.md. 45 itens pendentes de código. Retomar pela validação humana.
+resultado=Inventário v1 em docs/auditoria.md, docs/algoritmos.md e docs/verificacoes.md. Os 45 itens de origem foram distribuídos por produto conforme docs/separacao.md. Aguardar validação humana.
 aceite=§5 do pedido, descoberta, rastreio e revisão DEV. Sem implementação funcional.
 1/2 Diagnóstico independente [concluído]
   1/1 Conferir origens e fluxos antes da redação [concluído]
@@ -22,7 +22,7 @@ aceite=Após contrato de layout FT-001, originais recuperáveis, arquivos idênt
   2/2 Importar e conferir antes da entrega [concluído]
 
 FT-003|nome=Envio privado saneado|tipo=operacional|criado_em=2026-12-19T12:30:57-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
-objetivo=Aguardar validação do envio privado saneado. Rotação e distribuição continuam separadas.
+objetivo=Validar o saneamento realizado em fca5c34 antes da abertura do repositório. Manter os originais privados.
 origem=.ia.rules/state/requests/FT-003/request.md + adendos 01 a 03 do DEV em 19/12/2026
 decisao=O adendo 03 autoriza exclusivamente o retrato saneado para Git privado e supera a restrição de envio anterior nesse escopo. D4 permanece para originais e distribuição. Sem release.
 dependencias=FT-001, FT-002, base 9397b80, upstream vazio confirmado por gh repo view e git ls-remote.
@@ -47,7 +47,7 @@ resultado=Oito módulos, decisões em docs/decisoes.md e contratos v2 preparados
 
 FT-005|nome=Implementação progressiva Livra.me|tipo=implementacao_codigo|criado_em=2026-12-19T12:59:55-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-004/request.md e adendos 01–03
-objetivo=Integrar os adendos 06 a 30 da FT-010 no cliente e avaliar os adendos 31–33 isoladamente.
+objetivo=Concentrar cálculos, reversão e desempenho do CORE na FT-025. Aplicação e serviços seguem docs/separacao.md.
 dependencias=FT-010, RCF vigente e autorização do DEV em .ia.rules/state/requests/FT-010/adendo-01.md
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em aparelho ou integração externa sem prova.
@@ -86,11 +86,11 @@ aceite=G1–G2 e módulos de RCF.md. Não declarar produção, medições em apa
 11/11 Implementar e comparar trajetórias em estudo isolado [concluído]
 12/12 Avaliar regimes persistentes e juro real [concluído]
 13/13 Implementar e validar revisão periódica dos aportes [concluído]
-resultado=Adendo 33 em 3ce7630, ver docs/estudo-aportes.md. Sem promoção. Adendo 32 em 584ab40, ver docs/estudo-regimes.md. Sem promoção. Adendo 31 estudado em fb810ad, sem promoção. Ver docs/estudo-trajetorias.md e docs/estudo-trajetorias-original.md. Adendos 24–30 integrados em c8ff586 e publicados em 860558a. Actions 50958064098 e 50958207439, 146 + 8 testes e 133 vínculos. Limites, medições e IFIX em docs/indicadores.md. Histórico. Adendos 20–23 da FT-010 implementados em 4e02a33 e e13a505, distribuição fa41438 de https://livra.me/ verificada pelo Actions 50952740592. 142 + 6 testes e 128 vínculos. Evidências e limites de IFIX em docs/indicadores.md. Histórico dos adendos 04–19 da FT-010. Acesso aberto, projeções, seletor comercial e comparação independente em c102064, Pages f9ec847 em https://livra.me/, Actions 50936694970. Renovação via Actions 50932452247 e republicação 50932974737 conferidas. 140 + 4 testes, 124 telas, 105 destinos, www chega ao canônico com etapa HTTP. Evidências e limites em docs/indicadores.md e docs/equivalencia.md.
+resultado=Entregas web e estudos documentados nas FTs 010, 014 e 016. Estudos 31–33 sem promoção. Equivalência global ainda sem aceite. Histórico detalhado em 485a685, mapa no mestre da FT-025.
 
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendos 01–03
-objetivo=Aguardar aceite documental da política comercial e homologação do portal. Separar situação TLS, prova de vínculo e operação.
+objetivo=Aguardar aceite da política comercial documentada. Homologação do portal pertence à aplicação.
 dependencias=FT-004, FT-005 retomada pela FT-010, autorização explícita para novo repositório na organização.
 plano=.ia.rules/state/contexts/FT-006/mestre.md
 aceite=RCF, governança de assinantes, evidências GitHub, critérios de integridade, LGPD e PTAX com rastreio e limites documentados.
@@ -105,7 +105,7 @@ aceite=RCF, governança de assinantes, evidências GitHub, critérios de integri
   1/3 Ajustar P2 e rastreabilidade [concluído]
   2/3 Conciliar P9, A12 e X2 e configurar o portal [concluído]
   3/3 Verificar exemplos, preços, remissão e capturas [concluído]
-resultado=P2, P9, A12 e X2 em c5e97ef. USD 2 mensais, USD 12 anuais. Link externo no estudo em 702066f. Portal sem resolução DNS no teste. 11 módulos e 101 itens pendentes de implementação. livra-me/assinantes em 5659df5708af889b90a32ebe27c8e50145086cd6, sete arquivos conferidos e Pages documental em assinantes.livra.me. Conferir certificado de origem. FT-005 retomada posteriormente pela FT-010. Sem produto, pagamento ou cadastro publicado.
+resultado=P2, P9, A12 e X2 em c5e97ef. Evidências da época em 485a685 e escopo posterior na FT-011. Sem ativação de produto, pagamentos ou cadastro.
 
 
 FT-008|nome=Decisões D6–D11 e auditoria de coerência|tipo=implementacao_normativa|criado_em=2026-12-19T13:54:37-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
@@ -139,7 +139,7 @@ resultado=RCF 9e0d293. 11 módulos, 109 obrigações futuras. X12–13 e D3.11, 
 
 FT-009|nome=Protótipo documental de experiência Livra.me|tipo=operacional|criado_em=2026-12-19T13:54:38-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-008/adendo-01.md e adendos 02 a 36
-objetivo=Aguardar revisão visual e homologação pública. Sem ativação real.
+objetivo=Aguardar revisão visual do protótipo. A aplicação conserva a prova das prévias por plataforma.
 plano=.ia.rules/state/contexts/FT-008/mestre.md
 dependencias=FT-008, U1–U5 e políticas de identidade, preço e acesso
 aceite=Revisão visual, vínculos de navegação, tokens e protótipo com download local e consulta pública I10.
@@ -189,7 +189,7 @@ resultado=Estudo 742ff2e. 124 telas, 2728 combinações, 63 capturas. HTML está
 
 FT-010|nome=Campanha consolidada de evolução Livra.me|tipo=implementacao_normativa|criado_em=2026-12-20T13:22:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-010/request.md e adendos 01–33
-objetivo=Normatizar o seletor, as séries em segundo plano e o catálogo manual.
+objetivo=Aguardar equivalência global de FT-005. Consolidar a prova numérica na FT-025 e as jornadas no cliente.
 plano=.ia.rules/state/contexts/FT-010/mestre.md
 aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprovação presumida.
 1/5 Inventário e normas [concluído]
@@ -217,11 +217,11 @@ aceite=Fonte, confronto com RCF, evidência por frente e impedimentos sem aprova
 9/9 Delimitar e documentar o estudo do adendo 31 [concluído]
 10/10 Normatizar e documentar regimes no adendo 32 [concluído]
 11/11 Normatizar e rastrear a revisão do adendo 33 [concluído]
-resultado=Adendo 33 em 3ce7630, ver docs/estudo-aportes.md. Sem promoção. Adendo 32 em 584ab40, ver docs/estudo-regimes.md. Sem promoção. Adendo 31 estudado em fb810ad, sem promoção. Ver docs/estudo-trajetorias.md e docs/estudo-trajetorias-original.md. Adendos 24–30 integrados em c8ff586 e publicados em 860558a. Actions 50958064098 e 50958207439, 146 + 8 testes e 133 vínculos. Limites, medições e IFIX em docs/indicadores.md. Histórico. Adendos 20–23 normatizados em a35d745 e 76cf111, integrados e publicados em fa41438. Inventário sem Issues. A auditoria e a implementação estão em docs/equivalencia.md e docs/telas-cliente.md. Adendos 06 a 19 integrados pela FT-005 em c102064 e publicados em https://livra.me/ na distribuição f9ec847. Ver docs/indicadores.md. Demais critérios de equivalência e aceite seguem nas frentes próprias.
+resultado=Adendos 01–33 preservados em 485a685. Estudos isolados em docs/estudo-aportes.md, docs/estudo-regimes.md e FT-005. Entregas #1–6 mantidas. Critério 6/6 depende da equivalência e do aceite humano.
 
 FT-011|nome=RCFs de integração e gestão multiproduto|tipo=implementacao_normativa|criado_em=2026-12-20T14:25:30-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-011/request.md e adendos 01–02
-objetivo=Substituir D10 no consumidor e entregar RCF autônomo do gestor para download. Só especificação.
+objetivo=Aguardar aceite da especificação do gestor em docs/gestor/RCF.md. Implementação externa fora desta FT.
 plano=.ia.rules/state/contexts/FT-011/mestre.md
 dependencias=FT-006, FT-008 e FT-010. Nova decisão de acesso externo prevalece sobre a distribuição estática. FT-005 não implementa o novo contrato nesta etapa.
 aceite=API coerente, preservação de D3 e planos, retirada da dependência, documento portátil, referências e validação normativa.
@@ -233,7 +233,7 @@ resultado=RCF_OK, 112 entradas, 17 revistas. docs/gestor/RCF.md autônomo com pl
 
 FT-012|nome=Experiência do simulador e navegação responsiva|tipo=implementacao_codigo|criado_em=2026-12-21T23:56:58-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-012/request.md
-objetivo=Aguardar aceite visual do DEV sobre a versão publicada em https://livra.me/.
+objetivo=Aguardar aceite visual do simulador documentado em docs/experiencia-cliente.md. Dispositivos sob responsabilidade da aplicação.
 plano=.ia.rules/state/contexts/FT-012/mestre.md
 dependencias=FT-005, FT-009 e FT-010. RCF U1–U5, X1–X19.
 aceite=Preservar identidade, funções e dados, comparar capturas e validar navegação, simulação e acessibilidade.
@@ -244,15 +244,15 @@ resultado=Dev 121b30c, distribuição 5322498, Actions 50966598891. Ver docs/exp
 
 FT-013|nome=Contratos das issues 1–5|tipo=implementacao_normativa|criado_em=2026-12-22T16:42:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–10
-objetivo=Especificar ações, publicação híbrida e transição dos indicadores.
+objetivo=Aguardar aceite documental de U6, A14 e I30. Issues #1–5 já encerradas.
 plano=.ia.rules/state/contexts/FT-013/mestre.md
 aceite=Preservar U1–5, A11–13 e I1–29 e vincular contratos às cinco issues.
 1/1 Consolidar RCF e validar vínculos [concluído]
-resultado=47ee162. U6, A14 e I30. 143 vínculos válidos. Assinatura global e aceite humano pendentes. Ver mestre.
+resultado=47ee162. 143 vínculos na árvore conjunta. Após a separação, 46 vínculos no CORE. A assinatura histórica e o aceite humano continuam pendentes.
 
 FT-014|nome=Interface, conteúdo e transição dos índices|tipo=implementacao_codigo|criado_em=2026-12-22T16:42:01-03:00|escopo=Técnico|status=concluida|prioridade=alta
 origem=.ia.rules/state/requests/FT-013/request.md e adendos 01–10
-objetivo=Retomar #4 após a publicação compatível em jcempro/indices. #1–3 e #5 encerradas com FT-005 e FT-010.
+objetivo=Preservar as entregas das issues #1–5 encerradas, conforme docs/separacao.md. Aguardar validação da FT.
 plano=.ia.rules/state/contexts/FT-013/mestre.md
 dependencias=FT-013, FT-005, FT-012 e oferta pública de jcempro/indices para a troca.
 aceite=Suítes do produto, publicação estática segura, decisão sobre Pages e prova de equivalência antes da migração.
@@ -263,14 +263,14 @@ resultado=13f6a94 e 2e7dafd publicados na dev. Pages f8414b4 e Actions 511737016
 FT-015|nome=Contratos de integração e distribuição|tipo=implementacao_normativa|criado_em=2026-12-26T20:25:00-03:00|escopo=Técnico|status=concluida|prioridade=alta
 origem=.ia.rules/state/requests/FT-015/request.md e adendos 01–06
 plano=.ia.rules/state/contexts/FT-015/mestre.md
-objetivo=Conciliar #4, #6 e #7 com FT-005 e FT-013/014.
+objetivo=Preservar os contratos de integração e distribuição de #4, #6 e #7. Equivalência funcional acompanha FT-025.
 aceite=Preservar negócio, donos, dependências, critérios e vínculos.
 1/1 Compatibilizar contratos e validar rastreabilidade [concluído]
 
 FT-016|nome=Seletor e biblioteca autônoma|tipo=implementacao_codigo|criado_em=2026-12-26T20:25:01-03:00|escopo=Técnico|status=concluida|prioridade=alta
 origem=.ia.rules/state/requests/FT-015/request.md e adendos 01–06
 plano=.ia.rules/state/contexts/FT-015/mestre.md
-objetivo=Entregar #6 e separar o CORE para #7, preservando a migração da #4 na FT-014.
+objetivo=Preservar o seletor de #6 e a separação do CORE de #7. A paridade retomada em #7 e #8 segue na FT-025.
 dependencias=FT-015, FT-005, FT-012, FT-014
 aceite=Regressão, artefatos equivalentes, histórico e implantação comprovada em cada destino.
 release=0.1.22
@@ -287,7 +287,7 @@ plano=Revisar a apresentação, vincular cada indicador à fonte e prever sua ma
 aceite=Marca, casos de uso, recursos e limites comprovados, início reproduzível, links, badges e licença conferidos.
 1/2 Conferir a documentação e o produto [concluído]
 2/2 Redigir e validar a documentação [concluído]
-resultado=README.md e docs/livra-core.svg conferidos em fundos claro e escuro. RCF +234 bytes para manutenção dos indicadores. Links, licença e badges validados. Chrome com CDN 0.1.22 e build local confirmaram R$ 83,72 e R$ 78,85. npm test 48/48 com Node 22.21.0. No Node 24.24.0, build e test:distribuicao aprovados, 46/48 em npm test por diferenças decimais nos snapshots legados pm e pa. Sem alterar o motor.
+resultado=README.md e docs/livra-core.svg entregues. Resultado anterior de 46/48 no Node 24 superado pela conferência dos dois modos de potência em docs/candidato.md. Agora 48/48 em Node 22.21.0 e 24.24.0, sem trocar os snapshots.
 
 FT-025|nome=CORE autônomo em Rust|tipo=implementacao_codigo|criado_em=2026-12-26T23:00:11-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 convergencia=FT-024/adendo-08.md em 27/12/2026. Integralização técnica e aceites em .ia.rules/state/contexts/FT-025/mestre.md. Sem release.
@@ -295,15 +295,15 @@ origem=FT-024/request.md e FT-024/adendo-01.md, core#7 e #8
 continuidade=DEV, FT-024/adendo-07.md, SHA-256 52fbe6d9e529853557e9213fcec792f52089f2c28f7f0fc8b68a39ef85f073b9. Continuar homologação sem release e distinguir decisões exclusivas do DEV.
 retomada=DEV, 2026-12-27, FT-024/adendo-06.md, SHA-256 835198b30e76c74bb487a846362ea8fb3605f58198a87891173317c6140805ec. Continuar FT-025 N12–15 e A17–20 com localWorker pertinente, sem release.
 dependencias=FT-024 e FT-026 validadas e aprovação explícita do DEV antes de programar
-objetivo=Disponibilizar todo o CORE em Rust nativo e WASM com compatibilidade integral.
+objetivo=Homologar o CORE autônomo de #7 e #8. Ver provas em docs/prova-ft025.md e aceites no mestre da FT-025. Release bloqueada.
 plano=docs/plano-rust.md
 aceite=Gabarito previamente aprovado, todos os casos e alvos executados nos pacotes finais, bloqueio comprovado, retrocompatibilidade e evidências nas duas issues.
 1/6 Congelar contratos e gabaritos [v1–v5, A1 e A2 preservadas, revisão independente e aprovação pendentes]
 2/6 Bloquear publicação incompleta e validar a infraestrutura [bloqueio local e no fluxo, dev sem proteção e regras administrativas pendentes]
 3/6 Implementar o domínio Rust [domínio e migração em validação]
 4/6 Estabilizar ABI, WASM e adaptadores [troca e retorno com cliente v0.1.22 sintético em 13 ABIs, consumidores históricos reais pendentes]
-5/6 Executar a matriz e comparar desempenho [23/23 em 696ce84, 25 relatórios, glibc 2.17 e Bionic 21, ambientes mínimos completos e A9/N5 pendentes]
+5/6 Executar a matriz e comparar desempenho [23/23 em d36e0db, 25 relatórios equivalentes a 696ce84, ambientes mínimos completos e A9/N5 pendentes]
 6/6 Homologar a entrega, integração e reversão [publicação bloqueada]
 autorizacao=DEV em .ia.rules/state/requests/FT-024/adendo-02.md, SHA-256 f798c70fcf3b5bdca4e4bdd41db4c28c88cd2f922158556686748e5231082622. WASM e nativos autônomos. Sem autorização de release.
-prova=FT-024/adendo-03.md exige contas manuais independentes. tests/gabarito.md, tests/conferencia.py e tests/gabarito.mjs confirmam 1.485 casos da v1. A homologação final requer ampliar as famílias.
-evidencia=FT-024/adendo-04.md preserva TS puro, TS + WASM e nativos. Adendo 05 limita a autorização à branch e aos testes gratuitos. docs/prova-ft025.md registra 1.519 casos, sete regressões, 14 hashes e 15 jobs aprovados na execução 52055781836 de homologacao/rust-ft025 em 566b359. Verificações locais de paridade, memória e interrupção em e8666e2. A execução 52059840534 da revisão 4871e1a aprovou 19 jobs e comparou 18 relatórios da v5, 1.607 casos, com o ganho real corrigido e sete regressões nativas. A execução 52080998509 da revisão 696ce84 aprovou 23 jobs. Conferidos localmente 25 relatórios, cada qual com 1.607 casos e 82 auxiliares, além de sete regressões em 21 ensaios nativos. Corrigidos carregamento ARMv7, refinamento de parcela v1 e recusa sob falta de memória na reserva inicial. Permanecem limites de memória posterior e cobertura do legado. Ver docs/prova-ft025.md para limites. Release e pin inalterados.
+prova=FT-024/adendo-03.md exige contas manuais independentes. Gabaritos históricos preservados. Conferir v5 e A1/A2 em tests/gabarito.md e tests/conferencia.py antes do aceite N14.
+evidencia=Adendos 04 e 05 preservam os três caminhos e limitam a execução a homologação gratuita. Histórico de matrizes, revisões, hashes e lacunas em docs/prova-ft025.md. Localworker ee3c57d1 revisado. Release e pin inalterados.

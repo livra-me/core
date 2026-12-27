@@ -1,6 +1,6 @@
 FT-006|nome=Planos, câmbio e registro de assinantes|tipo=implementacao_normativa|criado_em=2026-12-19T13:20:00-03:00|escopo=Técnico|status=em_andamento|prioridade=alta
 origem=.ia.rules/state/requests/FT-006/request.md e adendos 01–03
-objetivo=Aguardar aceite documental da política comercial e homologação do portal. Separar situação TLS, prova de vínculo e operação.
+objetivo=Aguardar aceite da política comercial documentada. Homologação do portal pertence à aplicação.
 dependencias=FT-004, FT-005 retomada pela FT-010, autorização explícita para novo repositório na organização.
 plano=.ia.rules/state/contexts/FT-006/mestre.md
 aceite=RCF, governança de assinantes, evidências GitHub, critérios de integridade, LGPD e PTAX com rastreio e limites documentados.
@@ -15,4 +15,4 @@ aceite=RCF, governança de assinantes, evidências GitHub, critérios de integri
   1/3 Ajustar P2 e rastreabilidade [concluído]
   2/3 Conciliar P9, A12 e X2 e configurar o portal [concluído]
   3/3 Verificar exemplos, preços, remissão e capturas [concluído]
-resultado=P2, P9, A12 e X2 em c5e97ef. USD 2 mensais, USD 12 anuais. Link externo no estudo em 702066f. Portal sem resolução DNS no teste. 11 módulos e 101 itens pendentes de implementação. livra-me/assinantes em 5659df5708af889b90a32ebe27c8e50145086cd6, sete arquivos conferidos e Pages documental em assinantes.livra.me. Conferir certificado de origem. FT-005 retomada posteriormente pela FT-010. Sem produto, pagamento ou cadastro publicado.
+resultado=P2, P9, A12 e X2 em c5e97ef. Evidências da época em 485a685 e escopo posterior na FT-011. Sem ativação de produto, pagamentos ou cadastro.

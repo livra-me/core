@@ -1,7 +1,7 @@
 FT-016|nome=Seletor e biblioteca autônoma|tipo=implementacao_codigo|criado_em=2026-12-26T20:25:01-03:00|escopo=Técnico|status=concluida|prioridade=alta
 origem=.ia.rules/state/requests/FT-015/request.md e adendos 01–06
 plano=.ia.rules/state/contexts/FT-015/mestre.md
-objetivo=Entregar #6 e separar o CORE para #7, preservando a migração da #4 na FT-014.
+objetivo=Preservar o seletor de #6 e a separação do CORE de #7. A paridade retomada em #7 e #8 segue na FT-025.
 dependencias=FT-015, FT-005, FT-012, FT-014
 aceite=Regressão, artefatos equivalentes, histórico e implantação comprovada em cada destino.
 release=0.1.22
