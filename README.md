@@ -20,7 +20,7 @@
 
 **Quanto guardar por mês para comprar, daqui a um ano, o que custa R$ 1.000 hoje?** Com inflação de 0,5% ao mês, a mesma compra custaria cerca de R$ 1.061,68. O Livra.me CORE calcula o depósito necessário e mostra como o saldo e seu poder de compra evoluem mês a mês.
 
-Use a biblioteca para incorporar essas projeções a um aplicativo, comparar cenários em um estudo ou conferir um plano por meio do extrato. A [interface Livra.me](https://github.com/livra-me/livra.me) é um exemplo de integração. Ela coleta as premissas e apresenta os resultados calculados pelo CORE.
+Use a biblioteca para incorporar essas projeções a um aplicativo, comparar cenários em um estudo ou conferir um plano por meio do extrato. A [interface Livra.me](https://www.livra.me) é um exemplo de integração. Ela coleta as premissas e apresenta os resultados calculados pelo CORE.
 
 ## O que o CORE calcula
 
