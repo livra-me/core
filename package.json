@@ -196,7 +196,6 @@
     "dependencies": [],
     "optionalDependencies": [],
     "installedScripts": {},
-    "repositoryProfile": "consumer",
     "release": {
       "assets": [
         {
@@ -256,7 +255,8 @@
           "name": "livra-arm64-android.zip"
         }
       ]
-    }
+    },
+    "repositoryProfile": "consumer"
   },
   "dependencies": {
     "decimal.js": "10.6.0",
